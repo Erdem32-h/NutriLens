@@ -35,4 +35,13 @@ abstract final class ShareCaption {
         : '$nameA vs $nameB — $healthierLabel: $healthierName';
     return [head, comparedLabel, storeUrl].join(' · ');
   }
+
+  static String forCounterfeit({
+    required String brandName,
+    required String violationType,
+    required String checkedLabel,
+    required String storeUrl,
+  }) {
+    return ['$brandName — $violationType', checkedLabel, storeUrl].join(' · ');
+  }
 }

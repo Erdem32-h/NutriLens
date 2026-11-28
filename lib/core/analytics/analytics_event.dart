@@ -267,6 +267,7 @@ abstract final class FunnelEvents {
   static const productShared = 'product_shared';
   static const mealShared = 'meal_shared';
   static const comparisonShared = 'comparison_shared';
+  static const counterfeitShared = 'counterfeit_shared';
 
   // --- Water ----------------------------------------------------------
   /// Not funnel steps — engagement signal for the water counter.

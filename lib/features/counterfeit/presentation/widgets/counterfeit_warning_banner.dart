@@ -2,8 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/analytics/analytics_event.dart';
+import '../../../../core/analytics/analytics_provider.dart';
+import '../../../../core/constants/app_links.dart';
 import '../../../../core/extensions/l10n_extension.dart';
+import '../../../../core/services/share_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../share/domain/share_caption.dart';
+import '../../../share/presentation/widgets/counterfeit_share_card.dart';
 import '../../domain/entities/counterfeit_entity.dart';
 import '../providers/counterfeit_provider.dart';
 
@@ -35,13 +41,13 @@ class CounterfeitWarningBanner extends ConsumerWidget {
   }
 }
 
-class _CounterfeitBanner extends StatelessWidget {
+class _CounterfeitBanner extends ConsumerWidget {
   final CounterfeitEntity entity;
 
   const _CounterfeitBanner({required this.entity});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final l10n = context.l10n;
 
@@ -132,26 +138,106 @@ class _CounterfeitBanner extends StatelessWidget {
               ),
             ],
 
-            // Source link
-            if (entity.sourceUrl != null) ...[
-              const SizedBox(height: 8),
-              GestureDetector(
-                onTap: () => _openSource(entity.sourceUrl!),
-                child: Text(
-                  l10n.counterfeitViewSource,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFFD32F2F),
-                    decoration: TextDecoration.underline,
-                    fontWeight: FontWeight.w600,
+            // Source link + 1-tap factual share button
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                if (entity.sourceUrl != null)
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => _openSource(entity.sourceUrl!),
+                      child: Text(
+                        l10n.counterfeitViewSource,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFFD32F2F),
+                          decoration: TextDecoration.underline,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  const Spacer(),
+                InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () => _share(context, ref),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFD32F2F).withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.share_rounded,
+                          size: 13,
+                          color: Color(0xFFD32F2F),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.share,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFFD32F2F),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _share(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    try {
+      final card = CounterfeitShareCard(
+        title: l10n.counterfeitWarningTitle,
+        brandName: entity.brandName,
+        violationType: entity.violationType,
+        violationDetail: entity.violationDetail,
+        province: entity.province,
+        detectionDateText: entity.detectionDate == null
+            ? null
+            : _formatDate(entity.detectionDate!),
+        sourceLabel: l10n.counterfeitViewSource,
+        footer: l10n.shareScannedWith,
+      );
+      final caption = ShareCaption.forCounterfeit(
+        brandName: entity.brandName,
+        violationType: entity.violationType,
+        checkedLabel: l10n.shareScannedWith,
+        storeUrl: AppLinks.shareStoreUrl,
+      );
+      await ref
+          .read(shareServiceProvider)
+          .captureAndShare(
+            context: context,
+            card: card,
+            logicalSize: const Size(360, 360),
+            pixelRatio: 3.0,
+            fileName: 'nutrilens_counterfeit_${entity.id}.png',
+            caption: caption,
+          );
+      ref.read(analyticsServiceProvider).track(FunnelEvents.counterfeitShared);
+    } catch (_) {
+      if (context.mounted) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.shareFailed)));
+      }
+    }
   }
 
   String _formatDate(DateTime date) =>
