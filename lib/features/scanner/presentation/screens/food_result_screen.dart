@@ -131,6 +131,12 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
     });
 
     final analytics = ref.read(analyticsServiceProvider);
+    // Capture Riverpod dependencies before any await so backing out during
+    // on-device image prep never touches `ref` on a disposed element
+    // (Sentry NUTRILENS-J).
+    final languageCode = ref.read(localeProvider).languageCode;
+    final deviceIdService = ref.read(deviceIdServiceProvider);
+    final geminiAiService = ref.read(geminiAiServiceProvider);
     analytics.track(FunnelEvents.mealAnalysisStarted, props: {'retry': retry});
     // What the user actually waits through: on-device image prep (1-3 s of
     // isolate CPU) plus the full round trip. The edge function's own
@@ -140,22 +146,18 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
 
     try {
       final prepared = await prepareMealAnalysisImage(widget.imageBytes);
-      // Generate the food name / ingredients / description in the app's
-      // active language so an English user gets "Rice with Meat" rather
-      // than "Etli Pilav" from the start (locale-aware generation).
-      final languageCode = ref.read(localeProvider).languageCode;
+      // User backed out during local image prep — skip the network call.
+      if (!mounted) return;
       // Everyone — guests included — now goes through the server-side
       // OpenRouter proxy (key never on the client). The device hash lets the
       // edge function rate-limit anon (guest) callers without a user JWT.
       // Label OCR (ingredients/nutrition) now uses the same OpenRouter path.
-      final deviceHash = await ref.read(deviceIdServiceProvider).deviceHash();
-      final result = await ref
-          .read(geminiAiServiceProvider)
-          .analyzeMeal(
-            prepared.base64,
-            languageCode: languageCode,
-            deviceHash: deviceHash,
-          );
+      final deviceHash = await deviceIdService.deviceHash();
+      final result = await geminiAiService.analyzeMeal(
+        prepared.base64,
+        languageCode: languageCode,
+        deviceHash: deviceHash,
+      );
       // Same ordering rule as the catch blocks below: an analysis slow enough
       // for the user to walk away still succeeded, and it is precisely the
       // long tail this duration histogram has to see. `abandoned` keeps those

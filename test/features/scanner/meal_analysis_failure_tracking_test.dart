@@ -339,5 +339,29 @@ void main() {
       expect(ok.single['abandoned'], isFalse);
       expect(ok.single['low_confidence'], isFalse);
     });
+
+    testWidgets(
+      'backing out during image prep does not touch ref or hit the proxy '
+      '(NUTRILENS-J)',
+      (tester) async {
+        final analytics = _RecordingAnalytics();
+        final gemini = _SucceedingGemini();
+
+        await tester.pumpWidget(_subject(analytics, gemini, prefs, image));
+        // Unmount immediately while prepareMealAnalysisImage is still running.
+        await tester.pumpWidget(const SizedBox());
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 250)),
+        );
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(gemini.reached, isFalse);
+        expect(
+          analytics.propsFor(FunnelEvents.mealAnalysisFailed),
+          isEmpty,
+        );
+      },
+    );
   });
 }
