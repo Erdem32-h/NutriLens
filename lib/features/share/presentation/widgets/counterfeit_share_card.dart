@@ -138,7 +138,7 @@ class CounterfeitShareCard extends StatelessWidget {
                     ),
                   Text(
                     sourceLabel,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 10,

@@ -2014,6 +2014,12 @@ abstract class AppLocalizations {
   /// **'Tarım Bakanlığı kaynağını görüntüle'**
   String get counterfeitViewSource;
 
+  /// No description provided for @counterfeitShareSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak: T.C. Tarım ve Orman Bakanlığı'**
+  String get counterfeitShareSource;
+
   /// No description provided for @counterfeitSyncing.
   ///
   /// In tr, this message translates to:

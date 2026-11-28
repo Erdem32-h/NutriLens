@@ -213,12 +213,13 @@ class _CounterfeitBanner extends ConsumerWidget {
         detectionDateText: entity.detectionDate == null
             ? null
             : _formatDate(entity.detectionDate!),
-        sourceLabel: l10n.counterfeitViewSource,
+        sourceLabel: l10n.counterfeitShareSource,
         footer: l10n.shareScannedWith,
       );
       final caption = ShareCaption.forCounterfeit(
         brandName: entity.brandName,
         violationType: entity.violationType,
+        sourceLabel: l10n.counterfeitShareSource,
         checkedLabel: l10n.shareScannedWith,
         storeUrl: AppLinks.shareStoreUrl,
       );

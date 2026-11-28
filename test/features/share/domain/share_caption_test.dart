@@ -12,10 +12,7 @@ void main() {
         scannedLabel: 'NutriLens ile tarandı',
         storeUrl: store,
       );
-      expect(
-        c,
-        'Sütaş Süt — HP Skoru 82/100 · NutriLens ile tarandı · $store',
-      );
+      expect(c, 'Sütaş Süt — HP Skoru 82/100 · NutriLens ile tarandı · $store');
     });
 
     test('omits the score segment when hpScoreText is null', () {

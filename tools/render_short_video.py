@@ -6,17 +6,20 @@ Usage:
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import shutil
 import subprocess
 import tempfile
 import time
 from pathlib import Path
+import edge_tts
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS_DIR = ROOT / "assets" / "fonts"
 OUT_DIR = ROOT / "marketing" / "shorts"
+VOICE_TR = "tr-TR-AhmetNeural"
 
 
 def _font_css() -> str:
@@ -296,7 +299,99 @@ VIDEO_2_SCENES = """
 """
 
 
-def render_video(name: str, scenes_html: str, duration_sec: float = 14.0) -> None:
+VIDEO_1_VOICE = [
+    (0.15, "Aynı raftaki iki ürün: hangisi gerçekten daha temiz?"),
+    (3.15, "Bademli bar seksen dört puan alırken, çikolatalı gofret yirmi dokuzda kalıyor."),
+    (7.15, "Sebebi net: otuz sekiz gram şeker, beş katkı maddesi ve NOVA dört işlenmişlik."),
+    (11.15, "Barkodu okut, gerçek puanını gör. NutriLens ücretsiz."),
+]
+
+VIDEO_2_VOICE = [
+    (0.15, "Arka etiketteki E kodlarını tek tek aratmak zorunda değilsin."),
+    (3.15, "Barkodu okuttuğun anda yüksek, orta ve düşük riskli katkılar tek ekranda."),
+    (7.15, "Üstelik Tarım Bakanlığı taklit ve tağşiş listesi otomatik kontrol edilir."),
+    (11.15, "İki saniyede tara, bilinçli seç. NutriLens ücretsiz."),
+]
+
+
+async def _synth_segments(
+    segments: list[tuple[float, str]], tmp_path: Path
+) -> list[tuple[float, Path]]:
+    out: list[tuple[float, Path]] = []
+    for idx, (start_sec, text) in enumerate(segments):
+        mp3_path = tmp_path / f"vo_{idx}.mp3"
+        comm = edge_tts.Communicate(text=text, voice=VOICE_TR, rate="+10%")
+        await comm.save(str(mp3_path))
+        out.append((start_sec, mp3_path))
+    return out
+
+
+def _build_audio_mix(
+    segments: list[tuple[float, Path]],
+    duration_sec: float,
+    out_m4a: Path,
+) -> None:
+    """Mixes timed Turkish voiceover segments with subtle soft scene-transition
+    chimes at 3s, 7s, 11s into a clean 48kHz stereo AAC track."""
+    cmd = ["ffmpeg", "-y"]
+    for _, path in segments:
+        cmd.extend(["-i", str(path)])
+
+    # Generate subtle soft transition chimes at 3.0s, 7.0s, 11.0s
+    chime_times = [3.0, 7.0, 11.0]
+    filter_parts: list[str] = []
+    mix_labels: list[str] = []
+
+    for i, (start_sec, _) in enumerate(segments):
+        delay_ms = int(round(start_sec * 1000))
+        lbl = f"v{i}"
+        filter_parts.append(
+            f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"adelay={delay_ms}|{delay_ms},volume=1.15[{lbl}]"
+        )
+        mix_labels.append(f"[{lbl}]")
+
+    for j, t_sec in enumerate(chime_times):
+        delay_ms = int(round(t_sec * 1000))
+        lbl = f"c{j}"
+        # Soft 140ms sine pluck (660 Hz) with exponential decay, very gentle volume
+        filter_parts.append(
+            f"aevalsrc=0.12*sin(2*PI*660*t)*exp(-22*t):s=48000:d=0.18,"
+            f"aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"adelay={delay_ms}|{delay_ms}[{lbl}]"
+        )
+        mix_labels.append(f"[{lbl}]")
+
+    n_inputs = len(mix_labels)
+    filter_parts.append(
+        "".join(mix_labels)
+        + f"amix=inputs={n_inputs}:duration=longest:normalize=0,"
+        f"apad=whole_dur={duration_sec:.2f},atrim=0:{duration_sec:.2f},"
+        f"alimiter=limit=0.95[aout]"
+    )
+
+    cmd.extend(
+        [
+            "-filter_complex",
+            ";".join(filter_parts),
+            "-map",
+            "[aout]",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            str(out_m4a),
+        ]
+    )
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def render_video(
+    name: str,
+    scenes_html: str,
+    voice_segments: list[tuple[float, str]],
+    duration_sec: float = 14.0,
+) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_mp4 = OUT_DIR / f"{name}.mp4"
     preview_png = OUT_DIR / f"{name}_preview.png"
@@ -305,6 +400,10 @@ def render_video(name: str, scenes_html: str, duration_sec: float = 14.0) -> Non
         tmp_path = Path(tmp)
         html_file = tmp_path / f"{name}.html"
         html_file.write_text(_base_page(name, scenes_html, duration_sec), encoding="utf-8")
+
+        vo_files = asyncio.run(_synth_segments(voice_segments, tmp_path))
+        audio_m4a = tmp_path / f"{name}.m4a"
+        _build_audio_mix(vo_files, duration_sec, audio_m4a)
 
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -329,8 +428,14 @@ def render_video(name: str, scenes_html: str, duration_sec: float = 14.0) -> Non
                 "-y",
                 "-i",
                 str(raw_webm),
+                "-i",
+                str(audio_m4a),
                 "-t",
                 f"{duration_sec:.1f}",
+                "-map",
+                "0:v:0",
+                "-map",
+                "1:a:0",
                 "-c:v",
                 "libx264",
                 "-pix_fmt",
@@ -339,8 +444,13 @@ def render_video(name: str, scenes_html: str, duration_sec: float = 14.0) -> Non
                 "30",
                 "-crf",
                 "20",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "160k",
                 "-movflags",
                 "+faststart",
+                "-shortest",
                 str(out_mp4),
             ],
             check=True,
@@ -348,14 +458,14 @@ def render_video(name: str, scenes_html: str, duration_sec: float = 14.0) -> Non
             stderr=subprocess.DEVNULL,
         )
     size_kb = out_mp4.stat().st_size // 1024
-    print(f"Rendered {out_mp4.name} ({size_kb} KB)")
+    print(f"Rendered {out_mp4.name} with Turkish voiceover + SFX ({size_kb} KB)")
 
 
 def main() -> None:
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg not found in PATH")
-    render_video("01_raf_kiyasi", VIDEO_1_SCENES, 14.0)
-    render_video("02_ekodu_kontrol", VIDEO_2_SCENES, 14.0)
+    render_video("01_raf_kiyasi", VIDEO_1_SCENES, VIDEO_1_VOICE, 14.0)
+    render_video("02_ekodu_kontrol", VIDEO_2_SCENES, VIDEO_2_VOICE, 14.0)
 
 
 if __name__ == "__main__":

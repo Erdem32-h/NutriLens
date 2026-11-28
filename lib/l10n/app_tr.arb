@@ -349,6 +349,7 @@
   "bannedAdditive": "Bu katkı maddesi EFSA veya Türk Gıda Kodeksi tarafından yasaklanmıştır.",
   "counterfeitWarningTitle": "UYARI: Taklit/Tağşiş Listesinde!",
   "counterfeitViewSource": "Tarım Bakanlığı kaynağını görüntüle",
+  "counterfeitShareSource": "Kaynak: T.C. Tarım ve Orman Bakanlığı",
   "counterfeitSyncing": "Taklit ürün listesi güncelleniyor...",
   "noCounterfeitFound": "Taklit ürün listesinde bulunamadı",
   "gaugeExcellent": "Mükemmel",

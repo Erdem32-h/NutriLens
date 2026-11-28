@@ -1014,6 +1014,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get counterfeitViewSource => 'Tarım Bakanlığı kaynağını görüntüle';
 
   @override
+  String get counterfeitShareSource => 'Kaynak: T.C. Tarım ve Orman Bakanlığı';
+
+  @override
   String get counterfeitSyncing => 'Taklit ürün listesi güncelleniyor...';
 
   @override

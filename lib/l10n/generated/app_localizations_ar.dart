@@ -1012,6 +1012,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get counterfeitViewSource => 'View Ministry of Agriculture source';
 
   @override
+  String get counterfeitShareSource =>
+      'Source: Ministry of Agriculture and Forestry of Türkiye';
+
+  @override
   String get counterfeitSyncing => 'Updating counterfeit product list...';
 
   @override

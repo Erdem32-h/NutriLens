@@ -31,6 +31,7 @@ void main() {
     expect(find.text('Tohum Yağı Karıştırılması'), findsOneWidget);
     expect(find.text('İzmir'), findsOneWidget);
     expect(find.text('12.11.2026'), findsOneWidget);
+    expect(find.text('T.C. Tarım ve Orman Bakanlığı'), findsOneWidget);
     expect(find.text('NutriLens ile tarandı'), findsOneWidget);
   });
 
@@ -38,12 +39,15 @@ void main() {
     final caption = ShareCaption.forCounterfeit(
       brandName: 'Örnek Marka',
       violationType: 'Tağşiş',
+      sourceLabel: 'Kaynak: T.C. Tarım ve Orman Bakanlığı',
       checkedLabel: 'NutriLens ile tarandı',
-      storeUrl: 'https://play.google.com/store/apps/details?id=com.nutrilensapp.android',
+      storeUrl:
+          'https://play.google.com/store/apps/details?id=com.nutrilensapp.android',
     );
     expect(
       caption,
-      'Örnek Marka — Tağşiş · NutriLens ile tarandı · '
+      'Örnek Marka — Tağşiş · Kaynak: T.C. Tarım ve Orman Bakanlığı · '
+      'NutriLens ile tarandı · '
       'https://play.google.com/store/apps/details?id=com.nutrilensapp.android',
     );
   });

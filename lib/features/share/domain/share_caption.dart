@@ -18,8 +18,11 @@ abstract final class ShareCaption {
     required String calculatedLabel,
     required String storeUrl,
   }) {
-    return ['$foodName — $calories kcal', calculatedLabel, storeUrl]
-        .join(' · ');
+    return [
+      '$foodName — $calories kcal',
+      calculatedLabel,
+      storeUrl,
+    ].join(' · ');
   }
 
   static String forComparison({
@@ -39,9 +42,15 @@ abstract final class ShareCaption {
   static String forCounterfeit({
     required String brandName,
     required String violationType,
+    required String sourceLabel,
     required String checkedLabel,
     required String storeUrl,
   }) {
-    return ['$brandName — $violationType', checkedLabel, storeUrl].join(' · ');
+    return [
+      '$brandName — $violationType',
+      sourceLabel,
+      checkedLabel,
+      storeUrl,
+    ].join(' · ');
   }
 }

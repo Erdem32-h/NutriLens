@@ -349,6 +349,7 @@
   "bannedAdditive": "This additive is banned by EFSA or the Turkish Food Codex.",
   "counterfeitWarningTitle": "WARNING: On Counterfeit/Adulterated List!",
   "counterfeitViewSource": "View Ministry of Agriculture source",
+  "counterfeitShareSource": "Source: Ministry of Agriculture and Forestry of Türkiye",
   "counterfeitSyncing": "Updating counterfeit product list...",
   "noCounterfeitFound": "Not found on counterfeit product list",
   "gaugeExcellent": "Excellent",
