@@ -34,6 +34,7 @@ class NutriLensHomeWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val TAG = "NutriLensWidget"
         private const val ACTION_ADD_WATER = "com.nutrilensapp.android.ACTION_ADD_WATER"
+        private const val REQUEST_CODE_SCAN = 4101
         private const val REQUEST_CODE_ADD_WATER = 4102
 
         private const val KEY_WATER_GLASSES = "today_water_glasses"
@@ -136,10 +137,18 @@ class NutriLensHomeWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_fat_label, "Y %$fatPct")
                 views.setProgressBar(R.id.widget_fat_bar, 100, fatPct, false)
 
-                val scanIntent: PendingIntent = HomeWidgetLaunchIntent.getActivity(
+                // Build PendingIntent directly without HomeWidgetLaunchIntent's
+                // ActivityOptions.pendingIntentBackgroundActivityStartMode, which
+                // throws IllegalArgumentException on Android 16/17+.
+                val launchIntent = Intent(context, MainActivity::class.java).apply {
+                    action = HomeWidgetLaunchIntent.HOME_WIDGET_LAUNCH_ACTION
+                    data = Uri.parse("nutrilens://widget/scan")
+                }
+                val scanIntent: PendingIntent = PendingIntent.getActivity(
                     context,
-                    MainActivity::class.java,
-                    Uri.parse("nutrilens://widget/scan")
+                    REQUEST_CODE_SCAN,
+                    launchIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 val waterBroadcast = Intent(
                     context,
