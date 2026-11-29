@@ -71,3 +71,12 @@ tools/ai_eval/eval_set/*.jpg
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Additional local/generated ignores
+**/build/
+android/.gradle/
+.fvm/
+.claude/settings.local.json
+.worktrees/
+supabase/.temp/
+supabase/.branches/
