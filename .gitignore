@@ -80,3 +80,9 @@ android/.gradle/
 .worktrees/
 supabase/.temp/
 supabase/.branches/
+
+# fastlane (iOS release)
+ios/fastlane/report.xml
+ios/fastlane/README.md
+ios/*.mobileprovision
+ios/Gemfile.lock
