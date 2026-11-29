@@ -1,3 +1,6 @@
 source "https://rubygems.org"
 
 gem "fastlane", "~> 2.228"
+# Must live in the same Ruby as fastlane; the runner's preinstalled
+# CocoaPods belongs to the system Ruby and is "broken" under setup-ruby.
+gem "cocoapods", "~> 1.16"
