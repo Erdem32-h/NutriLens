@@ -23,7 +23,9 @@ env:
 
 jobs:
   testflight:
-    runs-on: macos-15
+    # Needs the newest iOS SDK (device_info_plus uses isiOSAppOnVision);
+    # matches Codemagic's `xcode: latest`.
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -39,6 +41,10 @@ jobs:
       USDA_FDC_API_KEY: ${{ secrets.USDA_FDC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
 
       - uses: subosito/flutter-action@v2
         with:
