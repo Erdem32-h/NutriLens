@@ -9,4 +9,4 @@ openai/gpt-5-nano                22/22   11/22  19/22   20/22    3.9    5.4    6
 qwen/qwen3.7-flash               22/22   21/22  22/22   17/22   13.1   19.3   20.0   0.00015    3049      544
 google/gemma-4-26b-a4b-it        22/22   21/22  22/22   19/22    7.7   18.2   54.1   0.00015    1244      231
 
-Per-call records: C:/Users/m_fat/AppData/Local/Temp/claude/C--Users-m-fat-OneDrive-Desktop-Github-NutriLens/47e167d8-a612-4f9c-88b6-8563e3080cd5/scratchpad/eval_set_results.jsonl
+Per-call records: C:/Users/m_fat/AppData/Local/Temp/claude/C--Users-m-fat-Desktop-Github-NutriLens/47e167d8-a612-4f9c-88b6-8563e3080cd5/scratchpad/eval_set_results.jsonl
