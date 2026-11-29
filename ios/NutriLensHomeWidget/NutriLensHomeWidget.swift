@@ -158,9 +158,9 @@ struct NutriLensHomeWidgetView: View {
         ZStack(alignment: .leading) {
             LinearGradient(
                 colors: [
-                    Color(red: 0.043, green: 0.149, blue: 0.098), // #0B2619
-                    Color(red: 0.075, green: 0.259, blue: 0.173), // #13422C
-                    Color(red: 0.110, green: 0.420, blue: 0.275), // #1C6B46
+                    Color(red: 0.020, green: 0.090, blue: 0.051), // #05170D (app icon deep forest)
+                    Color(red: 0.051, green: 0.220, blue: 0.118), // #0D381E (app icon emerald)
+                    Color(red: 0.086, green: 0.357, blue: 0.196), // #165B32 (ambient emerald glow)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -172,14 +172,18 @@ struct NutriLensHomeWidgetView: View {
                     Text("BUGÜN")
                         .font(.system(size: 10, weight: .bold))
                         .tracking(1.1)
-                        .foregroundColor(Color.white.opacity(0.6))
+                        .foregroundColor(Color(red: 0.655, green: 0.953, blue: 0.816).opacity(0.75)) // #A7F3D0
                     Spacer()
                     Text("\(entry.mealCount) öğün")
                         .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(Color.white.opacity(0.9))
+                        .foregroundColor(Color(red: 0.863, green: 0.988, blue: 0.906)) // #DCFCE7
                         .padding(.horizontal, 7)
                         .padding(.vertical, 2)
-                        .background(Color.white.opacity(0.14))
+                        .background(Color(red: 0.290, green: 0.871, blue: 0.502).opacity(0.16)) // #4ADE80
+                        .overlay(
+                            Capsule()
+                                .stroke(Color(red: 0.655, green: 0.953, blue: 0.816).opacity(0.24), lineWidth: 1)
+                        )
                         .clipShape(Capsule())
                 }
 
@@ -201,9 +205,18 @@ struct NutriLensHomeWidgetView: View {
                             .foregroundColor(Color(red: 0.878, green: 0.949, blue: 0.996))
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
-                                Capsule().fill(Color.white.opacity(0.16))
+                                Capsule().fill(Color(red: 0.729, green: 0.902, blue: 0.992).opacity(0.16))
                                 Capsule()
-                                    .fill(Color(red: 0.220, green: 0.741, blue: 0.973)) // #38BDF8
+                                    .fill(
+                                        LinearGradient(
+                                            colors: [
+                                                Color(red: 0.729, green: 0.902, blue: 0.992), // #BAE6FD (ice blue)
+                                                Color(red: 0.220, green: 0.741, blue: 0.973), // #38BDF8
+                                            ],
+                                            startPoint: .leading,
+                                            endPoint: .trailing
+                                        )
+                                    )
                                     .frame(width: geo.size.width * waterProgress)
                             }
                         }
@@ -224,10 +237,10 @@ struct NutriLensHomeWidgetView: View {
                 }
                 .padding(.horizontal, 9)
                 .padding(.vertical, 7)
-                .background(Color.white.opacity(0.09))
+                .background(Color.white.opacity(0.08))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
-                        .stroke(Color.white.opacity(0.11), lineWidth: 1)
+                        .stroke(Color(red: 0.655, green: 0.953, blue: 0.816).opacity(0.15), lineWidth: 1)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
@@ -244,8 +257,17 @@ struct NutriLensHomeWidgetView: View {
                         }
                         .padding(.vertical, 8)
                         .frame(maxWidth: .infinity)
-                        .background(Color(red: 0.949, green: 0.984, blue: 0.965)) // #F2FBF6
-                        .foregroundColor(Color(red: 0.059, green: 0.180, blue: 0.118)) // #0F2E1E
+                        .background(
+                            LinearGradient(
+                                colors: [
+                                    Color.white,
+                                    Color(red: 0.863, green: 0.988, blue: 0.906), // #DCFCE7
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        .foregroundColor(Color(red: 0.020, green: 0.090, blue: 0.051)) // #05170D
                         .clipShape(Capsule())
                     }
 
@@ -267,8 +289,21 @@ struct NutriLensHomeWidgetView: View {
         }
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .background(Color(red: 0.839, green: 0.933, blue: 1.0)) // #D6EEFF
-        .foregroundColor(Color(red: 0.047, green: 0.290, blue: 0.431)) // #0C4A6E
+        .background(
+            LinearGradient(
+                colors: [
+                    Color(red: 0.941, green: 0.976, blue: 1.0), // #F0F9FF (ice tint)
+                    Color(red: 0.729, green: 0.902, blue: 0.992), // #BAE6FD (ice blue)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
+        .foregroundColor(Color(red: 0.027, green: 0.349, blue: 0.522)) // #075985
+        .overlay(
+            Capsule()
+                .stroke(Color(red: 0.490, green: 0.827, blue: 0.988).opacity(0.45), lineWidth: 1)
+        )
         .clipShape(Capsule())
 
         if #available(iOS 17.0, *) {

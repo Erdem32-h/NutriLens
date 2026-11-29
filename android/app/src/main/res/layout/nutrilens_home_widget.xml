@@ -24,7 +24,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:text="BUGÜN"
-            android:textColor="#99FFFFFF"
+            android:textColor="#B3A7F3D0"
             android:textSize="10sp"
             android:textStyle="bold"
             android:letterSpacing="0.08" />
@@ -38,7 +38,7 @@
             android:paddingTop="2dp"
             android:paddingBottom="2dp"
             android:text="0 öğün"
-            android:textColor="#E6FFFFFF"
+            android:textColor="#DCFCE7"
             android:textSize="10sp"
             android:textStyle="bold"
             android:background="@drawable/nutrilens_widget_pill_background" />
@@ -218,6 +218,8 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="38dp"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="horizontal"
             android:gravity="center"
             android:background="@drawable/nutrilens_widget_button_background">
@@ -233,7 +235,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:text="Tara"
-                android:textColor="#0F2E1E"
+                android:textColor="#05170D"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -247,6 +249,8 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="38dp"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="horizontal"
             android:gravity="center"
             android:background="@drawable/nutrilens_widget_water_button_background">
@@ -262,7 +266,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:text="+1 Su"
-                android:textColor="#0C4A6E"
+                android:textColor="#075985"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>

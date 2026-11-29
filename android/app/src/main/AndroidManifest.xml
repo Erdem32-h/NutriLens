@@ -58,6 +58,7 @@
             android:label="NutriLens">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nutrilensapp.android.ACTION_ADD_WATER" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
