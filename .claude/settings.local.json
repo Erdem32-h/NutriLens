@@ -37,7 +37,7 @@
       "Bash(flutter analyze *)",
       "Bash(flutter test *)",
       "Bash(echo \"--- exit $? ---\")",
-      "Bash(ls \"C:\\\\Users\\\\m_fat\\\\OneDrive\\\\Belgeler\\\\Obsidian Vault\\\\NutriLens\\\\wiki\\\\\" 2>&1 | head -20)",
+      "Bash(ls \"C:\\\\Users\\\\m_fat\\\\Documents\\\\Obsidian Vault\\\\NutriLens\\\\wiki\\\\\" 2>&1 | head -20)",
       "mcp__6532ec28-9fdf-4d23-8b0c-967286f46733__find_organizations",
       "mcp__6532ec28-9fdf-4d23-8b0c-967286f46733__find_projects",
       "mcp__6532ec28-9fdf-4d23-8b0c-967286f46733__search_issues",

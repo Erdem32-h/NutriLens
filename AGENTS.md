@@ -20,7 +20,7 @@ Flutter mobil uygulama. Barkod tarama & yemek fotoğrafı analizi ile içerik in
 ---
 
 ## Hafıza & Bağlam (Obsidian)
-**Vault:** `C:\Users\m_fat\OneDrive\Belgeler\Obsidian Vault\NutriLens\wiki\`
+**Vault:** `C:\Users\m_fat\Documents\Obsidian Vault\NutriLens\wiki\`
 
 ### On-Demand Okuma Stratejisi:
 - **Oturum Başında:** Sadece `05-ai-handoff.md` oku.

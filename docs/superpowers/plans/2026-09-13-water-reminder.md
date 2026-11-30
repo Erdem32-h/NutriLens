@@ -2809,7 +2809,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `lib/features/app_shell/app_shell_screen.dart`
-- Update: `C:/Users/m_fat/OneDrive/Belgeler/Obsidian Vault/NutriLens/wiki/05-ai-handoff.md`
+- Update: `C:/Users/m_fat/Documents/Obsidian Vault/NutriLens/wiki/05-ai-handoff.md`
 
 **Interfaces:**
 - Consumes: `waterControllerProvider.rescheduleReminders`, `waterReminderCopy`.

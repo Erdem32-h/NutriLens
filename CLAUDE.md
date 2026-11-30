@@ -22,7 +22,7 @@ Flutter mobil uygulama. Barkod tarama & AI yemek analizi ile HP Score (0-100) ü
 ---
 
 ## Hafıza & Bağlam (Obsidian)
-**Vault:** `C:\Users\m_fat\OneDrive\Belgeler\Obsidian Vault\NutriLens\wiki\`
+**Vault:** `C:\Users\m_fat\Documents\Obsidian Vault\NutriLens\wiki\`
 - **Başlangıç:** Yalnızca `wiki/05-ai-handoff.md` oku.
 - **On-Demand:** `wiki/03-current-sprint.md` (sprint), `wiki/04-problems-open.md` (blokajlar), `wiki/02-decisions-log.md` (kararlar).
 - **Formatlar & Kurallar:** `schema/_schema.md`
