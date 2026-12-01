@@ -24,6 +24,7 @@ import 'core/analytics/analytics_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/providers/monetization_provider.dart';
 import 'core/providers/theme_provider.dart';
+import 'core/services/home_widget_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/session/app_session.dart';
 import 'core/theme/app_theme.dart';
@@ -31,6 +32,7 @@ import 'features/meals/presentation/providers/meal_chart_provider.dart';
 import 'features/meals/presentation/providers/meal_provider.dart';
 import 'features/product/presentation/providers/product_provider.dart';
 import 'features/profile/presentation/providers/user_data_deletion_provider.dart';
+import 'features/profile/presentation/providers/user_metrics_provider.dart';
 import 'features/water/presentation/providers/water_provider.dart';
 import 'features/water/presentation/water_actions.dart';
 
@@ -364,6 +366,14 @@ class _NutriLensAppState extends ConsumerState<NutriLensApp> {
   void initState() {
     super.initState();
     _router = createRouter(ref);
+
+    // The ring widget styles (B, E) draw today's kcal against the user's own
+    // target; keep the copy the widgets read in step with the profile.
+    ref.listenManual<int>(
+      dailyCalorieTargetProvider,
+      (_, target) => unawaited(HomeWidgetService.saveCalorieTarget(target)),
+      fireImmediately: true,
+    );
     unawaited(_resumeAccountCleanup());
 
     // Top of the activation funnel. Every later step is read as a fraction

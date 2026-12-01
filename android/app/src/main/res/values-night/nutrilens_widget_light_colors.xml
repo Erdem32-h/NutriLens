@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Style C widget in dark mode: same palette as style A "Gece ormanı". -->
+<resources>
+    <color name="nl_light_bg_start">#05170D</color>
+    <color name="nl_light_bg_end">#0D381E</color>
+    <color name="nl_light_stroke">#1E4D30</color>
+    <color name="nl_light_panel">#092615</color>
+    <color name="nl_light_eyebrow">#4ADE80</color>
+    <color name="nl_light_text_primary">#FFFFFF</color>
+    <color name="nl_light_text_secondary">#A7F3D0</color>
+    <color name="nl_light_water_text">#E0F2FE</color>
+    <color name="nl_light_track">#1E4D30</color>
+    <color name="nl_light_fill_water">#38BDF8</color>
+    <color name="nl_light_fill_protein">#818CF8</color>
+    <color name="nl_light_fill_carb">#FBBF24</color>
+    <color name="nl_light_fill_fat">#F472B6</color>
+    <color name="nl_light_scan_start">#10B981</color>
+    <color name="nl_light_scan_end">#4ADE80</color>
+    <color name="nl_light_scan_text">#05170D</color>
+    <color name="nl_light_water_btn_bg">#092615</color>
+    <color name="nl_light_water_btn_stroke">#1E4D30</color>
+    <color name="nl_light_water_btn_text">#A7F3D0</color>
+    <color name="nl_light_drop">#7DD3FC</color>
+</resources>

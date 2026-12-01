@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calorie ring for styles B and E: the app icon's gauge (amber -> mint ->
+     emerald sweep) on the icon's dark ring track. A horizontal ProgressBar
+     sets the level on @android:id/progress, which the useLevel ring turns
+     into an arc; the rotate starts it at 12 o'clock. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape
+            android:shape="ring"
+            android:innerRadiusRatio="2.8"
+            android:thicknessRatio="8"
+            android:useLevel="false">
+            <solid android:color="#1E4D30" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate
+            android:fromDegrees="270"
+            android:toDegrees="270"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape
+                android:shape="ring"
+                android:innerRadiusRatio="2.8"
+                android:thicknessRatio="8"
+                android:useLevel="true">
+                <gradient
+                    android:type="sweep"
+                    android:startColor="#F59E0B"
+                    android:centerColor="#4ADE80"
+                    android:endColor="#10B981"
+                    android:useLevel="false" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

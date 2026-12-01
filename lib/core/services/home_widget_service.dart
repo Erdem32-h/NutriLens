@@ -25,14 +25,23 @@ import '../../features/water/domain/water_goal.dart';
 ///   4. OS scheduler — Android refresh interval is configured in the
 ///      provider XML (every ~2h); iOS uses timeline policy.
 class HomeWidgetService {
-  // Must match the native widget's group/provider name.
-  static const String _androidProviderName = 'NutriLensHomeWidgetProvider';
+  /// Every Android widget style (A classic, B ring, C light, E strip). Must
+  /// match the receiver class names in AndroidManifest.xml — a data change
+  /// redraws all of them.
+  @visibleForTesting
+  static const androidProviderNames = [
+    'NutriLensHomeWidgetProvider',
+    'NutriLensRingWidgetProvider',
+    'NutriLensLightWidgetProvider',
+    'NutriLensStripWidgetProvider',
+  ];
   // iOS App Group + widget kind. Keep in sync with Swift code.
   static const String _appGroupId = 'group.app.nutrilens.ios';
   static const String _iosWidgetName = 'NutriLensHomeWidget';
 
   // Keys written to shared storage; native code reads the same keys.
   static const _keyKcal = 'today_kcal';
+  static const _keyKcalTarget = 'today_kcal_target';
   static const _keyMealCount = 'today_meal_count';
   static const _keyLastUpdate = 'last_update_iso';
   static const _keyProteinPct = 'today_protein_pct';
@@ -71,9 +80,7 @@ class HomeWidgetService {
   /// home-screen widget while the app was closed or backgrounded.
   static Future<Map<String, int>> consumePendingWaterQueue() async {
     try {
-      final raw = await HomeWidget.getWidgetData<String>(
-        _keyPendingWaterQueue,
-      );
+      final raw = await HomeWidget.getWidgetData<String>(_keyPendingWaterQueue);
       final parsed = parsePendingWaterQueue(raw);
       if (parsed.isEmpty) return const {};
       await HomeWidget.saveWidgetData<String>(_keyPendingWaterQueue, '');
@@ -121,6 +128,28 @@ class HomeWidgetService {
       carb: (carbKcal / total * 100).round(),
       fat: (fatKcal / total * 100).round(),
     );
+  }
+
+  /// Stores the user's daily calorie target for the ring styles (B, E) and
+  /// redraws. Called whenever `dailyCalorieTargetProvider` changes.
+  static Future<void> saveCalorieTarget(int kcal) async {
+    if (kcal <= 0) return;
+    try {
+      await HomeWidget.saveWidgetData<int>(_keyKcalTarget, kcal);
+      await _updateAllWidgets();
+    } catch (e) {
+      debugPrint('[HomeWidget] saveCalorieTarget failed: $e');
+    }
+  }
+
+  static Future<void> _updateAllWidgets() async {
+    if (defaultTargetPlatform != TargetPlatform.android) {
+      await HomeWidget.updateWidget(iOSName: _iosWidgetName);
+      return;
+    }
+    for (final name in androidProviderNames) {
+      await HomeWidget.updateWidget(androidName: name);
+    }
   }
 
   /// Recompute today's snapshot from Drift and push it to the widget.
@@ -196,11 +225,7 @@ class HomeWidgetService {
         HomeWidget.saveWidgetData<String>(_keyWaterDay, todayKey),
       ]);
 
-      await HomeWidget.updateWidget(
-        name: _androidProviderName,
-        androidName: _androidProviderName,
-        iOSName: _iosWidgetName,
-      );
+      await _updateAllWidgets();
 
       debugPrint(
         '[HomeWidget] refreshed → ${kcal.round()} kcal · $count öğün · '

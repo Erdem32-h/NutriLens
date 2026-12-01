@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ variant of xml/nutrilens_light_widget_info.xml: default
+     3x3 size and a real-layout picker preview. Keep shared attributes in sync. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="180dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="3"
+    android:previewLayout="@layout/nutrilens_light_widget"
+    android:updatePeriodMillis="7200000"
+    android:initialLayout="@layout/nutrilens_light_widget"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_description_light" />

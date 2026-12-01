@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_description">Bugün kaç kalori aldığını gör, tek dokunuşla tarama başlat.</string>
+    <string name="widget_description_ring">Günlük kalori hedefine ne kadar yaklaştığını halkada gör.</string>
+    <string name="widget_description_light">Açık duvar kâğıtları için; karanlık modda koyu temaya geçer.</string>
+    <string name="widget_description_strip">Kalori, su ve hızlı tarama tek ince şeritte.</string>
 </resources>

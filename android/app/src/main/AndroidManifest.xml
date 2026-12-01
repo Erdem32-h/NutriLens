@@ -65,6 +65,45 @@
                 android:resource="@xml/nutrilens_home_widget_info" />
         </receiver>
 
+        <!-- Extra widget styles (B ring, C light, E 4x1 strip); same data and
+             +1 Su broadcast as the classic widget above. -->
+        <receiver
+            android:name=".NutriLensRingWidgetProvider"
+            android:exported="true"
+            android:label="NutriLens Halka">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nutrilensapp.android.ACTION_ADD_WATER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nutrilens_ring_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".NutriLensLightWidgetProvider"
+            android:exported="true"
+            android:label="NutriLens Açık">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nutrilensapp.android.ACTION_ADD_WATER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nutrilens_light_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".NutriLensStripWidgetProvider"
+            android:exported="true"
+            android:label="NutriLens Şerit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nutrilensapp.android.ACTION_ADD_WATER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nutrilens_strip_widget_info" />
+        </receiver>
+
         <!-- flutter_local_notifications: required so scheduled notification
              broadcasts (daily meal reminder, water, Ramadan) are actually
              delivered, and so alarms survive a reboot / app update. -->

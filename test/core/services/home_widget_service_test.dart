@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutrilens/core/services/home_widget_service.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
@@ -21,9 +23,9 @@ void main() {
   });
 
   test('null alanlar 0 sayılır', () {
-    final result = HomeWidgetService.macroPercentages(
-      [const NutrimentsEntity(proteins: 10)],
-    );
+    final result = HomeWidgetService.macroPercentages([
+      const NutrimentsEntity(proteins: 10),
+    ]);
     expect(result.protein, 100);
     expect(result.carb, 0);
     expect(result.fat, 0);
@@ -51,5 +53,25 @@ void main() {
       });
       expect(encoded, '2026-11-27:1,2026-11-28:3');
     });
+  });
+
+  test("her Android widget stili manifest'te kayıtlı ve Kotlin sınıfı var", () {
+    final manifest = File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsStringSync();
+    for (final name in HomeWidgetService.androidProviderNames) {
+      expect(
+        manifest,
+        contains('android:name=".$name"'),
+        reason: '$name manifest receiver yok — widget güncellenmez',
+      );
+      expect(
+        File(
+          'android/app/src/main/kotlin/com/nutrilensapp/android/$name.kt',
+        ).existsSync(),
+        isTrue,
+        reason: '$name.kt yok',
+      );
+    }
   });
 }

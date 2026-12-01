@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Style C "Açık nane" widget, light mode. Dark mode: values-night/ (= style A palette). -->
+<resources>
+    <color name="nl_light_bg_start">#F0FDF4</color>
+    <color name="nl_light_bg_end">#DCFCE7</color>
+    <color name="nl_light_stroke">#BBF7D0</color>
+    <color name="nl_light_panel">#B3FFFFFF</color>
+    <color name="nl_light_eyebrow">#059669</color>
+    <color name="nl_light_text_primary">#05170D</color>
+    <color name="nl_light_text_secondary">#0D381E</color>
+    <color name="nl_light_water_text">#075985</color>
+    <color name="nl_light_track">#D1FAE5</color>
+    <color name="nl_light_fill_water">#0EA5E9</color>
+    <color name="nl_light_fill_protein">#6366F1</color>
+    <color name="nl_light_fill_carb">#F59E0B</color>
+    <color name="nl_light_fill_fat">#EC4899</color>
+    <color name="nl_light_scan_start">#05170D</color>
+    <color name="nl_light_scan_end">#0D381E</color>
+    <color name="nl_light_scan_text">#4ADE80</color>
+    <color name="nl_light_water_btn_bg">#E0F2FE</color>
+    <color name="nl_light_water_btn_stroke">#BAE6FD</color>
+    <color name="nl_light_water_btn_text">#075985</color>
+    <color name="nl_light_drop">#0284C7</color>
+</resources>
