@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ (API 31) variant of xml/nutrilens_home_widget_info.xml.
+  - targetCellWidth/Height: launchers otherwise place the widget at 3x2,
+    which clips the Tara / +1 Su buttons; 3x3 fits the whole layout.
+  - previewLayout: the widget picker shows the real layout instead of the
+    launcher icon.
+  Keep the API 23 baseline file in sync when changing shared attributes.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="180dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="3"
+    android:updatePeriodMillis="7200000"
+    android:initialLayout="@layout/nutrilens_home_widget"
+    android:previewLayout="@layout/nutrilens_home_widget"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_description" />

@@ -24,7 +24,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:text="BUGÜN"
-            android:textColor="#B3A7F3D0"
+            android:textColor="#4ADE80"
             android:textSize="10sp"
             android:textStyle="bold"
             android:letterSpacing="0.08" />
@@ -38,7 +38,7 @@
             android:paddingTop="2dp"
             android:paddingBottom="2dp"
             android:text="0 öğün"
-            android:textColor="#DCFCE7"
+            android:textColor="#A7F3D0"
             android:textSize="10sp"
             android:textStyle="bold"
             android:background="@drawable/nutrilens_widget_pill_background" />
@@ -69,7 +69,7 @@
             android:layout_marginStart="5dp"
             android:paddingBottom="3dp"
             android:text="kcal"
-            android:textColor="#B3FFFFFF"
+            android:textColor="#A7F3D0"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -130,7 +130,7 @@
                 android:layout_width="42dp"
                 android:layout_height="wrap_content"
                 android:text="P %0"
-                android:textColor="#CCFFFFFF"
+                android:textColor="#A7F3D0"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 
@@ -157,7 +157,7 @@
                 android:layout_width="42dp"
                 android:layout_height="wrap_content"
                 android:text="K %0"
-                android:textColor="#CCFFFFFF"
+                android:textColor="#A7F3D0"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 
@@ -184,7 +184,7 @@
                 android:layout_width="42dp"
                 android:layout_height="wrap_content"
                 android:text="Y %0"
-                android:textColor="#CCFFFFFF"
+                android:textColor="#A7F3D0"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 
@@ -266,7 +266,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:text="+1 Su"
-                android:textColor="#075985"
+                android:textColor="#A7F3D0"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>

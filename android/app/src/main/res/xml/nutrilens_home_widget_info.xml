@@ -6,6 +6,8 @@
   - `previewLayout` (API 31+) is omitted; we still ship a preview via
     the older `previewImage` attribute (a static drawable).
   - `updatePeriodMillis` floor is 30 min on Android; we ask for 2h.
+  Android 12+ reads xml-v31/nutrilens_home_widget_info.xml instead (3x3
+  default size + real-layout preview); keep shared attributes in sync.
 -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="180dp"
