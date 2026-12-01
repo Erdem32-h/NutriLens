@@ -2,8 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nutrilens/features/ramadan/domain/ramadan_schedule.dart';
 
 void main() {
-  final t = (imsak: DateTime(2027, 2, 8, 6, 18), iftar: DateTime(2027, 2, 8, 18, 23));
-  final t2 = (imsak: DateTime(2027, 2, 9, 6, 17), iftar: DateTime(2027, 2, 9, 18, 24));
+  final t = (
+    imsak: DateTime(2027, 2, 8, 6, 18),
+    iftar: DateTime(2027, 2, 8, 18, 23),
+  );
+  final t2 = (
+    imsak: DateTime(2027, 2, 9, 6, 17),
+    iftar: DateTime(2027, 2, 9, 18, 24),
+  );
 
   group('ramadanWaterTimes', () {
     test('slots: iftar+30 then every 2h up to 23:30', () {
@@ -111,26 +117,29 @@ void main() {
         firstDay: DateTime.utc(2027, 2, 8),
         eidDay: DateTime.utc(2027, 3, 9),
       );
-      expect(n, containsAll([
-        (
-          id: 3010,
-          at: DateTime(2027, 2, 8, 18, 23),
-          kind: RamadanNotificationKind.iftar,
-          imsakAt: null,
-        ),
-        (
-          id: 3001,
-          at: DateTime(2027, 2, 9, 5, 32),
-          kind: RamadanNotificationKind.sahur,
-          imsakAt: DateTime(2027, 2, 9, 6, 17),
-        ),
-        (
-          id: 3011,
-          at: DateTime(2027, 2, 9, 18, 24),
-          kind: RamadanNotificationKind.iftar,
-          imsakAt: null,
-        ),
-      ]));
+      expect(
+        n,
+        containsAll([
+          (
+            id: 3010,
+            at: DateTime(2027, 2, 8, 18, 23),
+            kind: RamadanNotificationKind.iftar,
+            imsakAt: null,
+          ),
+          (
+            id: 3001,
+            at: DateTime(2027, 2, 9, 5, 32),
+            kind: RamadanNotificationKind.sahur,
+            imsakAt: DateTime(2027, 2, 9, 6, 17),
+          ),
+          (
+            id: 3011,
+            at: DateTime(2027, 2, 9, 18, 24),
+            kind: RamadanNotificationKind.iftar,
+            imsakAt: null,
+          ),
+        ]),
+      );
       expect(n.any((x) => x.id == 3000), isFalse); // 05:33 today already passed
     });
 
@@ -145,16 +154,22 @@ void main() {
       expect(n, isEmpty);
     });
 
-    test('nothing before firstDay (offer window): 7 Feb skipped, 8 Feb kept', () {
-      final t0 = (imsak: DateTime(2027, 2, 7, 6, 19), iftar: DateTime(2027, 2, 7, 18, 22));
-      final n = ramadanNotificationTimes(
-        now: DateTime(2027, 2, 7, 0, 30),
-        nextDays: [(DateTime(2027, 2, 7), t0), (DateTime(2027, 2, 8), t)],
-        sahurOffsetMin: 45,
-        firstDay: DateTime.utc(2027, 2, 8),
-        eidDay: DateTime.utc(2027, 3, 9),
-      );
-      expect(n.map((x) => x.id), [3001, 3011]);
-    });
+    test(
+      'nothing before firstDay (offer window): 7 Feb skipped, 8 Feb kept',
+      () {
+        final t0 = (
+          imsak: DateTime(2027, 2, 7, 6, 19),
+          iftar: DateTime(2027, 2, 7, 18, 22),
+        );
+        final n = ramadanNotificationTimes(
+          now: DateTime(2027, 2, 7, 0, 30),
+          nextDays: [(DateTime(2027, 2, 7), t0), (DateTime(2027, 2, 8), t)],
+          sahurOffsetMin: 45,
+          firstDay: DateTime.utc(2027, 2, 8),
+          eidDay: DateTime.utc(2027, 3, 9),
+        );
+        expect(n.map((x) => x.id), [3001, 3011]);
+      },
+    );
   });
 }

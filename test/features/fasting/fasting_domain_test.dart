@@ -8,14 +8,13 @@ FastingSession _session({
   required int targetMinutes,
   DateTime? endedAt,
   String id = 's',
-}) =>
-    FastingSession(
-      id: id,
-      userId: 'u',
-      startedAt: startedAt,
-      targetMinutes: targetMinutes,
-      endedAt: endedAt,
-    );
+}) => FastingSession(
+  id: id,
+  userId: 'u',
+  startedAt: startedAt,
+  targetMinutes: targetMinutes,
+  endedAt: endedAt,
+);
 
 void main() {
   group('FastingProtocol', () {
@@ -33,13 +32,16 @@ void main() {
       expect(FastingProtocol.omad.label, 'OMAD');
     });
 
-    test('fromLabel parses known labels and falls back to 16:8 for unknown/null', () {
-      expect(FastingProtocol.fromLabel('18:6'), FastingProtocol.p18_6);
-      expect(FastingProtocol.fromLabel('20:4'), FastingProtocol.p20_4);
-      expect(FastingProtocol.fromLabel('OMAD'), FastingProtocol.omad);
-      expect(FastingProtocol.fromLabel('x'), FastingProtocol.p16_8);
-      expect(FastingProtocol.fromLabel(null), FastingProtocol.p16_8);
-    });
+    test(
+      'fromLabel parses known labels and falls back to 16:8 for unknown/null',
+      () {
+        expect(FastingProtocol.fromLabel('18:6'), FastingProtocol.p18_6);
+        expect(FastingProtocol.fromLabel('20:4'), FastingProtocol.p20_4);
+        expect(FastingProtocol.fromLabel('OMAD'), FastingProtocol.omad);
+        expect(FastingProtocol.fromLabel('x'), FastingProtocol.p16_8);
+        expect(FastingProtocol.fromLabel(null), FastingProtocol.p16_8);
+      },
+    );
   });
 
   group('FastingSession', () {
@@ -58,10 +60,7 @@ void main() {
         session.remaining(start.add(const Duration(hours: 20))),
         Duration.zero,
       );
-      expect(
-        session.remaining(start),
-        const Duration(hours: 16),
-      );
+      expect(session.remaining(start), const Duration(hours: 16));
     });
 
     test('isCompleted false for ended-short fast', () {

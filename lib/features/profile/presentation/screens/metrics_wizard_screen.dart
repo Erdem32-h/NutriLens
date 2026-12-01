@@ -230,9 +230,9 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
     }
     if (localSaveFailed) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.saveFailedDatabase)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.saveFailedDatabase)));
       return;
     }
     ref.invalidate(userMetricsProvider);
@@ -370,8 +370,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
                 ),
                 _ResultStep(
                   scaffoldBuilder:
-                      (
-                        {required child, required onPrimaryPressed}) =>
+                      ({required child, required onPrimaryPressed}) =>
                           MetricsStepScaffold(
                             icon: Icons.local_fire_department_rounded,
                             title: l10n.metricsResultStepTitle,
@@ -731,19 +730,14 @@ class _ChoiceCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       description!,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: colors.textMuted,
-                      ),
+                      style: TextStyle(fontSize: 12, color: colors.textMuted),
                     ),
                   ],
                 ],
               ),
             ),
             Icon(
-              isSelected
-                  ? Icons.check_circle_rounded
-                  : Icons.circle_outlined,
+              isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
               color: isSelected ? colors.primary : colors.textMuted,
             ),
           ],

@@ -67,10 +67,7 @@ void main() {
                 targetMinutes: 960,
               ),
             );
-        expect(
-          (await db.select(db.fastingSessions).getSingle()).id,
-          's1',
-        );
+        expect((await db.select(db.fastingSessions).getSingle()).id, 's1');
       },
     );
   });

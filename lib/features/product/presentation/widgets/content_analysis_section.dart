@@ -91,7 +91,9 @@ class ContentAnalysisSection extends ConsumerWidget {
                     eCode: code,
                     name: entity == null
                         ? null
-                        : (isTr ? (entity.nameTr ?? entity.nameEn) : entity.nameEn),
+                        : (isTr
+                              ? (entity.nameTr ?? entity.nameEn)
+                              : entity.nameEn),
                     riskLevel: entity?.riskLevel ?? 3,
                   ),
                 );

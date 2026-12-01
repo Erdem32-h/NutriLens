@@ -9,23 +9,24 @@ import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget wrap({SharedPreferences? prefs}) => ProviderScope(
-      overrides: [
-        if (prefs != null) sharedPreferencesProvider.overrideWithValue(prefs),
-      ],
-      child: MaterialApp(
-        // context.colors, AppColorsExtension'sız temada debug assert
-        // fırlatır (app_colors.dart:311-320) — theme şart.
-        theme: AppTheme.light,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('tr'),
-        home: const Scaffold(body: CompareHintStrip()),
-      ),
-    );
+  overrides: [
+    if (prefs != null) sharedPreferencesProvider.overrideWithValue(prefs),
+  ],
+  child: MaterialApp(
+    // context.colors, AppColorsExtension'sız temada debug assert
+    // fırlatır (app_colors.dart:311-320) — theme şart.
+    theme: AppTheme.light,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    locale: const Locale('tr'),
+    home: const Scaffold(body: CompareHintStrip()),
+  ),
+);
 
 void main() {
-  testWidgets('taze kurulumda görünür; X flag yazar ve şeridi gizler',
-      (tester) async {
+  testWidgets('taze kurulumda görünür; X flag yazar ve şeridi gizler', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
@@ -33,7 +34,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-          'İpucu: İki ürünü yan yana kıyaslayabilirsin — ALTERNATİF sekmesine bak.'),
+        'İpucu: İki ürünü yan yana kıyaslayabilirsin — ALTERNATİF sekmesine bak.',
+      ),
       findsOneWidget,
     );
 
@@ -55,8 +57,9 @@ void main() {
     expect(find.byIcon(Icons.compare_arrows_rounded), findsNothing);
   });
 
-  testWidgets('prefs erişilemezse hiç render olmaz (savunmacı)',
-      (tester) async {
+  testWidgets('prefs erişilemezse hiç render olmaz (savunmacı)', (
+    tester,
+  ) async {
     // Override yok → sharedPreferencesProvider UnimplementedError fırlatır,
     // provider bunu yakalayıp true (gizli) döner.
     await tester.pumpWidget(wrap());

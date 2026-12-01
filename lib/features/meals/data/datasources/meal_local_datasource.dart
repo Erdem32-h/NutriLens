@@ -162,9 +162,9 @@ final class MealLocalDataSourceImpl implements MealLocalDataSource {
   @override
   Future<int> countByUser(String userId) async {
     try {
-      final rows = await (_db.select(_db.mealEntries)
-            ..where((t) => t.userId.equals(userId)))
-          .get();
+      final rows = await (_db.select(
+        _db.mealEntries,
+      )..where((t) => t.userId.equals(userId))).get();
       return rows.length;
     } catch (e) {
       throw CacheException('Failed to count meals: $e');

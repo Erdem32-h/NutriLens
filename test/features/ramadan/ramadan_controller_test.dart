@@ -103,15 +103,17 @@ void main() {
       final c = await makeContainer();
       await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
 
-      await c.read(ramadanControllerProvider).enable(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        plate: _plate,
-        source: 'city',
-        copy: _copy,
-        waterCopy: _waterCopy,
-      );
+      await c
+          .read(ramadanControllerProvider)
+          .enable(
+            lat: _lat,
+            lng: _lng,
+            label: _label,
+            plate: _plate,
+            source: 'city',
+            copy: _copy,
+            waterCopy: _waterCopy,
+          );
 
       final items =
           verify(
@@ -149,15 +151,17 @@ void main() {
       ).thenAnswer((_) async => false);
       final c = await makeContainer();
 
-      await c.read(ramadanControllerProvider).enable(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        plate: _plate,
-        source: 'city',
-        copy: _copy,
-        waterCopy: _waterCopy,
-      );
+      await c
+          .read(ramadanControllerProvider)
+          .enable(
+            lat: _lat,
+            lng: _lng,
+            label: _label,
+            plate: _plate,
+            source: 'city',
+            copy: _copy,
+            waterCopy: _waterCopy,
+          );
 
       verify(() => notifications.requestExactAlarms()).called(1);
     },
@@ -169,159 +173,161 @@ void main() {
       // canScheduleExact -> true is the setUp() default.
       final c = await makeContainer();
 
-      await c.read(ramadanControllerProvider).enable(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        plate: _plate,
-        source: 'city',
-        copy: _copy,
-        waterCopy: _waterCopy,
-      );
+      await c
+          .read(ramadanControllerProvider)
+          .enable(
+            lat: _lat,
+            lng: _lng,
+            label: _label,
+            plate: _plate,
+            source: 'city',
+            copy: _copy,
+            waterCopy: _waterCopy,
+          );
 
       verifyNever(() => notifications.requestExactAlarms());
     },
   );
 
-  test('su hatirlaticisi kapali + mod acik: bildirim iptal edilir, su planlanmaz', () async {
+  test(
+    'su hatirlaticisi kapali + mod acik: bildirim iptal edilir, su planlanmaz',
+    () async {
+      final c = await makeContainer();
+
+      await c
+          .read(ramadanControllerProvider)
+          .enable(
+            lat: _lat,
+            lng: _lng,
+            label: _label,
+            source: 'gps',
+            copy: _copy,
+            waterCopy: _waterCopy,
+          );
+
+      verify(() => notifications.cancelWaterReminders()).called(1);
+      verifyNever(
+        () => notifications.rescheduleWaterReminders(
+          times: any(named: 'times'),
+          title: any(named: 'title'),
+          body: any(named: 'body'),
+        ),
+      );
+    },
+  );
+
+  test('teklif penceresinde 7 Sub 20:00 etkinlestirme: 8 Subat sahur (3001) ve '
+      'iftar (3011) planlanir, 7 Subat icin hic yok; su bugun normal, yarin '
+      'Ramazan slotlari', () async {
+    now = DateTime(2027, 2, 7, 20);
     final c = await makeContainer();
+    await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
 
-    await c.read(ramadanControllerProvider).enable(
-      lat: _lat,
-      lng: _lng,
-      label: _label,
-      source: 'gps',
-      copy: _copy,
-      waterCopy: _waterCopy,
-    );
+    await c
+        .read(ramadanControllerProvider)
+        .enable(
+          lat: _lat,
+          lng: _lng,
+          label: _label,
+          source: 'city',
+          copy: _copy,
+          waterCopy: _waterCopy,
+        );
 
-    verify(() => notifications.cancelWaterReminders()).called(1);
-    verifyNever(
-      () => notifications.rescheduleWaterReminders(
-        times: any(named: 'times'),
-        title: any(named: 'title'),
-        body: any(named: 'body'),
-      ),
-    );
+    final items =
+        verify(
+              () => notifications.rescheduleRamadanNotifications(
+                items: captureAny(named: 'items'),
+                sahurTitle: 'st',
+                sahurBody: _sahurBody,
+                iftarTitle: 'it',
+                iftarBody: 'ib',
+              ),
+            ).captured.last
+            as List<RamadanNotification>;
+    final ids = items.map((n) => n.id).toList();
+    expect(ids, containsAll([3001, 3011]));
+    expect(ids, isNot(contains(3000)));
+    expect(ids, isNot(contains(3010)));
+    expect(items.every((n) => !n.at.isBefore(DateTime(2027, 2, 8))), isTrue);
+
+    final times =
+        verify(
+              () => notifications.rescheduleWaterReminders(
+                times: captureAny(named: 'times'),
+                title: 'wt',
+                body: 'wb',
+              ),
+            ).captured.last
+            as List<DateTime>;
+    // 20:00: the last normal slot (19:00) has passed, so nothing is left
+    // today; the per-day mix itself is pinned in ramadan_schedule_test.
+    expect(times.where((d) => d.day == 7), isEmpty);
+    expect(times.where((d) => d.day == 8).first, DateTime(2027, 2, 8, 18, 53));
   });
 
-  test(
-    'teklif penceresinde 7 Sub 20:00 etkinlestirme: 8 Subat sahur (3001) ve '
-    'iftar (3011) planlanir, 7 Subat icin hic yok; su bugun normal, yarin '
-    'Ramazan slotlari',
-    () async {
-      now = DateTime(2027, 2, 7, 20);
-      final c = await makeContainer();
-      await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
+  test('son gun 8 Mart 20:00: 9 Mart (Bayram) icin bildirim yok, 9 Mart suyu '
+      'normal saatlerde, bugunun suyu iftar sonrasi', () async {
+    now = DateTime(2027, 3, 8, 20);
+    final c = await makeContainer();
+    await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
 
-      await c.read(ramadanControllerProvider).enable(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        source: 'city',
-        copy: _copy,
-        waterCopy: _waterCopy,
-      );
+    await c
+        .read(ramadanControllerProvider)
+        .enable(
+          lat: _lat,
+          lng: _lng,
+          label: _label,
+          source: 'city',
+          copy: _copy,
+          waterCopy: _waterCopy,
+        );
 
-      final items =
-          verify(
-                () => notifications.rescheduleRamadanNotifications(
-                  items: captureAny(named: 'items'),
-                  sahurTitle: 'st',
-                  sahurBody: _sahurBody,
-                  iftarTitle: 'it',
-                  iftarBody: 'ib',
-                ),
-              ).captured.last
-              as List<RamadanNotification>;
-      final ids = items.map((n) => n.id).toList();
-      expect(ids, containsAll([3001, 3011]));
-      expect(ids, isNot(contains(3000)));
-      expect(ids, isNot(contains(3010)));
-      expect(items.every((n) => !n.at.isBefore(DateTime(2027, 2, 8))), isTrue);
+    final items =
+        verify(
+              () => notifications.rescheduleRamadanNotifications(
+                items: captureAny(named: 'items'),
+                sahurTitle: 'st',
+                sahurBody: _sahurBody,
+                iftarTitle: 'it',
+                iftarBody: 'ib',
+              ),
+            ).captured.last
+            as List<RamadanNotification>;
+    expect(items, isEmpty);
 
-      final times =
-          verify(
-                () => notifications.rescheduleWaterReminders(
-                  times: captureAny(named: 'times'),
-                  title: 'wt',
-                  body: 'wb',
-                ),
-              ).captured.last
-              as List<DateTime>;
-      // 20:00: the last normal slot (19:00) has passed, so nothing is left
-      // today; the per-day mix itself is pinned in ramadan_schedule_test.
-      expect(times.where((d) => d.day == 7), isEmpty);
-      expect(times.where((d) => d.day == 8).first, DateTime(2027, 2, 8, 18, 53));
-    },
-  );
-
-  test(
-    'son gun 8 Mart 20:00: 9 Mart (Bayram) icin bildirim yok, 9 Mart suyu '
-    'normal saatlerde, bugunun suyu iftar sonrasi',
-    () async {
-      now = DateTime(2027, 3, 8, 20);
-      final c = await makeContainer();
-      await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
-
-      await c.read(ramadanControllerProvider).enable(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        source: 'city',
-        copy: _copy,
-        waterCopy: _waterCopy,
-      );
-
-      final items =
-          verify(
-                () => notifications.rescheduleRamadanNotifications(
-                  items: captureAny(named: 'items'),
-                  sahurTitle: 'st',
-                  sahurBody: _sahurBody,
-                  iftarTitle: 'it',
-                  iftarBody: 'ib',
-                ),
-              ).captured.last
-              as List<RamadanNotification>;
-      expect(items, isEmpty);
-
-      final times =
-          verify(
-                () => notifications.rescheduleWaterReminders(
-                  times: captureAny(named: 'times'),
-                  title: 'wt',
-                  body: 'wb',
-                ),
-              ).captured.last
-              as List<DateTime>;
-      final iftar = fastingTimes(DateTime(2027, 3, 8), _lat, _lng).iftar;
-      final expectedToday = [
-        for (
-          var slot = iftar.add(const Duration(minutes: 30));
-          slot.hour * 60 + slot.minute <= 23 * 60 + 30 && slot.day == 8;
-          slot = slot.add(const Duration(hours: 2))
-        )
-          if (slot.isAfter(now)) slot,
-      ];
-      expect(times.where((d) => d.day == 8), expectedToday);
-      expect(times.where((d) => d.day == 9), [
-        for (final h in waterReminderHours) DateTime(2027, 3, 9, h),
-      ]);
-    },
-  );
+    final times =
+        verify(
+              () => notifications.rescheduleWaterReminders(
+                times: captureAny(named: 'times'),
+                title: 'wt',
+                body: 'wb',
+              ),
+            ).captured.last
+            as List<DateTime>;
+    final iftar = fastingTimes(DateTime(2027, 3, 8), _lat, _lng).iftar;
+    final expectedToday = [
+      for (
+        var slot = iftar.add(const Duration(minutes: 30));
+        slot.hour * 60 + slot.minute <= 23 * 60 + 30 && slot.day == 8;
+        slot = slot.add(const Duration(hours: 2))
+      )
+        if (slot.isAfter(now)) slot,
+    ];
+    expect(times.where((d) => d.day == 8), expectedToday);
+    expect(times.where((d) => d.day == 9), [
+      for (final h in waterReminderHours) DateTime(2027, 3, 9, h),
+    ]);
+  });
 
   test(
     'onResume 15 Mart: mod otomatik kapanir, Ramazan bildirimleri iptal edilir, '
     'su normal saatlere doner',
     () async {
       final c = await makeContainer();
-      await c.read(ramadanSettingsProvider.notifier).setLocation(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        plate: _plate,
-      );
+      await c
+          .read(ramadanSettingsProvider.notifier)
+          .setLocation(lat: _lat, lng: _lng, label: _label, plate: _plate);
       await c.read(ramadanSettingsProvider.notifier).setEnabled(true);
       await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
 
@@ -352,50 +358,49 @@ void main() {
     },
   );
 
-  test(
-    'sicak resume: 6 Subat etkinlestirip saati 8 Subata almak eski '
-    'fasting degerlerini birakmaz',
-    () async {
-      now = DateTime(2027, 2, 6, 10, 30);
-      final c = await makeContainer();
-      await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
-      await c.read(ramadanControllerProvider).enable(
-        lat: _lat,
-        lng: _lng,
-        label: _label,
-        source: 'city',
-        copy: _copy,
-        waterCopy: _waterCopy,
-      );
-      // Sicak resume: uygulama kapanmadan saat degisir (6 -> 8 Subat).
-      now = DateTime(2027, 2, 8, 12);
-      await c.read(ramadanControllerProvider).onResume(_copy, _waterCopy);
+  test('sicak resume: 6 Subat etkinlestirip saati 8 Subata almak eski '
+      'fasting degerlerini birakmaz', () async {
+    now = DateTime(2027, 2, 6, 10, 30);
+    final c = await makeContainer();
+    await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
+    await c
+        .read(ramadanControllerProvider)
+        .enable(
+          lat: _lat,
+          lng: _lng,
+          label: _label,
+          source: 'city',
+          copy: _copy,
+          waterCopy: _waterCopy,
+        );
+    // Sicak resume: uygulama kapanmadan saat degisir (6 -> 8 Subat).
+    now = DateTime(2027, 2, 8, 12);
+    await c.read(ramadanControllerProvider).onResume(_copy, _waterCopy);
 
-      final items =
-          verify(
-                () => notifications.rescheduleRamadanNotifications(
-                  items: captureAny(named: 'items'),
-                  sahurTitle: 'st',
-                  sahurBody: _sahurBody,
-                  iftarTitle: 'it',
-                  iftarBody: 'ib',
-                ),
-              ).captured.last
-              as List<RamadanNotification>;
-      expect(items.any((n) => n.id == 3010), isTrue);
+    final items =
+        verify(
+              () => notifications.rescheduleRamadanNotifications(
+                items: captureAny(named: 'items'),
+                sahurTitle: 'st',
+                sahurBody: _sahurBody,
+                iftarTitle: 'it',
+                iftarBody: 'ib',
+              ),
+            ).captured.last
+            as List<RamadanNotification>;
+    expect(items.any((n) => n.id == 3010), isTrue);
 
-      final times =
-          verify(
-                () => notifications.rescheduleWaterReminders(
-                  times: captureAny(named: 'times'),
-                  title: 'wt',
-                  body: 'wb',
-                ),
-              ).captured.last
-              as List<DateTime>;
-      expect(times.first, DateTime(2027, 2, 8, 18, 53));
-    },
-  );
+    final times =
+        verify(
+              () => notifications.rescheduleWaterReminders(
+                times: captureAny(named: 'times'),
+                title: 'wt',
+                body: 'wb',
+              ),
+            ).captured.last
+            as List<DateTime>;
+    expect(times.first, DateTime(2027, 2, 8, 18, 53));
+  });
 
   test(
     'mod acik, konum silinmis: reschedule hicbir sey planlamaz ve firlatmaz',
@@ -435,34 +440,39 @@ void main() {
     expect(await c.read(notificationsPermittedProvider.future), isTrue);
   });
 
-  test('disable: Ramazan idleri iptal eder, su normal saatlere doner', () async {
-    final c = await makeContainer();
-    await c.read(ramadanSettingsProvider.notifier).setLocation(
-      lat: _lat,
-      lng: _lng,
-      label: _label,
-      plate: _plate,
-    );
-    await c.read(ramadanSettingsProvider.notifier).setEnabled(true);
-    await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
+  test(
+    'disable: Ramazan idleri iptal eder, su normal saatlere doner',
+    () async {
+      final c = await makeContainer();
+      await c
+          .read(ramadanSettingsProvider.notifier)
+          .setLocation(lat: _lat, lng: _lng, label: _label, plate: _plate);
+      await c.read(ramadanSettingsProvider.notifier).setEnabled(true);
+      await c.read(waterSettingsProvider.notifier).setReminderEnabled(true);
 
-    await c.read(ramadanControllerProvider).disable(_waterCopy);
+      await c.read(ramadanControllerProvider).disable(_waterCopy);
 
-    expect(c.read(ramadanSettingsProvider).enabled, isFalse);
-    verify(() => notifications.cancelRamadanNotifications()).called(1);
+      expect(c.read(ramadanSettingsProvider).enabled, isFalse);
+      verify(() => notifications.cancelRamadanNotifications()).called(1);
 
-    final times =
-        verify(
-              () => notifications.rescheduleWaterReminders(
-                times: captureAny(named: 'times'),
-                title: 'wt',
-                body: 'wb',
-              ),
-            ).captured.last
-            as List<DateTime>;
-    expect(
-      times,
-      waterReminderTimes(now: now, lastGlassAt: null, glassesToday: 0, goal: 10),
-    );
-  });
+      final times =
+          verify(
+                () => notifications.rescheduleWaterReminders(
+                  times: captureAny(named: 'times'),
+                  title: 'wt',
+                  body: 'wb',
+                ),
+              ).captured.last
+              as List<DateTime>;
+      expect(
+        times,
+        waterReminderTimes(
+          now: now,
+          lastGlassAt: null,
+          glassesToday: 0,
+          goal: 10,
+        ),
+      );
+    },
+  );
 }

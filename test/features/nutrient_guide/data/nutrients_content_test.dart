@@ -65,14 +65,14 @@ void main() {
   test('every amino acid is fully translated into all six languages', () {
     // The 11 amino acids added later must not silently fall back to
     // English in es/pt/ar/zh like an untranslated entry would.
-    for (final n in all.where((n) => n.category == NutrientCategory.aminoAcid)) {
+    for (final n in all.where(
+      (n) => n.category == NutrientCategory.aminoAcid,
+    )) {
       for (final l in [n.name, n.function]) {
-        expect([l.es, l.pt, l.ar, l.zh], everyElement(isNotNull),
-            reason: n.id);
+        expect([l.es, l.pt, l.ar, l.zh], everyElement(isNotNull), reason: n.id);
       }
       for (final l in [n.deficiency, n.excess, n.sources]) {
-        expect([l.es, l.pt, l.ar, l.zh], everyElement(isNotNull),
-            reason: n.id);
+        expect([l.es, l.pt, l.ar, l.zh], everyElement(isNotNull), reason: n.id);
         for (final t in [l.es, l.pt, l.ar, l.zh]) {
           expect(t!.length, l.en.length, reason: '${n.id} list parity');
         }

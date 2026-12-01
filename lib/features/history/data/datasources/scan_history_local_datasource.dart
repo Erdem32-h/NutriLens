@@ -216,9 +216,9 @@ final class ScanHistoryLocalDataSourceImpl
   @override
   Future<int> countByUser(String userId) async {
     try {
-      final rows = await (_db.select(_db.scanHistory)
-            ..where((t) => t.userId.equals(userId)))
-          .get();
+      final rows = await (_db.select(
+        _db.scanHistory,
+      )..where((t) => t.userId.equals(userId))).get();
       return rows.length;
     } catch (e) {
       throw CacheException('Failed to count scans: $e');
@@ -228,9 +228,9 @@ final class ScanHistoryLocalDataSourceImpl
   @override
   Future<List<Map<String, dynamic>>> rawByUser(String userId) async {
     try {
-      final rows = await (_db.select(_db.scanHistory)
-            ..where((t) => t.userId.equals(userId)))
-          .get();
+      final rows = await (_db.select(
+        _db.scanHistory,
+      )..where((t) => t.userId.equals(userId))).get();
       return rows
           .map(
             (r) => {

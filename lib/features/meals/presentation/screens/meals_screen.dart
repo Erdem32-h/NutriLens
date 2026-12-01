@@ -568,8 +568,9 @@ class _DailyTargetSummary extends ConsumerWidget {
                             ),
                             onPressed: () {
                               ref
-                                  .read(pendingScannerModeProvider.notifier)
-                                  .state = 1;
+                                      .read(pendingScannerModeProvider.notifier)
+                                      .state =
+                                  1;
                               context.goNamed(RouteNames.scanner);
                             },
                             icon: const Icon(

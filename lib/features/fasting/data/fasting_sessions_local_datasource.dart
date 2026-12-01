@@ -44,9 +44,8 @@ final class FastingSessionsLocalDataSourceImpl
   @override
   Future<FastingSession?> active(String userId) async {
     final row =
-        await (_db.select(_db.fastingSessions)..where(
-              (t) => t.userId.equals(userId) & t.endedAt.isNull(),
-            ))
+        await (_db.select(_db.fastingSessions)
+              ..where((t) => t.userId.equals(userId) & t.endedAt.isNull()))
             .getSingleOrNull();
     return row == null ? null : _toDomain(row);
   }
@@ -87,20 +86,15 @@ final class FastingSessionsLocalDataSourceImpl
 
   @override
   Future<void> end(String id, DateTime endedAt) async {
-    await (_db.update(
-      _db.fastingSessions,
-    )..where((t) => t.id.equals(id))).write(
-      FastingSessionsCompanion(endedAt: Value(endedAt)),
-    );
+    await (_db.update(_db.fastingSessions)..where((t) => t.id.equals(id)))
+        .write(FastingSessionsCompanion(endedAt: Value(endedAt)));
   }
 
   @override
   Future<List<FastingSession>> recent(String userId, {int limit = 30}) async {
     final rows =
         await (_db.select(_db.fastingSessions)
-              ..where(
-                (t) => t.userId.equals(userId) & t.endedAt.isNotNull(),
-              )
+              ..where((t) => t.userId.equals(userId) & t.endedAt.isNotNull())
               ..orderBy([(t) => OrderingTerm.desc(t.endedAt)])
               ..limit(limit))
             .get();
@@ -109,11 +103,9 @@ final class FastingSessionsLocalDataSourceImpl
 
   @override
   Future<int> countCompleted(String userId) async {
-    final rows =
-        await (_db.select(_db.fastingSessions)..where(
-              (t) => t.userId.equals(userId) & t.endedAt.isNotNull(),
-            ))
-            .get();
+    final rows = await (_db.select(
+      _db.fastingSessions,
+    )..where((t) => t.userId.equals(userId) & t.endedAt.isNotNull())).get();
     return rows.map(_toDomain).where((s) => s.isCompleted).length;
   }
 
@@ -132,11 +124,9 @@ final class FastingSessionsLocalDataSourceImpl
         await end(guestActive.id, DateTime.now());
       }
 
-      await (_db.update(
-        _db.fastingSessions,
-      )..where((t) => t.userId.equals(fromUserId))).write(
-        FastingSessionsCompanion(userId: Value(toUserId)),
-      );
+      await (_db.update(_db.fastingSessions)
+            ..where((t) => t.userId.equals(fromUserId)))
+          .write(FastingSessionsCompanion(userId: Value(toUserId)));
     });
   }
 

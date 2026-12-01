@@ -36,8 +36,9 @@ class PendingSocialAuth extends Notifier<String?> {
   }
 }
 
-final pendingSocialAuthProvider =
-    NotifierProvider<PendingSocialAuth, String?>(PendingSocialAuth.new);
+final pendingSocialAuthProvider = NotifierProvider<PendingSocialAuth, String?>(
+  PendingSocialAuth.new,
+);
 
 /// Closes out a social sign-in once its session has landed on an auth
 /// screen: reports the success against the parked method and, on iOS,

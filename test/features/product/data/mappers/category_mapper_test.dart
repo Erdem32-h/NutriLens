@@ -8,7 +8,11 @@ void main() {
     });
     test('maps yogurt before generic dairy', () {
       expect(
-        CategoryMapper.fromOffTags(['en:dairies', 'en:fermented-foods', 'en:yogurts']),
+        CategoryMapper.fromOffTags([
+          'en:dairies',
+          'en:fermented-foods',
+          'en:yogurts',
+        ]),
         'yogurt',
       );
     });
@@ -19,7 +23,10 @@ void main() {
       );
     });
     test('maps sodas to gazli_icecek', () {
-      expect(CategoryMapper.fromOffTags(['en:beverages', 'en:sodas']), 'gazli_icecek');
+      expect(
+        CategoryMapper.fromOffTags(['en:beverages', 'en:sodas']),
+        'gazli_icecek',
+      );
     });
     test('returns null for empty', () {
       expect(CategoryMapper.fromOffTags(const []), isNull);

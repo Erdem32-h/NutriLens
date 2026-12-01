@@ -26,16 +26,19 @@ void main() {
   });
 
   test('flag yazılmışsa true döner (şerit gizli)', () async {
-    final container =
-        await containerWith(prefs: {kCompareHintDismissedKey: true});
+    final container = await containerWith(
+      prefs: {kCompareHintDismissedKey: true},
+    );
     addTearDown(container.dispose);
     expect(container.read(compareHintDismissedProvider), isTrue);
   });
 
-  test('prefs erişilemezse true döner (savunmacı: ipucu gösterilmez)',
-      () async {
-    final container = await containerWith(withPreferences: false);
-    addTearDown(container.dispose);
-    expect(container.read(compareHintDismissedProvider), isTrue);
-  });
+  test(
+    'prefs erişilemezse true döner (savunmacı: ipucu gösterilmez)',
+    () async {
+      final container = await containerWith(withPreferences: false);
+      addTearDown(container.dispose);
+      expect(container.read(compareHintDismissedProvider), isTrue);
+    },
+  );
 }

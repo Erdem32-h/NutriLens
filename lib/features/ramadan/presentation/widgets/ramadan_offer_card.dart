@@ -85,8 +85,9 @@ class _RamadanOfferCardState extends ConsumerState<RamadanOfferCard> {
                 ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
-                  onPressed: () =>
-                      ref.read(ramadanControllerProvider).dismissOffer(period.year),
+                  onPressed: () => ref
+                      .read(ramadanControllerProvider)
+                      .dismissOffer(period.year),
                   icon: const Icon(Icons.close_rounded),
                 ),
               ],
@@ -127,8 +128,6 @@ class _RamadanOfferCardState extends ConsumerState<RamadanOfferCard> {
         );
     // The card disappears once enabled, so point at where the settings
     // live now (Profile › Ramazan, visible from the offer window on).
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.ramadanEnabledConfirm)),
-    );
+    messenger.showSnackBar(SnackBar(content: Text(l10n.ramadanEnabledConfirm)));
   }
 }

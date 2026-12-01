@@ -164,20 +164,23 @@ void main() {
     },
   );
 
-  test('migrate yalniz aktif oruc satirini da hesaba aktif olarak tasir', () async {
-    await fastingSessionsDs.start(
-      kGuestUserId,
-      startedAt: DateTime(2027, 2, 19, 20),
-      targetMinutes: 16 * 60,
-    );
+  test(
+    'migrate yalniz aktif oruc satirini da hesaba aktif olarak tasir',
+    () async {
+      await fastingSessionsDs.start(
+        kGuestUserId,
+        startedAt: DateTime(2027, 2, 19, 20),
+        targetMinutes: 16 * 60,
+      );
 
-    await service.migrate(newUserId: 'user-1');
+      await service.migrate(newUserId: 'user-1');
 
-    expect(await fastingSessionsDs.active(kGuestUserId), isNull);
-    final moved = await fastingSessionsDs.active('user-1');
-    expect(moved, isNotNull);
-    expect(moved!.isActive, isTrue);
-  });
+      expect(await fastingSessionsDs.active(kGuestUserId), isNull);
+      final moved = await fastingSessionsDs.active('user-1');
+      expect(moved, isNotNull);
+      expect(moved!.isActive, isTrue);
+    },
+  );
 
   test('migrate tamamlanmis oruc oturumlarini yeni hesaba tasir', () async {
     final s = await fastingSessionsDs.start(

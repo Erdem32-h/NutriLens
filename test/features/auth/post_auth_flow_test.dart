@@ -180,43 +180,44 @@ void main() {
   });
 
   group('fasting re-sync', () {
-    testWidgets('discarding guest data re-syncs the fast (cancels ghost alert)', (
-      tester,
-    ) async {
-      migration = _GatedMigration(
-        const GuestDataSummary(scanCount: 1, mealCount: 0, hasMetrics: false),
-      );
-      final fasting = _MockFastingController();
-      registerFallbackValue((title: '', body: (int h) => ''));
-      when(() => fasting.onResume(any())).thenAnswer((_) async {});
+    testWidgets(
+      'discarding guest data re-syncs the fast (cancels ghost alert)',
+      (tester) async {
+        migration = _GatedMigration(
+          const GuestDataSummary(scanCount: 1, mealCount: 0, hasMetrics: false),
+        );
+        final fasting = _MockFastingController();
+        registerFallbackValue((title: '', body: (int h) => ''));
+        when(() => fasting.onResume(any())).thenAnswer((_) async {});
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            guestMigrationServiceProvider.overrideWithValue(migration),
-            appSessionControllerProvider.overrideWithValue(session),
-            fastingControllerProvider.overrideWithValue(fasting),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.light,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('tr'),
-            home: const _Host(),
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              guestMigrationServiceProvider.overrideWithValue(migration),
+              appSessionControllerProvider.overrideWithValue(session),
+              fastingControllerProvider.overrideWithValue(fasting),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.light,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              locale: const Locale('tr'),
+              home: const _Host(),
+            ),
           ),
-        ),
-      );
-      await _drain(tester, () => migration.reached);
-      migration.gate.complete();
-      await tester.pumpAndSettle();
+        );
+        await _drain(tester, () => migration.reached);
+        migration.gate.complete();
+        await tester.pumpAndSettle();
 
-      // Decline migration -> discard path.
-      await tester.tap(find.text('Sıfırdan başla'));
-      await tester.pumpAndSettle();
+        // Decline migration -> discard path.
+        await tester.tap(find.text('Sıfırdan başla'));
+        await tester.pumpAndSettle();
 
-      expect(session.exitCalls, 1);
-      verify(() => fasting.onResume(any())).called(1);
-    });
+        expect(session.exitCalls, 1);
+        verify(() => fasting.onResume(any())).called(1);
+      },
+    );
   });
 
   group('guest metrics orphaning (GuestDataSummary.isEmpty)', () {

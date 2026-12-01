@@ -21,8 +21,7 @@ class MacroBalanceCard extends StatelessWidget {
     // bu durumda %0/Düşük göstermek "eksik besleniyorsun" yanılgısı üretir;
     // calorie_stacked_bar_chart.dart'taki nötr gri bar ile aynı ruhta,
     // pay+etiket yerine nötr bir yer tutucu gösteriyoruz.
-    final hasMacroData =
-        data.proteinKcal + data.carbKcal + data.fatKcal > 0;
+    final hasMacroData = data.proteinKcal + data.carbKcal + data.fatKcal > 0;
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -71,14 +70,32 @@ class MacroBalanceCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          _macroRow(context, l10n.macroProtein, MacroColors.protein,
-              data.proteinPct, data.proteinLevel, hasMacroData),
+          _macroRow(
+            context,
+            l10n.macroProtein,
+            MacroColors.protein,
+            data.proteinPct,
+            data.proteinLevel,
+            hasMacroData,
+          ),
           const SizedBox(height: 10),
-          _macroRow(context, l10n.macroCarbs, MacroColors.carbs, data.carbPct,
-              data.carbLevel, hasMacroData),
+          _macroRow(
+            context,
+            l10n.macroCarbs,
+            MacroColors.carbs,
+            data.carbPct,
+            data.carbLevel,
+            hasMacroData,
+          ),
           const SizedBox(height: 10),
-          _macroRow(context, l10n.macroFat, MacroColors.fat, data.fatPct,
-              data.fatLevel, hasMacroData),
+          _macroRow(
+            context,
+            l10n.macroFat,
+            MacroColors.fat,
+            data.fatPct,
+            data.fatLevel,
+            hasMacroData,
+          ),
         ],
       ),
     );
@@ -99,16 +116,20 @@ class MacroBalanceCard extends StatelessWidget {
       MacroLevel.normal => l10n.macroLevelNormal,
       MacroLevel.high => l10n.macroLevelHigh,
     };
-    final levelColor =
-        MacroColors.levelColor(level, Theme.of(context).brightness);
+    final levelColor = MacroColors.levelColor(
+      level,
+      Theme.of(context).brightness,
+    );
 
     return Row(
       children: [
         Container(
           width: 10,
           height: 10,
-          decoration:
-              BoxDecoration(color: identityColor, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: identityColor,
+            shape: BoxShape.circle,
+          ),
         ),
         const SizedBox(width: 8),
         Expanded(

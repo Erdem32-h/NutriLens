@@ -37,8 +37,9 @@ void main() {
     });
 
     test('survives a restart', () async {
-      await _containerOver(prefs).read(cameraPrimingStoreProvider)
-          .markCameraWorked();
+      await _containerOver(
+        prefs,
+      ).read(cameraPrimingStoreProvider).markCameraWorked();
 
       // Same prefs, new container = relaunch.
       final store = _containerOver(prefs).read(cameraPrimingStoreProvider);

@@ -54,7 +54,9 @@ void main() {
     );
 
     expect(
-      find.text('Bu cihazda 3 oruç bulunuyor. Bunları yeni hesabına yükleyelim mi?'),
+      find.text(
+        'Bu cihazda 3 oruç bulunuyor. Bunları yeni hesabına yükleyelim mi?',
+      ),
       findsOneWidget,
     );
   });
@@ -68,7 +70,9 @@ void main() {
     );
 
     expect(
-      find.text('Bu cihazda kayıtlı verilerin var. Yeni hesabına taşıyalım mı?'),
+      find.text(
+        'Bu cihazda kayıtlı verilerin var. Yeni hesabına taşıyalım mı?',
+      ),
       findsOneWidget,
     );
     expect(find.textContaining('Bu cihazda  bulunuyor'), findsNothing);

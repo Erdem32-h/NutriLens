@@ -63,9 +63,9 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         await _tryLaunch(uri, LaunchMode.externalApplication) ||
         await _tryLaunch(uri, LaunchMode.platformDefault);
     if (opened || !mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(context.l10n.subscriptionManageFailed)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.subscriptionManageFailed)),
+    );
   }
 
   /// `launchUrl` fails two different ways: it returns false when nothing takes
@@ -447,9 +447,10 @@ class _SavingsPill extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: Theme.of(
-          context,
-        ).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.bold),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: color,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

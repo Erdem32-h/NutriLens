@@ -254,9 +254,7 @@ class _RamadanCountdownCardState extends ConsumerState<RamadanCountdownCard> {
     ref.invalidate(notificationsPermittedProvider);
     if (!granted || !context.mounted) return;
     final l10n = context.l10n;
-    await ref
-        .read(ramadanControllerProvider)
-        .reschedule(ramadanCopy(l10n));
+    await ref.read(ramadanControllerProvider).reschedule(ramadanCopy(l10n));
   }
 
   Future<void> _pickLocation(BuildContext context) async {

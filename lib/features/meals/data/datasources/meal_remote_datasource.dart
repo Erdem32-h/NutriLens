@@ -126,7 +126,9 @@ class MealRemoteDataSource {
       portionGrams: row['portion_grams'] as int?,
       aiRawJson: row['ai_raw_json'] as String?,
       syncStatus: 'synced',
-      updatedAt: DateTime.tryParse(row['updated_at']?.toString() ?? '')?.toLocal(),
+      updatedAt: DateTime.tryParse(
+        row['updated_at']?.toString() ?? '',
+      )?.toLocal(),
     );
   }
 

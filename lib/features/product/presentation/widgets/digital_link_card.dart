@@ -24,7 +24,8 @@ class DigitalLinkCard extends StatelessWidget {
     final expiry = link.expiry;
     final today = (now ?? DateTime.now)();
     // Expiry is a whole day: still valid until the end of that date.
-    final expired = expiry != null &&
+    final expired =
+        expiry != null &&
         DateTime(today.year, today.month, today.day).isAfter(expiry);
 
     return Padding(
@@ -40,8 +41,10 @@ class DigitalLinkCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (lot != null)
-              Text(l10n.digitalLinkLot(lot),
-                  style: TextStyle(color: colors.textPrimary)),
+              Text(
+                l10n.digitalLinkLot(lot),
+                style: TextStyle(color: colors.textPrimary),
+              ),
             if (expiry != null)
               Row(
                 children: [
@@ -87,8 +90,7 @@ class DigitalLinkCard extends StatelessWidget {
     final failed = context.l10n.digitalLinkOpenFailed;
     var opened = false;
     try {
-      opened =
-          await launchUrl(link.uri, mode: LaunchMode.externalApplication);
+      opened = await launchUrl(link.uri, mode: LaunchMode.externalApplication);
     } catch (e) {
       debugPrint('[DigitalLinkCard] launch failed: $e');
     }

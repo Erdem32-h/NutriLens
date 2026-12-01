@@ -211,19 +211,17 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
     );
 
-    testWidgets(
-      'leaves a sign-in with nothing in flight alone',
-      (tester) async {
-        await tester.pumpWidget(landing());
+    testWidgets('leaves a sign-in with nothing in flight alone', (
+      tester,
+    ) async {
+      await tester.pumpWidget(landing());
 
-        await tester.tap(find.text('land'));
-        await tester.pump();
+      await tester.tap(find.text('land'));
+      await tester.pump();
 
-        expect(analytics.propsFor(FunnelEvents.loginSucceeded), isEmpty);
-        expect(launcher.closeCalls, 0);
-      },
-      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
-    );
+      expect(analytics.propsFor(FunnelEvents.loginSucceeded), isEmpty);
+      expect(launcher.closeCalls, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   });
 
   group('isInAppBrowserLoadFailure', () {

@@ -151,7 +151,8 @@ void main() {
           expect(
             cta.bottom,
             lessThanOrEqualTo(size.height),
-            reason: 'CTA bottom ${cta.bottom} falls past the ${size.height}px '
+            reason:
+                'CTA bottom ${cta.bottom} falls past the ${size.height}px '
                 'viewport — it is below the fold again.',
           );
           expect(cta.top, greaterThanOrEqualTo(0));
@@ -208,7 +209,10 @@ void main() {
       expect(find.text('₺49,99/ay'), findsOneWidget); // monthly per-month
       expect(find.text('₺30,00/ay'), findsOneWidget); // annual per-month
       expect(find.textContaining('₺359,99'), findsOneWidget); // billed annually
-      expect(find.text('%40 tasarruf'), findsOneWidget); // computed, not hardcoded
+      expect(
+        find.text('%40 tasarruf'),
+        findsOneWidget,
+      ); // computed, not hardcoded
     });
 
     testWidgets('shows success snackbar and pops on successful purchase', (

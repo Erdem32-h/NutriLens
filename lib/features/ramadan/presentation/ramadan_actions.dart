@@ -21,7 +21,8 @@ typedef RamadanCopy = ({
 
 RamadanCopy ramadanCopy(AppLocalizations l10n) => (
   sahurTitle: l10n.ramadanSahurTitle,
-  sahurBody: (imsak) => l10n.ramadanSahurBody(DateFormat('HH:mm').format(imsak)),
+  sahurBody: (imsak) =>
+      l10n.ramadanSahurBody(DateFormat('HH:mm').format(imsak)),
   iftarTitle: l10n.ramadanIftarTitle,
   iftarBody: l10n.ramadanIftarBody,
 );

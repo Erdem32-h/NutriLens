@@ -60,10 +60,9 @@ final class FastingDaysLocalDataSourceImpl
             mode: InsertMode.insertOrIgnore,
           );
     } else {
-      await (_db.delete(_db.fastingDays)..where(
-            (t) => t.userId.equals(userId) & t.day.equals(day),
-          ))
-          .go();
+      await (_db.delete(
+        _db.fastingDays,
+      )..where((t) => t.userId.equals(userId) & t.day.equals(day))).go();
     }
   }
 

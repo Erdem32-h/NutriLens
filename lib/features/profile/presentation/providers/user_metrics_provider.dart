@@ -16,9 +16,10 @@ final userMetricsLocalDataSourceProvider = Provider<UserMetricsLocalDataSource>(
 // here for authenticated users right after the local save. No pull/merge
 // path exists yet — local Drift remains the single source of truth read by
 // every screen (see userMetricsProvider below).
-final userMetricsRemoteDataSourceProvider = Provider<UserMetricsRemoteDataSource>(
-  (ref) => UserMetricsRemoteDataSource(ref.watch(supabaseClientProvider)),
-);
+final userMetricsRemoteDataSourceProvider =
+    Provider<UserMetricsRemoteDataSource>(
+      (ref) => UserMetricsRemoteDataSource(ref.watch(supabaseClientProvider)),
+    );
 
 /// `effectiveUserIdProvider` yalnızca çıkış yapılmış kullanıcıda null döner
 /// (router zaten /login'e yönlendirmiş olur) — o durumda metrics de yok.
@@ -34,7 +35,9 @@ final userMetricsProvider = FutureProvider<UserMetricsEntity?>((ref) async {
 final dailyCalorieTargetProvider = Provider<int>((ref) {
   final metrics = ref.watch(userMetricsProvider).value;
   if (metrics == null) return kDefaultDailyCalories;
-  return calculateCalorieTarget(metrics.toCalculatorInput(DateTime.now())).target;
+  return calculateCalorieTarget(
+    metrics.toCalculatorInput(DateTime.now()),
+  ).target;
 });
 
 /// Kişisel hedef VARSA değeri, yoksa null. Dipnotun/yüzdeliklerin hangi metni

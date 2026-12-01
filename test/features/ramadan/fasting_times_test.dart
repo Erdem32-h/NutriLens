@@ -5,9 +5,17 @@ import 'package:nutrilens/features/ramadan/domain/turkish_cities.dart';
 // Returned times are device-local, so assert in UTC (Turkey = UTC+3, no DST):
 // 18:23 TRT == 15:23Z. |difference| <= 1 minute.
 void expectNear(DateTime actual, int trtHour, int minute) {
-  final expected = DateTime.utc(actual.toUtc().year, actual.toUtc().month,
-      actual.toUtc().day, trtHour - 3, minute);
-  expect(actual.toUtc().difference(expected).inMinutes.abs(), lessThanOrEqualTo(1));
+  final expected = DateTime.utc(
+    actual.toUtc().year,
+    actual.toUtc().month,
+    actual.toUtc().day,
+    trtHour - 3,
+    minute,
+  );
+  expect(
+    actual.toUtc().difference(expected).inMinutes.abs(),
+    lessThanOrEqualTo(1),
+  );
 }
 
 void main() {
@@ -37,15 +45,26 @@ void main() {
     });
 
     test('rounding is on the safe side', () {
-      expect(ceilToMinute(DateTime(2027, 2, 8, 18, 22, 10)), DateTime(2027, 2, 8, 18, 23));
-      expect(ceilToMinute(DateTime(2027, 2, 8, 18, 23)), DateTime(2027, 2, 8, 18, 23));
-      expect(floorToMinute(DateTime(2027, 2, 8, 6, 17, 50)), DateTime(2027, 2, 8, 6, 17));
+      expect(
+        ceilToMinute(DateTime(2027, 2, 8, 18, 22, 10)),
+        DateTime(2027, 2, 8, 18, 23),
+      );
+      expect(
+        ceilToMinute(DateTime(2027, 2, 8, 18, 23)),
+        DateTime(2027, 2, 8, 18, 23),
+      );
+      expect(
+        floorToMinute(DateTime(2027, 2, 8, 6, 17, 50)),
+        DateTime(2027, 2, 8, 6, 17),
+      );
     });
   });
 
   group('turkishCities', () {
     test('81 provinces, unique plates 1..81', () {
-      expect(turkishCities.map((c) => c.plate).toSet(), {for (var i = 1; i <= 81; i++) i});
+      expect(turkishCities.map((c) => c.plate).toSet(), {
+        for (var i = 1; i <= 81; i++) i,
+      });
       expect(cityByPlate(6)?.name, 'Ankara');
     });
 

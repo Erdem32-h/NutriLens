@@ -21,9 +21,10 @@ void main() {
     plugin = _MockPlugin();
     android = _MockAndroidPlugin();
     when(
-      () => plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >(),
+      () => plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >(),
     ).thenReturn(android);
     service = NotificationService(plugin);
   });

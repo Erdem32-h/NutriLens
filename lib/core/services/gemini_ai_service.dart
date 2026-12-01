@@ -434,7 +434,8 @@ class GeminiAiService {
           try {
             return await _invokeOnce(action, payload, timeout);
           } on GeminiServiceException catch (retryError) {
-            if (retryError.statusCode != null || attempt == _transportRetryCount) {
+            if (retryError.statusCode != null ||
+                attempt == _transportRetryCount) {
               rethrow;
             }
           }

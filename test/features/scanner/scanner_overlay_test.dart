@@ -31,8 +31,9 @@ void main() {
   // silently ate every tap underneath. That is what made the "Enter
   // barcode manually" button on the camera-permission-denied screen
   // visible but impossible to press.
-  testWidgets('ScannerOverlay does not absorb taps meant for content below',
-      (tester) async {
+  testWidgets('ScannerOverlay does not absorb taps meant for content below', (
+    tester,
+  ) async {
     var taps = 0;
     await tester.pumpWidget(
       _stackedOverContent(const ScannerOverlay(), () => taps++),
@@ -44,8 +45,9 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('ScannerOverlayBorder does not absorb taps either',
-      (tester) async {
+  testWidgets('ScannerOverlayBorder does not absorb taps either', (
+    tester,
+  ) async {
     var taps = 0;
     await tester.pumpWidget(
       _stackedOverContent(const ScannerOverlayBorder(), () => taps++),

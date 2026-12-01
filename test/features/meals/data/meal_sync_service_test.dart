@@ -31,7 +31,10 @@ void main() {
 
   tearDown(() => db.close());
 
-  Map<String, dynamic> cloudRow({int? portionGrams, required DateTime updatedAt}) {
+  Map<String, dynamic> cloudRow({
+    int? portionGrams,
+    required DateTime updatedAt,
+  }) {
     return {
       'id': mealId,
       'user_id': userId,
@@ -91,33 +94,30 @@ void main() {
     },
   );
 
-  test(
-    'pullAndMerge: uzaktan gelen portion_grams dolu ise onu kullanir '
-    '(gercek bir guncelleme ezilmemeli)',
-    () async {
-      await local.saveMeal(
-        MealEntryEntity(
-          id: mealId,
-          userId: userId,
-          mealName: 'Tavuk göğsü',
-          mealType: MealType.lunch,
-          capturedAt: DateTime(2026, 8, 10, 12),
-          portionGrams: 350,
-          calories: 500,
-          updatedAt: DateTime(2026, 8, 10, 12),
-        ),
-      );
+  test('pullAndMerge: uzaktan gelen portion_grams dolu ise onu kullanir '
+      '(gercek bir guncelleme ezilmemeli)', () async {
+    await local.saveMeal(
+      MealEntryEntity(
+        id: mealId,
+        userId: userId,
+        mealName: 'Tavuk göğsü',
+        mealType: MealType.lunch,
+        capturedAt: DateTime(2026, 8, 10, 12),
+        portionGrams: 350,
+        calories: 500,
+        updatedAt: DateTime(2026, 8, 10, 12),
+      ),
+    );
 
-      when(() => remote.fetchAll(userId)).thenAnswer(
-        (_) async => [
-          cloudRow(portionGrams: 420, updatedAt: DateTime(2026, 8, 11, 12)),
-        ],
-      );
+    when(() => remote.fetchAll(userId)).thenAnswer(
+      (_) async => [
+        cloudRow(portionGrams: 420, updatedAt: DateTime(2026, 8, 11, 12)),
+      ],
+    );
 
-      await service.pullAndMerge(userId);
+    await service.pullAndMerge(userId);
 
-      final merged = await local.getMealById(mealId);
-      expect(merged!.portionGrams, 420);
-    },
-  );
+    final merged = await local.getMealById(mealId);
+    expect(merged!.portionGrams, 420);
+  });
 }

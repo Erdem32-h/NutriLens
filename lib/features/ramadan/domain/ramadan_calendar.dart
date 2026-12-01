@@ -5,10 +5,7 @@ class RamadanPeriod {
   final DateTime firstDay;
   final DateTime eidDay;
 
-  const RamadanPeriod({
-    required this.firstDay,
-    required this.eidDay,
-  });
+  const RamadanPeriod({required this.firstDay, required this.eidDay});
 
   /// Number of days in this Ramadan period.
   int get length => eidDay.difference(firstDay).inDays;

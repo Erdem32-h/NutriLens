@@ -19,10 +19,9 @@ final ramadanSettingsStoreProvider = Provider<RamadanSettingsStore>(
   (ref) => RamadanSettingsStore(ref.watch(sharedPreferencesProvider)),
 );
 
-final fastingDaysLocalDataSourceProvider =
-    Provider<FastingDaysLocalDataSource>(
-      (ref) => FastingDaysLocalDataSourceImpl(ref.watch(appDatabaseProvider)),
-    );
+final fastingDaysLocalDataSourceProvider = Provider<FastingDaysLocalDataSource>(
+  (ref) => FastingDaysLocalDataSourceImpl(ref.watch(appDatabaseProvider)),
+);
 
 /// Test seam for "now".
 final ramadanClockProvider = Provider<DateTime Function()>((_) => DateTime.now);
@@ -216,7 +215,9 @@ class RamadanController {
 
   Future<void> dismissOffer(int year) async {
     await _settings.dismissOffer(year);
-    _ref.read(analyticsServiceProvider).track(FunnelEvents.ramadanOfferDismissed);
+    _ref
+        .read(analyticsServiceProvider)
+        .track(FunnelEvents.ramadanOfferDismissed);
   }
 
   Future<void> setFasted(DateTime day, bool fasted) async {

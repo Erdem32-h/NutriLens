@@ -162,36 +162,38 @@ void main() {
         expect(result.reason, 'network_error');
       });
 
-      test('a transport failure is not retried and reports its own cause',
-          () async {
-        _authenticate(mockAuth);
-        when(
-          () => mockClient.rpc(
-            'check_and_increment_scan',
-            params: any(named: 'params'),
-          ),
-        ).thenThrow(const SocketException('Failed host lookup'));
+      test(
+        'a transport failure is not retried and reports its own cause',
+        () async {
+          _authenticate(mockAuth);
+          when(
+            () => mockClient.rpc(
+              'check_and_increment_scan',
+              params: any(named: 'params'),
+            ),
+          ).thenThrow(const SocketException('Failed host lookup'));
 
-        final result = await service.checkAndIncrement();
+          final result = await service.checkAndIncrement();
 
-        expect(result.reason, 'network_error');
-        // `detail` is what separates a real outage from the auth rollover
-        // that used to wear the same "check your internet" message.
-        expect(result.detail, 'network');
-        verifyNever(() => mockAuth.refreshSession());
-        verify(
-          () => mockClient.rpc(
-            'check_and_increment_scan',
-            params: any(named: 'params'),
-          ),
-        ).called(1);
-      });
+          expect(result.reason, 'network_error');
+          // `detail` is what separates a real outage from the auth rollover
+          // that used to wear the same "check your internet" message.
+          expect(result.detail, 'network');
+          verifyNever(() => mockAuth.refreshSession());
+          verify(
+            () => mockClient.rpc(
+              'check_and_increment_scan',
+              params: any(named: 'params'),
+            ),
+          ).called(1);
+        },
+      );
 
       test('an expired JWT refreshes the session and retries once', () async {
         _authenticate(mockAuth);
-        when(() => mockAuth.refreshSession()).thenAnswer(
-          (_) async => AuthResponse(),
-        );
+        when(
+          () => mockAuth.refreshSession(),
+        ).thenAnswer((_) async => AuthResponse());
         // Both attempts throw so the assertion can stay on the observable
         // behaviour: `rpc` returns a PostgrestFilterBuilder, which cannot be
         // faked convincingly enough to return a success payload.

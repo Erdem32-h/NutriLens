@@ -249,7 +249,11 @@ class AnthropicAiService {
           await Future<void>.delayed(_retryDelay);
           continue;
         }
-        throw AnthropicServiceException(message, statusCode: status, isQuota: _isQuotaError(status, message));
+        throw AnthropicServiceException(
+          message,
+          statusCode: status,
+          isQuota: _isQuotaError(status, message),
+        );
       } catch (e) {
         debugPrint('[AnthropicAI] $logLabel transport error: $e');
         if (attempt < _maxAttempts) {
@@ -333,7 +337,11 @@ class AnthropicAiService {
           await Future<void>.delayed(_retryDelay);
           continue;
         }
-        throw AnthropicServiceException(message, statusCode: status, isQuota: _isQuotaError(status, message));
+        throw AnthropicServiceException(
+          message,
+          statusCode: status,
+          isQuota: _isQuotaError(status, message),
+        );
       } catch (e) {
         debugPrint('[AnthropicAI] $logLabel transport error: $e');
         if (attempt < _maxAttempts) {
@@ -625,7 +633,9 @@ class AnthropicAiService {
   /// scale is 1.0 and the data passes through unchanged.
   static double _mealNutritionScale(int portionGrams) {
     if (portionGrams <= 0) return 1; // default-200g path uses raw values
-    if (portionGrams < _mealPortionFloor) return _mealPortionFloor / portionGrams;
+    if (portionGrams < _mealPortionFloor) {
+      return _mealPortionFloor / portionGrams;
+    }
     if (portionGrams > _mealPortionCeiling) {
       return _mealPortionCeiling / portionGrams;
     }

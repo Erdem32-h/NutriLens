@@ -84,4 +84,3 @@ final todayCalorieTotalProvider = FutureProvider<double>((ref) async {
     to: startOfDay.add(const Duration(days: 1)),
   );
 });
-

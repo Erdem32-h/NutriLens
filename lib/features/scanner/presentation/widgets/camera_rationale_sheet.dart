@@ -47,11 +47,7 @@ class CameraRationaleSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(
-              Icons.photo_camera_outlined,
-              size: 44,
-              color: colors.primary,
-            ),
+            Icon(Icons.photo_camera_outlined, size: 44, color: colors.primary),
             const SizedBox(height: 16),
             Text(
               l10n.cameraRationaleTitle,

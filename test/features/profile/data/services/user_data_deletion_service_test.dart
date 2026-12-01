@@ -290,9 +290,7 @@ void main() {
       for (final id in ['user-1', 'user-2']) {
         await db
             .into(db.fastingDays)
-            .insert(
-              FastingDaysCompanion.insert(userId: id, day: '2027-02-19'),
-            );
+            .insert(FastingDaysCompanion.insert(userId: id, day: '2027-02-19'));
       }
       await service.deleteLocalUserData('user-1');
       expect((await db.select(db.fastingDays).get()).single.userId, 'user-2');

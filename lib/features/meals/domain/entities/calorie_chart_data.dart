@@ -54,8 +54,7 @@ class CalorieChartData extends Equatable {
 
   bool get isEmpty => totalKcal == 0;
 
-  double get avgKcalPerDay =>
-      daysWithData == 0 ? 0 : totalKcal / daysWithData;
+  double get avgKcalPerDay => daysWithData == 0 ? 0 : totalKcal / daysWithData;
 
   double get _macroTotal => proteinKcal + carbKcal + fatKcal;
 
@@ -67,31 +66,31 @@ class CalorieChartData extends Equatable {
   double get fatPct => _macroTotal == 0 ? 0 : fatKcal / _macroTotal * 100;
 
   MacroLevel get proteinLevel => MacroReferenceConstants.levelFor(
-        proteinPct,
-        min: MacroReferenceConstants.proteinMinPct,
-        max: MacroReferenceConstants.proteinMaxPct,
-      );
+    proteinPct,
+    min: MacroReferenceConstants.proteinMinPct,
+    max: MacroReferenceConstants.proteinMaxPct,
+  );
   MacroLevel get carbLevel => MacroReferenceConstants.levelFor(
-        carbPct,
-        min: MacroReferenceConstants.carbMinPct,
-        max: MacroReferenceConstants.carbMaxPct,
-      );
+    carbPct,
+    min: MacroReferenceConstants.carbMinPct,
+    max: MacroReferenceConstants.carbMaxPct,
+  );
   MacroLevel get fatLevel => MacroReferenceConstants.levelFor(
-        fatPct,
-        min: MacroReferenceConstants.fatMinPct,
-        max: MacroReferenceConstants.fatMaxPct,
-      );
+    fatPct,
+    min: MacroReferenceConstants.fatMinPct,
+    max: MacroReferenceConstants.fatMaxPct,
+  );
 
   @override
   List<Object?> get props => [
-        period,
-        rangeStart,
-        rangeEnd,
-        buckets,
-        totalKcal,
-        proteinKcal,
-        carbKcal,
-        fatKcal,
-        daysWithData,
-      ];
+    period,
+    rangeStart,
+    rangeEnd,
+    buckets,
+    totalKcal,
+    proteinKcal,
+    carbKcal,
+    fatKcal,
+    daysWithData,
+  ];
 }

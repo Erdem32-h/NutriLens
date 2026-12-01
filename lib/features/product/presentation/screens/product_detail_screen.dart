@@ -237,102 +237,101 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                           color: colors.textPrimary,
                           size: 19,
                         ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      onSelected: (value) async {
-                        if (value == 'blacklist') {
-                          final isBlocked =
-                              isBlacklistedAsync.value ?? false;
-                          if (!await ref.requireAuthOr(
-                            context,
-                            feature: l10n.featureBlacklist,
-                          )) {
-                            return;
-                          }
-                          if (isBlocked) {
-                            await removeBlacklistByBarcode(
-                              ref,
-                              barcode: widget.barcode,
-                            );
-                          } else {
-                            await addToBlacklist(
-                              ref,
-                              barcode: widget.barcode,
-                            );
-                          }
-                        } else if (value == 'report') {
-                          await ReportProductButton.runReportFlow(
-                            context: context,
-                            canProceed: () => ref.requireAuthOr(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        onSelected: (value) async {
+                          if (value == 'blacklist') {
+                            final isBlocked = isBlacklistedAsync.value ?? false;
+                            if (!await ref.requireAuthOr(
                               context,
-                              feature: l10n.reportProduct,
-                            ),
-                            onReport: () {
-                              final userId = ref
-                                  .read(supabaseClientProvider)
-                                  .auth
-                                  .currentUser
-                                  ?.id;
-                              if (userId == null) {
-                                throw StateError(
-                                  'report without a signed-in user',
-                                );
-                              }
-                              return ref
-                                  .read(communityProductSourceProvider)
-                                  .reportByBarcode(
-                                    barcode: widget.barcode,
-                                    userId: userId,
+                              feature: l10n.featureBlacklist,
+                            )) {
+                              return;
+                            }
+                            if (isBlocked) {
+                              await removeBlacklistByBarcode(
+                                ref,
+                                barcode: widget.barcode,
+                              );
+                            } else {
+                              await addToBlacklist(
+                                ref,
+                                barcode: widget.barcode,
+                              );
+                            }
+                          } else if (value == 'report') {
+                            await ReportProductButton.runReportFlow(
+                              context: context,
+                              canProceed: () => ref.requireAuthOr(
+                                context,
+                                feature: l10n.reportProduct,
+                              ),
+                              onReport: () {
+                                final userId = ref
+                                    .read(supabaseClientProvider)
+                                    .auth
+                                    .currentUser
+                                    ?.id;
+                                if (userId == null) {
+                                  throw StateError(
+                                    'report without a signed-in user',
                                   );
-                            },
-                          );
-                        }
-                      },
-                      itemBuilder: (ctx) {
-                        final isBlocked = isBlacklistedAsync.value ?? false;
-                        return [
-                          PopupMenuItem<String>(
-                            value: 'blacklist',
-                            child: Row(
-                              children: [
-                                Icon(
-                                  isBlocked
-                                      ? Icons.block
-                                      : Icons.block_outlined,
-                                  size: 20,
-                                  color: isBlocked
-                                      ? Colors.orange
-                                      : colors.textPrimary,
-                                ),
-                                const SizedBox(width: 10),
-                                Text(
-                                  isBlocked
-                                      ? l10n.removeFromBlacklist
-                                      : l10n.addToBlacklist,
-                                ),
-                              ],
+                                }
+                                return ref
+                                    .read(communityProductSourceProvider)
+                                    .reportByBarcode(
+                                      barcode: widget.barcode,
+                                      userId: userId,
+                                    );
+                              },
+                            );
+                          }
+                        },
+                        itemBuilder: (ctx) {
+                          final isBlocked = isBlacklistedAsync.value ?? false;
+                          return [
+                            PopupMenuItem<String>(
+                              value: 'blacklist',
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    isBlocked
+                                        ? Icons.block
+                                        : Icons.block_outlined,
+                                    size: 20,
+                                    color: isBlocked
+                                        ? Colors.orange
+                                        : colors.textPrimary,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Text(
+                                    isBlocked
+                                        ? l10n.removeFromBlacklist
+                                        : l10n.addToBlacklist,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          PopupMenuItem<String>(
-                            value: 'report',
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.flag_outlined,
-                                  size: 20,
-                                  color: colors.textPrimary,
-                                ),
-                                const SizedBox(width: 10),
-                                Text(l10n.reportProduct),
-                              ],
+                            PopupMenuItem<String>(
+                              value: 'report',
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.flag_outlined,
+                                    size: 20,
+                                    color: colors.textPrimary,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Text(l10n.reportProduct),
+                                ],
+                              ),
                             ),
-                          ),
-                        ];
-                      },
+                          ];
+                        },
+                      ),
                     ),
                   ),
-                ),
                 ),
               ]
             : null,
@@ -936,11 +935,7 @@ class _CircleActionChip extends StatelessWidget {
           child: SizedBox(
             width: 38,
             height: 38,
-            child: Icon(
-              icon,
-              size: 19,
-              color: iconColor ?? colors.textPrimary,
-            ),
+            child: Icon(icon, size: 19, color: iconColor ?? colors.textPrimary),
           ),
         ),
       ),

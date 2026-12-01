@@ -20,13 +20,21 @@ void main() {
     },
   );
 
-  test('setLocation sonrasi ucu de eslesir, plate GPS icin null olabilir', () async {
-    await store.setLocation(lat: 39.9, lng: 32.8, label: 'Ankara', plate: 6);
-    expect(store.location, (lat: 39.9, lng: 32.8, label: 'Ankara', plate: 6));
+  test(
+    'setLocation sonrasi ucu de eslesir, plate GPS icin null olabilir',
+    () async {
+      await store.setLocation(lat: 39.9, lng: 32.8, label: 'Ankara', plate: 6);
+      expect(store.location, (lat: 39.9, lng: 32.8, label: 'Ankara', plate: 6));
 
-    await store.setLocation(lat: 41.0, lng: 29.0, label: 'Konumum');
-    expect(store.location, (lat: 41.0, lng: 29.0, label: 'Konumum', plate: null));
-  });
+      await store.setLocation(lat: 41.0, lng: 29.0, label: 'Konumum');
+      expect(store.location, (
+        lat: 41.0,
+        lng: 29.0,
+        label: 'Konumum',
+        plate: null,
+      ));
+    },
+  );
 
   test('setEnabled ve setSahurOffsetMin kalici', () async {
     await store.setEnabled(true);

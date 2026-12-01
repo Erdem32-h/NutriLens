@@ -68,9 +68,8 @@ Widget _app({
     routes: [
       GoRoute(
         path: '/',
-        builder: (_, state) => NutrientGuideScreen(
-          initialTab: state.uri.queryParameters['tab'],
-        ),
+        builder: (_, state) =>
+            NutrientGuideScreen(initialTab: state.uri.queryParameters['tab']),
       ),
       GoRoute(
         path: '/nutrient/:id',
@@ -166,15 +165,16 @@ void main() {
     expect(find.text('İçerik yüklenemedi'), findsNothing);
   });
 
-  testWidgets('locale ar shows Arabic UI text and falls back to English names', (
-    t,
-  ) async {
-    await t.pumpWidget(_app(provider: _ok(), locale: 'ar'));
-    await t.pumpAndSettle();
+  testWidgets(
+    'locale ar shows Arabic UI text and falls back to English names',
+    (t) async {
+      await t.pumpWidget(_app(provider: _ok(), locale: 'ar'));
+      await t.pumpAndSettle();
 
-    expect(find.text('Vitamin C'), findsOneWidget);
-    expect(find.text('الفيتامينات'), findsOneWidget);
-  });
+      expect(find.text('Vitamin C'), findsOneWidget);
+      expect(find.text('الفيتامينات'), findsOneWidget);
+    },
+  );
 
   testWidgets('tapping a row opens the detail route for that id', (t) async {
     await t.pumpWidget(_app(provider: _ok()));
@@ -194,7 +194,10 @@ void main() {
     await t.pumpAndSettle();
 
     expect(find.text('Temel · besinle alınmalı (1)'), findsOneWidget);
-    expect(find.text('Şartlı temel · bazen besinle alınmalı (1)'), findsOneWidget);
+    expect(
+      find.text('Şartlı temel · bazen besinle alınmalı (1)'),
+      findsOneWidget,
+    );
     expect(find.text('Temel değil · vücut üretir (1)'), findsOneWidget);
     expect(find.text('Lizin'), findsOneWidget);
     expect(find.text('Glisin'), findsOneWidget);
@@ -215,13 +218,14 @@ void main() {
 
     expect(find.text('Glisin'), findsOneWidget);
     expect(find.text('Temel · besinle alınmalı (1)'), findsNothing);
-    expect(find.text('Şartlı temel · bazen besinle alınmalı (1)'), findsOneWidget);
+    expect(
+      find.text('Şartlı temel · bazen besinle alınmalı (1)'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('?tab=amino opens on the amino acid tab', (t) async {
-    await t.pumpWidget(
-      _app(provider: _ok(), initialLocation: '/?tab=amino'),
-    );
+    await t.pumpWidget(_app(provider: _ok(), initialLocation: '/?tab=amino'));
     await t.pumpAndSettle();
 
     expect(find.text('Lizin'), findsOneWidget);

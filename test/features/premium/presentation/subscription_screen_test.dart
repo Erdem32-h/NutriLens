@@ -221,7 +221,10 @@ void main() {
     ) async {
       givenStatus(status);
       when(
-        () => service.purchase(any(), replacingProductId: any(named: 'replacingProductId')),
+        () => service.purchase(
+          any(),
+          replacingProductId: any(named: 'replacingProductId'),
+        ),
       ).thenAnswer((_) async => SubscriptionPurchaseResult.success);
 
       await tester.pumpWidget(_subject(service: service, isPremium: true));

@@ -73,10 +73,9 @@ void main() {
       expect(errors, hasLength(1));
       expect(sessions, hasLength(1));
 
-      final activeRows =
-          await (db.select(
-            db.fastingSessions,
-          )..where((t) => t.userId.equals('u1') & t.endedAt.isNull())).get();
+      final activeRows = await (db.select(
+        db.fastingSessions,
+      )..where((t) => t.userId.equals('u1') & t.endedAt.isNull())).get();
       expect(activeRows, hasLength(1));
     },
   );
@@ -96,31 +95,34 @@ void main() {
     expect(recent.first.endedAt, DateTime(2027, 2, 9, 12));
   });
 
-  test('recent aktif oturumu haric tutar ve endedAt e gore yeniden eskiye siralar', () async {
-    final s1 = await ds.start(
-      'u1',
-      startedAt: DateTime(2027, 2, 6, 20),
-      targetMinutes: 960,
-    );
-    await ds.end(s1.id, DateTime(2027, 2, 7, 12));
+  test(
+    'recent aktif oturumu haric tutar ve endedAt e gore yeniden eskiye siralar',
+    () async {
+      final s1 = await ds.start(
+        'u1',
+        startedAt: DateTime(2027, 2, 6, 20),
+        targetMinutes: 960,
+      );
+      await ds.end(s1.id, DateTime(2027, 2, 7, 12));
 
-    final s2 = await ds.start(
-      'u1',
-      startedAt: DateTime(2027, 2, 8, 20),
-      targetMinutes: 960,
-    );
-    await ds.end(s2.id, DateTime(2027, 2, 9, 12));
+      final s2 = await ds.start(
+        'u1',
+        startedAt: DateTime(2027, 2, 8, 20),
+        targetMinutes: 960,
+      );
+      await ds.end(s2.id, DateTime(2027, 2, 9, 12));
 
-    // Still-active fast started after both.
-    await ds.start(
-      'u1',
-      startedAt: DateTime(2027, 2, 10, 20),
-      targetMinutes: 960,
-    );
+      // Still-active fast started after both.
+      await ds.start(
+        'u1',
+        startedAt: DateTime(2027, 2, 10, 20),
+        targetMinutes: 960,
+      );
 
-    final recent = await ds.recent('u1');
-    expect(recent.map((s) => s.id).toList(), [s2.id, s1.id]);
-  });
+      final recent = await ds.recent('u1');
+      expect(recent.map((s) => s.id).toList(), [s2.id, s1.id]);
+    },
+  );
 
   test('recent limit parametresini uygular', () async {
     for (var day = 1; day <= 5; day++) {

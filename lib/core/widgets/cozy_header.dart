@@ -82,11 +82,8 @@ class CozyHeader extends StatelessWidget {
           SizedBox(height: compact ? 6 : 10),
           Text(
             subtitle!,
-            style:
-                (compact ? textTheme.bodyMedium : textTheme.bodyLarge)?.copyWith(
-                  color: colors.cozy.bodyOnTint,
-                  height: 1.35,
-                ),
+            style: (compact ? textTheme.bodyMedium : textTheme.bodyLarge)
+                ?.copyWith(color: colors.cozy.bodyOnTint, height: 1.35),
           ),
         ],
       ],

@@ -26,11 +26,7 @@ class CompareHintStrip extends ConsumerWidget {
       ).copyWith(borderRadius: BorderRadius.circular(20)),
       child: Row(
         children: [
-          Icon(
-            Icons.compare_arrows_rounded,
-            size: 18,
-            color: colors.textMuted,
-          ),
+          Icon(Icons.compare_arrows_rounded, size: 18, color: colors.textMuted),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

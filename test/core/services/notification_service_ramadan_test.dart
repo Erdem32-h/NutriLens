@@ -10,7 +10,8 @@ class _MockPlugin extends Mock implements FlutterLocalNotificationsPlugin {}
 class _MockAndroidPlugin extends Mock
     implements AndroidFlutterLocalNotificationsPlugin {}
 
-class _MockIOSPlugin extends Mock implements IOSFlutterLocalNotificationsPlugin {}
+class _MockIOSPlugin extends Mock
+    implements IOSFlutterLocalNotificationsPlugin {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -93,20 +94,23 @@ void main() {
     },
   );
 
-  test('cancelRamadanNotifications 3000-3006 ve 3010-3016 iptal eder', () async {
-    await service.cancelRamadanNotifications();
+  test(
+    'cancelRamadanNotifications 3000-3006 ve 3010-3016 iptal eder',
+    () async {
+      await service.cancelRamadanNotifications();
 
-    for (var id = 3000; id <= 3006; id++) {
-      verify(() => plugin.cancel(id: id)).called(1);
-    }
-    for (var id = 3010; id <= 3016; id++) {
-      verify(() => plugin.cancel(id: id)).called(1);
-    }
+      for (var id = 3000; id <= 3006; id++) {
+        verify(() => plugin.cancel(id: id)).called(1);
+      }
+      for (var id = 3010; id <= 3016; id++) {
+        verify(() => plugin.cancel(id: id)).called(1);
+      }
 
-    // Meal and water reminders are not touched
-    verifyNever(() => plugin.cancel(id: 1001));
-    verifyNever(() => plugin.cancel(id: 2000));
-  });
+      // Meal and water reminders are not touched
+      verifyNever(() => plugin.cancel(id: 1001));
+      verifyNever(() => plugin.cancel(id: 2000));
+    },
+  );
 
   test('gecmiste kalan slot atlanir', () async {
     final past = DateTime(2000, 1, 1, 4, 30);
@@ -120,7 +124,12 @@ void main() {
           kind: RamadanNotificationKind.sahur,
           imsakAt: DateTime(2000, 1, 1, 5, 15),
         ),
-        (id: 3010, at: future, kind: RamadanNotificationKind.iftar, imsakAt: null),
+        (
+          id: 3010,
+          at: future,
+          kind: RamadanNotificationKind.iftar,
+          imsakAt: null,
+        ),
       ],
       sahurTitle: 'Sahur',
       sahurBody: (imsak) => 'Sahura dakika kaldi',
@@ -206,16 +215,18 @@ void main() {
       iftarBody: 'Iftar',
     );
 
-    final body = verify(
-      () => plugin.zonedSchedule(
-        id: any(named: 'id'),
-        title: any(named: 'title'),
-        body: captureAny(named: 'body'),
-        scheduledDate: any(named: 'scheduledDate'),
-        notificationDetails: any(named: 'notificationDetails'),
-        androidScheduleMode: any(named: 'androidScheduleMode'),
-      ),
-    ).captured.single as String;
+    final body =
+        verify(
+              () => plugin.zonedSchedule(
+                id: any(named: 'id'),
+                title: any(named: 'title'),
+                body: captureAny(named: 'body'),
+                scheduledDate: any(named: 'scheduledDate'),
+                notificationDetails: any(named: 'notificationDetails'),
+                androidScheduleMode: any(named: 'androidScheduleMode'),
+              ),
+            ).captured.single
+            as String;
 
     expect(body, contains('06:18'));
   });
@@ -335,22 +346,25 @@ void main() {
       expect(await service.canScheduleExact(), isFalse);
     });
 
-    test('requestExactAlarms(): Android varsa plugin metodunu cagirir', () async {
-      final android = _MockAndroidPlugin();
-      when(
-        () => plugin
-            .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin
-            >(),
-      ).thenReturn(android);
-      when(
-        () => android.requestExactAlarmsPermission(),
-      ).thenAnswer((_) async => true);
+    test(
+      'requestExactAlarms(): Android varsa plugin metodunu cagirir',
+      () async {
+        final android = _MockAndroidPlugin();
+        when(
+          () => plugin
+              .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin
+              >(),
+        ).thenReturn(android);
+        when(
+          () => android.requestExactAlarmsPermission(),
+        ).thenAnswer((_) async => true);
 
-      await service.requestExactAlarms();
+        await service.requestExactAlarms();
 
-      verify(() => android.requestExactAlarmsPermission()).called(1);
-    });
+        verify(() => android.requestExactAlarmsPermission()).called(1);
+      },
+    );
   });
 
   group('notificationsPermitted', () {

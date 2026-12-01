@@ -98,7 +98,9 @@ class MealSyncService {
 
         // Reuse an existing local thumbnail; otherwise download from Storage.
         var thumbPath = local?.photoThumbnailPath;
-        if (thumbPath != null && !File(thumbPath).existsSync()) thumbPath = null;
+        if (thumbPath != null && !File(thumbPath).existsSync()) {
+          thumbPath = null;
+        }
         final photoUrl = row['photo_url'] as String?;
         if (thumbPath == null && photoUrl != null) {
           final bytes = await _remote.downloadPhoto(photoUrl);

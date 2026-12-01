@@ -34,7 +34,10 @@ Widget _hostPlain(Widget child) => MaterialApp(
 /// MealDetailScreen `userMetricsProvider`/`dailyCalorieTargetProvider`
 /// okuyor — gerçek ekran, gerçek Riverpod bağlantısı üzerinden test edilir.
 /// `metrics: null` == bugünkü tüm kullanıcıların durumu.
-Widget _wrapMealScreen(MealEntryEntity meal, {required UserMetricsEntity? metrics}) {
+Widget _wrapMealScreen(
+  MealEntryEntity meal, {
+  required UserMetricsEntity? metrics,
+}) {
   return ProviderScope(
     overrides: [userMetricsProvider.overrideWith((ref) async => metrics)],
     child: MaterialApp(
@@ -79,15 +82,16 @@ void main() {
   group('EditorialNutrientTable — dipnot secimi', () {
     const nutriments = NutrimentsEntity(energyKcal: 500);
 
-    testWidgets('personalDailyCalories verilmezse eski 2000 kcal dipnotu kalir', (
-      t,
-    ) async {
-      await t.pumpWidget(
-        _hostPlain(const EditorialNutrientTable(nutriments: nutriments)),
-      );
-      expect(find.text(_tr.dailyValueNote), findsOneWidget);
-      expect(find.text(_tr.dailyValueNotePersonal(2000)), findsNothing);
-    });
+    testWidgets(
+      'personalDailyCalories verilmezse eski 2000 kcal dipnotu kalir',
+      (t) async {
+        await t.pumpWidget(
+          _hostPlain(const EditorialNutrientTable(nutriments: nutriments)),
+        );
+        expect(find.text(_tr.dailyValueNote), findsOneWidget);
+        expect(find.text(_tr.dailyValueNotePersonal(2000)), findsNothing);
+      },
+    );
 
     testWidgets('personalDailyCalories verilince kisisel dipnot gosterilir', (
       t,

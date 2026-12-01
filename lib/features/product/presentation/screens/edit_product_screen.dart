@@ -1200,7 +1200,9 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
       // Read the balance either side of the write instead of assuming, so the
       // message we show is what actually happened.
       final scanLimits = ref.read(scanLimitServiceProvider);
-      final creditsBefore = _isNewProduct ? await scanLimits.creditBalance() : 0;
+      final creditsBefore = _isNewProduct
+          ? await scanLimits.creditBalance()
+          : 0;
 
       // Step 4: Save to Supabase community_products
       try {

@@ -9,8 +9,9 @@ import '../../domain/services/calorie_chart_aggregator.dart';
 import 'meal_provider.dart';
 
 /// Seçili zaman dilimi sekmesi (Gün/Hafta/Ay/Yıl).
-final caloriePeriodProvider =
-    StateProvider<CaloriePeriod>((ref) => CaloriePeriod.week);
+final caloriePeriodProvider = StateProvider<CaloriePeriod>(
+  (ref) => CaloriePeriod.week,
+);
 
 /// Geriye dönük dönem sayısı: 0 = içinde bulunulan dönem.
 /// Sekme değişince UI tarafı 0'a sıfırlar; gelecek döneme (negatif)

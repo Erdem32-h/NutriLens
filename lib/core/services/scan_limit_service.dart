@@ -158,7 +158,8 @@ class ScanLimitService {
       );
       final json = response as Map<String, dynamic>;
       return ScanCheckResult(
-        allowed: (json['remaining'] as int? ?? 0) > 0 ||
+        allowed:
+            (json['remaining'] as int? ?? 0) > 0 ||
             (json['is_premium'] as bool? ?? false),
         remaining: json['remaining'] as int? ?? 0,
         isPremium: json['is_premium'] as bool? ?? false,

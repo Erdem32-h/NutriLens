@@ -162,10 +162,7 @@ Future<_FakeUserMetricsLocalDataSource> _pumpWizard(
         path: '/base',
         builder: (_, _) => const Scaffold(body: Text('base')),
       ),
-      GoRoute(
-        path: '/wizard',
-        builder: (_, _) => const MetricsWizardScreen(),
-      ),
+      GoRoute(path: '/wizard', builder: (_, _) => const MetricsWizardScreen()),
       GoRoute(
         path: '/register',
         builder: (_, _) => const Scaffold(body: Text('register')),
@@ -198,62 +195,52 @@ Future<_FakeUserMetricsLocalDataSource> _pumpWizard(
 }
 
 void main() {
-  testWidgets(
-    '5 adim bastan sona tamamlaninca girilen degerler kaydedilir',
-    (tester) async {
-      final fakeDataSource = await _pumpWizard(tester);
+  testWidgets('5 adim bastan sona tamamlaninca girilen degerler kaydedilir', (
+    tester,
+  ) async {
+    final fakeDataSource = await _pumpWizard(tester);
 
-      // 1) Cinsiyet
-      await tester.tap(find.text('Kadın'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('metricsSexNext')));
-      await tester.pumpAndSettle();
+    // 1) Cinsiyet
+    await tester.tap(find.text('Kadın'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('metricsSexNext')));
+    await tester.pumpAndSettle();
 
-      // 2) Vucut
-      await tester.enterText(
-        find.byKey(const Key('metricsAgeField')),
-        '30',
-      );
-      await tester.enterText(
-        find.byKey(const Key('metricsHeightField')),
-        '175',
-      );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '70',
-      );
-      await tester.tap(find.byKey(const Key('metricsBodyNext')));
-      await tester.pumpAndSettle();
+    // 2) Vucut
+    await tester.enterText(find.byKey(const Key('metricsAgeField')), '30');
+    await tester.enterText(find.byKey(const Key('metricsHeightField')), '175');
+    await tester.enterText(find.byKey(const Key('metricsWeightField')), '70');
+    await tester.tap(find.byKey(const Key('metricsBodyNext')));
+    await tester.pumpAndSettle();
 
-      // 3) Hedef kilo
-      await tester.enterText(
-        find.byKey(const Key('metricsTargetWeightField')),
-        '65',
-      );
-      await tester.tap(find.byKey(const Key('metricsTargetNext')));
-      await tester.pumpAndSettle();
+    // 3) Hedef kilo
+    await tester.enterText(
+      find.byKey(const Key('metricsTargetWeightField')),
+      '65',
+    );
+    await tester.tap(find.byKey(const Key('metricsTargetNext')));
+    await tester.pumpAndSettle();
 
-      // 4) Aktivite
-      await tester.tap(find.text('Orta hareketli'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('metricsActivityNext')));
-      await tester.pumpAndSettle();
+    // 4) Aktivite
+    await tester.tap(find.text('Orta hareketli'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('metricsActivityNext')));
+    await tester.pumpAndSettle();
 
-      // 5) Sonuc -> kaydet
-      await tester.tap(find.byKey(const Key('metricsFinish')));
-      await tester.pumpAndSettle();
+    // 5) Sonuc -> kaydet
+    await tester.tap(find.byKey(const Key('metricsFinish')));
+    await tester.pumpAndSettle();
 
-      final saved = fakeDataSource.saved;
-      expect(saved, isNotNull);
-      expect(saved!.userId, 'test-user');
-      expect(saved.sex, BiologicalSex.female);
-      expect(saved.birthYear, DateTime.now().year - 30);
-      expect(saved.heightCm, 175);
-      expect(saved.weightKg, 70);
-      expect(saved.targetWeightKg, 65);
-      expect(saved.activity, ActivityLevel.moderate);
-    },
-  );
+    final saved = fakeDataSource.saved;
+    expect(saved, isNotNull);
+    expect(saved!.userId, 'test-user');
+    expect(saved.sex, BiologicalSex.female);
+    expect(saved.birthYear, DateTime.now().year - 30);
+    expect(saved.heightCm, 175);
+    expect(saved.weightKg, 70);
+    expect(saved.targetWeightKg, 65);
+    expect(saved.activity, ActivityLevel.moderate);
+  });
 
   testWidgets(
     'aralik disi kilo (500) girilince hata metni gorunur ve ileri gidilemez',
@@ -265,10 +252,7 @@ void main() {
       await tester.tap(find.byKey(const Key('metricsSexNext')));
       await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byKey(const Key('metricsAgeField')),
-        '30',
-      );
+      await tester.enterText(find.byKey(const Key('metricsAgeField')), '30');
       await tester.enterText(
         find.byKey(const Key('metricsHeightField')),
         '175',
@@ -300,18 +284,12 @@ void main() {
       await tester.tap(find.byKey(const Key('metricsSexNext')));
       await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byKey(const Key('metricsAgeField')),
-        '40',
-      );
+      await tester.enterText(find.byKey(const Key('metricsAgeField')), '40');
       await tester.enterText(
         find.byKey(const Key('metricsHeightField')),
         '180',
       );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '85',
-      );
+      await tester.enterText(find.byKey(const Key('metricsWeightField')), '85');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
 
@@ -386,18 +364,12 @@ void main() {
       await tester.tap(find.byKey(const Key('metricsSexNext')));
       await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byKey(const Key('metricsAgeField')),
-        '22',
-      );
+      await tester.enterText(find.byKey(const Key('metricsAgeField')), '22');
       await tester.enterText(
         find.byKey(const Key('metricsHeightField')),
         '165',
       );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '60',
-      );
+      await tester.enterText(find.byKey(const Key('metricsWeightField')), '60');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
 
@@ -446,10 +418,7 @@ void main() {
         find.byKey(const Key('metricsHeightField')),
         '168',
       );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '62',
-      );
+      await tester.enterText(find.byKey(const Key('metricsWeightField')), '62');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
 
@@ -475,49 +444,42 @@ void main() {
     },
   );
 
-  testWidgets(
-    'misafirken tamamlaninca buluta hicbir ag cagrisi yapilmaz',
-    (tester) async {
-      final fakeRemote = _FakeUserMetricsRemoteDataSource();
-      await _pumpWizard(
-        tester,
-        session: AppSessionState.guest,
-        remote: fakeRemote,
-      );
+  testWidgets('misafirken tamamlaninca buluta hicbir ag cagrisi yapilmaz', (
+    tester,
+  ) async {
+    final fakeRemote = _FakeUserMetricsRemoteDataSource();
+    await _pumpWizard(
+      tester,
+      session: AppSessionState.guest,
+      remote: fakeRemote,
+    );
 
-      await tester.tap(find.text('Erkek'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('metricsSexNext')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Erkek'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('metricsSexNext')));
+    await tester.pumpAndSettle();
 
-      await tester.enterText(find.byKey(const Key('metricsAgeField')), '25');
-      await tester.enterText(
-        find.byKey(const Key('metricsHeightField')),
-        '178',
-      );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '80',
-      );
-      await tester.tap(find.byKey(const Key('metricsBodyNext')));
-      await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('metricsAgeField')), '25');
+    await tester.enterText(find.byKey(const Key('metricsHeightField')), '178');
+    await tester.enterText(find.byKey(const Key('metricsWeightField')), '80');
+    await tester.tap(find.byKey(const Key('metricsBodyNext')));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('metricsTargetNext')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('metricsTargetNext')));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Hareketsiz'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('metricsActivityNext')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Hareketsiz'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('metricsActivityNext')));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('metricsFinish')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('metricsFinish')));
+    await tester.pumpAndSettle();
 
-      expect(fakeRemote.upsertCallCount, 0);
-    },
-  );
+    expect(fakeRemote.upsertCallCount, 0);
+  });
 
   testWidgets(
     'bulut yazma hata verirse kullaniciya hata gosterilmez, akis normal devam eder',
@@ -538,10 +500,7 @@ void main() {
         find.byKey(const Key('metricsHeightField')),
         '170',
       );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '58',
-      );
+      await tester.enterText(find.byKey(const Key('metricsWeightField')), '58');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
 
@@ -584,10 +543,7 @@ void main() {
         find.byKey(const Key('metricsHeightField')),
         '170',
       );
-      await tester.enterText(
-        find.byKey(const Key('metricsWeightField')),
-        '58',
-      );
+      await tester.enterText(find.byKey(const Key('metricsWeightField')), '58');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
 

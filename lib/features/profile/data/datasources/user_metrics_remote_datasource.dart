@@ -33,16 +33,14 @@ class UserMetricsRemoteDataSource {
   /// needs an UPDATE trigger) before any "last write wins" comparison
   /// could trust that column.
   Future<void> upsert(UserMetricsEntity m) async {
-    await _client
-        .from(_table)
-        .upsert({
-          'id': m.userId,
-          'sex': m.sex.name,
-          'birth_year': m.birthYear,
-          'height_cm': m.heightCm,
-          'weight_kg': m.weightKg,
-          'target_weight_kg': m.targetWeightKg,
-          'activity_level': m.activity.name,
-        }, onConflict: 'id');
+    await _client.from(_table).upsert({
+      'id': m.userId,
+      'sex': m.sex.name,
+      'birth_year': m.birthYear,
+      'height_cm': m.heightCm,
+      'weight_kg': m.weightKg,
+      'target_weight_kg': m.targetWeightKg,
+      'activity_level': m.activity.name,
+    }, onConflict: 'id');
   }
 }

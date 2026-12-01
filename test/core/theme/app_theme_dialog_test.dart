@@ -40,10 +40,16 @@ void main() {
       expect(colorOf('Title'), colors.textPrimary);
       expect(colorOf('Body'), colors.textSecondary);
       expect(
-        tester.widget<Material>(find.descendant(
-          of: find.byType(AlertDialog),
-          matching: find.byType(Material),
-        ).first).color,
+        tester
+            .widget<Material>(
+              find
+                  .descendant(
+                    of: find.byType(AlertDialog),
+                    matching: find.byType(Material),
+                  )
+                  .first,
+            )
+            .color,
         colors.surfaceCard2,
       );
     });

@@ -19,7 +19,11 @@ class CalorieStackedBarChart extends StatelessWidget {
   /// hiçbir mevcut ekran bu parametreyi geçmeye zorlanmaz.
   final int? targetKcal;
 
-  const CalorieStackedBarChart({super.key, required this.data, this.targetKcal});
+  const CalorieStackedBarChart({
+    super.key,
+    required this.data,
+    this.targetKcal,
+  });
 
   static const double _chartHeight = 160;
   static const double _labelRowHeight = 24;
@@ -89,8 +93,7 @@ class CalorieStackedBarChart extends StatelessWidget {
     final macro = bucket.macroKcal;
 
     // Ay görünümünde her barın etiketi sığmaz — 1, 8, 15, 22, 29.
-    final showLabel =
-        data.period != CaloriePeriod.month || index % 7 == 0;
+    final showLabel = data.period != CaloriePeriod.month || index % 7 == 0;
 
     Widget segment(double kcal, Color color) {
       if (macro == 0 || kcal == 0) return const SizedBox.shrink();
@@ -116,25 +119,25 @@ class CalorieStackedBarChart extends StatelessWidget {
             child: bucket.kcal == 0
                 ? const SizedBox.shrink()
                 : macro == 0
-                    // kcal var ama makro dökümü yok → nötr tek renk bar
-                    ? SizedBox(
-                        height: barHeight,
-                        width: double.infinity,
-                        child: ColoredBox(
-                          color: colors.textMuted.withValues(alpha: 0.35),
-                        ),
-                      )
-                    : SizedBox(
-                        width: double.infinity,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            segment(bucket.proteinKcal, MacroColors.protein),
-                            segment(bucket.carbKcal, MacroColors.carbs),
-                            segment(bucket.fatKcal, MacroColors.fat),
-                          ],
-                        ),
-                      ),
+                // kcal var ama makro dökümü yok → nötr tek renk bar
+                ? SizedBox(
+                    height: barHeight,
+                    width: double.infinity,
+                    child: ColoredBox(
+                      color: colors.textMuted.withValues(alpha: 0.35),
+                    ),
+                  )
+                : SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        segment(bucket.proteinKcal, MacroColors.protein),
+                        segment(bucket.carbKcal, MacroColors.carbs),
+                        segment(bucket.fatKcal, MacroColors.fat),
+                      ],
+                    ),
+                  ),
           ),
           SizedBox(
             height: 24,
@@ -172,20 +175,17 @@ class CalorieStackedBarChart extends StatelessWidget {
   Widget _legend(BuildContext context, AppColorsExtension colors) {
     final l10n = context.l10n;
     Widget item(Color color, String label) => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: 5),
-            Text(
-              label,
-              style: TextStyle(fontSize: 11, color: colors.textMuted),
-            ),
-          ],
-        );
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 5),
+        Text(label, style: TextStyle(fontSize: 11, color: colors.textMuted)),
+      ],
+    );
 
     return Wrap(
       alignment: WrapAlignment.center,

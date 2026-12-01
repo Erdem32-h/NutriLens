@@ -17,9 +17,18 @@ const _ramadanWaterMaxSlots = 14;
 List<DateTime> _daySlots(FastingTimes times) {
   final iftar = times.iftar;
   final slots = <DateTime>[];
-  var minuteOfDay = iftar.hour * 60 + iftar.minute + _ramadanWaterAfterIftar.inMinutes;
+  var minuteOfDay =
+      iftar.hour * 60 + iftar.minute + _ramadanWaterAfterIftar.inMinutes;
   while (minuteOfDay <= _ramadanWaterCutoffMinutes) {
-    slots.add(DateTime(iftar.year, iftar.month, iftar.day, minuteOfDay ~/ 60, minuteOfDay % 60));
+    slots.add(
+      DateTime(
+        iftar.year,
+        iftar.month,
+        iftar.day,
+        minuteOfDay ~/ 60,
+        minuteOfDay % 60,
+      ),
+    );
     minuteOfDay += waterReminderGap.inMinutes;
   }
   return slots;
@@ -27,7 +36,8 @@ List<DateTime> _daySlots(FastingTimes times) {
 
 /// The normal (non-Ramadan) `waterReminderHours` slots for [day].
 List<DateTime> _normalSlots(DateTime day) => [
-  for (final hour in waterReminderHours) DateTime(day.year, day.month, day.day, hour),
+  for (final hour in waterReminderHours)
+    DateTime(day.year, day.month, day.day, hour),
 ];
 
 /// Water reminder times for today (remaining) and tomorrow (all slots),
@@ -50,14 +60,17 @@ List<DateTime> ramadanWaterTimes({
   final isTodaySlot = todaySlotFilter(now: now, lastGlassAt: lastGlassAt);
 
   final todaySlots = <DateTime>[
-    if (glassesToday < goal) ...today != null ? _daySlots(today) : _normalSlots(now),
+    if (glassesToday < goal)
+      ...today != null ? _daySlots(today) : _normalSlots(now),
   ].where(isTodaySlot);
   final tomorrowSlots = tomorrow != null
       ? _daySlots(tomorrow)
       : _normalSlots(DateTime(now.year, now.month, now.day + 1));
 
   final result = [...todaySlots, ...tomorrowSlots];
-  return result.length > _ramadanWaterMaxSlots ? result.sublist(0, _ramadanWaterMaxSlots) : result;
+  return result.length > _ramadanWaterMaxSlots
+      ? result.sublist(0, _ramadanWaterMaxSlots)
+      : result;
 }
 
 enum RamadanNotificationKind { sahur, iftar }
@@ -90,7 +103,10 @@ List<RamadanNotification> ramadanNotificationTimes({
   required DateTime firstDay,
   required DateTime eidDay,
 }) {
-  assert(nextDays.length <= 7, 'nextDays must be at most 7 days (ids stay within 3000-3006/3010-3016)');
+  assert(
+    nextDays.length <= 7,
+    'nextDays must be at most 7 days (ids stay within 3000-3006/3010-3016)',
+  );
   final firstKey = _civilDateKey(firstDay);
   final eidKey = _civilDateKey(eidDay);
   final result = <RamadanNotification>[];

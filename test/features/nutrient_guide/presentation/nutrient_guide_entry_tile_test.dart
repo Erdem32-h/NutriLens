@@ -10,7 +10,10 @@ import 'package:nutrilens/l10n/generated/app_localizations.dart';
 Widget _app(Widget tile) {
   final router = GoRouter(
     routes: [
-      GoRoute(path: '/', builder: (_, _) => Scaffold(body: tile)),
+      GoRoute(
+        path: '/',
+        builder: (_, _) => Scaffold(body: tile),
+      ),
       GoRoute(
         path: '/nutrients',
         name: RouteNames.nutrientGuide,

@@ -7,7 +7,8 @@ typedef FastingTimes = ({DateTime imsak, DateTime iftar});
 /// Diyanet calculation method. Imsak is floored and iftar is ceiled to the
 /// minute so fasting windows never run short.
 FastingTimes fastingTimes(DateTime date, double lat, double lng) {
-  final params = CalculationMethodParameters.turkiye()..rounding = Rounding.none;
+  final params = CalculationMethodParameters.turkiye()
+    ..rounding = Rounding.none;
   final times = PrayerTimes(
     date: date,
     coordinates: Coordinates(lat, lng),
@@ -20,7 +21,8 @@ FastingTimes fastingTimes(DateTime date, double lat, double lng) {
 }
 
 /// Truncates [t] down to the start of its minute.
-DateTime floorToMinute(DateTime t) => DateTime(t.year, t.month, t.day, t.hour, t.minute);
+DateTime floorToMinute(DateTime t) =>
+    DateTime(t.year, t.month, t.day, t.hour, t.minute);
 
 /// Rounds [t] up to the next minute, unless it already falls exactly on one.
 DateTime ceilToMinute(DateTime t) {

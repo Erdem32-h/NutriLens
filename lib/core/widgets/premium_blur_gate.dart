@@ -91,7 +91,10 @@ class PremiumBlurGate extends ConsumerWidget {
                         .read(analyticsServiceProvider)
                         .track(
                           FunnelEvents.paywallShown,
-                          props: {'trigger': 'feature_gate', 'feature': feature},
+                          props: {
+                            'trigger': 'feature_gate',
+                            'feature': feature,
+                          },
                         );
                     context.push('/paywall');
                   },

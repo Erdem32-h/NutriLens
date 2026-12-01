@@ -8,23 +8,22 @@ import 'package:nutrilens/l10n/generated/app_localizations.dart';
 Widget wrap({
   required Future<ReportOutcome> Function() onReport,
   Future<bool> Function()? canProceed,
-}) =>
-    MaterialApp(
-      theme: AppTheme.light,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('tr'),
-      home: Scaffold(
-        appBar: AppBar(
-          actions: [
-            ReportProductButton(
-              canProceed: canProceed ?? () async => true,
-              onReport: onReport,
-            ),
-          ],
+}) => MaterialApp(
+  theme: AppTheme.light,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  locale: const Locale('tr'),
+  home: Scaffold(
+    appBar: AppBar(
+      actions: [
+        ReportProductButton(
+          canProceed: canProceed ?? () async => true,
+          onReport: onReport,
         ),
-      ),
-    );
+      ],
+    ),
+  ),
+);
 
 Future<void> tapReportAndConfirm(WidgetTester tester) async {
   await tester.tap(find.byIcon(Icons.flag_outlined));
@@ -37,10 +36,14 @@ Future<void> tapReportAndConfirm(WidgetTester tester) async {
 void main() {
   testWidgets('onaylanınca bildirir ve teşekkür eder', (tester) async {
     var calls = 0;
-    await tester.pumpWidget(wrap(onReport: () async {
-      calls++;
-      return ReportOutcome.reported;
-    }));
+    await tester.pumpWidget(
+      wrap(
+        onReport: () async {
+          calls++;
+          return ReportOutcome.reported;
+        },
+      ),
+    );
 
     await tapReportAndConfirm(tester);
 
@@ -50,10 +53,14 @@ void main() {
 
   testWidgets('vazgeçilirse bildirim gönderilmez', (tester) async {
     var calls = 0;
-    await tester.pumpWidget(wrap(onReport: () async {
-      calls++;
-      return ReportOutcome.reported;
-    }));
+    await tester.pumpWidget(
+      wrap(
+        onReport: () async {
+          calls++;
+          return ReportOutcome.reported;
+        },
+      ),
+    );
 
     await tester.tap(find.byIcon(Icons.flag_outlined));
     await tester.pumpAndSettle();
@@ -66,13 +73,15 @@ void main() {
 
   testWidgets('giriş kapısı geçilmezse diyalog açılmaz', (tester) async {
     var calls = 0;
-    await tester.pumpWidget(wrap(
-      canProceed: () async => false,
-      onReport: () async {
-        calls++;
-        return ReportOutcome.reported;
-      },
-    ));
+    await tester.pumpWidget(
+      wrap(
+        canProceed: () async => false,
+        onReport: () async {
+          calls++;
+          return ReportOutcome.reported;
+        },
+      ),
+    );
 
     await tester.tap(find.byIcon(Icons.flag_outlined));
     await tester.pumpAndSettle();
@@ -83,13 +92,15 @@ void main() {
 
   testWidgets('tekrar bildirimde "zaten bildirmiştin" der', (tester) async {
     await tester.pumpWidget(
-        wrap(onReport: () async => ReportOutcome.alreadyReported));
+      wrap(onReport: () async => ReportOutcome.alreadyReported),
+    );
     await tapReportAndConfirm(tester);
     expect(find.text('Bu ürünü zaten bildirmiştin.'), findsOneWidget);
   });
 
-  testWidgets('topluluk kaydı yoksa destek sayfasına yönlendirir',
-      (tester) async {
+  testWidgets('topluluk kaydı yoksa destek sayfasına yönlendirir', (
+    tester,
+  ) async {
     await tester.pumpWidget(wrap(onReport: () async => ReportOutcome.notFound));
     await tapReportAndConfirm(tester);
     expect(find.textContaining('destek sayfamızdan'), findsOneWidget);
@@ -97,9 +108,12 @@ void main() {
 
   testWidgets('hata olursa kullanıcıya tekrar dene der', (tester) async {
     await tester.pumpWidget(
-        wrap(onReport: () async => throw Exception('network down')));
+      wrap(onReport: () async => throw Exception('network down')),
+    );
     await tapReportAndConfirm(tester);
-    expect(find.text('Bildirim gönderilemedi. Lütfen tekrar dene.'),
-        findsOneWidget);
+    expect(
+      find.text('Bildirim gönderilemedi. Lütfen tekrar dene.'),
+      findsOneWidget,
+    );
   });
 }

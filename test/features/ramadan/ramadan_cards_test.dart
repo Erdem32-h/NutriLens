@@ -38,35 +38,34 @@ Future<ProviderContainer> _enableRamadan(
 
 void main() {
   group('RamadanOfferCard', () {
-    testWidgets(
-      '5 Şubat, mod kapalı: kart görünür ve tek seferlik izlenir',
-      (tester) async {
-        final h = await pumpRamadanWidget(
-          tester,
-          const RamadanOfferCard(),
-          now: DateTime(2027, 2, 5),
-        );
+    testWidgets('5 Şubat, mod kapalı: kart görünür ve tek seferlik izlenir', (
+      tester,
+    ) async {
+      final h = await pumpRamadanWidget(
+        tester,
+        const RamadanOfferCard(),
+        now: DateTime(2027, 2, 5),
+      );
 
-        expect(find.text('Ramazan modu'), findsOneWidget);
-        expect(
-          h.analytics.names.where((n) => n == 'ramadan_offer_shown').length,
-          1,
-        );
+      expect(find.text('Ramazan modu'), findsOneWidget);
+      expect(
+        h.analytics.names.where((n) => n == 'ramadan_offer_shown').length,
+        1,
+      );
 
-        await tester.tap(find.byIcon(Icons.close_rounded));
-        await tester.pumpAndSettle();
-        expect(find.text('Ramazan modu'), findsNothing);
+      await tester.tap(find.byIcon(Icons.close_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Ramazan modu'), findsNothing);
 
-        // Rebuild while staying mounted (same year) — still gone, still
-        // only tracked once.
-        await tester.pump();
-        expect(find.text('Ramazan modu'), findsNothing);
-        expect(
-          h.analytics.names.where((n) => n == 'ramadan_offer_shown').length,
-          1,
-        );
-      },
-    );
+      // Rebuild while staying mounted (same year) — still gone, still
+      // only tracked once.
+      await tester.pump();
+      expect(find.text('Ramazan modu'), findsNothing);
+      expect(
+        h.analytics.names.where((n) => n == 'ramadan_offer_shown').length,
+        1,
+      );
+    });
 
     testWidgets('4 Şubat: teklif penceresi henüz açılmadı, kart yok', (
       tester,
@@ -82,9 +81,7 @@ void main() {
     });
 
     testWidgets('CTA -> il seçici -> Ankara -> plaka 6 ile mod açılır, '
-        'bildirim izni bir kez istenir', (
-      tester,
-    ) async {
+        'bildirim izni bir kez istenir', (tester) async {
       final h = await pumpRamadanWidget(
         tester,
         const RamadanOfferCard(),
@@ -205,18 +202,19 @@ void main() {
       },
     );
 
-    testWidgets('iftar 18:23:00, saat 18:21:30 -> İftara 0 sa 2 dk (yukarı yuvarlar)', (
-      tester,
-    ) async {
-      await pumpRamadanWidget(
-        tester,
-        const RamadanCountdownCard(),
-        now: DateTime(2027, 2, 8, 18, 21, 30),
-      );
-      await _enableRamadan(tester, RamadanCountdownCard);
+    testWidgets(
+      'iftar 18:23:00, saat 18:21:30 -> İftara 0 sa 2 dk (yukarı yuvarlar)',
+      (tester) async {
+        await pumpRamadanWidget(
+          tester,
+          const RamadanCountdownCard(),
+          now: DateTime(2027, 2, 8, 18, 21, 30),
+        );
+        await _enableRamadan(tester, RamadanCountdownCard);
 
-      expect(find.text('İftara 0 sa 2 dk'), findsOneWidget);
-    });
+        expect(find.text('İftara 0 sa 2 dk'), findsOneWidget);
+      },
+    );
 
     testWidgets('iftar 18:23:00, saat 18:22:30 -> İftara 0 sa 1 dk', (
       tester,
@@ -231,18 +229,19 @@ void main() {
       expect(find.text('İftara 0 sa 1 dk'), findsOneWidget);
     });
 
-    testWidgets('imsak 06:17, saat 06:15:30 -> Sahura 0 sa 1 dk (aşağı yuvarlar)', (
-      tester,
-    ) async {
-      await pumpRamadanWidget(
-        tester,
-        const RamadanCountdownCard(),
-        now: DateTime(2027, 2, 9, 6, 15, 30),
-      );
-      await _enableRamadan(tester, RamadanCountdownCard);
+    testWidgets(
+      'imsak 06:17, saat 06:15:30 -> Sahura 0 sa 1 dk (aşağı yuvarlar)',
+      (tester) async {
+        await pumpRamadanWidget(
+          tester,
+          const RamadanCountdownCard(),
+          now: DateTime(2027, 2, 9, 6, 15, 30),
+        );
+        await _enableRamadan(tester, RamadanCountdownCard);
 
-      expect(find.text('Sahura 0 sa 1 dk'), findsOneWidget);
-    });
+        expect(find.text('Sahura 0 sa 1 dk'), findsOneWidget);
+      },
+    );
 
     testWidgets('sayaç bir sonraki tam dakikada (:00) tazelenir', (
       tester,
@@ -291,100 +290,95 @@ void main() {
       expect(find.text('Konum seç'), findsNothing);
     });
 
-    testWidgets(
-      'mod açık, konum yok -> Konum seç görünür (Review Focus 4)',
-      (tester) async {
-        final h = await pumpRamadanWidget(
-          tester,
-          const RamadanCountdownCard(),
-          now: DateTime(2027, 2, 8, 12, 0),
-        );
-        final container = ProviderScope.containerOf(
-          tester.element(find.byType(RamadanCountdownCard)),
-        );
-        await container.read(ramadanSettingsProvider.notifier).setEnabled(true);
-        await tester.pumpAndSettle();
+    testWidgets('mod açık, konum yok -> Konum seç görünür (Review Focus 4)', (
+      tester,
+    ) async {
+      final h = await pumpRamadanWidget(
+        tester,
+        const RamadanCountdownCard(),
+        now: DateTime(2027, 2, 8, 12, 0),
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(RamadanCountdownCard)),
+      );
+      await container.read(ramadanSettingsProvider.notifier).setEnabled(true);
+      await tester.pumpAndSettle();
 
-        expect(find.text('Konum seç'), findsOneWidget);
-        expect(h.analytics.names, isEmpty);
-      },
-    );
+      expect(find.text('Konum seç'), findsOneWidget);
+      expect(h.analytics.names, isEmpty);
+    });
 
-    testWidgets(
-      'Bugün oruçluyum işaretlenince veriye yazılır ve izlenir',
-      (tester) async {
-        final now = DateTime(2027, 2, 8, 12, 0);
-        final h = await pumpRamadanWidget(
-          tester,
-          const RamadanCountdownCard(),
-          now: now,
-        );
-        final container = await _enableRamadan(tester, RamadanCountdownCard);
+    testWidgets('Bugün oruçluyum işaretlenince veriye yazılır ve izlenir', (
+      tester,
+    ) async {
+      final now = DateTime(2027, 2, 8, 12, 0);
+      final h = await pumpRamadanWidget(
+        tester,
+        const RamadanCountdownCard(),
+        now: now,
+      );
+      final container = await _enableRamadan(tester, RamadanCountdownCard);
 
-        await tester.tap(find.text('Bugün oruçluyum'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.text('Bugün oruçluyum'));
+      await tester.pumpAndSettle();
 
-        final days = await container
-            .read(fastingDaysLocalDataSourceProvider)
-            .getDays('user-1', from: '2027-02-01', toExclusive: '2027-03-09');
-        expect(days.contains(ramadanDayKey(now)), isTrue);
-        expect(h.analytics.names, contains('ramadan_day_marked'));
-      },
-    );
+      final days = await container
+          .read(fastingDaysLocalDataSourceProvider)
+          .getDays('user-1', from: '2027-02-01', toExclusive: '2027-03-09');
+      expect(days.contains(ramadanDayKey(now)), isTrue);
+      expect(h.analytics.names, contains('ramadan_day_marked'));
+    });
 
-    testWidgets(
-      'bildirim izni kapalıyken "Bildirimler kapalı — aç" görünür',
-      (tester) async {
-        await pumpRamadanWidget(
-          tester,
-          const RamadanCountdownCard(),
-          now: DateTime(2027, 2, 8, 12, 0),
-          notificationsPermitted: false,
-        );
-        await _enableRamadan(tester, RamadanCountdownCard);
+    testWidgets('bildirim izni kapalıyken "Bildirimler kapalı — aç" görünür', (
+      tester,
+    ) async {
+      await pumpRamadanWidget(
+        tester,
+        const RamadanCountdownCard(),
+        now: DateTime(2027, 2, 8, 12, 0),
+        notificationsPermitted: false,
+      );
+      await _enableRamadan(tester, RamadanCountdownCard);
 
-        expect(find.text('Bildirimler kapalı — aç'), findsOneWidget);
-      },
-    );
+      expect(find.text('Bildirimler kapalı — aç'), findsOneWidget);
+    });
 
-    testWidgets(
-      'izin açıksa "Bildirimler kapalı — aç" görünmez',
-      (tester) async {
-        await pumpRamadanWidget(
-          tester,
-          const RamadanCountdownCard(),
-          now: DateTime(2027, 2, 8, 12, 0),
-          notificationsPermitted: true,
-        );
-        await _enableRamadan(tester, RamadanCountdownCard);
+    testWidgets('izin açıksa "Bildirimler kapalı — aç" görünmez', (
+      tester,
+    ) async {
+      await pumpRamadanWidget(
+        tester,
+        const RamadanCountdownCard(),
+        now: DateTime(2027, 2, 8, 12, 0),
+        notificationsPermitted: true,
+      );
+      await _enableRamadan(tester, RamadanCountdownCard);
 
-        expect(find.text('Bildirimler kapalı — aç'), findsNothing);
-      },
-    );
+      expect(find.text('Bildirimler kapalı — aç'), findsNothing);
+    });
 
-    testWidgets(
-      'linke dokununca izin istenir; verilince link kaybolur',
-      (tester) async {
-        final h = await pumpRamadanWidget(
-          tester,
-          const RamadanCountdownCard(),
-          now: DateTime(2027, 2, 8, 12, 0),
-          notificationsPermitted: false,
-        );
-        await _enableRamadan(tester, RamadanCountdownCard);
-        expect(find.text('Bildirimler kapalı — aç'), findsOneWidget);
+    testWidgets('linke dokununca izin istenir; verilince link kaybolur', (
+      tester,
+    ) async {
+      final h = await pumpRamadanWidget(
+        tester,
+        const RamadanCountdownCard(),
+        now: DateTime(2027, 2, 8, 12, 0),
+        notificationsPermitted: false,
+      );
+      await _enableRamadan(tester, RamadanCountdownCard);
+      expect(find.text('Bildirimler kapalı — aç'), findsOneWidget);
 
-        // requestPermission() is stubbed to return true by default; simulate
-        // the OS having actually granted it so the re-check after tap sees
-        // the new state too.
-        h.setNotificationsPermitted(true);
+      // requestPermission() is stubbed to return true by default; simulate
+      // the OS having actually granted it so the re-check after tap sees
+      // the new state too.
+      h.setNotificationsPermitted(true);
 
-        await tester.tap(find.text('Bildirimler kapalı — aç'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.text('Bildirimler kapalı — aç'));
+      await tester.pumpAndSettle();
 
-        verify(() => h.notifications.requestPermission()).called(1);
-        expect(find.text('Bildirimler kapalı — aç'), findsNothing);
-      },
-    );
+      verify(() => h.notifications.requestPermission()).called(1);
+      expect(find.text('Bildirimler kapalı — aç'), findsNothing);
+    });
   });
 }

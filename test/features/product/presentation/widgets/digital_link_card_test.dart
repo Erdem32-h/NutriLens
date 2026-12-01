@@ -6,19 +6,20 @@ import 'package:nutrilens/features/product/presentation/widgets/digital_link_car
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 
 Widget wrap(Gs1DigitalLink link, {DateTime? now}) => MaterialApp(
-      // context.colors, AppColorsExtension'sız temada debug assert fırlatır.
-      theme: AppTheme.light,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('tr'),
-      home: Scaffold(
-        body: DigitalLinkCard(link: link, now: now == null ? null : () => now),
-      ),
-    );
+  // context.colors, AppColorsExtension'sız temada debug assert fırlatır.
+  theme: AppTheme.light,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  locale: const Locale('tr'),
+  home: Scaffold(
+    body: DigitalLinkCard(link: link, now: now == null ? null : () => now),
+  ),
+);
 
 void main() {
   final full = Gs1DigitalLink.tryParse(
-      'https://x.io/01/08690504000013/10/LOT%2042?17=271231')!;
+    'https://x.io/01/08690504000013/10/LOT%2042?17=271231',
+  )!;
 
   testWidgets('parti, SKT ve üretici butonu görünür', (tester) async {
     await tester.pumpWidget(wrap(full, now: DateTime(2026, 10, 29)));

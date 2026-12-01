@@ -137,18 +137,18 @@ Widget _subject({
 }
 
 GoRouter _routerFor(Uint8List image) => GoRouter(
-      initialLocation: '/base',
-      routes: [
-        GoRoute(
-          path: '/base',
-          builder: (_, _) => const Scaffold(body: Text('base')),
-        ),
-        GoRoute(
-          path: '/food-result',
-          builder: (_, _) => FoodResultScreen(imageBytes: image),
-        ),
-      ],
-    );
+  initialLocation: '/base',
+  routes: [
+    GoRoute(
+      path: '/base',
+      builder: (_, _) => const Scaffold(body: Text('base')),
+    ),
+    GoRoute(
+      path: '/food-result',
+      builder: (_, _) => FoodResultScreen(imageBytes: image),
+    ),
+  ],
+);
 
 /// [prepareMealAnalysisImage] gercek bir isolate'e `compute()` ile gider,
 /// `_saveMeal` ise `MealThumbnailService` uzerinden path_provider'a gercek
@@ -209,17 +209,15 @@ void main() {
     // dizin donerek deterministik davranis saglaniyor; MealThumbnailService
     // zaten hatalari yutup null donuyor, o yuzden burada asil onemli olan
     // cagrinin TAMAMLANMASI.
-    TestWidgetsFlutterBinding.ensureInitialized()
-        .defaultBinaryMessenger
+    TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger
         .setMockMethodCallHandler(
-      const MethodChannel('plugins.flutter.io/path_provider'),
-      (MethodCall methodCall) async => Directory.systemTemp.path,
-    );
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (MethodCall methodCall) async => Directory.systemTemp.path,
+        );
   });
 
   tearDown(() {
-    TestWidgetsFlutterBinding.ensureInitialized()
-        .defaultBinaryMessenger
+    TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),
           null,
@@ -228,160 +226,166 @@ void main() {
 
   group('food result metrics prompt trigger', () {
     testWidgets(
-        'metrics yok ve sihirbaz daha once reddedilmemisse oguen kaydinda acilir',
-        (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final analytics = _RecordingAnalytics();
-      final router = _routerFor(image);
+      'metrics yok ve sihirbaz daha once reddedilmemisse oguen kaydinda acilir',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final db = AppDatabase.forTesting(NativeDatabase.memory());
+        addTearDown(db.close);
+        final analytics = _RecordingAnalytics();
+        final router = _routerFor(image);
 
-      await tester.pumpWidget(
-        _subject(
-          analytics: analytics,
-          prefs: prefs,
-          db: db,
-          image: image,
-          router: router,
-        ),
-      );
+        await tester.pumpWidget(
+          _subject(
+            analytics: analytics,
+            prefs: prefs,
+            db: db,
+            image: image,
+            router: router,
+          ),
+        );
 
-      await _openAndSave(tester, router);
+        await _openAndSave(tester, router);
 
-      expect(find.byType(MetricsWizardScreen), findsOneWidget);
-      expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isTrue);
-      expect(analytics.wasTracked(FunnelEvents.mealAdded), isTrue);
-    });
-
-    testWidgets(
-        'sihirbaz daha once reddedildiyse (shouldPrompt=false) oguen kaydinda tekrar acilmaz',
-        (tester) async {
-      // metrics_prompt_settled=true → MetricsPromptStore.shouldPrompt() false
-      // döner (bkz. metrics_prompt_store.dart) — kullanıcı daha önce "Şimdi
-      // değil" demiş/tamamlamış.
-      SharedPreferences.setMockInitialValues({
-        'metrics_prompt_settled': true,
-      });
-      final prefs = await SharedPreferences.getInstance();
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final analytics = _RecordingAnalytics();
-      final router = _routerFor(image);
-
-      await tester.pumpWidget(
-        _subject(
-          analytics: analytics,
-          prefs: prefs,
-          db: db,
-          image: image,
-          router: router,
-        ),
-      );
-
-      await _openAndSave(tester, router);
-
-      expect(find.byType(MetricsWizardScreen), findsNothing);
-      expect(find.byType(FoodResultScreen), findsNothing);
-      expect(find.text('base'), findsOneWidget);
-      expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isFalse);
-      expect(analytics.wasTracked(FunnelEvents.mealAdded), isTrue);
-    });
+        expect(find.byType(MetricsWizardScreen), findsOneWidget);
+        expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isTrue);
+        expect(analytics.wasTracked(FunnelEvents.mealAdded), isTrue);
+      },
+    );
 
     testWidgets(
-        'tetikleyici (metrics get()) firlarsa oguen yine de kaydedilmis sayilir ve ekran kapanir',
-        (tester) async {
-      // Code review bulgusu: tetikleyici mantigi (Drift get() + shouldPrompt())
-      // eskiden _saveMeal'in ANA try/catch'ini paylasiyordu. Bu blokta bir
-      // hata firlarsa akis disaridaki catch'e dusuyor, "Kaydetme basarisiz"
-      // gosteriliyor ve context.pop() hic cagrilmiyordu — oysa oguen zaten
-      // basariyla Drift'e yazilmisti (meal_added da gonderilmisti). Kullanici
-      // "basarisiz" mesajini gorup tekrar denerse yeni bir uuid ile
-      // YINELENEN kayit olusuyordu. Bu test, tetikleyicinin kendi
-      // try/catch'ine alinip hatanin yutulmasini dogruluyor: ekran normal
-      // sekilde kapanmali, "basarisiz" mesaji GORUNMEMELI.
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final analytics = _RecordingAnalytics();
-      final router = _routerFor(image);
+      'sihirbaz daha once reddedildiyse (shouldPrompt=false) oguen kaydinda tekrar acilmaz',
+      (tester) async {
+        // metrics_prompt_settled=true → MetricsPromptStore.shouldPrompt() false
+        // döner (bkz. metrics_prompt_store.dart) — kullanıcı daha önce "Şimdi
+        // değil" demiş/tamamlamış.
+        SharedPreferences.setMockInitialValues({
+          'metrics_prompt_settled': true,
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final db = AppDatabase.forTesting(NativeDatabase.memory());
+        addTearDown(db.close);
+        final analytics = _RecordingAnalytics();
+        final router = _routerFor(image);
 
-      await tester.pumpWidget(
-        _subject(
-          analytics: analytics,
-          prefs: prefs,
-          db: db,
-          image: image,
-          router: router,
-          extraOverrides: [
-            userMetricsLocalDataSourceProvider.overrideWithValue(
-              _ThrowingUserMetricsDataSource(),
-            ),
-          ],
-        ),
-      );
+        await tester.pumpWidget(
+          _subject(
+            analytics: analytics,
+            prefs: prefs,
+            db: db,
+            image: image,
+            router: router,
+          ),
+        );
 
-      await _openAndSave(tester, router);
+        await _openAndSave(tester, router);
 
-      // Sihirbaz acilamadi (tetikleyici firladi) ama oguen kaydi ETKILENMEDI:
-      // ekran normal basari yoluyla kapandi, "basarisiz" mesaji yok.
-      expect(find.byType(MetricsWizardScreen), findsNothing);
-      expect(find.byType(FoodResultScreen), findsNothing);
-      expect(find.text('base'), findsOneWidget);
-      expect(find.text('Kaydetme başarısız'), findsNothing);
-      expect(analytics.wasTracked(FunnelEvents.mealAdded), isTrue);
-      expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isFalse);
-    });
+        expect(find.byType(MetricsWizardScreen), findsNothing);
+        expect(find.byType(FoodResultScreen), findsNothing);
+        expect(find.text('base'), findsOneWidget);
+        expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isFalse);
+        expect(analytics.wasTracked(FunnelEvents.mealAdded), isTrue);
+      },
+    );
 
     testWidgets(
-        'geri tusuyla otomatik kayit auto_back olarak izlenir ve sihirbaz acilmaz',
-        (tester) async {
-      // Geri tusu PopScope uzerinden _saveMeal'i cagiriyor. Bu kayit,
-      // kullanicinin "Ogunlere kaydet"e bastigi kayitla ayni `food_scan`
-      // kaynagiyla izlenirse aktivasyon hunisi (meal_analysis_succeeded →
-      // meal_added) yapay olarak sisiyor; ayrica geri cikan kullaniciya
-      // tam ekran sihirbaz acilmamali.
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final analytics = _RecordingAnalytics();
-      final router = _routerFor(image);
+      'tetikleyici (metrics get()) firlarsa oguen yine de kaydedilmis sayilir ve ekran kapanir',
+      (tester) async {
+        // Code review bulgusu: tetikleyici mantigi (Drift get() + shouldPrompt())
+        // eskiden _saveMeal'in ANA try/catch'ini paylasiyordu. Bu blokta bir
+        // hata firlarsa akis disaridaki catch'e dusuyor, "Kaydetme basarisiz"
+        // gosteriliyor ve context.pop() hic cagrilmiyordu — oysa oguen zaten
+        // basariyla Drift'e yazilmisti (meal_added da gonderilmisti). Kullanici
+        // "basarisiz" mesajini gorup tekrar denerse yeni bir uuid ile
+        // YINELENEN kayit olusuyordu. Bu test, tetikleyicinin kendi
+        // try/catch'ine alinip hatanin yutulmasini dogruluyor: ekran normal
+        // sekilde kapanmali, "basarisiz" mesaji GORUNMEMELI.
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final db = AppDatabase.forTesting(NativeDatabase.memory());
+        addTearDown(db.close);
+        final analytics = _RecordingAnalytics();
+        final router = _routerFor(image);
 
-      await tester.pumpWidget(
-        _subject(
-          analytics: analytics,
-          prefs: prefs,
-          db: db,
-          image: image,
-          router: router,
-        ),
-      );
+        await tester.pumpWidget(
+          _subject(
+            analytics: analytics,
+            prefs: prefs,
+            db: db,
+            image: image,
+            router: router,
+            extraOverrides: [
+              userMetricsLocalDataSourceProvider.overrideWithValue(
+                _ThrowingUserMetricsDataSource(),
+              ),
+            ],
+          ),
+        );
 
-      router.push('/food-result');
-      await tester.pump();
-      await _drain(tester, () => tester.any(find.text('Öğünlere kaydet')));
+        await _openAndSave(tester, router);
 
-      unawaited(
-        Navigator.of(tester.element(find.byType(FoodResultScreen))).maybePop(),
-      );
-      await _drain(
-        tester,
-        () =>
-            tester.any(find.byType(MetricsWizardScreen)) ||
-            !tester.any(find.byType(FoodResultScreen)),
-      );
-      await tester.pump(const Duration(milliseconds: 500));
+        // Sihirbaz acilamadi (tetikleyici firladi) ama oguen kaydi ETKILENMEDI:
+        // ekran normal basari yoluyla kapandi, "basarisiz" mesaji yok.
+        expect(find.byType(MetricsWizardScreen), findsNothing);
+        expect(find.byType(FoodResultScreen), findsNothing);
+        expect(find.text('base'), findsOneWidget);
+        expect(find.text('Kaydetme başarısız'), findsNothing);
+        expect(analytics.wasTracked(FunnelEvents.mealAdded), isTrue);
+        expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isFalse);
+      },
+    );
 
-      expect(find.byType(MetricsWizardScreen), findsNothing);
-      expect(find.byType(FoodResultScreen), findsNothing);
-      expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isFalse);
-      final added = analytics.calls.where(
-        (c) => c.$1 == FunnelEvents.mealAdded,
-      );
-      expect(added, hasLength(1));
-      expect(added.single.$2['source'], 'auto_back');
-    });
+    testWidgets(
+      'geri tusuyla otomatik kayit auto_back olarak izlenir ve sihirbaz acilmaz',
+      (tester) async {
+        // Geri tusu PopScope uzerinden _saveMeal'i cagiriyor. Bu kayit,
+        // kullanicinin "Ogunlere kaydet"e bastigi kayitla ayni `food_scan`
+        // kaynagiyla izlenirse aktivasyon hunisi (meal_analysis_succeeded →
+        // meal_added) yapay olarak sisiyor; ayrica geri cikan kullaniciya
+        // tam ekran sihirbaz acilmamali.
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final db = AppDatabase.forTesting(NativeDatabase.memory());
+        addTearDown(db.close);
+        final analytics = _RecordingAnalytics();
+        final router = _routerFor(image);
+
+        await tester.pumpWidget(
+          _subject(
+            analytics: analytics,
+            prefs: prefs,
+            db: db,
+            image: image,
+            router: router,
+          ),
+        );
+
+        router.push('/food-result');
+        await tester.pump();
+        await _drain(tester, () => tester.any(find.text('Öğünlere kaydet')));
+
+        unawaited(
+          Navigator.of(
+            tester.element(find.byType(FoodResultScreen)),
+          ).maybePop(),
+        );
+        await _drain(
+          tester,
+          () =>
+              tester.any(find.byType(MetricsWizardScreen)) ||
+              !tester.any(find.byType(FoodResultScreen)),
+        );
+        await tester.pump(const Duration(milliseconds: 500));
+
+        expect(find.byType(MetricsWizardScreen), findsNothing);
+        expect(find.byType(FoodResultScreen), findsNothing);
+        expect(analytics.wasTracked(FunnelEvents.metricsPromptShown), isFalse);
+        final added = analytics.calls.where(
+          (c) => c.$1 == FunnelEvents.mealAdded,
+        );
+        expect(added, hasLength(1));
+        expect(added.single.$2['source'], 'auto_back');
+      },
+    );
   });
 }

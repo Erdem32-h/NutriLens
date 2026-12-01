@@ -128,7 +128,11 @@ void main() {
 
     test('vitamin without daily_need is rejected', () {
       expect(
-        () => parseNutrients(_doc([_entry(overrides: {'daily_need': null})])),
+        () => parseNutrients(
+          _doc([
+            _entry(overrides: {'daily_need': null}),
+          ]),
+        ),
         throwsFormatException,
       );
     });

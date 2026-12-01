@@ -95,9 +95,7 @@ void main() {
     when(
       () => notifications.cancelRamadanNotifications(),
     ).thenAnswer((_) async {});
-    when(
-      () => notifications.cancelFastingTarget(),
-    ).thenAnswer((_) async {});
+    when(() => notifications.cancelFastingTarget()).thenAnswer((_) async {});
 
     final session = _FakeAppSessionController();
 

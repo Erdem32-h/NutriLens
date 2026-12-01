@@ -104,9 +104,7 @@ class _CityPickerSheetState extends ConsumerState<CityPickerSheet> {
           return Material(
             color: colors.cozy.floating,
             clipBehavior: Clip.antiAlias,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(28),
-            ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
             child: SafeArea(
               top: false,
               child: Column(

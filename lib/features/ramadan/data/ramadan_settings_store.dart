@@ -27,8 +27,7 @@ class RamadanSettingsStore {
 
   bool get enabled => _prefs.getBool(_enabledKey) ?? false;
 
-  Future<void> setEnabled(bool enabled) =>
-      _prefs.setBool(_enabledKey, enabled);
+  Future<void> setEnabled(bool enabled) => _prefs.setBool(_enabledKey, enabled);
 
   /// Null unless lat, lng and label are all present. `plate` alone is
   /// nullable within a set location — null means the coordinates came from

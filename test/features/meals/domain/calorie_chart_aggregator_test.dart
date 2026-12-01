@@ -20,7 +20,11 @@ MealEntryEntity meal({
     mealType: type,
     capturedAt: at,
     calories: kcal,
-    nutriments: NutrimentsEntity(proteins: protein, carbohydrates: carbs, fat: fat),
+    nutriments: NutrimentsEntity(
+      proteins: protein,
+      carbohydrates: carbs,
+      fat: fat,
+    ),
   );
 }
 
@@ -68,9 +72,17 @@ void main() {
         offset: 0,
         now: now,
         meals: [
-          meal(at: DateTime(2026, 7, 28, 8), type: MealType.breakfast, kcal: 300),
+          meal(
+            at: DateTime(2026, 7, 28, 8),
+            type: MealType.breakfast,
+            kcal: 300,
+          ),
           meal(at: DateTime(2026, 7, 28, 13), type: MealType.lunch, kcal: 500),
-          meal(at: DateTime(2026, 7, 28, 13, 30), type: MealType.lunch, kcal: 200),
+          meal(
+            at: DateTime(2026, 7, 28, 13, 30),
+            type: MealType.lunch,
+            kcal: 200,
+          ),
         ],
       );
       expect(data.buckets.length, MealType.values.length);

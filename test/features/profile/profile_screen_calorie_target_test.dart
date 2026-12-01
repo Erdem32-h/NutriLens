@@ -29,22 +29,21 @@ Widget _wrap(
   Widget child, {
   required SharedPreferences prefs,
   List extraOverrides = const [],
-}) =>
-    ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-        currentUserProvider.overrideWithValue(null),
-        isPremiumProvider.overrideWithValue(false),
-        ...extraOverrides,
-      ].cast(),
-      child: MaterialApp(
-        theme: AppTheme.light,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('tr'),
-        home: child,
-      ),
-    );
+}) => ProviderScope(
+  overrides: [
+    sharedPreferencesProvider.overrideWithValue(prefs),
+    currentUserProvider.overrideWithValue(null),
+    isPremiumProvider.overrideWithValue(false),
+    ...extraOverrides,
+  ].cast(),
+  child: MaterialApp(
+    theme: AppTheme.light,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    locale: const Locale('tr'),
+    home: child,
+  ),
+);
 
 void main() {
   late SharedPreferences prefs;
@@ -64,62 +63,56 @@ void main() {
     );
   });
 
-  testWidgets(
-    'hedef henuz hesaplanmamisken (metrics yok) davet metni gorunur, '
-    'tibbi tavsiye dipnotu gorunmez',
-    (tester) async {
-      await tester.pumpWidget(
-        _wrap(
-          const ProfileScreen(),
-          prefs: prefs,
-          extraOverrides: [effectiveUserIdProvider.overrideWithValue(null)],
-        ),
-      );
-      await tester.pumpAndSettle();
+  testWidgets('hedef henuz hesaplanmamisken (metrics yok) davet metni gorunur, '
+      'tibbi tavsiye dipnotu gorunmez', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const ProfileScreen(),
+        prefs: prefs,
+        extraOverrides: [effectiveUserIdProvider.overrideWithValue(null)],
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.text('Kişisel kalori hedefini hesapla'), findsOneWidget);
-      expect(find.textContaining(_disclaimer), findsNothing);
-    },
-  );
+    expect(find.text('Kişisel kalori hedefini hesapla'), findsOneWidget);
+    expect(find.textContaining(_disclaimer), findsNothing);
+  });
 
-  testWidgets(
-    'hedef hesaplanmisken (metrics var) kart tibbi tavsiye dipnotunu '
-    'gosterir',
-    (tester) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      await UserMetricsLocalDataSourceImpl(db).save(
-        UserMetricsEntity(
-          userId: 'user-1',
-          sex: BiologicalSex.female,
-          birthYear: 1990,
-          heightCm: 165,
-          weightKg: 60,
-          activity: ActivityLevel.moderate,
-          updatedAt: DateTime(2026, 8, 14),
-        ),
-      );
+  testWidgets('hedef hesaplanmisken (metrics var) kart tibbi tavsiye dipnotunu '
+      'gosterir', (tester) async {
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    await UserMetricsLocalDataSourceImpl(db).save(
+      UserMetricsEntity(
+        userId: 'user-1',
+        sex: BiologicalSex.female,
+        birthYear: 1990,
+        heightCm: 165,
+        weightKg: 60,
+        activity: ActivityLevel.moderate,
+        updatedAt: DateTime(2026, 8, 14),
+      ),
+    );
 
-      await tester.pumpWidget(
-        _wrap(
-          const ProfileScreen(),
-          prefs: prefs,
-          extraOverrides: [
-            appDatabaseProvider.overrideWithValue(db),
-            effectiveUserIdProvider.overrideWithValue('user-1'),
-          ],
-        ),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      _wrap(
+        const ProfileScreen(),
+        prefs: prefs,
+        extraOverrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          effectiveUserIdProvider.overrideWithValue('user-1'),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.textContaining('Günlük hedefin'), findsOneWidget);
-      expect(
-        find.textContaining(_disclaimer),
-        findsOneWidget,
-        reason:
-            'gercek bir hedef gosterilirken (kisisel ya da varsayilan '
-            'degil) tibbi tavsiye dipnotu her zaman gorunmeli',
-      );
-    },
-  );
+    expect(find.textContaining('Günlük hedefin'), findsOneWidget);
+    expect(
+      find.textContaining(_disclaimer),
+      findsOneWidget,
+      reason:
+          'gercek bir hedef gosterilirken (kisisel ya da varsayilan '
+          'degil) tibbi tavsiye dipnotu her zaman gorunmeli',
+    );
+  });
 }

@@ -108,7 +108,9 @@ CalorieTargetResult calculateCalorieTarget(CalorieTargetInput input) {
 
   // Taban: BMR'nin altında kalıcı bir açık sağlıklı değil; 1200 de mutlak
   // alt sınır. İkisinin büyüğü kazanır.
-  final floor = bmrRaw > _absoluteFloorKcal ? bmrRaw : _absoluteFloorKcal.toDouble();
+  final floor = bmrRaw > _absoluteFloorKcal
+      ? bmrRaw
+      : _absoluteFloorKcal.toDouble();
   final floored = adjusted < floor ? floor : adjusted;
 
   return CalorieTargetResult(

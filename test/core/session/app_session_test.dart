@@ -17,7 +17,8 @@ Future<ProviderContainer> _container({
   final instance = await SharedPreferences.getInstance();
   return ProviderContainer(
     overrides: [
-      if (withPreferences) sharedPreferencesProvider.overrideWithValue(instance),
+      if (withPreferences)
+        sharedPreferencesProvider.overrideWithValue(instance),
       currentUserProvider.overrideWithValue(user),
     ],
   );
@@ -70,17 +71,19 @@ void main() {
       expect(container.read(effectiveUserIdProvider), isNull);
     });
 
-    test('entering guest mode scopes local data to the guest sentinel',
-        () async {
-      final container = await _container();
-      addTearDown(container.dispose);
+    test(
+      'entering guest mode scopes local data to the guest sentinel',
+      () async {
+        final container = await _container();
+        addTearDown(container.dispose);
 
-      await container.read(appSessionControllerProvider).enterGuestMode();
+        await container.read(appSessionControllerProvider).enterGuestMode();
 
-      expect(container.read(appSessionProvider), AppSessionState.guest);
-      expect(container.read(isGuestProvider), isTrue);
-      expect(container.read(effectiveUserIdProvider), kGuestUserId);
-    });
+        expect(container.read(appSessionProvider), AppSessionState.guest);
+        expect(container.read(isGuestProvider), isTrue);
+        expect(container.read(effectiveUserIdProvider), kGuestUserId);
+      },
+    );
 
     test('an authenticated user outranks a stale guest flag', () async {
       final container = await _container(
@@ -89,10 +92,7 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      expect(
-        container.read(appSessionProvider),
-        AppSessionState.authenticated,
-      );
+      expect(container.read(appSessionProvider), AppSessionState.authenticated);
       expect(container.read(effectiveUserIdProvider), 'user-1');
     });
 

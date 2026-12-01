@@ -95,7 +95,10 @@ void main() {
       await tester.pump();
       await tester.pumpWidget(const SizedBox());
 
-      expect(analytics.propsFor(FunnelEvents.onboardingAbandoned), hasLength(1));
+      expect(
+        analytics.propsFor(FunnelEvents.onboardingAbandoned),
+        hasLength(1),
+      );
     });
 
     testWidgets('the existing entry events still fire', (tester) async {

@@ -18,7 +18,10 @@ Future<void> addWaterGlass(
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   final controller = ref.read(waterControllerProvider);
-  final day = await controller.addGlass(waterReminderCopy(l10n), source: source);
+  final day = await controller.addGlass(
+    waterReminderCopy(l10n),
+    source: source,
+  );
   if (day != null && day.glasses == day.goalGlasses) {
     HapticFeedback.mediumImpact();
   }

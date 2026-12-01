@@ -116,8 +116,12 @@ Future<void> _drain(WidgetTester tester, bool Function() done) async {
   }
 }
 
-Widget _subject(_RecordingAnalytics analytics, GeminiAiService gemini,
-    SharedPreferences prefs, Uint8List image) {
+Widget _subject(
+  _RecordingAnalytics analytics,
+  GeminiAiService gemini,
+  SharedPreferences prefs,
+  Uint8List image,
+) {
   return ProviderScope(
     overrides: [
       analyticsServiceProvider.overrideWithValue(analytics),
@@ -187,8 +191,9 @@ void main() {
       expect(failed.single['duration_ms'], isA<int>());
     });
 
-    testWidgets('carries the proxy status when the error is shown on screen',
-        (tester) async {
+    testWidgets('carries the proxy status when the error is shown on screen', (
+      tester,
+    ) async {
       final analytics = _RecordingAnalytics();
       final gemini = _FailingGemini(
         const GeminiServiceException('proxy down', statusCode: 503),
@@ -210,8 +215,9 @@ void main() {
       expect(failed.single['duration_ms'], isA<int>());
     });
 
-    testWidgets('separates an out-of-credit 429 from a plain outage',
-        (tester) async {
+    testWidgets('separates an out-of-credit 429 from a plain outage', (
+      tester,
+    ) async {
       final analytics = _RecordingAnalytics();
       final gemini = _FailingGemini(
         const GeminiServiceException('rate limited', statusCode: 429),
@@ -298,14 +304,13 @@ void main() {
       expect(started.single['retry'], isFalse);
     });
 
-    testWidgets('a success the user walked away from is still measured',
-        (tester) async {
+    testWidgets('a success the user walked away from is still measured', (
+      tester,
+    ) async {
       final analytics = _RecordingAnalytics();
       final gemini = _SucceedingGemini();
 
-      await tester.pumpWidget(
-        _subject(analytics, gemini, prefs, image),
-      );
+      await tester.pumpWidget(_subject(analytics, gemini, prefs, image));
       await _drain(tester, () => gemini.reached);
       await tester.pumpWidget(const SizedBox());
       gemini.gate.complete();
@@ -322,8 +327,9 @@ void main() {
       expect(ok.single['duration_ms'], isA<int>());
     });
 
-    testWidgets('a success seen on screen is not marked abandoned',
-        (tester) async {
+    testWidgets('a success seen on screen is not marked abandoned', (
+      tester,
+    ) async {
       final analytics = _RecordingAnalytics();
       final gemini = _SucceedingGemini();
 
@@ -357,10 +363,7 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(gemini.reached, isFalse);
-        expect(
-          analytics.propsFor(FunnelEvents.mealAnalysisFailed),
-          isEmpty,
-        );
+        expect(analytics.propsFor(FunnelEvents.mealAnalysisFailed), isEmpty);
       },
     );
   });

@@ -16,7 +16,10 @@ import 'package:nutrilens/core/services/nova_derivation.dart';
 
 void main() {
   int? derive(String? text, {List<String> tags = const []}) =>
-      NovaDerivation.deriveNovaGroup(ingredientsText: text, additivesTags: tags);
+      NovaDerivation.deriveNovaGroup(
+        ingredientsText: text,
+        additivesTags: tags,
+      );
 
   group('ultra-processed markers', () {
     test('colour E-code on a German label', () {

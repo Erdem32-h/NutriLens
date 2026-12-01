@@ -54,41 +54,33 @@ void main() {
       },
     );
 
-    test(
-      'hata durumunda istisna sizmadan varsayilan 2000 doner',
-      () async {
-        final container = ProviderContainer(
-          // Riverpod 3 varsayilani hata basina 10'a kadar exponential-backoff
-          // retry deniyor (bkz. ProviderContainer.defaultRetry) — bu da testi
-          // 30 saniyelik zaman asimina sokar. Test amaci hatanin state'e
-          // yansimasi, otomatik iyilesme degil; bu container icin kapatiyoruz.
-          retry: (retryCount, error) => null,
-          overrides: [
-            userMetricsProvider.overrideWith((ref) async {
-              throw Exception('boom');
-            }),
-          ],
-        );
-        addTearDown(container.dispose);
+    test('hata durumunda istisna sizmadan varsayilan 2000 doner', () async {
+      final container = ProviderContainer(
+        // Riverpod 3 varsayilani hata basina 10'a kadar exponential-backoff
+        // retry deniyor (bkz. ProviderContainer.defaultRetry) — bu da testi
+        // 30 saniyelik zaman asimina sokar. Test amaci hatanin state'e
+        // yansimasi, otomatik iyilesme degil; bu container icin kapatiyoruz.
+        retry: (retryCount, error) => null,
+        overrides: [
+          userMetricsProvider.overrideWith((ref) async {
+            throw Exception('boom');
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
 
-        // Future'in AsyncError'a cozulmesini bekle; hata burada yutuluyor —
-        // asil iddia asagida dailyCalorieTargetProvider'in fircalanmamasi.
-        await container.read(userMetricsProvider.future).catchError((_) => null);
+      // Future'in AsyncError'a cozulmesini bekle; hata burada yutuluyor —
+      // asil iddia asagida dailyCalorieTargetProvider'in fircalanmamasi.
+      await container.read(userMetricsProvider.future).catchError((_) => null);
 
-        expect(
-          () => container.read(dailyCalorieTargetProvider),
-          returnsNormally,
-        );
-        expect(container.read(dailyCalorieTargetProvider), kDefaultDailyCalories);
-      },
-    );
+      expect(() => container.read(dailyCalorieTargetProvider), returnsNormally);
+      expect(container.read(dailyCalorieTargetProvider), kDefaultDailyCalories);
+    });
 
     test('metrics varsa hesaplayicinin sonucuyla ayni deger doner', () async {
       final m = metrics();
       final container = ProviderContainer(
-        overrides: [
-          userMetricsProvider.overrideWith((ref) async => m),
-        ],
+        overrides: [userMetricsProvider.overrideWith((ref) async => m)],
       );
       addTearDown(container.dispose);
 
@@ -121,23 +113,20 @@ void main() {
       expect(container.read(personalDailyCaloriesProvider), isNull);
     });
 
-    test(
-      'yukleniyor durumunda null doner (henuz metrics cozulmedi)',
-      () async {
-        final completer = Completer<UserMetricsEntity?>();
-        final container = ProviderContainer(
-          overrides: [
-            userMetricsProvider.overrideWith((ref) => completer.future),
-          ],
-        );
-        addTearDown(container.dispose);
+    test('yukleniyor durumunda null doner (henuz metrics cozulmedi)', () async {
+      final completer = Completer<UserMetricsEntity?>();
+      final container = ProviderContainer(
+        overrides: [
+          userMetricsProvider.overrideWith((ref) => completer.future),
+        ],
+      );
+      addTearDown(container.dispose);
 
-        expect(container.read(personalDailyCaloriesProvider), isNull);
+      expect(container.read(personalDailyCaloriesProvider), isNull);
 
-        completer.complete(null);
-        await container.read(userMetricsProvider.future);
-      },
-    );
+      completer.complete(null);
+      await container.read(userMetricsProvider.future);
+    });
 
     test('hata durumunda istisna sizmadan null doner', () async {
       final container = ProviderContainer(
@@ -154,7 +143,10 @@ void main() {
 
       await container.read(userMetricsProvider.future).catchError((_) => null);
 
-      expect(() => container.read(personalDailyCaloriesProvider), returnsNormally);
+      expect(
+        () => container.read(personalDailyCaloriesProvider),
+        returnsNormally,
+      );
       expect(container.read(personalDailyCaloriesProvider), isNull);
     });
 

@@ -20,11 +20,11 @@ class CaloriePeriodSelector extends ConsumerWidget {
     final offset = ref.watch(calorieOffsetProvider);
 
     String labelFor(CaloriePeriod p) => switch (p) {
-          CaloriePeriod.day => l10n.caloriePeriodDay,
-          CaloriePeriod.week => l10n.caloriePeriodWeek,
-          CaloriePeriod.month => l10n.caloriePeriodMonth,
-          CaloriePeriod.year => l10n.caloriePeriodYear,
-        };
+      CaloriePeriod.day => l10n.caloriePeriodDay,
+      CaloriePeriod.week => l10n.caloriePeriodWeek,
+      CaloriePeriod.month => l10n.caloriePeriodMonth,
+      CaloriePeriod.year => l10n.caloriePeriodYear,
+    };
 
     return Column(
       children: [
@@ -59,9 +59,7 @@ class CaloriePeriodSelector extends ConsumerWidget {
                           // seçili pilin üstünde de aynı şekilde Colors.black
                           // kullanır — iki temada da primary dolgu üstünde
                           // okunur kalır.
-                          color: p == period
-                              ? Colors.black
-                              : colors.textMuted,
+                          color: p == period ? Colors.black : colors.textMuted,
                         ),
                       ),
                     ),
@@ -105,7 +103,7 @@ class CaloriePeriodSelector extends ConsumerWidget {
               onPressed: offset == 0
                   ? null
                   : () => ref.read(calorieOffsetProvider.notifier).state =
-                      offset - 1,
+                        offset - 1,
             ),
           ],
         ),
@@ -115,8 +113,11 @@ class CaloriePeriodSelector extends ConsumerWidget {
 
   String _rangeLabel(BuildContext context, CaloriePeriod period, int offset) {
     final locale = Localizations.localeOf(context).toString();
-    final range =
-        CalorieChartAggregator.rangeFor(period, offset, DateTime.now());
+    final range = CalorieChartAggregator.rangeFor(
+      period,
+      offset,
+      DateTime.now(),
+    );
     switch (period) {
       case CaloriePeriod.day:
         return DateFormat('d MMMM', locale).format(range.start);

@@ -144,10 +144,7 @@ class _MealEditScreenState extends ConsumerState<MealEditScreen> {
             children: [
               _Field(label: l10n.mealNameLabel, controller: _nameController),
               const SizedBox(height: 14),
-              _Field(
-                label: l10n.mealSourceLabel,
-                controller: _brandController,
-              ),
+              _Field(label: l10n.mealSourceLabel, controller: _brandController),
               const SizedBox(height: 14),
               Row(
                 children: [

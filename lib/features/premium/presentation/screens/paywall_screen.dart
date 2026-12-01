@@ -157,7 +157,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         ? null
         : freeTrialDays(_selectedPackage!);
 
-    final showPackages = !_loading && !(_loadError != null && _packages.isEmpty);
+    final showPackages =
+        !_loading && !(_loadError != null && _packages.isEmpty);
 
     return Scaffold(
       backgroundColor: colors.background,

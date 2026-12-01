@@ -41,8 +41,11 @@ abstract final class CalorieChartAggregator {
       CaloriePeriod.day => MealType.values.length,
       CaloriePeriod.week => 7,
       // range.end = sonraki ayın 1'i; gün 0 = önceki ayın son günü.
-      CaloriePeriod.month =>
-        DateTime(range.start.year, range.start.month + 1, 0).day,
+      CaloriePeriod.month => DateTime(
+        range.start.year,
+        range.start.month + 1,
+        0,
+      ).day,
       CaloriePeriod.year => 12,
     };
 
@@ -58,16 +61,21 @@ abstract final class CalorieChartAggregator {
 
       final index = switch (period) {
         CaloriePeriod.day => meal.mealType.index,
-        CaloriePeriod.week =>
-          DateTime(at.year, at.month, at.day).difference(range.start).inDays,
+        CaloriePeriod.week => DateTime(
+          at.year,
+          at.month,
+          at.day,
+        ).difference(range.start).inDays,
         CaloriePeriod.month => at.day - 1,
         CaloriePeriod.year => at.month - 1,
       };
 
       kcal[index] += meal.calories;
-      protein[index] += (meal.nutriments.proteins ?? 0) *
+      protein[index] +=
+          (meal.nutriments.proteins ?? 0) *
           MacroReferenceConstants.kcalPerGramProtein;
-      carb[index] += (meal.nutriments.carbohydrates ?? 0) *
+      carb[index] +=
+          (meal.nutriments.carbohydrates ?? 0) *
           MacroReferenceConstants.kcalPerGramCarb;
       fat[index] +=
           (meal.nutriments.fat ?? 0) * MacroReferenceConstants.kcalPerGramFat;

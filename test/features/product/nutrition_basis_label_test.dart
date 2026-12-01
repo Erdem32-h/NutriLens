@@ -19,14 +19,19 @@ void main() {
   const nutriments = NutrimentsEntity(energyKcal: 320, fat: 12, proteins: 9);
 
   testWidgets('basisLabel verilmezse 100g gosterir (paketli urun)', (t) async {
-    await t.pumpWidget(host(const EditorialNutrientTable(nutriments: nutriments)));
+    await t.pumpWidget(
+      host(const EditorialNutrientTable(nutriments: nutriments)),
+    );
     expect(find.text('100g'), findsOneWidget);
   });
 
   testWidgets('basisLabel verilirse onu gosterir (ogun)', (t) async {
     await t.pumpWidget(
       host(
-        const EditorialNutrientTable(nutriments: nutriments, basisLabel: '350 g'),
+        const EditorialNutrientTable(
+          nutriments: nutriments,
+          basisLabel: '350 g',
+        ),
       ),
     );
     expect(find.text('350 g'), findsOneWidget);
@@ -39,7 +44,9 @@ void main() {
   testWidgets('urun ekrani sozlesmesi: basisLabel gecilmezse 100g kalir', (
     t,
   ) async {
-    await t.pumpWidget(host(const EditorialNutrientTable(nutriments: nutriments)));
+    await t.pumpWidget(
+      host(const EditorialNutrientTable(nutriments: nutriments)),
+    );
     expect(find.text('100g'), findsOneWidget);
   });
 }
