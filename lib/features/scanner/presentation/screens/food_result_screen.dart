@@ -304,14 +304,15 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
           : text;
       final note = portionNote.isEmpty ? null : portionNote;
       // Proxy for everyone (guests included), same as _analyzeFood.
+      // `ref` is only read before the first await, as there (NUTRILENS-J).
+      final geminiAiService = ref.read(geminiAiServiceProvider);
       final deviceHash = await ref.read(deviceIdServiceProvider).deviceHash();
-      final recalc = await ref
-          .read(geminiAiServiceProvider)
-          .recalculateMeal(
-            ingredientsText: ingredients,
-            portionNote: note,
-            deviceHash: deviceHash,
-          );
+      if (!mounted) return;
+      final recalc = await geminiAiService.recalculateMeal(
+        ingredientsText: ingredients,
+        portionNote: note,
+        deviceHash: deviceHash,
+      );
       if (!mounted) return;
       if (recalc != null) {
         setState(() {

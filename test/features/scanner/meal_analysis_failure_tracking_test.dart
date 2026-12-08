@@ -16,6 +16,7 @@ import 'package:nutrilens/core/analytics/analytics_service.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/services/anthropic_ai_service.dart';
+import 'package:nutrilens/core/services/device_id_service.dart';
 import 'package:nutrilens/core/services/gemini_ai_service.dart';
 import 'package:nutrilens/core/theme/app_colors.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
@@ -103,6 +104,52 @@ class _SucceedingGemini extends GeminiAiService {
   }
 }
 
+/// Analyzes immediately; records whether a recalculation hit the proxy.
+class _RecalcGemini extends GeminiAiService {
+  _RecalcGemini() : super(MockSupabaseClient());
+
+  bool recalcReached = false;
+
+  @override
+  Future<MealAnalysisResult> analyzeMeal(
+    String base64Image, {
+    String languageCode = 'tr',
+    required String deviceHash,
+  }) async => const MealAnalysisResult(
+    foodName: 'Mercimek çorbası',
+    portionGrams: 300,
+    ingredientsText: 'mercimek, su',
+    nutriments: NutrimentsEntity(),
+    confidence: 0.9,
+    description: 'test',
+    rawJson: '{}',
+  );
+
+  @override
+  Future<RecalcResult?> recalculateMeal({
+    required String ingredientsText,
+    String? portionNote,
+    required String deviceHash,
+  }) async {
+    recalcReached = true;
+    return null;
+  }
+}
+
+/// Answers the analysis at once, then holds the recalculation's lookup open.
+class _GatedDeviceId extends DeviceIdService {
+  _GatedDeviceId(super.prefs);
+
+  final gate = Completer<void>();
+  int calls = 0;
+
+  @override
+  Future<String> deviceHash() async {
+    if (++calls > 1) await gate.future;
+    return 'hash';
+  }
+}
+
 /// Pumps until [done], giving real time to the parts of the analysis that do
 /// not run on fake time: `prepareMealAnalysisImage` hands the frame to an
 /// isolate via `compute`, which never completes under `pump` alone.
@@ -120,10 +167,12 @@ Widget _subject(
   _RecordingAnalytics analytics,
   GeminiAiService gemini,
   SharedPreferences prefs,
-  Uint8List image,
-) {
+  Uint8List image, {
+  DeviceIdService? deviceId,
+}) {
   return ProviderScope(
     overrides: [
+      if (deviceId != null) deviceIdServiceProvider.overrideWithValue(deviceId),
       analyticsServiceProvider.overrideWithValue(analytics),
       geminiAiServiceProvider.overrideWithValue(gemini),
       sharedPreferencesProvider.overrideWithValue(prefs),
@@ -366,5 +415,31 @@ void main() {
         expect(analytics.propsFor(FunnelEvents.mealAnalysisFailed), isEmpty);
       },
     );
+
+    testWidgets('backing out while a recalculation is starting does not touch '
+        'ref or hit the proxy', (tester) async {
+      final analytics = _RecordingAnalytics();
+      final gemini = _RecalcGemini();
+      final deviceId = _GatedDeviceId(prefs);
+
+      await tester.pumpWidget(
+        _subject(analytics, gemini, prefs, image, deviceId: deviceId),
+      );
+      final l10n = await AppLocalizations.delegate.load(const Locale('tr'));
+      final button = find.text(l10n.recalculate, skipOffstage: false);
+      await _drain(tester, () => button.evaluate().isNotEmpty);
+      await tester.ensureVisible(button);
+      await tester.pump();
+      await tester.tap(button);
+      await tester.pump();
+      expect(deviceId.calls, 2);
+
+      await tester.pumpWidget(const SizedBox());
+      deviceId.gate.complete();
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(gemini.recalcReached, isFalse);
+    });
   });
 }
