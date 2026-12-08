@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/services/home_widget_service.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
 
@@ -73,5 +76,46 @@ void main() {
         reason: '$name.kt yok',
       );
     }
+  });
+
+  group('gün geçişi', () {
+    test('refresh, öğün verisinin gününü yerel tarihle damgalar', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('home_widget');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final saved = <String, Object?>{};
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'saveWidgetData') {
+          final args = call.arguments as Map;
+          saved[args['id'] as String] = args['data'];
+        }
+        return call.method == 'getWidgetData' ? null : true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+
+      await HomeWidgetService(db).refresh();
+
+      // Native widgets compare the first 10 characters with today's date.
+      expect(
+        saved['last_update_iso'],
+        startsWith(saved['today_water_day']! as String),
+      );
+    });
+
+    test('iki native widget da öğün verisini bu damgayla sıfırlar', () {
+      for (final path in [
+        'android/app/src/main/kotlin/com/nutrilensapp/android/NutriLensWidgetData.kt',
+        'ios/NutriLensHomeWidget/NutriLensHomeWidget.swift',
+      ]) {
+        expect(
+          File(path).readAsStringSync(),
+          contains('"last_update_iso"'),
+          reason: '$path dünün kalorisini bugün gibi gösterir',
+        );
+      }
+    });
   });
 }

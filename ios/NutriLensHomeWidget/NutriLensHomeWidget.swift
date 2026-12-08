@@ -22,6 +22,7 @@ private let kKeyMealCount = "today_meal_count"
 private let kKeyProteinPct = "today_protein_pct"
 private let kKeyCarbPct = "today_carb_pct"
 private let kKeyFatPct = "today_fat_pct"
+private let kKeyLastUpdate = "last_update_iso"
 private let kKeyWaterGlasses = "today_water_glasses"
 private let kKeyWaterGoal = "today_water_goal"
 private let kKeyWaterDay = "today_water_day"
@@ -105,12 +106,18 @@ struct Provider: TimelineProvider {
 
     private func readEntry() -> NutriLensEntry {
         let defaults = UserDefaults(suiteName: kAppGroup)
-        let kcal = defaults?.integer(forKey: kKeyKcal) ?? 0
-        let count = defaults?.integer(forKey: kKeyMealCount) ?? 0
-        let protein = defaults?.integer(forKey: kKeyProteinPct) ?? 0
-        let carb = defaults?.integer(forKey: kKeyCarbPct) ?? 0
-        let fat = defaults?.integer(forKey: kKeyFatPct) ?? 0
         let today = todayDayKey()
+        // Meal numbers from an earlier day read as 0. Not kKeyWaterDay: a
+        // "+1 Su" tap moves that to today while the meals are still old.
+        let mealsAreToday = defaults?.string(forKey: kKeyLastUpdate)?.hasPrefix(today) ?? false
+        func mealInt(_ key: String) -> Int {
+            mealsAreToday ? (defaults?.integer(forKey: key) ?? 0) : 0
+        }
+        let kcal = mealInt(kKeyKcal)
+        let count = mealInt(kKeyMealCount)
+        let protein = mealInt(kKeyProteinPct)
+        let carb = mealInt(kKeyCarbPct)
+        let fat = mealInt(kKeyFatPct)
         let storedDay = defaults?.string(forKey: kKeyWaterDay)
         let water = (storedDay == nil || storedDay == today)
             ? (defaults?.integer(forKey: kKeyWaterGlasses) ?? 0)

@@ -336,7 +336,7 @@ class _NutriLensAppState extends ConsumerState<NutriLensApp> {
   static String _dayStamp(DateTime dt) => '${dt.year}-${dt.month}-${dt.day}';
 
   void _handleResume() {
-    unawaited(_syncPendingWidgetWater());
+    final waterSynced = _syncPendingWidgetWater();
     final today = _dayStamp(DateTime.now());
     if (today == _lastActiveDay) return;
     _lastActiveDay = today;
@@ -347,6 +347,14 @@ class _NutriLensAppState extends ConsumerState<NutriLensApp> {
     ref.invalidate(todayCalorieTotalProvider);
     ref.invalidate(waterTodayProvider);
     ref.invalidate(waterWeekProvider);
+    // After the sync, so queued "+1 Su" taps are already in Drift.
+    unawaited(
+      waterSynced.then((_) async {
+        if (!mounted) return;
+        final userId = ref.read(effectiveUserIdProvider);
+        await ref.read(homeWidgetServiceProvider).refresh(userId: userId);
+      }),
+    );
   }
 
   Future<void> _syncPendingWidgetWater() async {

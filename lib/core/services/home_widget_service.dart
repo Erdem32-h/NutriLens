@@ -43,6 +43,9 @@ class HomeWidgetService {
   static const _keyKcal = 'today_kcal';
   static const _keyKcalTarget = 'today_kcal_target';
   static const _keyMealCount = 'today_meal_count';
+  // Local time. Native widgets read its date part as the day the meal numbers
+  // belong to and show 0 on any other day. Only [refresh] may write it: a
+  // native "+1 Su" moves the water day forward without touching meals.
   static const _keyLastUpdate = 'last_update_iso';
   static const _keyProteinPct = 'today_protein_pct';
   static const _keyCarbPct = 'today_carb_pct';

@@ -40,6 +40,7 @@ internal object NutriLensWidgetData {
     private const val KEY_PROTEIN = "today_protein_pct"
     private const val KEY_CARB = "today_carb_pct"
     private const val KEY_FAT = "today_fat_pct"
+    private const val KEY_LAST_UPDATE = "last_update_iso"
     private const val KEY_WATER_GLASSES = "today_water_glasses"
     private const val KEY_WATER_GOAL = "today_water_goal"
     private const val KEY_WATER_DAY = "today_water_day"
@@ -62,14 +63,19 @@ internal object NutriLensWidgetData {
             } else {
                 0
             }
+            // Meal numbers from an earlier day read as 0. Not KEY_WATER_DAY:
+            // a "+1 Su" tap moves that to today while the meals are still old.
+            val mealsAreToday = prefs.getString(KEY_LAST_UPDATE, null)
+                ?.startsWith(todayDayKey()) == true
+            fun mealInt(key: String) = if (mealsAreToday) prefs.getInt(key, 0) else 0
             WidgetSnapshot(
-                kcal = prefs.getInt(KEY_KCAL, 0),
+                kcal = mealInt(KEY_KCAL),
                 kcalTarget = prefs.getInt(KEY_KCAL_TARGET, 0)
                     .takeIf { it > 0 } ?: DEFAULT_KCAL_TARGET,
-                mealCount = prefs.getInt(KEY_MEAL_COUNT, 0),
-                proteinPct = prefs.getInt(KEY_PROTEIN, 0),
-                carbPct = prefs.getInt(KEY_CARB, 0),
-                fatPct = prefs.getInt(KEY_FAT, 0),
+                mealCount = mealInt(KEY_MEAL_COUNT),
+                proteinPct = mealInt(KEY_PROTEIN),
+                carbPct = mealInt(KEY_CARB),
+                fatPct = mealInt(KEY_FAT),
                 waterGlasses = water,
                 waterGoal = prefs.getInt(KEY_WATER_GOAL, 0)
                     .takeIf { it > 0 } ?: DEFAULT_WATER_GOAL,
