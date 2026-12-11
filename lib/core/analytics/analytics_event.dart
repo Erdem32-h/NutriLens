@@ -322,4 +322,19 @@ abstract final class FunnelEvents {
   /// props: `step` — hangi adımda bırakıldı. Formun nerede kaybettiğini
   /// ölçmeden adım sayısını tartışmak kör uçuş.
   static const metricsDismissed = 'metrics_dismissed';
+
+  // ── Personal fit (Kişisel Uygunluk, Faz A) ──────────────────────────────
+
+  /// A nutrition priority was switched on or off in My Priorities.
+  /// props: `criterion` (FitCriterion name), `selected` (bool), `count`
+  /// (priorities selected after the change).
+  static const prioritiesSet = 'priorities_set';
+
+  /// The personal fit card (or its pick-priorities prompt) was shown; once
+  /// per screen. props: `level` (good|caution|notSuitable|prompt),
+  /// `surface` (product|meal).
+  static const personalFitShown = 'personal_fit_shown';
+
+  /// The pick-priorities prompt was tapped. props: `surface`.
+  static const prioritiesCtaTapped = 'priorities_cta_tapped';
 }

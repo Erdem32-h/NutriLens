@@ -1005,6 +1005,7 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
           // Rated per 100 g of the AI's own (unscaled) portion; additives are
           // left out because a photo estimate never reports E-codes.
           PersonalFitSection(
+            surface: PersonalFitSurface.meal,
             per100g: result.portionGrams > 0
                 ? result.nutriments.scaled(100 / result.portionGrams)
                 : const NutrimentsEntity(),

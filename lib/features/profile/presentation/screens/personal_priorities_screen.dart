@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/analytics/analytics_event.dart';
+import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -45,9 +47,7 @@ class PersonalPrioritiesScreen extends ConsumerWidget {
                   subtitle: desc,
                   isSelected: selected.contains(criterion),
                   tint: tint,
-                  onTap: () => ref
-                      .read(personalPrioritiesProvider.notifier)
-                      .toggle(criterion),
+                  onTap: () => _toggle(ref, criterion),
                 );
               },
             ),
@@ -56,6 +56,21 @@ class PersonalPrioritiesScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+void _toggle(WidgetRef ref, FitCriterion criterion) {
+  ref.read(personalPrioritiesProvider.notifier).toggle(criterion);
+  final now = ref.read(personalPrioritiesProvider);
+  ref
+      .read(analyticsServiceProvider)
+      .track(
+        FunnelEvents.prioritiesSet,
+        props: {
+          'criterion': criterion.name,
+          'selected': now.contains(criterion),
+          'count': now.length,
+        },
+      );
 }
 
 /// Localized (title, description) of a nutrition priority.

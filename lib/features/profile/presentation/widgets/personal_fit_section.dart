@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../config/router/route_names.dart';
+import '../../../../core/analytics/analytics_event.dart';
+import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -14,13 +16,21 @@ import '../providers/personal_priorities_provider.dart';
 import '../screens/personal_priorities_screen.dart';
 import 'filter_selection_view.dart';
 
+/// Where the card is shown; sent with its analytics events.
+enum PersonalFitSurface { product, meal }
+
 /// "For you" card: the personal fit of a product or meal, shown beside —
 /// never instead of — the HP Score.
 ///
 /// * No priorities and no filters → a one-line prompt to pick priorities.
 /// * Nothing could be evaluated (missing data) → hidden.
 /// * Otherwise level + score + at most two reasons, worst first.
-class PersonalFitSection extends ConsumerWidget {
+///
+/// Logs `personal_fit_shown` once per mounted card, the first time it shows
+/// something; later rebuilds (e.g. priorities changed) do not log again.
+class PersonalFitSection extends ConsumerStatefulWidget {
+  final PersonalFitSurface surface;
+
   /// Nutrition per 100 g / 100 ml. Meals must normalize their portion first.
   final NutrimentsEntity per100g;
   final String? ingredientsText;
@@ -33,6 +43,7 @@ class PersonalFitSection extends ConsumerWidget {
 
   const PersonalFitSection({
     super.key,
+    required this.surface,
     required this.per100g,
     this.ingredientsText,
     this.additivesTags = const [],
@@ -41,7 +52,14 @@ class PersonalFitSection extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PersonalFitSection> createState() => _PersonalFitSectionState();
+}
+
+class _PersonalFitSectionState extends ConsumerState<PersonalFitSection> {
+  bool _shownLogged = false;
+
+  @override
+  Widget build(BuildContext context) {
     final priorities = ref.watch(personalPrioritiesProvider);
     final filters = ref.watch(healthFiltersProvider);
     final hasFilters =
@@ -50,26 +68,58 @@ class PersonalFitSection extends ConsumerWidget {
         filters.oils.isNotEmpty ||
         filters.chemicals.isNotEmpty;
 
-    if (priorities.isEmpty && !hasFilters) return const _PickPrioritiesPrompt();
+    if (priorities.isEmpty && !hasFilters) {
+      _logShownOnce('prompt');
+      return _PickPrioritiesPrompt(
+        onTap: () {
+          ref
+              .read(analyticsServiceProvider)
+              .track(
+                FunnelEvents.prioritiesCtaTapped,
+                props: {'surface': widget.surface.name},
+              );
+          context.pushNamed(RouteNames.personalPriorities);
+        },
+      );
+    }
 
     final fit = PersonalFitCalculator.evaluate(
-      per100g: per100g,
-      priorities: priorities.difference(excludedCriteria),
-      ingredientsText: ingredientsText,
-      additivesTags: additivesTags,
-      isBeverage: isBeverage,
+      per100g: widget.per100g,
+      priorities: priorities.difference(widget.excludedCriteria),
+      ingredientsText: widget.ingredientsText,
+      additivesTags: widget.additivesTags,
+      isBeverage: widget.isBeverage,
       activeAllergens: filters.allergens,
       activeDiets: filters.diets,
       activeOils: filters.oils,
       activeChemicals: filters.chemicals,
     );
     if (fit.level == FitLevel.unknown) return const SizedBox.shrink();
+    _logShownOnce(fit.level.name);
     return _FitCard(fit: fit);
+  }
+
+  /// Deferred to after the frame: tracking is a side effect and build may
+  /// run several times before anything is on screen.
+  void _logShownOnce(String level) {
+    if (_shownLogged) return;
+    _shownLogged = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref
+          .read(analyticsServiceProvider)
+          .track(
+            FunnelEvents.personalFitShown,
+            props: {'level': level, 'surface': widget.surface.name},
+          );
+    });
   }
 }
 
 class _PickPrioritiesPrompt extends StatelessWidget {
-  const _PickPrioritiesPrompt();
+  final VoidCallback onTap;
+
+  const _PickPrioritiesPrompt({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +131,7 @@ class _PickPrioritiesPrompt extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          onTap: () => context.pushNamed(RouteNames.personalPriorities),
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(

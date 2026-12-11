@@ -35,6 +35,7 @@ Future<void> _pump(
         path: '/',
         builder: (_, _) => Scaffold(
           body: PersonalFitSection(
+            surface: PersonalFitSurface.product,
             per100g: per100g,
             ingredientsText: ingredientsText,
             additivesTags: additivesTags,

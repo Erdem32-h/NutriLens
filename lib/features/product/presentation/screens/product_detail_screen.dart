@@ -615,6 +615,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
   List<Widget> _buildHealthTab(ProductEntity product) {
     return [
       PersonalFitSection(
+        surface: PersonalFitSurface.product,
         per100g: product.nutriments,
         ingredientsText: product.ingredientsText,
         additivesTags: product.additivesTags,
