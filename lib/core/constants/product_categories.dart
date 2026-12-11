@@ -35,5 +35,8 @@ abstract final class ProductCategories {
 
   static final validIds = all.toSet();
 
+  /// Rated with the FSA drink thresholds in the personal fit.
+  static const beverages = {'gazli_icecek', 'meyve_suyu', 'su'};
+
   static bool isValid(String? id) => id != null && validIds.contains(id);
 }

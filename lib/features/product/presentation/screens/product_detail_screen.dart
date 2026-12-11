@@ -15,6 +15,7 @@ import '../../../comparison/presentation/widgets/product_picker_sheet.dart';
 import '../../../profile/presentation/providers/health_filters_provider.dart';
 import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../domain/entities/product_entity.dart';
+import '../../../../core/constants/product_categories.dart';
 import '../../../../core/constants/score_constants.dart';
 import '../../../../core/constants/app_links.dart';
 import '../../../../core/services/share_service.dart';
@@ -38,9 +39,6 @@ import '../../../../core/widgets/premium_blur_gate.dart';
 import '../../../nutrient_guide/presentation/widgets/nutrient_guide_entry_tile.dart';
 import '../widgets/digital_link_card.dart';
 import '../../../../core/utils/gs1_digital_link.dart';
-
-/// Categories rated with the FSA drink thresholds in the personal fit card.
-const _beverageCategories = {'gazli_icecek', 'meyve_suyu', 'su'};
 
 class ProductDetailScreen extends ConsumerStatefulWidget {
   final String barcode;
@@ -620,7 +618,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         per100g: product.nutriments,
         ingredientsText: product.ingredientsText,
         additivesTags: product.additivesTags,
-        isBeverage: _beverageCategories.contains(product.category),
+        isBeverage: ProductCategories.beverages.contains(product.category),
       ),
       const SizedBox(height: 8),
       ProductBentoSummary(product: product),

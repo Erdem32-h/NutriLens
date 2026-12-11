@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
+import '../../../../core/constants/product_categories.dart';
 import '../../../../core/constants/score_constants.dart';
+import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
@@ -13,6 +15,8 @@ import '../../../../core/constants/app_links.dart';
 import '../../../../core/services/share_service.dart';
 import '../../../share/domain/share_caption.dart';
 import '../../../share/presentation/widgets/comparison_share_card.dart';
+import '../../../profile/presentation/providers/health_filters_provider.dart';
+import '../../../profile/presentation/providers/personal_priorities_provider.dart';
 import '../../domain/product_comparison.dart';
 import '../providers/comparison_provider.dart';
 
@@ -25,6 +29,21 @@ class ComparisonScreen extends ConsumerWidget {
     required this.barcodeA,
     required this.barcodeB,
   });
+
+  PersonalFit _fitOf(WidgetRef ref, ProductEntity p) {
+    final filters = ref.watch(healthFiltersProvider);
+    return PersonalFitCalculator.evaluate(
+      per100g: p.nutriments,
+      priorities: ref.watch(personalPrioritiesProvider),
+      ingredientsText: p.ingredientsText,
+      additivesTags: p.additivesTags,
+      isBeverage: ProductCategories.beverages.contains(p.category),
+      activeAllergens: filters.allergens,
+      activeDiets: filters.diets,
+      activeOils: filters.oils,
+      activeChemicals: filters.chemicals,
+    );
+  }
 
   BetterSide _hpWinner(int? a, int? b) {
     if (a == null || b == null || a == b) return BetterSide.none;
@@ -141,12 +160,20 @@ class ComparisonScreen extends ConsumerWidget {
         },
         data: (pair) {
           final rows = comparisonMetrics(pair.a, pair.b);
+          final fitRow = personalFitRow(
+            _fitOf(ref, pair.a),
+            _fitOf(ref, pair.b),
+          );
           return CustomScrollView(
             slivers: [
               SliverPersistentHeader(
                 pinned: true,
                 delegate: _CompareHeaderDelegate(a: pair.a, b: pair.b),
               ),
+              // Personal fit sits outside the premium gate: an allergen or
+              // diet conflict is safety information and is never paywalled.
+              if (fitRow != null)
+                SliverToBoxAdapter(child: _ComparisonRowTile(row: fitRow)),
               // Boxed (not a SliverList) so the whole metric breakdown can
               // sit under a single PremiumBlurGate — the header above (photo,
               // name, HP gauge) stays free as the teaser, the row-by-row
@@ -410,6 +437,7 @@ class _ComparisonRowTile extends StatelessWidget {
       ComparisonMetric.fiber => l10n.fiberLabel,
       ComparisonMetric.additives => l10n.additives,
       ComparisonMetric.nutriScore => l10n.nutriScoreLabel,
+      ComparisonMetric.personalFit => l10n.personalFitTitle,
     };
   }
 

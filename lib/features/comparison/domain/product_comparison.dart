@@ -1,3 +1,4 @@
+import '../../../core/services/personal_fit_calculator.dart';
 import '../../product/domain/entities/product_entity.dart';
 
 /// Metrics compared, in fixed display order.
@@ -12,6 +13,10 @@ enum ComparisonMetric {
   fiber,
   additives,
   nutriScore,
+
+  /// Personal fit score; not part of [comparisonMetrics], built separately
+  /// by [personalFitRow] because it depends on the user's priorities.
+  personalFit,
 }
 
 /// Which product wins a metric (or neither).
@@ -173,4 +178,31 @@ int? _nutriOrdinal(String? grade) {
 String _fmtGrade(String? grade) {
   if (grade == null || grade.trim().isEmpty) return '—';
   return _nutriOrdinal(grade) == null ? '—' : grade.trim().toUpperCase();
+}
+
+/// The "For you" row, or null when neither side could be evaluated.
+/// Not suitable shows as "✕" and loses only to a side that was actually
+/// rated; against an unrated side no winner is claimed.
+ComparisonRow? personalFitRow(PersonalFit a, PersonalFit b) {
+  if (a.level == FitLevel.unknown && b.level == FitLevel.unknown) return null;
+  return ComparisonRow(
+    metric: ComparisonMetric.personalFit,
+    displayA: _fmtFit(a),
+    displayB: _fmtFit(b),
+    betterSide: _fitWinner(a, b),
+  );
+}
+
+String _fmtFit(PersonalFit f) => switch (f.level) {
+  FitLevel.notSuitable => '✕',
+  FitLevel.unknown => '—',
+  _ => '${f.score}',
+};
+
+BetterSide _fitWinner(PersonalFit a, PersonalFit b) {
+  final aBlocked = a.level == FitLevel.notSuitable;
+  final bBlocked = b.level == FitLevel.notSuitable;
+  if (aBlocked && b.score != null) return BetterSide.b;
+  if (bBlocked && a.score != null) return BetterSide.a;
+  return _better(a.score?.toDouble(), b.score?.toDouble(), higherBetter: true);
 }
