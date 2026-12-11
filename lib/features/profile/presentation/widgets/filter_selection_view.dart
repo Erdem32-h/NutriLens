@@ -59,7 +59,7 @@ class FilterSelectionView extends ConsumerWidget {
                 final option = options[index];
                 final isSelected = selectedIds.contains(option.id);
 
-                return _FilterTile(
+                return FilterTile(
                   title: _getLocalizedOptionName(context, option.nameKey),
                   subtitle: _getLocalizedOptionDesc(context, option.descKey),
                   isSelected: isSelected,
@@ -164,14 +164,15 @@ class FilterSelectionView extends ConsumerWidget {
 /// Selection is carried by the card's own fill — checked rows sit on the
 /// screen's tint, unchecked ones on the neutral floating card — so the state
 /// is legible from across the list, not just from a 24px circle.
-class _FilterTile extends StatelessWidget {
+class FilterTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool isSelected;
   final CozyTint tint;
   final VoidCallback onTap;
 
-  const _FilterTile({
+  const FilterTile({
+    super.key,
     required this.title,
     required this.subtitle,
     required this.isSelected,

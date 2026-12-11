@@ -2364,4 +2364,49 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get exactAlarmBody =>
       'Android 14+ 需要“闹钟和提醒”权限以确保准时提醒。如果跳过，提醒仍会送达但可能略有延迟。';
+
+  @override
+  String get personalPriorities => '我的偏好';
+
+  @override
+  String get personalPrioritiesTileSubtitle => '糖、盐、膳食纤维、蛋白质';
+
+  @override
+  String get personalPrioritiesSubtitle => '我们还会显示产品与你所选偏好的契合度。总体 HP 评分不会改变。';
+
+  @override
+  String get priorityLowSugar => '低糖';
+
+  @override
+  String get priorityLowSugarDesc => '每 100 克 5 克及以下为好，超过 22.5 克为高';
+
+  @override
+  String get priorityLowSalt => '低盐';
+
+  @override
+  String get priorityLowSaltDesc => '每 100 克 0.3 克及以下为好，超过 1.5 克为高';
+
+  @override
+  String get priorityLowSatFat => '低饱和脂肪';
+
+  @override
+  String get priorityLowSatFatDesc => '每 100 克 1.5 克及以下为好，超过 5 克为高';
+
+  @override
+  String get priorityHighFiber => '高纤维';
+
+  @override
+  String get priorityHighFiberDesc => '每 100 克 6 克及以上为好，低于 3 克为低';
+
+  @override
+  String get priorityHighProtein => '高蛋白';
+
+  @override
+  String get priorityHighProteinDesc => '每 100 克 10 克及以上为好，低于 5 克为低';
+
+  @override
+  String get priorityAvoidAdditives => '无添加剂';
+
+  @override
+  String get priorityAvoidAdditivesDesc => '含添加剂（E 编号）的产品会被标记';
 }

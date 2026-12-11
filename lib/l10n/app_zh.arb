@@ -1013,5 +1013,20 @@
   "nutrientAminoNonEssential": "非必需 · 身体可自行合成",
   "nutrientNoDailyNeed": "身体可自行合成，因此没有设定每日需要量。",
   "exactAlarmTitle": "准时提醒封斋与开斋",
-  "exactAlarmBody": "Android 14+ 需要“闹钟和提醒”权限以确保准时提醒。如果跳过，提醒仍会送达但可能略有延迟。"
+  "exactAlarmBody": "Android 14+ 需要“闹钟和提醒”权限以确保准时提醒。如果跳过，提醒仍会送达但可能略有延迟。",
+  "personalPriorities": "我的偏好",
+  "personalPrioritiesTileSubtitle": "糖、盐、膳食纤维、蛋白质",
+  "personalPrioritiesSubtitle": "我们还会显示产品与你所选偏好的契合度。总体 HP 评分不会改变。",
+  "priorityLowSugar": "低糖",
+  "priorityLowSugarDesc": "每 100 克 5 克及以下为好，超过 22.5 克为高",
+  "priorityLowSalt": "低盐",
+  "priorityLowSaltDesc": "每 100 克 0.3 克及以下为好，超过 1.5 克为高",
+  "priorityLowSatFat": "低饱和脂肪",
+  "priorityLowSatFatDesc": "每 100 克 1.5 克及以下为好，超过 5 克为高",
+  "priorityHighFiber": "高纤维",
+  "priorityHighFiberDesc": "每 100 克 6 克及以上为好，低于 3 克为低",
+  "priorityHighProtein": "高蛋白",
+  "priorityHighProteinDesc": "每 100 克 10 克及以上为好，低于 5 克为低",
+  "priorityAvoidAdditives": "无添加剂",
+  "priorityAvoidAdditivesDesc": "含添加剂（E 编号）的产品会被标记"
 }

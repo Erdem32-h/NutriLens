@@ -2428,4 +2428,57 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get exactAlarmBody =>
       'يتطلب Android 14+ إذن \"المنبهات والتذكيرات\" لتصل تنبيهات السحور والإفطار في موعدها الدقيق. يمكنك التخطي لكن قد تتأخر التنبيهات قليلاً.';
+
+  @override
+  String get personalPriorities => 'أولوياتي';
+
+  @override
+  String get personalPrioritiesTileSubtitle =>
+      'السكر، الملح، الألياف، البروتين';
+
+  @override
+  String get personalPrioritiesSubtitle =>
+      'سنعرض أيضًا مدى ملاءمة المنتج لما تختاره. لا تتغير درجة HP العامة.';
+
+  @override
+  String get priorityLowSugar => 'سكر قليل';
+
+  @override
+  String get priorityLowSugarDesc =>
+      '5 غ أو أقل لكل 100 غ جيد، وأكثر من 22.5 غ مرتفع';
+
+  @override
+  String get priorityLowSalt => 'ملح قليل';
+
+  @override
+  String get priorityLowSaltDesc =>
+      '0.3 غ أو أقل لكل 100 غ جيد، وأكثر من 1.5 غ مرتفع';
+
+  @override
+  String get priorityLowSatFat => 'دهون مشبعة قليلة';
+
+  @override
+  String get priorityLowSatFatDesc =>
+      '1.5 غ أو أقل لكل 100 غ جيد، وأكثر من 5 غ مرتفع';
+
+  @override
+  String get priorityHighFiber => 'ألياف عالية';
+
+  @override
+  String get priorityHighFiberDesc =>
+      '6 غ أو أكثر لكل 100 غ جيد، وأقل من 3 غ منخفض';
+
+  @override
+  String get priorityHighProtein => 'بروتين عالٍ';
+
+  @override
+  String get priorityHighProteinDesc =>
+      '10 غ أو أكثر لكل 100 غ جيد، وأقل من 5 غ منخفض';
+
+  @override
+  String get priorityAvoidAdditives => 'بدون إضافات';
+
+  @override
+  String get priorityAvoidAdditivesDesc =>
+      'تُميَّز المنتجات التي تحتوي على إضافات (أرقام E)';
 }

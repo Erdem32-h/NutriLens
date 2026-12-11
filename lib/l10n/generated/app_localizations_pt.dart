@@ -2447,4 +2447,56 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get exactAlarmBody =>
       'O Android 14+ exige a permissão \"Alarmes e lembretes\" para tocar na hora certa. Se preferir pular, os lembretes ainda chegarão, mas podem atrasar.';
+
+  @override
+  String get personalPriorities => 'Minhas prioridades';
+
+  @override
+  String get personalPrioritiesTileSubtitle => 'Açúcar, sal, fibra, proteína';
+
+  @override
+  String get personalPrioritiesSubtitle =>
+      'Também mostramos o quanto um produto combina com o que você escolher. O HP Score geral não muda.';
+
+  @override
+  String get priorityLowSugar => 'Pouco açúcar';
+
+  @override
+  String get priorityLowSugarDesc =>
+      '5 g ou menos por 100 g é bom, acima de 22,5 g é alto';
+
+  @override
+  String get priorityLowSalt => 'Pouco sal';
+
+  @override
+  String get priorityLowSaltDesc =>
+      '0,3 g ou menos por 100 g é bom, acima de 1,5 g é alto';
+
+  @override
+  String get priorityLowSatFat => 'Pouca gordura saturada';
+
+  @override
+  String get priorityLowSatFatDesc =>
+      '1,5 g ou menos por 100 g é bom, acima de 5 g é alto';
+
+  @override
+  String get priorityHighFiber => 'Rico em fibras';
+
+  @override
+  String get priorityHighFiberDesc =>
+      '6 g ou mais por 100 g é bom, abaixo de 3 g é baixo';
+
+  @override
+  String get priorityHighProtein => 'Rico em proteína';
+
+  @override
+  String get priorityHighProteinDesc =>
+      '10 g ou mais por 100 g é bom, abaixo de 5 g é baixo';
+
+  @override
+  String get priorityAvoidAdditives => 'Sem aditivos';
+
+  @override
+  String get priorityAvoidAdditivesDesc =>
+      'Produtos com aditivos (números E) são sinalizados';
 }

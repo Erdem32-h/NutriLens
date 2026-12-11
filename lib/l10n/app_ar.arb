@@ -1013,5 +1013,20 @@
   "nutrientAminoNonEssential": "غير أساسي · يصنعه الجسم",
   "nutrientNoDailyNeed": "لا توجد حاجة يومية محددة لأن الجسم يصنعه.",
   "exactAlarmTitle": "تنبيهات السحور والإفطار في وقتها",
-  "exactAlarmBody": "يتطلب Android 14+ إذن \"المنبهات والتذكيرات\" لتصل تنبيهات السحور والإفطار في موعدها الدقيق. يمكنك التخطي لكن قد تتأخر التنبيهات قليلاً."
+  "exactAlarmBody": "يتطلب Android 14+ إذن \"المنبهات والتذكيرات\" لتصل تنبيهات السحور والإفطار في موعدها الدقيق. يمكنك التخطي لكن قد تتأخر التنبيهات قليلاً.",
+  "personalPriorities": "أولوياتي",
+  "personalPrioritiesTileSubtitle": "السكر، الملح، الألياف، البروتين",
+  "personalPrioritiesSubtitle": "سنعرض أيضًا مدى ملاءمة المنتج لما تختاره. لا تتغير درجة HP العامة.",
+  "priorityLowSugar": "سكر قليل",
+  "priorityLowSugarDesc": "5 غ أو أقل لكل 100 غ جيد، وأكثر من 22.5 غ مرتفع",
+  "priorityLowSalt": "ملح قليل",
+  "priorityLowSaltDesc": "0.3 غ أو أقل لكل 100 غ جيد، وأكثر من 1.5 غ مرتفع",
+  "priorityLowSatFat": "دهون مشبعة قليلة",
+  "priorityLowSatFatDesc": "1.5 غ أو أقل لكل 100 غ جيد، وأكثر من 5 غ مرتفع",
+  "priorityHighFiber": "ألياف عالية",
+  "priorityHighFiberDesc": "6 غ أو أكثر لكل 100 غ جيد، وأقل من 3 غ منخفض",
+  "priorityHighProtein": "بروتين عالٍ",
+  "priorityHighProteinDesc": "10 غ أو أكثر لكل 100 غ جيد، وأقل من 5 غ منخفض",
+  "priorityAvoidAdditives": "بدون إضافات",
+  "priorityAvoidAdditivesDesc": "تُميَّز المنتجات التي تحتوي على إضافات (أرقام E)"
 }

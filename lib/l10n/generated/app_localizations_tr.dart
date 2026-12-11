@@ -2442,4 +2442,56 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get exactAlarmBody =>
       'Android 14+ cihazlarda sahur ve iftar hatırlatıcılarının gecikmeden çalması için \"Alarmlar ve hatırlatıcılar\" izni gerekir. İstemezseniz bildirimler yine gelir ancak birkaç dakika gecikebilir.';
+
+  @override
+  String get personalPriorities => 'Önceliklerim';
+
+  @override
+  String get personalPrioritiesTileSubtitle => 'Şeker, tuz, lif, protein';
+
+  @override
+  String get personalPrioritiesSubtitle =>
+      'Seçtiklerine göre ürünün sana uygunluğu ayrıca gösterilir. Genel HP Score değişmez.';
+
+  @override
+  String get priorityLowSugar => 'Az şeker';
+
+  @override
+  String get priorityLowSugarDesc =>
+      '100 g\'da 5 g ve altı iyi, 22,5 g üstü yüksek';
+
+  @override
+  String get priorityLowSalt => 'Az tuz';
+
+  @override
+  String get priorityLowSaltDesc =>
+      '100 g\'da 0,3 g ve altı iyi, 1,5 g üstü yüksek';
+
+  @override
+  String get priorityLowSatFat => 'Az doymuş yağ';
+
+  @override
+  String get priorityLowSatFatDesc =>
+      '100 g\'da 1,5 g ve altı iyi, 5 g üstü yüksek';
+
+  @override
+  String get priorityHighFiber => 'Bol lif';
+
+  @override
+  String get priorityHighFiberDesc =>
+      '100 g\'da 6 g ve üstü iyi, 3 g altı düşük';
+
+  @override
+  String get priorityHighProtein => 'Bol protein';
+
+  @override
+  String get priorityHighProteinDesc =>
+      '100 g\'da 10 g ve üstü iyi, 5 g altı düşük';
+
+  @override
+  String get priorityAvoidAdditives => 'Katkı maddesiz';
+
+  @override
+  String get priorityAvoidAdditivesDesc =>
+      'Katkı maddesi (E-kodu) içerenler işaretlenir';
 }

@@ -4533,6 +4533,96 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Android 14+ cihazlarda sahur ve iftar hatırlatıcılarının gecikmeden çalması için \"Alarmlar ve hatırlatıcılar\" izni gerekir. İstemezseniz bildirimler yine gelir ancak birkaç dakika gecikebilir.'**
   String get exactAlarmBody;
+
+  /// No description provided for @personalPriorities.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceliklerim'**
+  String get personalPriorities;
+
+  /// No description provided for @personalPrioritiesTileSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şeker, tuz, lif, protein'**
+  String get personalPrioritiesTileSubtitle;
+
+  /// No description provided for @personalPrioritiesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiklerine göre ürünün sana uygunluğu ayrıca gösterilir. Genel HP Score değişmez.'**
+  String get personalPrioritiesSubtitle;
+
+  /// No description provided for @priorityLowSugar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az şeker'**
+  String get priorityLowSugar;
+
+  /// No description provided for @priorityLowSugarDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 g\'da 5 g ve altı iyi, 22,5 g üstü yüksek'**
+  String get priorityLowSugarDesc;
+
+  /// No description provided for @priorityLowSalt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az tuz'**
+  String get priorityLowSalt;
+
+  /// No description provided for @priorityLowSaltDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 g\'da 0,3 g ve altı iyi, 1,5 g üstü yüksek'**
+  String get priorityLowSaltDesc;
+
+  /// No description provided for @priorityLowSatFat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az doymuş yağ'**
+  String get priorityLowSatFat;
+
+  /// No description provided for @priorityLowSatFatDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 g\'da 1,5 g ve altı iyi, 5 g üstü yüksek'**
+  String get priorityLowSatFatDesc;
+
+  /// No description provided for @priorityHighFiber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bol lif'**
+  String get priorityHighFiber;
+
+  /// No description provided for @priorityHighFiberDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 g\'da 6 g ve üstü iyi, 3 g altı düşük'**
+  String get priorityHighFiberDesc;
+
+  /// No description provided for @priorityHighProtein.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bol protein'**
+  String get priorityHighProtein;
+
+  /// No description provided for @priorityHighProteinDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 g\'da 10 g ve üstü iyi, 5 g altı düşük'**
+  String get priorityHighProteinDesc;
+
+  /// No description provided for @priorityAvoidAdditives.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katkı maddesiz'**
+  String get priorityAvoidAdditives;
+
+  /// No description provided for @priorityAvoidAdditivesDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katkı maddesi (E-kodu) içerenler işaretlenir'**
+  String get priorityAvoidAdditivesDesc;
 }
 
 class _AppLocalizationsDelegate

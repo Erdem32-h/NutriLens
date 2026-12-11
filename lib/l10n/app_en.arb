@@ -1013,5 +1013,20 @@
   "nutrientAminoNonEssential": "Non-essential · the body makes it",
   "nutrientNoDailyNeed": "No daily need has been set, as the body makes it.",
   "exactAlarmTitle": "Exact timing for sahur & iftar",
-  "exactAlarmBody": "Android 14+ requires the \"Alarms & reminders\" permission so sahur and iftar reminders fire on time. If you skip this, reminders will still arrive but may be delayed."
+  "exactAlarmBody": "Android 14+ requires the \"Alarms & reminders\" permission so sahur and iftar reminders fire on time. If you skip this, reminders will still arrive but may be delayed.",
+  "personalPriorities": "My Priorities",
+  "personalPrioritiesTileSubtitle": "Sugar, salt, fiber, protein",
+  "personalPrioritiesSubtitle": "We'll also show how well a product fits what you pick. The overall HP Score doesn't change.",
+  "priorityLowSugar": "Low sugar",
+  "priorityLowSugarDesc": "5 g or less per 100 g is good, over 22.5 g is high",
+  "priorityLowSalt": "Low salt",
+  "priorityLowSaltDesc": "0.3 g or less per 100 g is good, over 1.5 g is high",
+  "priorityLowSatFat": "Low saturated fat",
+  "priorityLowSatFatDesc": "1.5 g or less per 100 g is good, over 5 g is high",
+  "priorityHighFiber": "High fiber",
+  "priorityHighFiberDesc": "6 g or more per 100 g is good, under 3 g is low",
+  "priorityHighProtein": "High protein",
+  "priorityHighProteinDesc": "10 g or more per 100 g is good, under 5 g is low",
+  "priorityAvoidAdditives": "No additives",
+  "priorityAvoidAdditivesDesc": "Products with additives (E-numbers) are flagged"
 }

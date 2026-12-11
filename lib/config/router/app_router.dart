@@ -29,6 +29,7 @@ import '../../features/profile/presentation/screens/allergen_selection_screen.da
 import '../../features/profile/presentation/screens/diet_filter_screen.dart';
 import '../../features/profile/presentation/screens/oil_filter_screen.dart';
 import '../../features/profile/presentation/screens/chemical_filter_screen.dart';
+import '../../features/profile/presentation/screens/personal_priorities_screen.dart';
 import '../../features/product/presentation/screens/additive_detail_screen.dart';
 import '../../features/nutrient_guide/presentation/screens/nutrient_detail_screen.dart';
 import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen.dart';
@@ -186,6 +187,11 @@ GoRouter createRouter(WidgetRef ref) {
                 path: 'chemicals',
                 name: RouteNames.chemicalFilter,
                 builder: (context, state) => const ChemicalFilterScreen(),
+              ),
+              GoRoute(
+                path: 'priorities',
+                name: RouteNames.personalPriorities,
+                builder: (context, state) => const PersonalPrioritiesScreen(),
               ),
             ],
           ),

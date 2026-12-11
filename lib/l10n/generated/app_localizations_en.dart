@@ -2438,4 +2438,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exactAlarmBody =>
       'Android 14+ requires the \"Alarms & reminders\" permission so sahur and iftar reminders fire on time. If you skip this, reminders will still arrive but may be delayed.';
+
+  @override
+  String get personalPriorities => 'My Priorities';
+
+  @override
+  String get personalPrioritiesTileSubtitle => 'Sugar, salt, fiber, protein';
+
+  @override
+  String get personalPrioritiesSubtitle =>
+      'We\'ll also show how well a product fits what you pick. The overall HP Score doesn\'t change.';
+
+  @override
+  String get priorityLowSugar => 'Low sugar';
+
+  @override
+  String get priorityLowSugarDesc =>
+      '5 g or less per 100 g is good, over 22.5 g is high';
+
+  @override
+  String get priorityLowSalt => 'Low salt';
+
+  @override
+  String get priorityLowSaltDesc =>
+      '0.3 g or less per 100 g is good, over 1.5 g is high';
+
+  @override
+  String get priorityLowSatFat => 'Low saturated fat';
+
+  @override
+  String get priorityLowSatFatDesc =>
+      '1.5 g or less per 100 g is good, over 5 g is high';
+
+  @override
+  String get priorityHighFiber => 'High fiber';
+
+  @override
+  String get priorityHighFiberDesc =>
+      '6 g or more per 100 g is good, under 3 g is low';
+
+  @override
+  String get priorityHighProtein => 'High protein';
+
+  @override
+  String get priorityHighProteinDesc =>
+      '10 g or more per 100 g is good, under 5 g is low';
+
+  @override
+  String get priorityAvoidAdditives => 'No additives';
+
+  @override
+  String get priorityAvoidAdditivesDesc =>
+      'Products with additives (E-numbers) are flagged';
 }

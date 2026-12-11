@@ -1065,5 +1065,20 @@
   "nutrientAminoNonEssential": "Temel değil · vücut üretir",
   "nutrientNoDailyNeed": "Vücut ürettiği için belirlenmiş bir günlük ihtiyaç yoktur.",
   "exactAlarmTitle": "Tam zamanlı sahur & iftar bildirimi",
-  "exactAlarmBody": "Android 14+ cihazlarda sahur ve iftar hatırlatıcılarının gecikmeden çalması için \"Alarmlar ve hatırlatıcılar\" izni gerekir. İstemezseniz bildirimler yine gelir ancak birkaç dakika gecikebilir."
+  "exactAlarmBody": "Android 14+ cihazlarda sahur ve iftar hatırlatıcılarının gecikmeden çalması için \"Alarmlar ve hatırlatıcılar\" izni gerekir. İstemezseniz bildirimler yine gelir ancak birkaç dakika gecikebilir.",
+  "personalPriorities": "Önceliklerim",
+  "personalPrioritiesTileSubtitle": "Şeker, tuz, lif, protein",
+  "personalPrioritiesSubtitle": "Seçtiklerine göre ürünün sana uygunluğu ayrıca gösterilir. Genel HP Score değişmez.",
+  "priorityLowSugar": "Az şeker",
+  "priorityLowSugarDesc": "100 g'da 5 g ve altı iyi, 22,5 g üstü yüksek",
+  "priorityLowSalt": "Az tuz",
+  "priorityLowSaltDesc": "100 g'da 0,3 g ve altı iyi, 1,5 g üstü yüksek",
+  "priorityLowSatFat": "Az doymuş yağ",
+  "priorityLowSatFatDesc": "100 g'da 1,5 g ve altı iyi, 5 g üstü yüksek",
+  "priorityHighFiber": "Bol lif",
+  "priorityHighFiberDesc": "100 g'da 6 g ve üstü iyi, 3 g altı düşük",
+  "priorityHighProtein": "Bol protein",
+  "priorityHighProteinDesc": "100 g'da 10 g ve üstü iyi, 5 g altı düşük",
+  "priorityAvoidAdditives": "Katkı maddesiz",
+  "priorityAvoidAdditivesDesc": "Katkı maddesi (E-kodu) içerenler işaretlenir"
 }

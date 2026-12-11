@@ -30,6 +30,7 @@ abstract final class RouteNames {
   static const String dietFilter = 'dietFilter';
   static const String oilFilter = 'oilFilter';
   static const String chemicalFilter = 'chemicalFilter';
+  static const String personalPriorities = 'personalPriorities';
 
   // AI
   static const String foodResult = 'foodResult';

@@ -1013,5 +1013,20 @@
   "nutrientAminoNonEssential": "Não essencial · o corpo produz",
   "nutrientNoDailyNeed": "Não há necessidade diária estabelecida, pois o corpo o produz.",
   "exactAlarmTitle": "Horário exato para sahur e iftar",
-  "exactAlarmBody": "O Android 14+ exige a permissão \"Alarmes e lembretes\" para tocar na hora certa. Se preferir pular, os lembretes ainda chegarão, mas podem atrasar."
+  "exactAlarmBody": "O Android 14+ exige a permissão \"Alarmes e lembretes\" para tocar na hora certa. Se preferir pular, os lembretes ainda chegarão, mas podem atrasar.",
+  "personalPriorities": "Minhas prioridades",
+  "personalPrioritiesTileSubtitle": "Açúcar, sal, fibra, proteína",
+  "personalPrioritiesSubtitle": "Também mostramos o quanto um produto combina com o que você escolher. O HP Score geral não muda.",
+  "priorityLowSugar": "Pouco açúcar",
+  "priorityLowSugarDesc": "5 g ou menos por 100 g é bom, acima de 22,5 g é alto",
+  "priorityLowSalt": "Pouco sal",
+  "priorityLowSaltDesc": "0,3 g ou menos por 100 g é bom, acima de 1,5 g é alto",
+  "priorityLowSatFat": "Pouca gordura saturada",
+  "priorityLowSatFatDesc": "1,5 g ou menos por 100 g é bom, acima de 5 g é alto",
+  "priorityHighFiber": "Rico em fibras",
+  "priorityHighFiberDesc": "6 g ou mais por 100 g é bom, abaixo de 3 g é baixo",
+  "priorityHighProtein": "Rico em proteína",
+  "priorityHighProteinDesc": "10 g ou mais por 100 g é bom, abaixo de 5 g é baixo",
+  "priorityAvoidAdditives": "Sem aditivos",
+  "priorityAvoidAdditivesDesc": "Produtos com aditivos (números E) são sinalizados"
 }

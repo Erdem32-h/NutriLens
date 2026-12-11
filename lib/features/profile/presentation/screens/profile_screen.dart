@@ -211,6 +211,13 @@ class ProfileScreen extends ConsumerWidget {
           CozySectionLabel(l10n.healthFilters),
 
           _SettingsTile(
+            icon: Icons.tune_rounded,
+            title: l10n.personalPriorities,
+            subtitle: l10n.personalPrioritiesTileSubtitle,
+            tint: cozy.mint,
+            onTap: () => context.goNamed(RouteNames.personalPriorities),
+          ),
+          _SettingsTile(
             icon: Icons.warning_amber_rounded,
             title: l10n.allergens,
             subtitle: l10n.allergenTypes,
