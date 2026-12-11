@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/providers/locale_provider.dart'
+    show sharedPreferencesProvider;
+
 class HealthFiltersState {
   final List<String> allergens;
   final List<String> diets;
@@ -39,20 +42,31 @@ class HealthFiltersNotifier extends Notifier<HealthFiltersState> {
 
   @override
   HealthFiltersState build() {
-    _init();
-    return const HealthFiltersState();
+    // Read the app-wide instance synchronously so the first frame already
+    // has the saved filters (an async load showed an empty state first, and
+    // a toggle before it finished was never saved). The async path only
+    // remains for hosts that never provided SharedPreferences.
+    try {
+      _prefs = ref.watch(sharedPreferencesProvider);
+      return _read(_prefs!);
+    } catch (_) {
+      _init();
+      return const HealthFiltersState();
+    }
   }
 
   Future<void> _init() async {
     _prefs = await SharedPreferences.getInstance();
     if (_prefs == null) return;
-    state = HealthFiltersState(
-      allergens: _prefs!.getStringList(_allergensKey) ?? [],
-      diets: _prefs!.getStringList(_dietsKey) ?? [],
-      oils: _prefs!.getStringList(_oilsKey) ?? [],
-      chemicals: _prefs!.getStringList(_chemicalsKey) ?? [],
-    );
+    state = _read(_prefs!);
   }
+
+  HealthFiltersState _read(SharedPreferences prefs) => HealthFiltersState(
+    allergens: prefs.getStringList(_allergensKey) ?? [],
+    diets: prefs.getStringList(_dietsKey) ?? [],
+    oils: prefs.getStringList(_oilsKey) ?? [],
+    chemicals: prefs.getStringList(_chemicalsKey) ?? [],
+  );
 
   Future<void> _saveAllergens(List<String> list) async {
     await _prefs?.setStringList(_allergensKey, list);
