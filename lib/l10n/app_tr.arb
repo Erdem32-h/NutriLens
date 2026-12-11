@@ -1080,5 +1080,38 @@
   "priorityHighProtein": "Bol protein",
   "priorityHighProteinDesc": "100 g'da 10 g ve üstü iyi, 5 g altı düşük",
   "priorityAvoidAdditives": "Katkı maddesiz",
-  "priorityAvoidAdditivesDesc": "Katkı maddesi (E-kodu) içerenler işaretlenir"
+  "priorityAvoidAdditivesDesc": "Katkı maddesi (E-kodu) içerenler işaretlenir",
+  "personalFitTitle": "Senin için",
+  "personalFitGood": "Önceliklerine uygun",
+  "personalFitCaution": "Dikkat",
+  "personalFitNotSuitable": "Sana uygun değil",
+  "personalFitCta": "Önceliklerini seç, ürünün sana uygunluğunu gör",
+  "personalFitReasonGrams": "{name}: {value} g / 100 g",
+  "@personalFitReasonGrams": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "personalFitAdditivesFound": "{count} katkı maddesi",
+  "@personalFitAdditivesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personalFitNoAdditives": "Katkı maddesi yok",
+  "personalFitContains": "İçeriyor: {name}",
+  "@personalFitContains": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

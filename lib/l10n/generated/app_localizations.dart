@@ -4623,6 +4623,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Katkı maddesi (E-kodu) içerenler işaretlenir'**
   String get priorityAvoidAdditivesDesc;
+
+  /// No description provided for @personalFitTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin için'**
+  String get personalFitTitle;
+
+  /// No description provided for @personalFitGood.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceliklerine uygun'**
+  String get personalFitGood;
+
+  /// No description provided for @personalFitCaution.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dikkat'**
+  String get personalFitCaution;
+
+  /// No description provided for @personalFitNotSuitable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sana uygun değil'**
+  String get personalFitNotSuitable;
+
+  /// No description provided for @personalFitCta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceliklerini seç, ürünün sana uygunluğunu gör'**
+  String get personalFitCta;
+
+  /// No description provided for @personalFitReasonGrams.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {value} g / 100 g'**
+  String personalFitReasonGrams(String name, String value);
+
+  /// No description provided for @personalFitAdditivesFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} katkı maddesi'**
+  String personalFitAdditivesFound(int count);
+
+  /// No description provided for @personalFitNoAdditives.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katkı maddesi yok'**
+  String get personalFitNoAdditives;
+
+  /// No description provided for @personalFitContains.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçeriyor: {name}'**
+  String personalFitContains(String name);
 }
 
 class _AppLocalizationsDelegate

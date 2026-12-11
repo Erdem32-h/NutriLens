@@ -1028,5 +1028,14 @@
   "priorityHighProtein": "بروتين عالٍ",
   "priorityHighProteinDesc": "10 غ أو أكثر لكل 100 غ جيد، وأقل من 5 غ منخفض",
   "priorityAvoidAdditives": "بدون إضافات",
-  "priorityAvoidAdditivesDesc": "تُميَّز المنتجات التي تحتوي على إضافات (أرقام E)"
+  "priorityAvoidAdditivesDesc": "تُميَّز المنتجات التي تحتوي على إضافات (أرقام E)",
+  "personalFitTitle": "لك",
+  "personalFitGood": "يناسب أولوياتك",
+  "personalFitCaution": "انتبه",
+  "personalFitNotSuitable": "غير مناسب لك",
+  "personalFitCta": "اختر أولوياتك لترى مدى ملاءمته لك",
+  "personalFitReasonGrams": "{name}: {value} غ / 100 غ",
+  "personalFitAdditivesFound": "{count} إضافات",
+  "personalFitNoAdditives": "بدون إضافات",
+  "personalFitContains": "يحتوي على: {name}"
 }

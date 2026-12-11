@@ -41,6 +41,8 @@ import '../../../meals/domain/services/meal_defaults.dart';
 import '../../../meals/presentation/meal_display.dart';
 import '../../../meals/presentation/providers/meal_chart_provider.dart';
 import '../../../meals/presentation/providers/meal_provider.dart';
+import '../../../profile/presentation/widgets/personal_fit_section.dart';
+import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../product/domain/entities/nutriments_entity.dart';
 import '../../../product/presentation/providers/product_provider.dart';
 import '../../../product/presentation/widgets/bento_nutrition_grid.dart';
@@ -999,6 +1001,16 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
           ],
           const SizedBox(height: 16),
           HealthScoreBar(hpScore: hpScore),
+          const SizedBox(height: 8),
+          // Rated per 100 g of the AI's own (unscaled) portion; additives are
+          // left out because a photo estimate never reports E-codes.
+          PersonalFitSection(
+            per100g: result.portionGrams > 0
+                ? result.nutriments.scaled(100 / result.portionGrams)
+                : const NutrimentsEntity(),
+            ingredientsText: result.ingredientsText,
+            excludedCriteria: const {FitCriterion.avoidAdditives},
+          ),
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),

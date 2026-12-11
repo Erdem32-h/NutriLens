@@ -1028,5 +1028,14 @@
   "priorityHighProtein": "高蛋白",
   "priorityHighProteinDesc": "每 100 克 10 克及以上为好，低于 5 克为低",
   "priorityAvoidAdditives": "无添加剂",
-  "priorityAvoidAdditivesDesc": "含添加剂（E 编号）的产品会被标记"
+  "priorityAvoidAdditivesDesc": "含添加剂（E 编号）的产品会被标记",
+  "personalFitTitle": "适合你吗",
+  "personalFitGood": "符合你的偏好",
+  "personalFitCaution": "注意",
+  "personalFitNotSuitable": "不适合你",
+  "personalFitCta": "选择你的偏好，看看它是否适合你",
+  "personalFitReasonGrams": "{name}：每 100 克 {value} 克",
+  "personalFitAdditivesFound": "{count} 种添加剂",
+  "personalFitNoAdditives": "无添加剂",
+  "personalFitContains": "含有：{name}"
 }

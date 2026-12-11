@@ -1028,5 +1028,14 @@
   "priorityHighProtein": "High protein",
   "priorityHighProteinDesc": "10 g or more per 100 g is good, under 5 g is low",
   "priorityAvoidAdditives": "No additives",
-  "priorityAvoidAdditivesDesc": "Products with additives (E-numbers) are flagged"
+  "priorityAvoidAdditivesDesc": "Products with additives (E-numbers) are flagged",
+  "personalFitTitle": "For you",
+  "personalFitGood": "Fits your priorities",
+  "personalFitCaution": "Heads up",
+  "personalFitNotSuitable": "Not suitable for you",
+  "personalFitCta": "Pick your priorities to see how this fits you",
+  "personalFitReasonGrams": "{name}: {value} g / 100 g",
+  "personalFitAdditivesFound": "{count} additives",
+  "personalFitNoAdditives": "No additives",
+  "personalFitContains": "Contains: {name}"
 }

@@ -2494,4 +2494,37 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get priorityAvoidAdditivesDesc =>
       'Katkı maddesi (E-kodu) içerenler işaretlenir';
+
+  @override
+  String get personalFitTitle => 'Senin için';
+
+  @override
+  String get personalFitGood => 'Önceliklerine uygun';
+
+  @override
+  String get personalFitCaution => 'Dikkat';
+
+  @override
+  String get personalFitNotSuitable => 'Sana uygun değil';
+
+  @override
+  String get personalFitCta => 'Önceliklerini seç, ürünün sana uygunluğunu gör';
+
+  @override
+  String personalFitReasonGrams(String name, String value) {
+    return '$name: $value g / 100 g';
+  }
+
+  @override
+  String personalFitAdditivesFound(int count) {
+    return '$count katkı maddesi';
+  }
+
+  @override
+  String get personalFitNoAdditives => 'Katkı maddesi yok';
+
+  @override
+  String personalFitContains(String name) {
+    return 'İçeriyor: $name';
+  }
 }

@@ -9,6 +9,49 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/cozy_tokens.dart';
 import '../../../../core/widgets/cozy_header.dart';
 import '../../../../core/widgets/cozy_tile.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+
+/// Localized name of a health filter option, by its [FilterOption.nameKey].
+String filterOptionName(AppLocalizations l10n, String key) {
+  switch (key) {
+    case 'filterGluten':
+      return l10n.filterGluten;
+    case 'filterLactose':
+      return l10n.filterLactose;
+    case 'filterPeanut':
+      return l10n.filterPeanut;
+    case 'filterSoy':
+      return l10n.filterSoy;
+    case 'filterEgg':
+      return l10n.filterEgg;
+    case 'filterFish':
+      return l10n.filterFish;
+    case 'filterVegan':
+      return l10n.filterVegan;
+    case 'filterVegetarian':
+      return l10n.filterVegetarian;
+    case 'filterHalal':
+      return l10n.filterHalal;
+    case 'filterPalmOil':
+      return l10n.filterPalmOil;
+    case 'filterTransFat':
+      return l10n.filterTransFat;
+    case 'filterCanola':
+      return l10n.filterCanola;
+    case 'filterMsg':
+      return l10n.filterMsg;
+    case 'filterAspartame':
+      return l10n.filterAspartame;
+    case 'filterHfcs':
+      return l10n.filterHfcs;
+    case 'filterNitrite':
+      return l10n.filterNitrite;
+    case 'filterColorant':
+      return l10n.filterColorant;
+    default:
+      return key;
+  }
+}
 
 class FilterSelectionView extends ConsumerWidget {
   final String title;
@@ -60,7 +103,7 @@ class FilterSelectionView extends ConsumerWidget {
                 final isSelected = selectedIds.contains(option.id);
 
                 return FilterTile(
-                  title: _getLocalizedOptionName(context, option.nameKey),
+                  title: filterOptionName(context.l10n, option.nameKey),
                   subtitle: _getLocalizedOptionDesc(context, option.descKey),
                   isSelected: isSelected,
                   tint: tint,
@@ -72,48 +115,6 @@ class FilterSelectionView extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  String _getLocalizedOptionName(BuildContext context, String key) {
-    final l10n = context.l10n;
-    switch (key) {
-      case 'filterGluten':
-        return l10n.filterGluten;
-      case 'filterLactose':
-        return l10n.filterLactose;
-      case 'filterPeanut':
-        return l10n.filterPeanut;
-      case 'filterSoy':
-        return l10n.filterSoy;
-      case 'filterEgg':
-        return l10n.filterEgg;
-      case 'filterFish':
-        return l10n.filterFish;
-      case 'filterVegan':
-        return l10n.filterVegan;
-      case 'filterVegetarian':
-        return l10n.filterVegetarian;
-      case 'filterHalal':
-        return l10n.filterHalal;
-      case 'filterPalmOil':
-        return l10n.filterPalmOil;
-      case 'filterTransFat':
-        return l10n.filterTransFat;
-      case 'filterCanola':
-        return l10n.filterCanola;
-      case 'filterMsg':
-        return l10n.filterMsg;
-      case 'filterAspartame':
-        return l10n.filterAspartame;
-      case 'filterHfcs':
-        return l10n.filterHfcs;
-      case 'filterNitrite':
-        return l10n.filterNitrite;
-      case 'filterColorant':
-        return l10n.filterColorant;
-      default:
-        return key;
-    }
   }
 
   String _getLocalizedOptionDesc(BuildContext context, String key) {

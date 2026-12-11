@@ -2409,4 +2409,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get priorityAvoidAdditivesDesc => '含添加剂（E 编号）的产品会被标记';
+
+  @override
+  String get personalFitTitle => '适合你吗';
+
+  @override
+  String get personalFitGood => '符合你的偏好';
+
+  @override
+  String get personalFitCaution => '注意';
+
+  @override
+  String get personalFitNotSuitable => '不适合你';
+
+  @override
+  String get personalFitCta => '选择你的偏好，看看它是否适合你';
+
+  @override
+  String personalFitReasonGrams(String name, String value) {
+    return '$name：每 100 克 $value 克';
+  }
+
+  @override
+  String personalFitAdditivesFound(int count) {
+    return '$count 种添加剂';
+  }
+
+  @override
+  String get personalFitNoAdditives => '无添加剂';
+
+  @override
+  String personalFitContains(String name) {
+    return '含有：$name';
+  }
 }

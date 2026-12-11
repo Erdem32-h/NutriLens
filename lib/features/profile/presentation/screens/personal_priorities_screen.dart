@@ -39,7 +39,7 @@ class PersonalPrioritiesScreen extends ConsumerWidget {
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final criterion = FitCriterion.values[index];
-                final (title, desc) = _texts(l10n, criterion);
+                final (title, desc) = priorityTexts(l10n, criterion);
                 return FilterTile(
                   title: title,
                   subtitle: desc,
@@ -56,28 +56,30 @@ class PersonalPrioritiesScreen extends ConsumerWidget {
       ),
     );
   }
-
-  static (String, String) _texts(
-    AppLocalizations l10n,
-    FitCriterion c,
-  ) => switch (c) {
-    FitCriterion.lowSugar => (l10n.priorityLowSugar, l10n.priorityLowSugarDesc),
-    FitCriterion.lowSalt => (l10n.priorityLowSalt, l10n.priorityLowSaltDesc),
-    FitCriterion.lowSatFat => (
-      l10n.priorityLowSatFat,
-      l10n.priorityLowSatFatDesc,
-    ),
-    FitCriterion.highFiber => (
-      l10n.priorityHighFiber,
-      l10n.priorityHighFiberDesc,
-    ),
-    FitCriterion.highProtein => (
-      l10n.priorityHighProtein,
-      l10n.priorityHighProteinDesc,
-    ),
-    FitCriterion.avoidAdditives => (
-      l10n.priorityAvoidAdditives,
-      l10n.priorityAvoidAdditivesDesc,
-    ),
-  };
 }
+
+/// Localized (title, description) of a nutrition priority.
+(String, String) priorityTexts(AppLocalizations l10n, FitCriterion c) =>
+    switch (c) {
+      FitCriterion.lowSugar => (
+        l10n.priorityLowSugar,
+        l10n.priorityLowSugarDesc,
+      ),
+      FitCriterion.lowSalt => (l10n.priorityLowSalt, l10n.priorityLowSaltDesc),
+      FitCriterion.lowSatFat => (
+        l10n.priorityLowSatFat,
+        l10n.priorityLowSatFatDesc,
+      ),
+      FitCriterion.highFiber => (
+        l10n.priorityHighFiber,
+        l10n.priorityHighFiberDesc,
+      ),
+      FitCriterion.highProtein => (
+        l10n.priorityHighProtein,
+        l10n.priorityHighProteinDesc,
+      ),
+      FitCriterion.avoidAdditives => (
+        l10n.priorityAvoidAdditives,
+        l10n.priorityAvoidAdditivesDesc,
+      ),
+    };

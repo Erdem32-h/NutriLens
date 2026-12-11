@@ -2499,4 +2499,38 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get priorityAvoidAdditivesDesc =>
       'Produtos com aditivos (números E) são sinalizados';
+
+  @override
+  String get personalFitTitle => 'Para você';
+
+  @override
+  String get personalFitGood => 'Combina com suas prioridades';
+
+  @override
+  String get personalFitCaution => 'Atenção';
+
+  @override
+  String get personalFitNotSuitable => 'Não é adequado para você';
+
+  @override
+  String get personalFitCta =>
+      'Escolha suas prioridades para ver se combina com você';
+
+  @override
+  String personalFitReasonGrams(String name, String value) {
+    return '$name: $value g / 100 g';
+  }
+
+  @override
+  String personalFitAdditivesFound(int count) {
+    return '$count aditivos';
+  }
+
+  @override
+  String get personalFitNoAdditives => 'Sem aditivos';
+
+  @override
+  String personalFitContains(String name) {
+    return 'Contém: $name';
+  }
 }

@@ -2481,4 +2481,37 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get priorityAvoidAdditivesDesc =>
       'تُميَّز المنتجات التي تحتوي على إضافات (أرقام E)';
+
+  @override
+  String get personalFitTitle => 'لك';
+
+  @override
+  String get personalFitGood => 'يناسب أولوياتك';
+
+  @override
+  String get personalFitCaution => 'انتبه';
+
+  @override
+  String get personalFitNotSuitable => 'غير مناسب لك';
+
+  @override
+  String get personalFitCta => 'اختر أولوياتك لترى مدى ملاءمته لك';
+
+  @override
+  String personalFitReasonGrams(String name, String value) {
+    return '$name: $value غ / 100 غ';
+  }
+
+  @override
+  String personalFitAdditivesFound(int count) {
+    return '$count إضافات';
+  }
+
+  @override
+  String get personalFitNoAdditives => 'بدون إضافات';
+
+  @override
+  String personalFitContains(String name) {
+    return 'يحتوي على: $name';
+  }
 }
