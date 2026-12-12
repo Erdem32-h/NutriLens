@@ -2539,4 +2539,46 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get openFoodFactsAttribution =>
       'Dados de produtos: Open Food Facts (ODbL)';
+
+  @override
+  String get shoppingList => 'Lista de compras';
+
+  @override
+  String get shoppingListSubtitle => 'Sugestões inteligentes e resumo de saúde';
+
+  @override
+  String get shoppingAddHint => 'Adicionar item (ex. leite, pão, iogurte)';
+
+  @override
+  String get shoppingEmptyTitle => 'Sua lista de compras está vazia';
+
+  @override
+  String get shoppingEmptySubtitle =>
+      'Digite um item ou adicione um produto escaneado para ver as 3 melhores opções para você.';
+
+  @override
+  String get shoppingAddedToList => 'Adicionado à lista de compras';
+
+  @override
+  String get shoppingViewList => 'Ver lista';
+
+  @override
+  String get shoppingBestForYou => '3 melhores opções para você';
+
+  @override
+  String get shoppingSelectItem => 'Escolher';
+
+  @override
+  String get shoppingAvgHpScore => 'HP Score médio';
+
+  @override
+  String shoppingUnsuitableWarning(int count) {
+    return '$count itens não combinam com seus filtros';
+  }
+
+  @override
+  String get shoppingClearChecked => 'Limpar marcados';
+
+  @override
+  String get addToShoppingList => 'Adicionar à lista de compras';
 }

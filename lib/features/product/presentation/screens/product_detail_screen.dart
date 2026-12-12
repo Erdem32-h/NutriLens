@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../../config/router/route_names.dart';
 import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
+import '../../../shopping/presentation/providers/shopping_list_provider.dart';
 import '../../../../core/session/guest_gate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../counterfeit/presentation/widgets/counterfeit_warning_banner.dart';
@@ -607,13 +609,51 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     return [
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
-        child: SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            icon: const Icon(Icons.compare_arrows_rounded, size: 18),
-            label: Text(context.l10n.compare),
-            onPressed: () => _startCompare(product),
-          ),
+        child: Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.compare_arrows_rounded, size: 18),
+                label: Text(context.l10n.compare),
+                onPressed: () => _startCompare(product),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const Key('product_add_to_shopping_btn'),
+                icon: const Icon(Icons.add_shopping_cart_rounded, size: 18),
+                label: Text(
+                  context.l10n.addToShoppingList,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                onPressed: () async {
+                  await ref
+                      .read(shoppingListDatasourceProvider)
+                      .addProduct(product);
+                  ref
+                      .read(analyticsServiceProvider)
+                      .track(
+                        FunnelEvents.shoppingItemAdded,
+                        props: {'source': 'barcode'},
+                      );
+                  if (!mounted) return;
+                  final l10n = context.l10n;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(l10n.shoppingAddedToList),
+                      action: SnackBarAction(
+                        label: l10n.shoppingViewList,
+                        onPressed: () =>
+                            context.pushNamed(RouteNames.shoppingList),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
       Padding(

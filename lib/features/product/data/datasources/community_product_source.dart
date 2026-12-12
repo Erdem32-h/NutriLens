@@ -127,6 +127,30 @@ class CommunityProductSource implements ProductSource {
     }
   }
 
+  /// Top community products in a canonical [category], ordered by HP score
+  /// descending. Used by the Smart Shopping list to recommend the best
+  /// personal matches for a free-text item (e.g. "süt" -> `sut`).
+  Future<List<ProductEntity>> getTopByCategory({
+    required String category,
+    int limit = 25,
+  }) async {
+    try {
+      final rows = await _client
+          .from('community_products')
+          .select()
+          .eq('category', category)
+          .lt('reported_count', kCommunityReportHideThreshold)
+          .order('hp_score', ascending: false)
+          .limit(limit);
+      return (rows as List)
+          .map((r) => ProductDto.fromCommunityRow(r as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      _logger.w('getTopByCategory failed for $category: $e');
+      return const [];
+    }
+  }
+
   /// Best-effort write of an API-resolved product into community_products
   /// so the TR corpus grows passively and future scans (plus the upcoming
   /// alternatives/comparison feature) don't depend on external APIs.

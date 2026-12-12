@@ -2447,4 +2447,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get openFoodFactsAttribution => '产品数据：Open Food Facts (ODbL)';
+
+  @override
+  String get shoppingList => '购物清单';
+
+  @override
+  String get shoppingListSubtitle => '智能商品推荐与健康摘要';
+
+  @override
+  String get shoppingAddHint => '添加商品（如牛奶、面包、酸奶）';
+
+  @override
+  String get shoppingEmptyTitle => '购物清单为空';
+
+  @override
+  String get shoppingEmptySubtitle => '输入商品名或添加已扫描的商品，为你推荐最合适的3个选择。';
+
+  @override
+  String get shoppingAddedToList => '已添加到购物清单';
+
+  @override
+  String get shoppingViewList => '查看清单';
+
+  @override
+  String get shoppingBestForYou => '最适合你的3个选择';
+
+  @override
+  String get shoppingSelectItem => '选择';
+
+  @override
+  String get shoppingAvgHpScore => '平均 HP 评分';
+
+  @override
+  String shoppingUnsuitableWarning(int count) {
+    return '$count 件商品不符合你的筛选条件';
+  }
+
+  @override
+  String get shoppingClearChecked => '清除已购';
+
+  @override
+  String get addToShoppingList => '加入购物清单';
 }

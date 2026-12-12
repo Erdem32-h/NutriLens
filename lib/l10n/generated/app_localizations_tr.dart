@@ -2533,4 +2533,46 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get openFoodFactsAttribution =>
       'Ürün verileri: Open Food Facts (ODbL)';
+
+  @override
+  String get shoppingList => 'Alışveriş Listem';
+
+  @override
+  String get shoppingListSubtitle => 'Akıllı ürün önerileri ve sağlık özeti';
+
+  @override
+  String get shoppingAddHint => 'Ürün ekle (ör. süt, ekmek, yoğurt)';
+
+  @override
+  String get shoppingEmptyTitle => 'Alışveriş listen boş';
+
+  @override
+  String get shoppingEmptySubtitle =>
+      'Ürün adı yaz ya da taradığın ürünü listeye ekle; senin için en uygun 3 seçeneği gösterelim.';
+
+  @override
+  String get shoppingAddedToList => 'Alışveriş listesine eklendi';
+
+  @override
+  String get shoppingViewList => 'Listeyi gör';
+
+  @override
+  String get shoppingBestForYou => 'Senin için en uygun 3 ürün';
+
+  @override
+  String get shoppingSelectItem => 'Seç';
+
+  @override
+  String get shoppingAvgHpScore => 'Ortalama HP Puanı';
+
+  @override
+  String shoppingUnsuitableWarning(int count) {
+    return '$count ürün filtrelerine uygun değil';
+  }
+
+  @override
+  String get shoppingClearChecked => 'Alınanları temizle';
+
+  @override
+  String get addToShoppingList => 'Alışveriş listesine ekle';
 }

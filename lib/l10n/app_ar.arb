@@ -1038,5 +1038,18 @@
   "personalFitNoAdditives": "بدون إضافات",
   "personalFitNotCompatible": "{name}: غير مناسب",
   "personalFitContains": "يحتوي على: {name}",
-  "openFoodFactsAttribution": "بيانات المنتجات: Open Food Facts (ODbL)"
+  "openFoodFactsAttribution": "بيانات المنتجات: Open Food Facts (ODbL)",
+  "shoppingList": "قائمة التسوق",
+  "shoppingListSubtitle": "ترشيحات ذكية وملخص صحي",
+  "shoppingAddHint": "أضف منتجاً (مثل حليب، خبز، زبادي)",
+  "shoppingEmptyTitle": "قائمة التسوق فارغة",
+  "shoppingEmptySubtitle": "اكتب اسم منتج أو أضف منتجاً ممسوحاً لعرض أفضل 3 خيارات تناسبك.",
+  "shoppingAddedToList": "تمت الإضافة إلى قائمة التسوق",
+  "shoppingViewList": "عرض القائمة",
+  "shoppingBestForYou": "أفضل 3 خيارات لك",
+  "shoppingSelectItem": "اختيار",
+  "shoppingAvgHpScore": "متوسط نقاط HP",
+  "shoppingUnsuitableWarning": "{count} منتجات لا تناسب فلاترك",
+  "shoppingClearChecked": "مسح المحدد",
+  "addToShoppingList": "إضافة إلى قائمة التسوق"
 }

@@ -4683,6 +4683,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ürün verileri: Open Food Facts (ODbL)'**
   String get openFoodFactsAttribution;
+
+  /// No description provided for @shoppingList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş Listem'**
+  String get shoppingList;
+
+  /// No description provided for @shoppingListSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı ürün önerileri ve sağlık özeti'**
+  String get shoppingListSubtitle;
+
+  /// No description provided for @shoppingAddHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ürün ekle (ör. süt, ekmek, yoğurt)'**
+  String get shoppingAddHint;
+
+  /// No description provided for @shoppingEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş listen boş'**
+  String get shoppingEmptyTitle;
+
+  /// No description provided for @shoppingEmptySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ürün adı yaz ya da taradığın ürünü listeye ekle; senin için en uygun 3 seçeneği gösterelim.'**
+  String get shoppingEmptySubtitle;
+
+  /// No description provided for @shoppingAddedToList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş listesine eklendi'**
+  String get shoppingAddedToList;
+
+  /// No description provided for @shoppingViewList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listeyi gör'**
+  String get shoppingViewList;
+
+  /// No description provided for @shoppingBestForYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin için en uygun 3 ürün'**
+  String get shoppingBestForYou;
+
+  /// No description provided for @shoppingSelectItem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seç'**
+  String get shoppingSelectItem;
+
+  /// No description provided for @shoppingAvgHpScore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama HP Puanı'**
+  String get shoppingAvgHpScore;
+
+  /// No description provided for @shoppingUnsuitableWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ürün filtrelerine uygun değil'**
+  String shoppingUnsuitableWarning(int count);
+
+  /// No description provided for @shoppingClearChecked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınanları temizle'**
+  String get shoppingClearChecked;
+
+  /// No description provided for @addToShoppingList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alışveriş listesine ekle'**
+  String get addToShoppingList;
 }
 
 class _AppLocalizationsDelegate

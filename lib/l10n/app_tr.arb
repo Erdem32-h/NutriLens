@@ -1121,5 +1121,25 @@
       }
     }
   },
-  "openFoodFactsAttribution": "Ürün verileri: Open Food Facts (ODbL)"
+  "openFoodFactsAttribution": "Ürün verileri: Open Food Facts (ODbL)",
+  "shoppingList": "Alışveriş Listem",
+  "shoppingListSubtitle": "Akıllı ürün önerileri ve sağlık özeti",
+  "shoppingAddHint": "Ürün ekle (ör. süt, ekmek, yoğurt)",
+  "shoppingEmptyTitle": "Alışveriş listen boş",
+  "shoppingEmptySubtitle": "Ürün adı yaz ya da taradığın ürünü listeye ekle; senin için en uygun 3 seçeneği gösterelim.",
+  "shoppingAddedToList": "Alışveriş listesine eklendi",
+  "shoppingViewList": "Listeyi gör",
+  "shoppingBestForYou": "Senin için en uygun 3 ürün",
+  "shoppingSelectItem": "Seç",
+  "shoppingAvgHpScore": "Ortalama HP Puanı",
+  "shoppingUnsuitableWarning": "{count} ürün filtrelerine uygun değil",
+  "@shoppingUnsuitableWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingClearChecked": "Alınanları temizle",
+  "addToShoppingList": "Alışveriş listesine ekle"
 }

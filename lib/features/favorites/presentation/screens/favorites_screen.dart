@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../config/router/route_names.dart';
 import '../../../../core/constants/score_constants.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -87,6 +88,68 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen>
               icon: _selectMode ? Icons.close : Icons.compare_arrows_rounded,
               tooltip: l10n.compare,
               onPressed: _toggleSelectMode,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Material(
+              color: colors.surfaceCard,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                key: const Key('favorites_shopping_list_entry'),
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => context.pushNamed(RouteNames.shoppingList),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: colors.primary.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.shopping_basket_rounded,
+                          size: 20,
+                          color: colors.primary,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.shoppingList,
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w700,
+                                color: colors.textPrimary,
+                              ),
+                            ),
+                            Text(
+                              l10n.shoppingListSubtitle,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: colors.textMuted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
           TabBar(

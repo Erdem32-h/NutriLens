@@ -1038,5 +1038,18 @@
   "personalFitNoAdditives": "No additives",
   "personalFitNotCompatible": "{name}: not suitable",
   "personalFitContains": "Contains: {name}",
-  "openFoodFactsAttribution": "Product data: Open Food Facts (ODbL)"
+  "openFoodFactsAttribution": "Product data: Open Food Facts (ODbL)",
+  "shoppingList": "Shopping List",
+  "shoppingListSubtitle": "Smart product picks and health summary",
+  "shoppingAddHint": "Add item (e.g. milk, bread, yogurt)",
+  "shoppingEmptyTitle": "Your shopping list is empty",
+  "shoppingEmptySubtitle": "Type an item or add a scanned product to see the top 3 matches for you.",
+  "shoppingAddedToList": "Added to shopping list",
+  "shoppingViewList": "View list",
+  "shoppingBestForYou": "Top 3 picks for you",
+  "shoppingSelectItem": "Pick",
+  "shoppingAvgHpScore": "Average HP Score",
+  "shoppingUnsuitableWarning": "{count} items don't fit your filters",
+  "shoppingClearChecked": "Clear checked",
+  "addToShoppingList": "Add to shopping list"
 }

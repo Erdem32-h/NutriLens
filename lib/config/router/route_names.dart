@@ -25,6 +25,9 @@ abstract final class RouteNames {
   // Comparison
   static const String compare = 'compare';
 
+  // Shopping list (Faz C)
+  static const String shoppingList = 'shoppingList';
+
   // Profile sub-screens
   static const String allergenSelection = 'allergenSelection';
   static const String dietFilter = 'dietFilter';

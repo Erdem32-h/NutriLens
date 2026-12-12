@@ -2520,4 +2520,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get openFoodFactsAttribution =>
       'بيانات المنتجات: Open Food Facts (ODbL)';
+
+  @override
+  String get shoppingList => 'قائمة التسوق';
+
+  @override
+  String get shoppingListSubtitle => 'ترشيحات ذكية وملخص صحي';
+
+  @override
+  String get shoppingAddHint => 'أضف منتجاً (مثل حليب، خبز، زبادي)';
+
+  @override
+  String get shoppingEmptyTitle => 'قائمة التسوق فارغة';
+
+  @override
+  String get shoppingEmptySubtitle =>
+      'اكتب اسم منتج أو أضف منتجاً ممسوحاً لعرض أفضل 3 خيارات تناسبك.';
+
+  @override
+  String get shoppingAddedToList => 'تمت الإضافة إلى قائمة التسوق';
+
+  @override
+  String get shoppingViewList => 'عرض القائمة';
+
+  @override
+  String get shoppingBestForYou => 'أفضل 3 خيارات لك';
+
+  @override
+  String get shoppingSelectItem => 'اختيار';
+
+  @override
+  String get shoppingAvgHpScore => 'متوسط نقاط HP';
+
+  @override
+  String shoppingUnsuitableWarning(int count) {
+    return '$count منتجات لا تناسب فلاترك';
+  }
+
+  @override
+  String get shoppingClearChecked => 'مسح المحدد';
+
+  @override
+  String get addToShoppingList => 'إضافة إلى قائمة التسوق';
 }

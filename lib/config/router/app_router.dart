@@ -34,6 +34,7 @@ import '../../features/product/presentation/screens/additive_detail_screen.dart'
 import '../../features/nutrient_guide/presentation/screens/nutrient_detail_screen.dart';
 import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen.dart';
 import '../../features/comparison/presentation/screens/comparison_screen.dart';
+import '../../features/shopping/presentation/screens/shopping_list_screen.dart';
 import '../../features/water/presentation/screens/water_screen.dart';
 import '../../features/fasting/presentation/screens/fasting_screen.dart';
 import '../../features/ramadan/presentation/screens/ramadan_screen.dart';
@@ -303,6 +304,12 @@ GoRouter createRouter(WidgetRef ref) {
         name: RouteNames.subscription,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const SubscriptionScreen(),
+      ),
+      GoRoute(
+        path: '/shopping',
+        name: RouteNames.shoppingList,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const ShoppingListScreen(),
       ),
       GoRoute(
         path: '/compare',

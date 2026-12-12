@@ -1038,5 +1038,18 @@
   "personalFitNoAdditives": "无添加剂",
   "personalFitNotCompatible": "{name}：不适合",
   "personalFitContains": "含有：{name}",
-  "openFoodFactsAttribution": "产品数据：Open Food Facts (ODbL)"
+  "openFoodFactsAttribution": "产品数据：Open Food Facts (ODbL)",
+  "shoppingList": "购物清单",
+  "shoppingListSubtitle": "智能商品推荐与健康摘要",
+  "shoppingAddHint": "添加商品（如牛奶、面包、酸奶）",
+  "shoppingEmptyTitle": "购物清单为空",
+  "shoppingEmptySubtitle": "输入商品名或添加已扫描的商品，为你推荐最合适的3个选择。",
+  "shoppingAddedToList": "已添加到购物清单",
+  "shoppingViewList": "查看清单",
+  "shoppingBestForYou": "最适合你的3个选择",
+  "shoppingSelectItem": "选择",
+  "shoppingAvgHpScore": "平均 HP 评分",
+  "shoppingUnsuitableWarning": "{count} 件商品不符合你的筛选条件",
+  "shoppingClearChecked": "清除已购",
+  "addToShoppingList": "加入购物清单"
 }
