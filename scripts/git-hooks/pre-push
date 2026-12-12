@@ -1,0 +1,28 @@
+#!/bin/sh
+# Blocks a push whose commits would fail CI's `dart format` step.
+# Checks the pushed commit, not the working tree, so another session's
+# uncommitted files never block (or hide) anything.
+# Install once per clone: sh scripts/git-hooks/install.sh
+command -v dart >/dev/null 2>&1 || {
+  echo "pre-push: dart not found, format check skipped" >&2
+  exit 0
+}
+
+root=$(git rev-parse --show-toplevel) || exit 1
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+
+while read -r _ sha _ _; do
+  case "$sha" in *[!0]*) ;; *) continue ;; esac # branch deletion
+  dir="$tmp/$sha"
+  mkdir -p "$dir/.dart_tool"
+  git archive "$sha" lib test pubspec.yaml analysis_options.yaml |
+    tar -x -C "$dir" || exit 1
+  # dart format picks its style from the package's language version.
+  cp "$root/.dart_tool/package_config.json" "$dir/.dart_tool/" 2>/dev/null
+  if ! out=$(cd "$dir" && dart format --output=none --set-exit-if-changed lib test 2>&1); then
+    echo "$out" >&2
+    echo "pre-push: push blocked. Run: dart format lib test   then commit and push again." >&2
+    exit 1
+  fi
+done
