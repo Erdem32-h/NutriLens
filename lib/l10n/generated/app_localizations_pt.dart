@@ -404,19 +404,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get worstScore => 'WORST';
 
   @override
-  String get contentAnalysis => 'Content Analysis';
+  String get contentAnalysis => 'Análise do conteúdo';
 
   @override
-  String get eCodeAnalysis => 'E-Code Analysis';
+  String get eCodeAnalysis => 'Análise de códigos E';
 
   @override
-  String get risky => 'RISKY';
+  String get risky => 'RISCO';
 
   @override
-  String get caution => 'CAUTION';
+  String get caution => 'CUIDADO';
 
   @override
-  String get safeLabel => 'SAFE';
+  String get safeLabel => 'SEGURO';
 
   @override
   String get naturalLabel => 'NATURAL';
@@ -425,25 +425,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ultraProcessed => 'Ultraprocessado';
 
   @override
-  String get highSugar => 'Very high sugar content!';
+  String get highSugar => 'Teor de açúcar muito alto!';
 
   @override
-  String get moderateSugar => 'Moderate sugar content';
+  String get moderateSugar => 'Teor de açúcar moderado';
 
   @override
-  String get highSaturatedFat => 'Very high saturated fat!';
+  String get highSaturatedFat => 'Gordura saturada muito alta!';
 
   @override
-  String get containsPalmOil => 'Contains palm oil';
+  String get containsPalmOil => 'Contém óleo de palma';
 
   @override
-  String get mayContainTransFat => 'May contain trans fat';
+  String get mayContainTransFat => 'Pode conter gordura trans';
 
   @override
-  String get containsFlavoring => 'Contains flavorings';
+  String get containsFlavoring => 'Contém aromatizantes';
 
   @override
-  String get highSalt => 'High salt content';
+  String get highSalt => 'Teor de sal alto';
 
   @override
   String get energyValue => 'Energia';
@@ -452,7 +452,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fatLabel => 'Gordura';
 
   @override
-  String get sugarLabel => 'Sugar';
+  String get sugarLabel => 'Açúcar';
 
   @override
   String get saturatedFatLabel => 'Gordura Saturada';
@@ -464,19 +464,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get saltLabel => 'Sal';
 
   @override
-  String get lowLevel => 'LOW';
+  String get lowLevel => 'BAIXO';
 
   @override
-  String get moderateLevel => 'MODERATE';
+  String get moderateLevel => 'MODERADO';
 
   @override
-  String get highLevel => 'HIGH';
+  String get highLevel => 'ALTO';
 
   @override
-  String get criticalLevel => 'CRITICAL';
+  String get criticalLevel => 'CRÍTICO';
 
   @override
-  String get veryHighLevel => 'VERY HIGH';
+  String get veryHighLevel => 'MUITO ALTO';
 
   @override
   String get dailyValue => 'Daily Value';
@@ -788,109 +788,109 @@ class AppLocalizationsPt extends AppLocalizations {
       'Network error. Check your connection and try again.';
 
   @override
-  String get filterGluten => 'Gluten';
+  String get filterGluten => 'Glúten';
 
   @override
-  String get filterGlutenDesc => 'Filters wheat, barley, oats, and rye.';
+  String get filterGlutenDesc => 'Filtra trigo, cevada, aveia e centeio.';
 
   @override
   String get filterLactose => 'Lactose';
 
   @override
-  String get filterLactoseDesc => 'Warns when dairy products are present.';
+  String get filterLactoseDesc => 'Avisa quando há laticínios.';
 
   @override
-  String get filterPeanut => 'Peanut';
+  String get filterPeanut => 'Amendoim';
 
   @override
-  String get filterPeanutDesc => 'Warns when peanuts are present.';
+  String get filterPeanutDesc => 'Avisa quando há amendoim.';
 
   @override
-  String get filterSoy => 'Soy';
+  String get filterSoy => 'Soja';
 
   @override
-  String get filterSoyDesc => 'Filters soy and soy lecithin.';
+  String get filterSoyDesc => 'Filtra soja e lecitina de soja.';
 
   @override
-  String get filterEgg => 'Egg';
+  String get filterEgg => 'Ovo';
 
   @override
-  String get filterEggDesc => 'Warns when eggs are present.';
+  String get filterEggDesc => 'Avisa quando há ovo.';
 
   @override
-  String get filterFish => 'Fish and Seafood';
+  String get filterFish => 'Peixe e frutos do mar';
 
   @override
-  String get filterFishDesc => 'Indicates fish, shrimp, and other seafood.';
+  String get filterFishDesc => 'Indica peixe, camarão e outros frutos do mar.';
 
   @override
-  String get filterVegan => 'Vegan';
+  String get filterVegan => 'Vegano';
 
   @override
   String get filterVeganDesc =>
-      'Blocks animal-based ingredients (milk, meat, honey, eggs).';
+      'Filtra ingredientes de origem animal (leite, carne, mel, ovo).';
 
   @override
-  String get filterVegetarian => 'Vegetarian';
+  String get filterVegetarian => 'Vegetariano';
 
   @override
-  String get filterVegetarianDesc => 'Filters all meat products.';
+  String get filterVegetarianDesc => 'Filtra todos os produtos de carne.';
 
   @override
-  String get filterHalal => 'Halal Sensitivity';
+  String get filterHalal => 'Sensibilidade halal';
 
   @override
-  String get filterHalalDesc => 'Filters pork products and alcohol.';
+  String get filterHalalDesc => 'Filtra produtos de porco e álcool.';
 
   @override
-  String get filterPalmOil => 'Palm Oil';
+  String get filterPalmOil => 'Óleo de palma';
 
   @override
-  String get filterPalmOilDesc => 'Filters palm oil ingredients.';
+  String get filterPalmOilDesc => 'Filtra ingredientes com óleo de palma.';
 
   @override
-  String get filterTransFat => 'Trans Fat / Margarine';
+  String get filterTransFat => 'Gordura trans / margarina';
 
   @override
-  String get filterTransFatDesc => 'Filters trans and hydrogenated fats.';
+  String get filterTransFatDesc => 'Filtra gorduras trans e hidrogenadas.';
 
   @override
-  String get filterCanola => 'Canola Oil';
+  String get filterCanola => 'Óleo de canola';
 
   @override
-  String get filterCanolaDesc => 'Filters canola / rapeseed oil.';
+  String get filterCanolaDesc => 'Filtra óleo de canola / colza.';
 
   @override
-  String get filterMsg => 'MSG';
+  String get filterMsg => 'Glutamato (MSG)';
 
   @override
   String get filterMsgDesc =>
-      'Monosodium glutamate and similar flavor enhancers.';
+      'Glutamato monossódico e realçadores de sabor semelhantes.';
 
   @override
-  String get filterAspartame => 'Artificial Sweetener';
+  String get filterAspartame => 'Adoçante artificial';
 
   @override
-  String get filterAspartameDesc => 'Aspartame, sucralose, acesulfame, etc.';
+  String get filterAspartameDesc => 'Aspartame, sucralose, acessulfame, etc.';
 
   @override
-  String get filterHfcs => 'High Fructose Corn Syrup';
+  String get filterHfcs => 'Xarope de milho rico em frutose';
 
   @override
-  String get filterHfcsDesc => 'Corn syrup, glucose-fructose syrup.';
+  String get filterHfcsDesc => 'Xarope de milho, xarope de glucose-frutose.';
 
   @override
-  String get filterNitrite => 'Nitrite / Nitrate (Preservatives)';
+  String get filterNitrite => 'Nitritos / nitratos (conservantes)';
 
   @override
   String get filterNitriteDesc =>
-      'E250 and similar processed meat preservatives.';
+      'E250 e conservantes semelhantes de carnes processadas.';
 
   @override
-  String get filterColorant => 'Artificial Colorants';
+  String get filterColorant => 'Corantes artificiais';
 
   @override
-  String get filterColorantDesc => 'E1 series colorants and dyes.';
+  String get filterColorantDesc => 'Corantes da série E1.';
 
   @override
   String get tabBarcode => 'Código de Barras';
@@ -980,10 +980,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get turkishCodex => 'Turkish Codex';
 
   @override
-  String get riskLevel => 'Risk Level';
+  String get riskLevel => 'Nível de risco';
 
   @override
-  String get dietarySuitability => 'Dietary Suitability';
+  String get dietarySuitability => 'Adequação alimentar';
 
   @override
   String get vegan => 'Vegano';
@@ -996,11 +996,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bannedAdditive =>
-      'This additive is banned by EFSA or the Turkish Food Codex.';
+      'Este aditivo é proibido pela EFSA ou pelo Códex Alimentar turco.';
 
   @override
   String get counterfeitWarningTitle =>
-      'WARNING: On Counterfeit/Adulterated List!';
+      'ATENÇÃO: na lista de produtos falsificados/adulterados!';
 
   @override
   String get counterfeitViewSource => 'View Ministry of Agriculture source';
@@ -1013,28 +1013,29 @@ class AppLocalizationsPt extends AppLocalizations {
   String get counterfeitSyncing => 'Updating counterfeit product list...';
 
   @override
-  String get noCounterfeitFound => 'Not found on counterfeit product list';
+  String get noCounterfeitFound =>
+      'Não consta na lista de produtos falsificados';
 
   @override
-  String get gaugeExcellent => 'Excellent';
+  String get gaugeExcellent => 'Excelente';
 
   @override
-  String get gaugeGood => 'Good';
+  String get gaugeGood => 'Bom';
 
   @override
-  String get gaugeModerate => 'Moderate';
+  String get gaugeModerate => 'Moderado';
 
   @override
-  String get gaugeWeak => 'Poor';
+  String get gaugeWeak => 'Fraco';
 
   @override
-  String get gaugeBad => 'Bad';
+  String get gaugeBad => 'Mau';
 
   @override
   String get hpScoreLabel => 'Pontuação NutriLens HP';
 
   @override
-  String get allergenWarningTitle => 'WARNING: Contains Allergen';
+  String get allergenWarningTitle => 'ATENÇÃO: contém alergênicos';
 
   @override
   String get continueAsGuest => 'Continue as guest';

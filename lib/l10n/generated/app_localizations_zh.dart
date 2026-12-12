@@ -394,46 +394,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get worstScore => 'WORST';
 
   @override
-  String get contentAnalysis => 'Content Analysis';
+  String get contentAnalysis => '成分分析';
 
   @override
-  String get eCodeAnalysis => 'E-Code Analysis';
+  String get eCodeAnalysis => 'E 编号分析';
 
   @override
-  String get risky => 'RISKY';
+  String get risky => '有风险';
 
   @override
-  String get caution => 'CAUTION';
+  String get caution => '注意';
 
   @override
-  String get safeLabel => 'SAFE';
+  String get safeLabel => '安全';
 
   @override
-  String get naturalLabel => 'NATURAL';
+  String get naturalLabel => '天然';
 
   @override
   String get ultraProcessed => '超加工食品';
 
   @override
-  String get highSugar => 'Very high sugar content!';
+  String get highSugar => '含糖量非常高！';
 
   @override
-  String get moderateSugar => 'Moderate sugar content';
+  String get moderateSugar => '含糖量中等';
 
   @override
-  String get highSaturatedFat => 'Very high saturated fat!';
+  String get highSaturatedFat => '饱和脂肪非常高！';
 
   @override
-  String get containsPalmOil => 'Contains palm oil';
+  String get containsPalmOil => '含有棕榈油';
 
   @override
-  String get mayContainTransFat => 'May contain trans fat';
+  String get mayContainTransFat => '可能含有反式脂肪';
 
   @override
-  String get containsFlavoring => 'Contains flavorings';
+  String get containsFlavoring => '含有香精香料';
 
   @override
-  String get highSalt => 'High salt content';
+  String get highSalt => '含盐量高';
 
   @override
   String get energyValue => '热量';
@@ -442,7 +442,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fatLabel => '脂肪';
 
   @override
-  String get sugarLabel => 'Sugar';
+  String get sugarLabel => '糖';
 
   @override
   String get saturatedFatLabel => '饱和脂肪';
@@ -454,19 +454,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saltLabel => '盐';
 
   @override
-  String get lowLevel => 'LOW';
+  String get lowLevel => '低';
 
   @override
-  String get moderateLevel => 'MODERATE';
+  String get moderateLevel => '中等';
 
   @override
-  String get highLevel => 'HIGH';
+  String get highLevel => '高';
 
   @override
-  String get criticalLevel => 'CRITICAL';
+  String get criticalLevel => '严重偏高';
 
   @override
-  String get veryHighLevel => 'VERY HIGH';
+  String get veryHighLevel => '非常高';
 
   @override
   String get dailyValue => 'Daily Value';
@@ -773,109 +773,106 @@ class AppLocalizationsZh extends AppLocalizations {
       'Network error. Check your connection and try again.';
 
   @override
-  String get filterGluten => 'Gluten';
+  String get filterGluten => '麸质';
 
   @override
-  String get filterGlutenDesc => 'Filters wheat, barley, oats, and rye.';
+  String get filterGlutenDesc => '筛查小麦、大麦、燕麦和黑麦。';
 
   @override
-  String get filterLactose => 'Lactose';
+  String get filterLactose => '乳糖';
 
   @override
-  String get filterLactoseDesc => 'Warns when dairy products are present.';
+  String get filterLactoseDesc => '含有乳制品时提醒。';
 
   @override
-  String get filterPeanut => 'Peanut';
+  String get filterPeanut => '花生';
 
   @override
-  String get filterPeanutDesc => 'Warns when peanuts are present.';
+  String get filterPeanutDesc => '含有花生时提醒。';
 
   @override
-  String get filterSoy => 'Soy';
+  String get filterSoy => '大豆';
 
   @override
-  String get filterSoyDesc => 'Filters soy and soy lecithin.';
+  String get filterSoyDesc => '筛查大豆和大豆卵磷脂。';
 
   @override
-  String get filterEgg => 'Egg';
+  String get filterEgg => '鸡蛋';
 
   @override
-  String get filterEggDesc => 'Warns when eggs are present.';
+  String get filterEggDesc => '含有鸡蛋时提醒。';
 
   @override
-  String get filterFish => 'Fish and Seafood';
+  String get filterFish => '鱼类和海鲜';
 
   @override
-  String get filterFishDesc => 'Indicates fish, shrimp, and other seafood.';
+  String get filterFishDesc => '标示鱼、虾及其他海鲜。';
 
   @override
-  String get filterVegan => 'Vegan';
+  String get filterVegan => '纯素';
 
   @override
-  String get filterVeganDesc =>
-      'Blocks animal-based ingredients (milk, meat, honey, eggs).';
+  String get filterVeganDesc => '筛查动物源性配料（奶、肉、蜂蜜、蛋）。';
 
   @override
-  String get filterVegetarian => 'Vegetarian';
+  String get filterVegetarian => '素食';
 
   @override
-  String get filterVegetarianDesc => 'Filters all meat products.';
+  String get filterVegetarianDesc => '筛查所有肉类制品。';
 
   @override
-  String get filterHalal => 'Halal Sensitivity';
+  String get filterHalal => '清真';
 
   @override
-  String get filterHalalDesc => 'Filters pork products and alcohol.';
+  String get filterHalalDesc => '筛查猪肉制品和酒精。';
 
   @override
-  String get filterPalmOil => 'Palm Oil';
+  String get filterPalmOil => '棕榈油';
 
   @override
-  String get filterPalmOilDesc => 'Filters palm oil ingredients.';
+  String get filterPalmOilDesc => '筛查棕榈油成分。';
 
   @override
-  String get filterTransFat => 'Trans Fat / Margarine';
+  String get filterTransFat => '反式脂肪 / 人造黄油';
 
   @override
-  String get filterTransFatDesc => 'Filters trans and hydrogenated fats.';
+  String get filterTransFatDesc => '筛查反式脂肪和氢化脂肪。';
 
   @override
-  String get filterCanola => 'Canola Oil';
+  String get filterCanola => '菜籽油';
 
   @override
-  String get filterCanolaDesc => 'Filters canola / rapeseed oil.';
+  String get filterCanolaDesc => '筛查芥花油 / 菜籽油。';
 
   @override
-  String get filterMsg => 'MSG';
+  String get filterMsg => '味精 (MSG)';
 
   @override
-  String get filterMsgDesc =>
-      'Monosodium glutamate and similar flavor enhancers.';
+  String get filterMsgDesc => '谷氨酸钠及类似增味剂。';
 
   @override
-  String get filterAspartame => 'Artificial Sweetener';
+  String get filterAspartame => '人工甜味剂';
 
   @override
-  String get filterAspartameDesc => 'Aspartame, sucralose, acesulfame, etc.';
+  String get filterAspartameDesc => '阿斯巴甜、三氯蔗糖、安赛蜜等。';
 
   @override
-  String get filterHfcs => 'High Fructose Corn Syrup';
+  String get filterHfcs => '高果糖玉米糖浆';
 
   @override
-  String get filterHfcsDesc => 'Corn syrup, glucose-fructose syrup.';
+  String get filterHfcsDesc => '玉米糖浆、果葡糖浆。';
 
   @override
-  String get filterNitrite => 'Nitrite / Nitrate (Preservatives)';
+  String get filterNitrite => '亚硝酸盐 / 硝酸盐（防腐剂）';
 
   @override
-  String get filterNitriteDesc =>
-      'E250 and similar processed meat preservatives.';
+  String get filterNitriteDesc => 'E250 及类似的加工肉类防腐剂。';
 
   @override
-  String get filterColorant => 'Artificial Colorants';
+  String get filterColorant => '人工色素';
 
   @override
-  String get filterColorantDesc => 'E1 series colorants and dyes.';
+  String get filterColorantDesc => 'E1 系列着色剂和染料。';
 
   @override
   String get tabBarcode => '条形码';
@@ -963,10 +960,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get turkishCodex => 'Turkish Codex';
 
   @override
-  String get riskLevel => 'Risk Level';
+  String get riskLevel => '风险等级';
 
   @override
-  String get dietarySuitability => 'Dietary Suitability';
+  String get dietarySuitability => '饮食适宜性';
 
   @override
   String get vegan => '纯素';
@@ -978,12 +975,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get halal => '清真';
 
   @override
-  String get bannedAdditive =>
-      'This additive is banned by EFSA or the Turkish Food Codex.';
+  String get bannedAdditive => '该添加剂已被 EFSA 或《土耳其食品法典》禁用。';
 
   @override
-  String get counterfeitWarningTitle =>
-      'WARNING: On Counterfeit/Adulterated List!';
+  String get counterfeitWarningTitle => '警告：已列入假冒/掺假产品名单！';
 
   @override
   String get counterfeitViewSource => 'View Ministry of Agriculture source';
@@ -996,28 +991,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get counterfeitSyncing => 'Updating counterfeit product list...';
 
   @override
-  String get noCounterfeitFound => 'Not found on counterfeit product list';
+  String get noCounterfeitFound => '未在假冒产品名单中找到';
 
   @override
-  String get gaugeExcellent => 'Excellent';
+  String get gaugeExcellent => '优秀';
 
   @override
-  String get gaugeGood => 'Good';
+  String get gaugeGood => '良好';
 
   @override
-  String get gaugeModerate => 'Moderate';
+  String get gaugeModerate => '中等';
 
   @override
-  String get gaugeWeak => 'Poor';
+  String get gaugeWeak => '较差';
 
   @override
-  String get gaugeBad => 'Bad';
+  String get gaugeBad => '差';
 
   @override
   String get hpScoreLabel => 'NutriLens HP 评分';
 
   @override
-  String get allergenWarningTitle => 'WARNING: Contains Allergen';
+  String get allergenWarningTitle => '警告：含有过敏原';
 
   @override
   String get continueAsGuest => 'Continue as guest';
@@ -2369,31 +2364,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get priorityLowSugar => '低糖';
 
   @override
-  String get priorityLowSugarDesc => '每 100 克 5 克及以下为好，超过 22.5 克为高';
+  String get priorityLowSugarDesc => '每 100 克含量：5 克及以下为佳，超过 22.5 克为偏高';
 
   @override
   String get priorityLowSalt => '低盐';
 
   @override
-  String get priorityLowSaltDesc => '每 100 克 0.3 克及以下为好，超过 1.5 克为高';
+  String get priorityLowSaltDesc => '每 100 克含量：0.3 克及以下为佳，超过 1.5 克为偏高';
 
   @override
   String get priorityLowSatFat => '低饱和脂肪';
 
   @override
-  String get priorityLowSatFatDesc => '每 100 克 1.5 克及以下为好，超过 5 克为高';
+  String get priorityLowSatFatDesc => '每 100 克含量：1.5 克及以下为佳，超过 5 克为偏高';
 
   @override
   String get priorityHighFiber => '高纤维';
 
   @override
-  String get priorityHighFiberDesc => '每 100 克 6 克及以上为好，低于 3 克为低';
+  String get priorityHighFiberDesc => '每 100 克含量：6 克及以上为佳，低于 3 克为偏低';
 
   @override
   String get priorityHighProtein => '高蛋白';
 
   @override
-  String get priorityHighProteinDesc => '每 100 克 10 克及以上为好，低于 5 克为低';
+  String get priorityHighProteinDesc => '每 100 克含量：10 克及以上为佳，低于 5 克为偏低';
 
   @override
   String get priorityAvoidAdditives => '无添加剂';
