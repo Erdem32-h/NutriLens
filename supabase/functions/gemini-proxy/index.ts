@@ -77,8 +77,12 @@ function languageName(code?: string): string {
       return "French";
     case "es":
       return "Spanish";
+    case "pt":
+      return "Portuguese";
     case "ar":
       return "Arabic";
+    case "zh":
+      return "Simplified Chinese";
     default:
       return "Turkish";
   }
