@@ -164,8 +164,23 @@ workflows:
           EOF
       - name: Build IPA
         script: |
+          # Query App Store Connect for the latest TestFlight build number so
+          # Codemagic never collides with builds uploaded from GitHub Actions
+          # (e.g. build 60). Always increments latest + 1.
+          APP_ID=$(app-store-connect apps list --bundle-id-identifier app.nutrilens.ios --json \
+            | python3 -c "import sys,json; d=json.load(sys.stdin); print(d[0]['id'] if d else '')")
+          LATEST_BUILD=0
+          if [ -n "$APP_ID" ]; then
+            LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$APP_ID" || echo 0)
+          fi
+          NEXT_BUILD=$((LATEST_BUILD + 1))
+          if [ "$BUILD_NUMBER" -ge "$NEXT_BUILD" ] 2>/dev/null; then
+            NEXT_BUILD=$BUILD_NUMBER
+          fi
+          echo "Resolved iOS build number: $NEXT_BUILD (TestFlight latest: $LATEST_BUILD, Codemagic: $BUILD_NUMBER)"
+
           flutter build ipa --release \
-            --build-number=$BUILD_NUMBER \
+            --build-number=$NEXT_BUILD \
             --dart-define=SUPABASE_URL=$SUPABASE_URL \
             --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY \
             --dart-define=SENTRY_DSN=$SENTRY_DSN \
