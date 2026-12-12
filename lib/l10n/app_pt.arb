@@ -1081,5 +1081,11 @@
   "familyMemberSummary": "{allergens} alérgenos · {priorities} prioridades",
   "familyNameHint": "Nome (ex. Parceiro, Mãe)",
   "familyPrimaryProfileName": "Você",
-  "familyFitSummary": "Adequado para {compatible}/{total} perfis da família"
+  "familyFitSummary": "Adequado para {compatible}/{total} perfis da família",
+  "shoppingDefaultList": "Geral",
+  "shoppingNewList": "Nova lista",
+  "shoppingNewListHint": "Nome da lista (ex. Mercado semanal)",
+  "shoppingWeeklyBudget": "Orçamento semanal",
+  "shoppingSetBudget": "Definir orçamento",
+  "shoppingBudgetHint": "Orçamento semanal (₺)"
 }

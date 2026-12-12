@@ -2692,4 +2692,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String familyFitSummary(int compatible, int total) {
     return 'Suitable for $compatible/$total family profiles';
   }
+
+  @override
+  String get shoppingDefaultList => 'General';
+
+  @override
+  String get shoppingNewList => 'New list';
+
+  @override
+  String get shoppingNewListHint => 'List name (e.g. Weekly Groceries)';
+
+  @override
+  String get shoppingWeeklyBudget => 'Weekly Budget';
+
+  @override
+  String get shoppingSetBudget => 'Set budget';
+
+  @override
+  String get shoppingBudgetHint => 'Weekly budget (₺)';
 }

@@ -1236,5 +1236,11 @@
       "compatible": { "type": "int" },
       "total": { "type": "int" }
     }
-  }
+  },
+  "shoppingDefaultList": "Genel",
+  "shoppingNewList": "Yeni liste",
+  "shoppingNewListHint": "Liste adı (ör. Haftalık Market)",
+  "shoppingWeeklyBudget": "Haftalık Bütçe",
+  "shoppingSetBudget": "Bütçe belirle",
+  "shoppingBudgetHint": "Haftalık bütçe (₺)"
 }

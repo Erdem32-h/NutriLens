@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
+import '../../../../core/providers/monetization_provider.dart';
 import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_header.dart';
@@ -47,7 +48,7 @@ class PersonalPrioritiesScreen extends ConsumerWidget {
                   subtitle: desc,
                   isSelected: selected.contains(criterion),
                   tint: tint,
-                  onTap: () => _toggle(ref, criterion),
+                  onTap: () => _toggle(context, ref, criterion),
                 );
               },
             ),
@@ -58,7 +59,17 @@ class PersonalPrioritiesScreen extends ConsumerWidget {
   }
 }
 
-void _toggle(WidgetRef ref, FitCriterion criterion) {
+const int _kFreePriorityLimit = 2;
+
+void _toggle(BuildContext context, WidgetRef ref, FitCriterion criterion) {
+  final current = ref.read(personalPrioritiesProvider);
+  final adding = !current.contains(criterion);
+  if (adding &&
+      current.length >= _kFreePriorityLimit &&
+      !ref.read(isPremiumProvider)) {
+    GoRouter.maybeOf(context)?.push('/paywall');
+    return;
+  }
   ref.read(personalPrioritiesProvider.notifier).toggle(criterion);
   final now = ref.read(personalPrioritiesProvider);
   ref

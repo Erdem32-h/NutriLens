@@ -2578,4 +2578,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String familyFitSummary(int compatible, int total) {
     return '适合 $compatible/$total 位家庭成员';
   }
+
+  @override
+  String get shoppingDefaultList => '默认';
+
+  @override
+  String get shoppingNewList => '新建清单';
+
+  @override
+  String get shoppingNewListHint => '清单名称（如 每周采购）';
+
+  @override
+  String get shoppingWeeklyBudget => '每周预算';
+
+  @override
+  String get shoppingSetBudget => '设置预算';
+
+  @override
+  String get shoppingBudgetHint => '每周预算 (₺)';
 }

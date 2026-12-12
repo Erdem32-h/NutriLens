@@ -2680,4 +2680,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String familyFitSummary(int compatible, int total) {
     return 'مناسب لـ $compatible/$total من ملفات العائلة';
   }
+
+  @override
+  String get shoppingDefaultList => 'عامة';
+
+  @override
+  String get shoppingNewList => 'قائمة جديدة';
+
+  @override
+  String get shoppingNewListHint => 'اسم القائمة (مثل أسبوعية)';
+
+  @override
+  String get shoppingWeeklyBudget => 'الميزانية الأسبوعية';
+
+  @override
+  String get shoppingSetBudget => 'تحديد الميزانية';
+
+  @override
+  String get shoppingBudgetHint => 'الميزانية الأسبوعية (₺)';
 }

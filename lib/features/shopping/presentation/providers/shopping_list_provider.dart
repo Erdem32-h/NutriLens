@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../config/drift/app_database.dart';
 import '../../../../core/constants/product_categories.dart';
+import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/services/alternative_ranker.dart';
 import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../product/domain/entities/nutriments_entity.dart';
@@ -14,17 +15,131 @@ import '../../data/shopping_list_local_datasource.dart';
 import '../../domain/shopping_budget_calculator.dart';
 import '../../domain/shopping_list_summary.dart';
 
+const String kDefaultShoppingList = 'default';
+const String _kShoppingListsKey = 'shopping_lists_v1';
+const String _kShoppingItemListsKey = 'shopping_item_lists_v1';
+const String _kWeeklyBudgetKey = 'shopping_weekly_budget_try_v1';
+
+class ShoppingListsNotifier extends Notifier<List<String>> {
+  @override
+  List<String> build() {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final saved = prefs.getStringList(_kShoppingListsKey) ?? const [];
+    final out = <String>[kDefaultShoppingList];
+    for (final name in saved) {
+      if (name.trim().isNotEmpty && !out.contains(name)) out.add(name);
+    }
+    return out;
+  }
+
+  Future<void> addList(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || state.contains(trimmed)) return;
+    final next = [...state, trimmed];
+    state = next;
+    await ref
+        .read(sharedPreferencesProvider)
+        .setStringList(
+          _kShoppingListsKey,
+          next.where((n) => n != kDefaultShoppingList).toList(),
+        );
+  }
+}
+
+final shoppingListsProvider =
+    NotifierProvider<ShoppingListsNotifier, List<String>>(
+      ShoppingListsNotifier.new,
+    );
+
+/// Maps shopping item id -> list name (missing key implies [kDefaultShoppingList]).
+class ShoppingItemListMapNotifier extends Notifier<Map<String, String>> {
+  @override
+  Map<String, String> build() {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final raw = prefs.getString(_kShoppingItemListsKey);
+    if (raw == null || raw.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map((k, v) => MapEntry(k, v.toString()));
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Future<void> assign(String itemId, String listName) async {
+    if (listName == kDefaultShoppingList) return;
+    final next = {...state, itemId: listName};
+    state = next;
+    await ref
+        .read(sharedPreferencesProvider)
+        .setString(_kShoppingItemListsKey, jsonEncode(next));
+  }
+}
+
+final shoppingItemListMapProvider =
+    NotifierProvider<ShoppingItemListMapNotifier, Map<String, String>>(
+      ShoppingItemListMapNotifier.new,
+    );
+
+class ActiveShoppingListNotifier extends Notifier<String> {
+  @override
+  String build() => kDefaultShoppingList;
+
+  void select(String name) => state = name;
+}
+
+final activeShoppingListProvider =
+    NotifierProvider<ActiveShoppingListNotifier, String>(
+      ActiveShoppingListNotifier.new,
+    );
+
+class WeeklyBudgetNotifier extends Notifier<double?> {
+  @override
+  double? build() {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final v = prefs.getDouble(_kWeeklyBudgetKey);
+    return (v != null && v > 0) ? v : null;
+  }
+
+  Future<void> setBudget(double? value) async {
+    final normalized = (value != null && value > 0) ? value : null;
+    state = normalized;
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (normalized == null) {
+      await prefs.remove(_kWeeklyBudgetKey);
+    } else {
+      await prefs.setDouble(_kWeeklyBudgetKey, normalized);
+    }
+  }
+}
+
+final weeklyBudgetProvider = NotifierProvider<WeeklyBudgetNotifier, double?>(
+  WeeklyBudgetNotifier.new,
+);
+
 final shoppingListDatasourceProvider = Provider<ShoppingListLocalDatasource>((
   ref,
 ) {
   return ShoppingListLocalDatasource(ref.watch(appDatabaseProvider));
 });
 
-final shoppingListItemsProvider = StreamProvider<List<ShoppingListItemRow>>((
-  ref,
-) {
-  return ref.watch(shoppingListDatasourceProvider).watchAll();
-});
+final _allShoppingListItemsProvider = StreamProvider<List<ShoppingListItemRow>>(
+  (ref) {
+    return ref.watch(shoppingListDatasourceProvider).watchAll();
+  },
+);
+
+final shoppingListItemsProvider =
+    Provider<AsyncValue<List<ShoppingListItemRow>>>((ref) {
+      final allAsync = ref.watch(_allShoppingListItemsProvider);
+      final active = ref.watch(activeShoppingListProvider);
+      final map = ref.watch(shoppingItemListMapProvider);
+      return allAsync.whenData(
+        (rows) => rows
+            .where((r) => (map[r.id] ?? kDefaultShoppingList) == active)
+            .toList(),
+      );
+    });
 
 /// Top 3 personally ranked community products for a canonical [category].
 final categoryRecommendationsProvider =

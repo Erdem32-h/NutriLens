@@ -1081,5 +1081,11 @@
   "familyMemberSummary": "{allergens} 项过敏原 · {priorities} 项偏好",
   "familyNameHint": "称呼（如 伴侣、妈妈）",
   "familyPrimaryProfileName": "我",
-  "familyFitSummary": "适合 {compatible}/{total} 位家庭成员"
+  "familyFitSummary": "适合 {compatible}/{total} 位家庭成员",
+  "shoppingDefaultList": "默认",
+  "shoppingNewList": "新建清单",
+  "shoppingNewListHint": "清单名称（如 每周采购）",
+  "shoppingWeeklyBudget": "每周预算",
+  "shoppingSetBudget": "设置预算",
+  "shoppingBudgetHint": "每周预算 (₺)"
 }

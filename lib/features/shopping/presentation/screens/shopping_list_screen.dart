@@ -8,6 +8,7 @@ import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/constants/score_constants.dart';
 import '../../../../core/extensions/l10n_extension.dart';
+import '../../../../core/providers/monetization_provider.dart';
 import '../../../../core/services/alternative_ranker.dart';
 import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -45,9 +46,11 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
     _controller.clear();
 
     final category = ShoppingCategoryMatcher.match(text);
+    final activeList = ref.read(activeShoppingListProvider);
     final id = await ref
         .read(shoppingListDatasourceProvider)
         .addFreeText(text, category: category);
+    await ref.read(shoppingItemListMapProvider.notifier).assign(id, activeList);
     ref
         .read(analyticsServiceProvider)
         .track(FunnelEvents.shoppingItemAdded, props: {'source': 'text'});
@@ -56,12 +59,45 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
     }
   }
 
+  Future<void> _createNewList() async {
+    if (!ref.read(isPremiumProvider)) {
+      GoRouter.maybeOf(context)?.push('/paywall');
+      return;
+    }
+    final name = await showDialog<String?>(
+      context: context,
+      builder: (_) => const _TextInputDialog(),
+    );
+    if (name == null || name.trim().isEmpty) return;
+    await ref.read(shoppingListsProvider.notifier).addList(name.trim());
+    ref.read(activeShoppingListProvider.notifier).select(name.trim());
+  }
+
+  Future<void> _editWeeklyBudget(double? current) async {
+    final locale = Localizations.localeOf(context).toString();
+    final fmt = NumberFormat('#0.##', locale);
+    final result = await showDialog<String?>(
+      context: context,
+      builder: (_) => _PriceEditDialog(
+        initialText: current != null ? fmt.format(current) : '',
+        titleOverride: context.l10n.shoppingSetBudget,
+        hintOverride: context.l10n.shoppingBudgetHint,
+      ),
+    );
+    if (result == null) return;
+    final parsed = double.tryParse(result.trim().replaceAll(',', '.'));
+    await ref.read(weeklyBudgetProvider.notifier).setBudget(parsed);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
     final itemsAsync = ref.watch(shoppingListItemsProvider);
     final summaryAsync = ref.watch(shoppingListSummaryProvider);
+    final lists = ref.watch(shoppingListsProvider);
+    final activeList = ref.watch(activeShoppingListProvider);
+    final weeklyBudget = ref.watch(weeklyBudgetProvider);
     final items = itemsAsync.asData?.value ?? const [];
     final hasChecked = items.any((e) => e.checked);
 
@@ -71,6 +107,12 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
         title: Text(l10n.shoppingList),
         backgroundColor: Colors.transparent,
         actions: [
+          IconButton(
+            key: const Key('shopping_budget_btn'),
+            tooltip: l10n.shoppingSetBudget,
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            onPressed: () => _editWeeklyBudget(weeklyBudget),
+          ),
           if (hasChecked)
             TextButton(
               onPressed: () =>
@@ -88,6 +130,39 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
       ),
       body: Column(
         children: [
+          // Multi-list selector bar (Free: 1 list, Premium: unlimited lists)
+          SizedBox(
+            height: 40,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              children: [
+                for (final name in lists) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(
+                        name == kDefaultShoppingList
+                            ? l10n.shoppingDefaultList
+                            : name,
+                      ),
+                      selected: name == activeList,
+                      onSelected: (_) => ref
+                          .read(activeShoppingListProvider.notifier)
+                          .select(name),
+                    ),
+                  ),
+                ],
+                ActionChip(
+                  key: const Key('shopping_new_list_chip'),
+                  avatar: const Icon(Icons.add_rounded, size: 16),
+                  label: Text(l10n.shoppingNewList),
+                  onPressed: _createNewList,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
           // Quick-add input bar
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -133,10 +208,14 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
             ),
           ),
 
-          // Summary card (unsuitable warning FIRST, then average HP Score)
+          // Summary card (unsuitable warning FIRST, then average HP Score + budget)
           if (summaryAsync.asData?.value case final summary?
-              when summary.totalCount > 0)
-            _SummaryBanner(summary: summary),
+              when summary.totalCount > 0 || weeklyBudget != null)
+            _SummaryBanner(
+              summary: summary,
+              weeklyBudget: weeklyBudget,
+              onEditBudget: () => _editWeeklyBudget(weeklyBudget),
+            ),
 
           // List content
           Expanded(
@@ -220,13 +299,32 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
 
 class _SummaryBanner extends StatelessWidget {
   final ShoppingListSummary summary;
+  final double? weeklyBudget;
+  final VoidCallback onEditBudget;
 
-  const _SummaryBanner({required this.summary});
+  const _SummaryBanner({
+    required this.summary,
+    this.weeklyBudget,
+    required this.onEditBudget,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final fmt = NumberFormat(
+      '#0.##',
+      Localizations.localeOf(context).toString(),
+    );
+    final spent = summary.totalPriceTry ?? 0;
+    final ratio = (weeklyBudget != null && weeklyBudget! > 0)
+        ? (spent / weeklyBudget!).clamp(0.0, 1.0)
+        : null;
+    final barColor = (weeklyBudget != null && spent > weeklyBudget!)
+        ? colors.error
+        : (ratio != null && ratio >= 0.8)
+        ? colors.warning
+        : colors.success;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -263,7 +361,9 @@ class _SummaryBanner extends StatelessWidget {
             ),
             const SizedBox(height: 8),
           ],
-          if (summary.averageHpScore != null || summary.totalPriceTry != null)
+          if (summary.averageHpScore != null ||
+              summary.totalPriceTry != null ||
+              weeklyBudget != null)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -289,9 +389,47 @@ class _SummaryBanner extends StatelessWidget {
                       ],
                     ),
                   if (summary.averageHpScore != null &&
-                      summary.totalPriceTry != null)
+                      (summary.totalPriceTry != null || weeklyBudget != null))
                     const SizedBox(height: 6),
-                  if (summary.totalPriceTry != null)
+                  if (weeklyBudget != null) ...[
+                    GestureDetector(
+                      onTap: onEditBudget,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.shoppingWeeklyBudget,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: colors.textSecondary,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '₺${fmt.format(spent)} / ₺${fmt.format(weeklyBudget!)}',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: spent > weeklyBudget!
+                                  ? colors.error
+                                  : colors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        value: ratio ?? 0,
+                        minHeight: 6,
+                        backgroundColor: colors.surfaceCard2,
+                        valueColor: AlwaysStoppedAnimation(barColor),
+                      ),
+                    ),
+                  ] else if (summary.totalPriceTry != null)
                     Row(
                       children: [
                         Expanded(
@@ -305,7 +443,7 @@ class _SummaryBanner extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '₺${NumberFormat('#0.##', Localizations.localeOf(context).toString()).format(summary.totalPriceTry!)}',
+                          '₺${fmt.format(summary.totalPriceTry!)}',
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
@@ -690,8 +828,14 @@ class _SuggestionRow extends StatelessWidget {
 
 class _PriceEditDialog extends StatefulWidget {
   final String initialText;
+  final String? titleOverride;
+  final String? hintOverride;
 
-  const _PriceEditDialog({required this.initialText});
+  const _PriceEditDialog({
+    required this.initialText,
+    this.titleOverride,
+    this.hintOverride,
+  });
 
   @override
   State<_PriceEditDialog> createState() => _PriceEditDialogState();
@@ -716,13 +860,15 @@ class _PriceEditDialogState extends State<_PriceEditDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
-      title: Text(l10n.shoppingSetPrice),
+      title: Text(widget.titleOverride ?? l10n.shoppingSetPrice),
       content: TextField(
         key: const Key('shopping_price_input'),
         controller: _ctrl,
         autofocus: true,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        decoration: InputDecoration(hintText: l10n.shoppingPriceHint),
+        decoration: InputDecoration(
+          hintText: widget.hintOverride ?? l10n.shoppingPriceHint,
+        ),
         onSubmitted: (v) => Navigator.pop(context, v),
       ),
       actions: [
@@ -732,6 +878,47 @@ class _PriceEditDialogState extends State<_PriceEditDialog> {
         ),
         TextButton(
           key: const Key('shopping_price_save_btn'),
+          onPressed: () => Navigator.pop(context, _ctrl.text),
+          child: Text(l10n.saveChanges),
+        ),
+      ],
+    );
+  }
+}
+
+class _TextInputDialog extends StatefulWidget {
+  const _TextInputDialog();
+
+  @override
+  State<_TextInputDialog> createState() => _TextInputDialogState();
+}
+
+class _TextInputDialogState extends State<_TextInputDialog> {
+  final TextEditingController _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.shoppingNewList),
+      content: TextField(
+        controller: _ctrl,
+        autofocus: true,
+        decoration: InputDecoration(hintText: l10n.shoppingNewListHint),
+        onSubmitted: (v) => Navigator.pop(context, v),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
           onPressed: () => Navigator.pop(context, _ctrl.text),
           child: Text(l10n.saveChanges),
         ),

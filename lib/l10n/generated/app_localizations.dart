@@ -4941,6 +4941,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ailede {compatible}/{total} profile uygun'**
   String familyFitSummary(int compatible, int total);
+
+  /// No description provided for @shoppingDefaultList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel'**
+  String get shoppingDefaultList;
+
+  /// No description provided for @shoppingNewList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni liste'**
+  String get shoppingNewList;
+
+  /// No description provided for @shoppingNewListHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liste adı (ör. Haftalık Market)'**
+  String get shoppingNewListHint;
+
+  /// No description provided for @shoppingWeeklyBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık Bütçe'**
+  String get shoppingWeeklyBudget;
+
+  /// No description provided for @shoppingSetBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe belirle'**
+  String get shoppingSetBudget;
+
+  /// No description provided for @shoppingBudgetHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık bütçe (₺)'**
+  String get shoppingBudgetHint;
 }
 
 class _AppLocalizationsDelegate

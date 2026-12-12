@@ -1081,5 +1081,11 @@
   "familyMemberSummary": "{allergens} مسببات حساسية · {priorities} أولويات",
   "familyNameHint": "الاسم (مثل الشريك، الأم)",
   "familyPrimaryProfileName": "أنت",
-  "familyFitSummary": "مناسب لـ {compatible}/{total} من ملفات العائلة"
+  "familyFitSummary": "مناسب لـ {compatible}/{total} من ملفات العائلة",
+  "shoppingDefaultList": "عامة",
+  "shoppingNewList": "قائمة جديدة",
+  "shoppingNewListHint": "اسم القائمة (مثل أسبوعية)",
+  "shoppingWeeklyBudget": "الميزانية الأسبوعية",
+  "shoppingSetBudget": "تحديد الميزانية",
+  "shoppingBudgetHint": "الميزانية الأسبوعية (₺)"
 }
