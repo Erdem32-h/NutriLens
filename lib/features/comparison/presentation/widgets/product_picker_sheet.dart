@@ -12,20 +12,25 @@ import '../../../history/presentation/providers/history_provider.dart';
 /// SECOND product to compare against [excludeBarcode]. Returns the chosen
 /// barcode (or null if dismissed).
 class ProductPickerSheet extends ConsumerWidget {
-  final String excludeBarcode;
+  final Set<String> excludeBarcodes;
 
-  const ProductPickerSheet({super.key, required this.excludeBarcode});
+  const ProductPickerSheet({super.key, required this.excludeBarcodes});
 
   /// Opens the sheet and resolves to the picked barcode, or null.
   static Future<String?> show(
     BuildContext context, {
-    required String excludeBarcode,
+    String? excludeBarcode,
+    Set<String> excludeBarcodes = const {},
   }) {
+    final excluded = {
+      ...excludeBarcodes,
+      ?excludeBarcode,
+    };
     return showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => ProductPickerSheet(excludeBarcode: excludeBarcode),
+      builder: (_) => ProductPickerSheet(excludeBarcodes: excluded),
     );
   }
 
@@ -42,7 +47,7 @@ class ProductPickerSheet extends ConsumerWidget {
       ...favoritesAsync.asData?.value ?? const [],
       ...historyAsync.asData?.value ?? const [],
     ];
-    final seen = <String>{excludeBarcode};
+    final seen = <String>{...excludeBarcodes};
     final picks = <ScanHistoryWithProduct>[];
     for (final it in items) {
       if (seen.add(it.barcode)) picks.add(it);

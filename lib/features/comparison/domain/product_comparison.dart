@@ -206,3 +206,168 @@ BetterSide _fitWinner(PersonalFit a, PersonalFit b) {
   if (bBlocked && a.score != null) return BetterSide.a;
   return _better(a.score?.toDouble(), b.score?.toDouble(), higherBetter: true);
 }
+
+// ── Multi-product comparison (2..4 products, Faz C) ─────────────────────────
+
+/// One metric row across N products (2..4). [winnerIndices] contains the
+/// index(es) of the best value(s), or empty when fewer than two values exist
+/// or all present values are tied.
+class MultiComparisonRow {
+  final ComparisonMetric metric;
+  final List<String> displays;
+  final Set<int> winnerIndices;
+
+  const MultiComparisonRow({
+    required this.metric,
+    required this.displays,
+    required this.winnerIndices,
+  });
+}
+
+/// Pure, locale-independent comparison across 2..4 products.
+List<MultiComparisonRow> multiComparisonMetrics(List<ProductEntity> products) {
+  return [
+    _multiNumRow(
+      ComparisonMetric.hpScore,
+      products.map((p) => p.calculatedHpScore).toList(),
+      higherBetter: true,
+      format: _fmtInt,
+    ),
+    _multiNumRow(
+      ComparisonMetric.energy,
+      products.map((p) => p.nutriments.energyKcal).toList(),
+      higherBetter: false,
+      format: _fmtInt,
+    ),
+    _multiNumRow(
+      ComparisonMetric.fat,
+      products.map((p) => p.nutriments.fat).toList(),
+      higherBetter: false,
+      format: _fmtG,
+    ),
+    _multiNumRow(
+      ComparisonMetric.saturatedFat,
+      products.map((p) => p.nutriments.saturatedFat).toList(),
+      higherBetter: false,
+      format: _fmtG,
+    ),
+    _multiNumRow(
+      ComparisonMetric.sugar,
+      products.map((p) => p.nutriments.sugars).toList(),
+      higherBetter: false,
+      format: _fmtG,
+    ),
+    _multiNumRow(
+      ComparisonMetric.salt,
+      products.map((p) => p.nutriments.salt).toList(),
+      higherBetter: false,
+      format: _fmtG,
+    ),
+    _multiNumRow(
+      ComparisonMetric.protein,
+      products.map((p) => p.nutriments.proteins).toList(),
+      higherBetter: true,
+      format: _fmtG,
+    ),
+    _multiNumRow(
+      ComparisonMetric.fiber,
+      products.map((p) => p.nutriments.fiber).toList(),
+      higherBetter: true,
+      format: _fmtG,
+    ),
+    _multiNumRow(
+      ComparisonMetric.additives,
+      products.map((p) => p.additivesTags.length.toDouble()).toList(),
+      higherBetter: false,
+      format: _fmtInt,
+    ),
+    MultiComparisonRow(
+      metric: ComparisonMetric.nutriScore,
+      displays: products.map((p) => _fmtGrade(p.nutriscoreGrade)).toList(),
+      winnerIndices: _multiWinners(
+        products.map((p) => _nutriOrdinal(p.nutriscoreGrade)?.toDouble()).toList(),
+        higherBetter: false,
+      ),
+    ),
+  ];
+}
+
+MultiComparisonRow _multiNumRow(
+  ComparisonMetric metric,
+  List<double?> values, {
+  required bool higherBetter,
+  required String Function(double?) format,
+}) {
+  return MultiComparisonRow(
+    metric: metric,
+    displays: values.map(format).toList(),
+    winnerIndices: _multiWinners(values, higherBetter: higherBetter),
+  );
+}
+
+Set<int> _multiWinners(List<double?> values, {required bool higherBetter}) {
+  final present = <(int, double)>[];
+  for (var i = 0; i < values.length; i++) {
+    final v = values[i];
+    if (v != null) present.add((i, v));
+  }
+  if (present.length < 2) return const {};
+
+  double best = present.first.$2;
+  for (final (_, v) in present.skip(1)) {
+    if (higherBetter ? v > best : v < best) best = v;
+  }
+
+  final winners = {
+    for (final (i, v) in present)
+      if (v == best) i,
+  };
+  // If every present value is tied for best, nobody wins.
+  if (winners.length == present.length) return const {};
+  return winners;
+}
+
+/// Multi-product "For you" row, or null when no product could be evaluated.
+/// Products with hard conflicts ("✕") lose to any scored product.
+MultiComparisonRow? multiPersonalFitRow(List<PersonalFit> fits) {
+  if (fits.every((f) => f.level == FitLevel.unknown)) return null;
+
+  final displays = fits.map(_fmtFit).toList();
+  final hasBlocked = fits.any((f) => f.level == FitLevel.notSuitable);
+  final scored = <(int, int)>[];
+  for (var i = 0; i < fits.length; i++) {
+    final s = fits[i].score;
+    if (s != null) scored.add((i, s));
+  }
+
+  if (scored.isEmpty) {
+    return MultiComparisonRow(
+      metric: ComparisonMetric.personalFit,
+      displays: displays,
+      winnerIndices: const {},
+    );
+  }
+
+  int best = scored.first.$2;
+  for (final (_, s) in scored.skip(1)) {
+    if (s > best) best = s;
+  }
+  final winners = {
+    for (final (i, s) in scored)
+      if (s == best) i,
+  };
+
+  // All scored items tied and no blocked item lost to them → no winner.
+  if (winners.length == scored.length && !hasBlocked) {
+    return MultiComparisonRow(
+      metric: ComparisonMetric.personalFit,
+      displays: displays,
+      winnerIndices: const {},
+    );
+  }
+  return MultiComparisonRow(
+    metric: ComparisonMetric.personalFit,
+    displays: displays,
+    winnerIndices: winners,
+  );
+}
