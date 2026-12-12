@@ -2605,4 +2605,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ingredientChangeAcknowledge => 'Confirm current ingredients';
+
+  @override
+  String get shoppingTotalCost => 'Total Cost';
+
+  @override
+  String get shoppingSetPrice => 'Set price';
+
+  @override
+  String get shoppingPriceHint => 'Price (₺)';
+
+  @override
+  String shoppingCostPer10gProtein(String cost) {
+    return '10 g protein: ₺$cost';
+  }
+
+  @override
+  String shoppingCostPer10gFiber(String cost) {
+    return '10 g fiber: ₺$cost';
+  }
 }

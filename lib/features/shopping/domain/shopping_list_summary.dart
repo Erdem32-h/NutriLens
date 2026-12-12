@@ -5,11 +5,13 @@ class ShoppingSummaryItem {
   final bool checked;
   final double? hpScore;
   final FitLevel fitLevel;
+  final double? priceTry;
 
   const ShoppingSummaryItem({
     required this.checked,
     this.hpScore,
     this.fitLevel = FitLevel.unknown,
+    this.priceTry,
   });
 }
 
@@ -23,6 +25,7 @@ class ShoppingListSummary {
   final int scoredCount;
   final double? averageHpScore;
   final int unsuitableCount;
+  final double? totalPriceTry;
 
   const ShoppingListSummary({
     required this.totalCount,
@@ -30,6 +33,7 @@ class ShoppingListSummary {
     required this.scoredCount,
     required this.averageHpScore,
     required this.unsuitableCount,
+    this.totalPriceTry,
   });
 
   static ShoppingListSummary compute(List<ShoppingSummaryItem> items) {
@@ -37,6 +41,8 @@ class ShoppingListSummary {
     var scoredCount = 0;
     var hpSum = 0.0;
     var unsuitableCount = 0;
+    var pricedCount = 0;
+    var priceSum = 0.0;
 
     for (final item in items) {
       if (item.checked) checkedCount++;
@@ -47,6 +53,10 @@ class ShoppingListSummary {
       if (item.fitLevel == FitLevel.notSuitable) {
         unsuitableCount++;
       }
+      if (item.priceTry != null && item.priceTry! > 0) {
+        pricedCount++;
+        priceSum += item.priceTry!;
+      }
     }
 
     return ShoppingListSummary(
@@ -55,6 +65,7 @@ class ShoppingListSummary {
       scoredCount: scoredCount,
       averageHpScore: scoredCount > 0 ? hpSum / scoredCount : null,
       unsuitableCount: unsuitableCount,
+      totalPriceTry: pricedCount > 0 ? priceSum : null,
     );
   }
 }

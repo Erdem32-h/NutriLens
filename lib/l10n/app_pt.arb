@@ -1059,5 +1059,10 @@
   "ingredientChangeNewAdditive": "Novo aditivo: {code}",
   "ingredientChangeTextChanged": "A lista de ingredientes mudou significativamente",
   "ingredientChangeMeta": "Salvo: {date} · Fonte: {source}",
-  "ingredientChangeAcknowledge": "Confirmar ingredientes atuais"
+  "ingredientChangeAcknowledge": "Confirmar ingredientes atuais",
+  "shoppingTotalCost": "Custo total",
+  "shoppingSetPrice": "Definir preço",
+  "shoppingPriceHint": "Preço (₺)",
+  "shoppingCostPer10gProtein": "10 g proteína: ₺{cost}",
+  "shoppingCostPer10gFiber": "10 g fibra: ₺{cost}"
 }

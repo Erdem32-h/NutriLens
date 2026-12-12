@@ -1059,5 +1059,10 @@
   "ingredientChangeNewAdditive": "مادة مضافة جديدة: {code}",
   "ingredientChangeTextChanged": "تغيرت قائمة المكونات بشكل ملحوظ",
   "ingredientChangeMeta": "الحفظ: {date} · المصدر: {source}",
-  "ingredientChangeAcknowledge": "تأكيد المكونات الحالية"
+  "ingredientChangeAcknowledge": "تأكيد المكونات الحالية",
+  "shoppingTotalCost": "التكلفة الإجمالية",
+  "shoppingSetPrice": "أضف السعر",
+  "shoppingPriceHint": "السعر (₺)",
+  "shoppingCostPer10gProtein": "10 غ بروتين: ₺{cost}",
+  "shoppingCostPer10gFiber": "10 غ ألياف: ₺{cost}"
 }

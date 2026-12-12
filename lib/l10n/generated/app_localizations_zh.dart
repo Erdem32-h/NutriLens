@@ -2521,4 +2521,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ingredientChangeAcknowledge => '确认当前配料';
+
+  @override
+  String get shoppingTotalCost => '总费用';
+
+  @override
+  String get shoppingSetPrice => '输入价格';
+
+  @override
+  String get shoppingPriceHint => '价格 (₺)';
+
+  @override
+  String shoppingCostPer10gProtein(String cost) {
+    return '每10g蛋白质：₺$cost';
+  }
+
+  @override
+  String shoppingCostPer10gFiber(String cost) {
+    return '每10g纤维：₺$cost';
+  }
 }

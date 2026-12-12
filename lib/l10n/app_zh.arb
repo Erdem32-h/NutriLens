@@ -1059,5 +1059,10 @@
   "ingredientChangeNewAdditive": "新增添加剂：{code}",
   "ingredientChangeTextChanged": "配料表发生了明显变化",
   "ingredientChangeMeta": "记录：{date} · 来源：{source}",
-  "ingredientChangeAcknowledge": "确认当前配料"
+  "ingredientChangeAcknowledge": "确认当前配料",
+  "shoppingTotalCost": "总费用",
+  "shoppingSetPrice": "输入价格",
+  "shoppingPriceHint": "价格 (₺)",
+  "shoppingCostPer10gProtein": "每10g蛋白质：₺{cost}",
+  "shoppingCostPer10gFiber": "每10g纤维：₺{cost}"
 }

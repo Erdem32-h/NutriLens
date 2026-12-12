@@ -73,6 +73,12 @@ class ShoppingListLocalDatasource {
         .write(ShoppingListItemsCompanion(checked: Value(checked)));
   }
 
+  Future<void> updatePrice(String id, double? priceTry) async {
+    final normalized = (priceTry != null && priceTry > 0) ? priceTry : null;
+    await (_db.update(_db.shoppingListItems)..where((t) => t.id.equals(id)))
+        .write(ShoppingListItemsCompanion(priceTry: Value(normalized)));
+  }
+
   Future<void> bindToProduct(String id, ProductEntity product) async {
     await (_db.update(
       _db.shoppingListItems,

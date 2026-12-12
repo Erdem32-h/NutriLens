@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../config/drift/app_database.dart';
 import '../../../../core/analytics/analytics_event.dart';
@@ -262,26 +263,57 @@ class _SummaryBanner extends StatelessWidget {
             ),
             const SizedBox(height: 8),
           ],
-          if (summary.averageHpScore != null)
+          if (summary.averageHpScore != null || summary.totalPriceTry != null)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: cozyCardDecoration(
                 context,
               ).copyWith(borderRadius: BorderRadius.circular(14)),
-              child: Row(
+              child: Column(
                 children: [
-                  Expanded(
-                    child: Text(
-                      l10n.shoppingAvgHpScore,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: colors.textSecondary,
-                      ),
+                  if (summary.averageHpScore != null)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.shoppingAvgHpScore,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                        ),
+                        _HpPill(score: summary.averageHpScore!),
+                      ],
                     ),
-                  ),
-                  _HpPill(score: summary.averageHpScore!),
+                  if (summary.averageHpScore != null &&
+                      summary.totalPriceTry != null)
+                    const SizedBox(height: 6),
+                  if (summary.totalPriceTry != null)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.shoppingTotalCost,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '₺${NumberFormat('#0.##', Localizations.localeOf(context).toString()).format(summary.totalPriceTry!)}',
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -309,6 +341,24 @@ class _ShoppingItemCard extends ConsumerWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     final ds = ref.read(shoppingListDatasourceProvider);
+    final budgets = ref.watch(shoppingListBudgetsProvider).asData?.value;
+    final budget = budgets?[item.id];
+    final locale = Localizations.localeOf(context).toString();
+    final priceFmt = NumberFormat('#0.##', locale);
+
+    Future<void> editPrice() async {
+      final result = await showDialog<String?>(
+        context: context,
+        builder: (_) => _PriceEditDialog(
+          initialText: item.priceTry != null
+              ? priceFmt.format(item.priceTry!)
+              : '',
+        ),
+      );
+      if (result == null) return;
+      final parsed = double.tryParse(result.trim().replaceAll(',', '.'));
+      await ds.updatePrice(item.id, parsed);
+    }
 
     return Container(
       decoration: cozyCardDecoration(
@@ -361,10 +411,60 @@ class _ShoppingItemCard extends ConsumerWidget {
                               color: colors.primary,
                             ),
                           ),
+                        if (budget != null &&
+                            (budget.costPer10gProtein != null ||
+                                budget.costPer10gFiber != null))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              [
+                                if (budget.costPer10gProtein != null)
+                                  l10n.shoppingCostPer10gProtein(
+                                    priceFmt.format(budget.costPer10gProtein!),
+                                  ),
+                                if (budget.costPer10gFiber != null)
+                                  l10n.shoppingCostPer10gFiber(
+                                    priceFmt.format(budget.costPer10gFiber!),
+                                  ),
+                              ].join(' · '),
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
                 ),
+                InkWell(
+                  key: Key('shopping_price_btn_${item.id}'),
+                  onTap: editPrice,
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceCard2,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      item.priceTry != null
+                          ? '₺${priceFmt.format(item.priceTry!)}'
+                          : '+ ₺',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: item.priceTry != null
+                            ? colors.textPrimary
+                            : colors.textMuted,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
                 if (item.hpScore != null) ...[
                   _HpPill(score: item.hpScore!),
                   const SizedBox(width: 4),
@@ -584,6 +684,58 @@ class _SuggestionRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _PriceEditDialog extends StatefulWidget {
+  final String initialText;
+
+  const _PriceEditDialog({required this.initialText});
+
+  @override
+  State<_PriceEditDialog> createState() => _PriceEditDialogState();
+}
+
+class _PriceEditDialogState extends State<_PriceEditDialog> {
+  late final TextEditingController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = TextEditingController(text: widget.initialText);
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.shoppingSetPrice),
+      content: TextField(
+        key: const Key('shopping_price_input'),
+        controller: _ctrl,
+        autofocus: true,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: InputDecoration(hintText: l10n.shoppingPriceHint),
+        onSubmitted: (v) => Navigator.pop(context, v),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          key: const Key('shopping_price_save_btn'),
+          onPressed: () => Navigator.pop(context, _ctrl.text),
+          child: Text(l10n.saveChanges),
+        ),
+      ],
     );
   }
 }

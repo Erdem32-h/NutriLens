@@ -4809,6 +4809,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Güncel içeriği onayla'**
   String get ingredientChangeAcknowledge;
+
+  /// No description provided for @shoppingTotalCost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam Maliyet'**
+  String get shoppingTotalCost;
+
+  /// No description provided for @shoppingSetPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat ekle'**
+  String get shoppingSetPrice;
+
+  /// No description provided for @shoppingPriceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fiyat (₺)'**
+  String get shoppingPriceHint;
+
+  /// No description provided for @shoppingCostPer10gProtein.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 g protein: ₺{cost}'**
+  String shoppingCostPer10gProtein(String cost);
+
+  /// No description provided for @shoppingCostPer10gFiber.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 g lif: ₺{cost}'**
+  String shoppingCostPer10gFiber(String cost);
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutrilens/core/services/personal_fit_calculator.dart';
+import 'package:nutrilens/features/shopping/domain/shopping_budget_calculator.dart';
 import 'package:nutrilens/features/shopping/domain/shopping_category_matcher.dart';
 import 'package:nutrilens/features/shopping/domain/shopping_list_summary.dart';
 
@@ -65,6 +66,50 @@ void main() {
       ]);
       expect(summary.averageHpScore, isNull);
       expect(summary.unsuitableCount, 0);
+      expect(summary.totalPriceTry, isNull);
     });
+
+    test('sums positive prices into totalPriceTry', () {
+      final summary = ShoppingListSummary.compute(const [
+        ShoppingSummaryItem(checked: false, priceTry: 90),
+        ShoppingSummaryItem(checked: false, priceTry: 65.5),
+        ShoppingSummaryItem(checked: false),
+      ]);
+      expect(summary.totalPriceTry, closeTo(155.5, 0.001));
+    });
+  });
+
+  group('ItemBudgetMetrics.compute', () {
+    test('computes cost per 10g protein and 10g fiber accurately', () {
+      final m = ItemBudgetMetrics.compute(
+        priceTry: 90,
+        proteinPer100g: 20,
+        fiberPer100g: 6,
+      );
+      expect(m, isNotNull);
+      expect(m!.costPer10gProtein, closeTo(45.0, 0.01));
+      expect(m.costPer10gFiber, closeTo(150.0, 0.01));
+    });
+
+    test(
+      'returns null when price is missing or non-positive, and null metric when nutrient is 0',
+      () {
+        expect(
+          ItemBudgetMetrics.compute(priceTry: null, proteinPer100g: 10),
+          isNull,
+        );
+        expect(
+          ItemBudgetMetrics.compute(priceTry: 0, proteinPer100g: 10),
+          isNull,
+        );
+        final zeroProt = ItemBudgetMetrics.compute(
+          priceTry: 50,
+          proteinPer100g: 0,
+          fiberPer100g: 5,
+        );
+        expect(zeroProt!.costPer10gProtein, isNull);
+        expect(zeroProt.costPer10gFiber, closeTo(100.0, 0.01));
+      },
+    );
   });
 }

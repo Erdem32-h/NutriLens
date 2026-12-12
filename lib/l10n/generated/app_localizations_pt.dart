@@ -2616,4 +2616,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ingredientChangeAcknowledge => 'Confirmar ingredientes atuais';
+
+  @override
+  String get shoppingTotalCost => 'Custo total';
+
+  @override
+  String get shoppingSetPrice => 'Definir preço';
+
+  @override
+  String get shoppingPriceHint => 'Preço (₺)';
+
+  @override
+  String shoppingCostPer10gProtein(String cost) {
+    return '10 g proteína: ₺$cost';
+  }
+
+  @override
+  String shoppingCostPer10gFiber(String cost) {
+    return '10 g fibra: ₺$cost';
+  }
 }

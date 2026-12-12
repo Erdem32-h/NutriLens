@@ -1183,5 +1183,20 @@
       "source": { "type": "String" }
     }
   },
-  "ingredientChangeAcknowledge": "Güncel içeriği onayla"
+  "ingredientChangeAcknowledge": "Güncel içeriği onayla",
+  "shoppingTotalCost": "Toplam Maliyet",
+  "shoppingSetPrice": "Fiyat ekle",
+  "shoppingPriceHint": "Fiyat (₺)",
+  "shoppingCostPer10gProtein": "10 g protein: ₺{cost}",
+  "@shoppingCostPer10gProtein": {
+    "placeholders": {
+      "cost": { "type": "String" }
+    }
+  },
+  "shoppingCostPer10gFiber": "10 g lif: ₺{cost}",
+  "@shoppingCostPer10gFiber": {
+    "placeholders": {
+      "cost": { "type": "String" }
+    }
+  }
 }

@@ -11,6 +11,7 @@ import '../../../product/presentation/providers/product_provider.dart';
 import '../../../profile/presentation/providers/health_filters_provider.dart';
 import '../../../profile/presentation/providers/personal_priorities_provider.dart';
 import '../../data/shopping_list_local_datasource.dart';
+import '../../domain/shopping_budget_calculator.dart';
 import '../../domain/shopping_list_summary.dart';
 
 final shoppingListDatasourceProvider = Provider<ShoppingListLocalDatasource>((
@@ -110,11 +111,53 @@ final shoppingListSummaryProvider = FutureProvider<ShoppingListSummary>((
         checked: item.checked,
         hpScore: item.hpScore ?? cached?.hpScore,
         fitLevel: fitLevel,
+        priceTry: item.priceTry,
       ),
     );
   }
   return ShoppingListSummary.compute(summaryItems);
 });
+
+/// Per-item budget efficiency metrics (10 g protein / 10 g fiber cost) keyed
+/// by item id, computed from cached local product nutriments + user price.
+final shoppingListBudgetsProvider =
+    FutureProvider<Map<String, ItemBudgetMetrics>>((ref) async {
+      final items =
+          ref.watch(shoppingListItemsProvider).asData?.value ?? const [];
+      final priced = items
+          .where((e) => e.priceTry != null && e.priceTry! > 0)
+          .toList();
+      if (priced.isEmpty) return const {};
+
+      final barcodes = priced
+          .map((e) => e.barcode)
+          .whereType<String>()
+          .toSet()
+          .toList();
+      final productMap = <String, FoodProduct>{};
+      if (barcodes.isNotEmpty) {
+        final db = ref.watch(appDatabaseProvider);
+        final rows = await (db.select(
+          db.foodProducts,
+        )..where((t) => t.barcode.isIn(barcodes))).get();
+        for (final r in rows) {
+          productMap[r.barcode] = r;
+        }
+      }
+
+      final out = <String, ItemBudgetMetrics>{};
+      for (final item in priced) {
+        final cached = item.barcode != null ? productMap[item.barcode!] : null;
+        final nutriments = _nutrimentsFromJson(cached?.nutriments);
+        final m = ItemBudgetMetrics.compute(
+          priceTry: item.priceTry,
+          proteinPer100g: nutriments.proteins,
+          fiberPer100g: nutriments.fiber,
+        );
+        if (m != null) out[item.id] = m;
+      }
+      return out;
+    });
 
 NutrimentsEntity _nutrimentsFromJson(String? raw) {
   if (raw == null || raw.isEmpty) return const NutrimentsEntity();
