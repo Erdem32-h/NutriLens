@@ -1140,5 +1140,48 @@
     }
   },
   "shoppingClearChecked": "Alınanları temizle",
-  "addToShoppingList": "Alışveriş listesine ekle"
+  "addToShoppingList": "Alışveriş listesine ekle",
+  "ingredientChangeTitle": "İçerik değişmiş olabilir",
+  "ingredientChangeNewAllergen": "Yeni alerjen: {name}",
+  "@ingredientChangeNewAllergen": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ingredientChangeSugarUp": "Şeker arttı: {oldVal} g → {newVal} g / 100 g",
+  "@ingredientChangeSugarUp": {
+    "placeholders": {
+      "oldVal": { "type": "String" },
+      "newVal": { "type": "String" }
+    }
+  },
+  "ingredientChangeSaltUp": "Tuz arttı: {oldVal} g → {newVal} g / 100 g",
+  "@ingredientChangeSaltUp": {
+    "placeholders": {
+      "oldVal": { "type": "String" },
+      "newVal": { "type": "String" }
+    }
+  },
+  "ingredientChangeSatFatUp": "Doymuş yağ arttı: {oldVal} g → {newVal} g / 100 g",
+  "@ingredientChangeSatFatUp": {
+    "placeholders": {
+      "oldVal": { "type": "String" },
+      "newVal": { "type": "String" }
+    }
+  },
+  "ingredientChangeNewAdditive": "Yeni katkı maddesi: {code}",
+  "@ingredientChangeNewAdditive": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "ingredientChangeTextChanged": "İçindekiler listesi belirgin şekilde değişti",
+  "ingredientChangeMeta": "Kayıt: {date} · Kaynak: {source}",
+  "@ingredientChangeMeta": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "source": { "type": "String" }
+    }
+  },
+  "ingredientChangeAcknowledge": "Güncel içeriği onayla"
 }

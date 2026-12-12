@@ -1050,5 +1050,14 @@
   "shoppingAvgHpScore": "平均 HP 评分",
   "shoppingUnsuitableWarning": "{count} 件商品不符合你的筛选条件",
   "shoppingClearChecked": "清除已购",
-  "addToShoppingList": "加入购物清单"
+  "addToShoppingList": "加入购物清单",
+  "ingredientChangeTitle": "配料可能已发生变化",
+  "ingredientChangeNewAllergen": "新增过敏原：{name}",
+  "ingredientChangeSugarUp": "糖分增加：{oldVal} g → {newVal} g / 100 g",
+  "ingredientChangeSaltUp": "盐分增加：{oldVal} g → {newVal} g / 100 g",
+  "ingredientChangeSatFatUp": "饱和脂肪增加：{oldVal} g → {newVal} g / 100 g",
+  "ingredientChangeNewAdditive": "新增添加剂：{code}",
+  "ingredientChangeTextChanged": "配料表发生了明显变化",
+  "ingredientChangeMeta": "记录：{date} · 来源：{source}",
+  "ingredientChangeAcknowledge": "确认当前配料"
 }

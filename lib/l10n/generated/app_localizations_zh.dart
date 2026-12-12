@@ -2482,4 +2482,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get addToShoppingList => '加入购物清单';
+
+  @override
+  String get ingredientChangeTitle => '配料可能已发生变化';
+
+  @override
+  String ingredientChangeNewAllergen(String name) {
+    return '新增过敏原：$name';
+  }
+
+  @override
+  String ingredientChangeSugarUp(String oldVal, String newVal) {
+    return '糖分增加：$oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeSaltUp(String oldVal, String newVal) {
+    return '盐分增加：$oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeSatFatUp(String oldVal, String newVal) {
+    return '饱和脂肪增加：$oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeNewAdditive(String code) {
+    return '新增添加剂：$code';
+  }
+
+  @override
+  String get ingredientChangeTextChanged => '配料表发生了明显变化';
+
+  @override
+  String ingredientChangeMeta(String date, String source) {
+    return '记录：$date · 来源：$source';
+  }
+
+  @override
+  String get ingredientChangeAcknowledge => '确认当前配料';
 }

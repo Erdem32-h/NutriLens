@@ -2579,4 +2579,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get addToShoppingList => 'Añadir a la lista de compras';
+
+  @override
+  String get ingredientChangeTitle => 'Los ingredientes pueden haber cambiado';
+
+  @override
+  String ingredientChangeNewAllergen(String name) {
+    return 'Nuevo alérgeno: $name';
+  }
+
+  @override
+  String ingredientChangeSugarUp(String oldVal, String newVal) {
+    return 'Azúcar aumentó: $oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeSaltUp(String oldVal, String newVal) {
+    return 'Sal aumentó: $oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeSatFatUp(String oldVal, String newVal) {
+    return 'Grasa saturada aumentó: $oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeNewAdditive(String code) {
+    return 'Nuevo aditivo: $code';
+  }
+
+  @override
+  String get ingredientChangeTextChanged =>
+      'La lista de ingredientes cambió notablemente';
+
+  @override
+  String ingredientChangeMeta(String date, String source) {
+    return 'Guardado: $date · Fuente: $source';
+  }
+
+  @override
+  String get ingredientChangeAcknowledge => 'Confirmar ingredientes actuales';
 }

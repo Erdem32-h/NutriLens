@@ -2570,4 +2570,44 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get addToShoppingList => 'Alışveriş listesine ekle';
+
+  @override
+  String get ingredientChangeTitle => 'İçerik değişmiş olabilir';
+
+  @override
+  String ingredientChangeNewAllergen(String name) {
+    return 'Yeni alerjen: $name';
+  }
+
+  @override
+  String ingredientChangeSugarUp(String oldVal, String newVal) {
+    return 'Şeker arttı: $oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeSaltUp(String oldVal, String newVal) {
+    return 'Tuz arttı: $oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeSatFatUp(String oldVal, String newVal) {
+    return 'Doymuş yağ arttı: $oldVal g → $newVal g / 100 g';
+  }
+
+  @override
+  String ingredientChangeNewAdditive(String code) {
+    return 'Yeni katkı maddesi: $code';
+  }
+
+  @override
+  String get ingredientChangeTextChanged =>
+      'İçindekiler listesi belirgin şekilde değişti';
+
+  @override
+  String ingredientChangeMeta(String date, String source) {
+    return 'Kayıt: $date · Kaynak: $source';
+  }
+
+  @override
+  String get ingredientChangeAcknowledge => 'Güncel içeriği onayla';
 }

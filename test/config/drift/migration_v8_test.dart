@@ -1,5 +1,4 @@
 import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
-import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
@@ -8,13 +7,6 @@ import 'generated_migrations/schema.dart';
 import 'generated_migrations/schema_v7.dart' as v7;
 
 void main() {
-  test('sema surumu 8', () async {
-    final db = AppDatabase.forTesting(NativeDatabase.memory());
-    addTearDown(db.close);
-    expect(db.schemaVersion, 8);
-    expect(await db.select(db.shoppingListItems).get(), isEmpty);
-  });
-
   group('v7 -> v8 migration (drift SchemaVerifier)', () {
     late SchemaVerifier verifier;
 

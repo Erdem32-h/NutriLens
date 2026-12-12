@@ -17,6 +17,7 @@ import 'tables/water_logs_table.dart';
 import 'tables/fasting_days_table.dart';
 import 'tables/fasting_sessions_table.dart';
 import 'tables/shopping_list_items_table.dart';
+import 'tables/product_snapshots_table.dart';
 
 part 'app_database.g.dart';
 
@@ -35,6 +36,7 @@ part 'app_database.g.dart';
     FastingDays,
     FastingSessions,
     ShoppingListItems,
+    ProductSnapshots,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -43,7 +45,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration {
@@ -85,6 +87,9 @@ class AppDatabase extends _$AppDatabase {
         }
         if (from < 8 && to >= 8) {
           await m.createTable(shoppingListItems);
+        }
+        if (from < 9 && to >= 9) {
+          await m.createTable(productSnapshots);
         }
       },
     );

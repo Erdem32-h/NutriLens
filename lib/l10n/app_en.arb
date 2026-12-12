@@ -1050,5 +1050,14 @@
   "shoppingAvgHpScore": "Average HP Score",
   "shoppingUnsuitableWarning": "{count} items don't fit your filters",
   "shoppingClearChecked": "Clear checked",
-  "addToShoppingList": "Add to shopping list"
+  "addToShoppingList": "Add to shopping list",
+  "ingredientChangeTitle": "Ingredients may have changed",
+  "ingredientChangeNewAllergen": "New allergen: {name}",
+  "ingredientChangeSugarUp": "Sugar increased: {oldVal} g → {newVal} g / 100 g",
+  "ingredientChangeSaltUp": "Salt increased: {oldVal} g → {newVal} g / 100 g",
+  "ingredientChangeSatFatUp": "Saturated fat increased: {oldVal} g → {newVal} g / 100 g",
+  "ingredientChangeNewAdditive": "New additive: {code}",
+  "ingredientChangeTextChanged": "Ingredients list changed significantly",
+  "ingredientChangeMeta": "Saved: {date} · Source: {source}",
+  "ingredientChangeAcknowledge": "Confirm current ingredients"
 }

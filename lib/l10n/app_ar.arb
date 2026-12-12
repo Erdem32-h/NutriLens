@@ -1050,5 +1050,14 @@
   "shoppingAvgHpScore": "متوسط نقاط HP",
   "shoppingUnsuitableWarning": "{count} منتجات لا تناسب فلاترك",
   "shoppingClearChecked": "مسح المحدد",
-  "addToShoppingList": "إضافة إلى قائمة التسوق"
+  "addToShoppingList": "إضافة إلى قائمة التسوق",
+  "ingredientChangeTitle": "قد تكون المكونات قد تغيرت",
+  "ingredientChangeNewAllergen": "مسبب حساسية جديد: {name}",
+  "ingredientChangeSugarUp": "زاد السكر: {oldVal} غ ← {newVal} غ / 100 غ",
+  "ingredientChangeSaltUp": "زاد الملح: {oldVal} غ ← {newVal} غ / 100 غ",
+  "ingredientChangeSatFatUp": "زادت الدهون المشبعة: {oldVal} غ ← {newVal} غ / 100 غ",
+  "ingredientChangeNewAdditive": "مادة مضافة جديدة: {code}",
+  "ingredientChangeTextChanged": "تغيرت قائمة المكونات بشكل ملحوظ",
+  "ingredientChangeMeta": "الحفظ: {date} · المصدر: {source}",
+  "ingredientChangeAcknowledge": "تأكيد المكونات الحالية"
 }

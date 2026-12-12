@@ -4755,6 +4755,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Alışveriş listesine ekle'**
   String get addToShoppingList;
+
+  /// No description provided for @ingredientChangeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçerik değişmiş olabilir'**
+  String get ingredientChangeTitle;
+
+  /// No description provided for @ingredientChangeNewAllergen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni alerjen: {name}'**
+  String ingredientChangeNewAllergen(String name);
+
+  /// No description provided for @ingredientChangeSugarUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şeker arttı: {oldVal} g → {newVal} g / 100 g'**
+  String ingredientChangeSugarUp(String oldVal, String newVal);
+
+  /// No description provided for @ingredientChangeSaltUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tuz arttı: {oldVal} g → {newVal} g / 100 g'**
+  String ingredientChangeSaltUp(String oldVal, String newVal);
+
+  /// No description provided for @ingredientChangeSatFatUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doymuş yağ arttı: {oldVal} g → {newVal} g / 100 g'**
+  String ingredientChangeSatFatUp(String oldVal, String newVal);
+
+  /// No description provided for @ingredientChangeNewAdditive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni katkı maddesi: {code}'**
+  String ingredientChangeNewAdditive(String code);
+
+  /// No description provided for @ingredientChangeTextChanged.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçindekiler listesi belirgin şekilde değişti'**
+  String get ingredientChangeTextChanged;
+
+  /// No description provided for @ingredientChangeMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt: {date} · Kaynak: {source}'**
+  String ingredientChangeMeta(String date, String source);
+
+  /// No description provided for @ingredientChangeAcknowledge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncel içeriği onayla'**
+  String get ingredientChangeAcknowledge;
 }
 
 class _AppLocalizationsDelegate

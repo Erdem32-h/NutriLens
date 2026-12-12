@@ -25,7 +25,9 @@ import '../../../profile/presentation/screens/personal_priorities_screen.dart';
 import '../../../share/domain/share_caption.dart';
 import '../../../share/presentation/widgets/product_share_card.dart';
 import '../providers/product_provider.dart';
+import '../providers/product_snapshot_provider.dart';
 import '../../../profile/presentation/widgets/personal_fit_section.dart';
+import '../widgets/ingredient_change_banner.dart';
 import '../widgets/alternative_placeholder.dart';
 import '../widgets/bento_nutrition_grid.dart';
 import '../widgets/compare_hint_strip.dart';
@@ -206,6 +208,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                           ref,
                           barcode: widget.barcode,
                         );
+                        await ref
+                            .read(productSnapshotDatasourceProvider)
+                            .delete(widget.barcode);
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(content: Text(l10n.removedFromFavorites)),
@@ -213,6 +218,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         }
                       } else {
                         await addToFavorites(ref, barcode: widget.barcode);
+                        final loaded = productAsync.asData?.value;
+                        if (loaded != null) {
+                          await ref
+                              .read(productSnapshotDatasourceProvider)
+                              .saveFromProduct(loaded);
+                        }
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(content: Text(l10n.addedToFavorites)),
@@ -525,6 +536,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         additivesTags: product.additivesTags,
         isBeverage: ProductCategories.beverages.contains(product.category),
       ),
+      IngredientChangeBanner(product: product),
       const SizedBox(height: 8),
       ProductBentoSummary(product: product),
       const SizedBox(height: 12),
