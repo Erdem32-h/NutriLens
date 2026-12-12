@@ -312,7 +312,6 @@
   "filterNitriteDesc": "E250 and similar processed meat preservatives.",
   "filterColorant": "Artificial Colorants",
   "filterColorantDesc": "E1 series colorants and dyes.",
-  "personalFilterWarning": "Personal Filter Warning",
   "containsFilteredItem": "Contains \"{filterName}\".",
   "tabBarcode": "الباركود",
   "tabAiAnalysis": "تحليل الذكاء الاصطناعي",
@@ -1037,5 +1036,7 @@
   "personalFitReasonGrams": "{name}: {value} غ / 100 غ",
   "personalFitAdditivesFound": "{count} إضافات",
   "personalFitNoAdditives": "بدون إضافات",
-  "personalFitContains": "يحتوي على: {name}"
+  "personalFitNotCompatible": "{name}: غير مناسب",
+  "personalFitContains": "يحتوي على: {name}",
+  "openFoodFactsAttribution": "بيانات المنتجات: Open Food Facts (ODbL)"
 }

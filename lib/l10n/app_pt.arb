@@ -312,7 +312,6 @@
   "filterNitriteDesc": "E250 and similar processed meat preservatives.",
   "filterColorant": "Artificial Colorants",
   "filterColorantDesc": "E1 series colorants and dyes.",
-  "personalFilterWarning": "Personal Filter Warning",
   "containsFilteredItem": "Contains \"{filterName}\".",
   "tabBarcode": "Código de Barras",
   "tabAiAnalysis": "Análise IA",
@@ -1037,5 +1036,7 @@
   "personalFitReasonGrams": "{name}: {value} g / 100 g",
   "personalFitAdditivesFound": "{count} aditivos",
   "personalFitNoAdditives": "Sem aditivos",
-  "personalFitContains": "Contém: {name}"
+  "personalFitNotCompatible": "{name}: não adequado",
+  "personalFitContains": "Contém: {name}",
+  "openFoodFactsAttribution": "Dados de produtos: Open Food Facts (ODbL)"
 }

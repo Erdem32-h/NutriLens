@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/router/route_names.dart';
 import '../../../../core/extensions/l10n_extension.dart';
@@ -379,6 +380,10 @@ class ProfileScreen extends ConsumerWidget {
 
           const SizedBox(height: 24),
 
+          // Open Food Facts ODbL attribution — required for all users
+          // (guests included) whenever OFF product data is used.
+          const _OpenFoodFactsAttribution(),
+
           // Version footer — also acts as a hidden Sentry verification
           // entry point: long-pressing the version line sends a test
           // exception to Sentry so we can confirm the SDK is wired up
@@ -719,6 +724,47 @@ class ProfileScreen extends ConsumerWidget {
           if (isSelected)
             Icon(Icons.check_rounded, color: context.colors.primary, size: 18),
         ],
+      ),
+    );
+  }
+}
+
+/// Compact ODbL data-source attribution at the bottom of the profile screen.
+/// Tapping opens the Open Food Facts website in an external browser.
+class _OpenFoodFactsAttribution extends StatelessWidget {
+  const _OpenFoodFactsAttribution();
+
+  static final Uri _offUri = Uri.parse('https://world.openfoodfacts.org');
+
+  Future<void> _openOff() async {
+    try {
+      await launchUrl(_offUri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // Ignore if no browser is available on the device.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = context.colors.textMuted.withValues(alpha: 0.7);
+    return Center(
+      child: InkWell(
+        onTap: _openOff,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+          child: Text(
+            context.l10n.openFoodFactsAttribution,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 11,
+              color: muted,
+              decoration: TextDecoration.underline,
+              decorationColor: muted,
+              letterSpacing: 0.2,
+            ),
+          ),
+        ),
       ),
     );
   }

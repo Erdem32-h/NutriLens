@@ -894,9 +894,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get filterColorantDesc => 'E1 serisi renklendiriciler ve boyalar.';
 
   @override
-  String get personalFilterWarning => 'Kişisel Filtre Uyarısı';
-
-  @override
   String containsFilteredItem(Object filterName) {
     return '\"$filterName\" içerir.';
   }
@@ -2524,7 +2521,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get personalFitNoAdditives => 'Katkı maddesi yok';
 
   @override
+  String personalFitNotCompatible(String name) {
+    return '$name: uygun değil';
+  }
+
+  @override
   String personalFitContains(String name) {
     return 'İçeriyor: $name';
   }
+
+  @override
+  String get openFoodFactsAttribution =>
+      'Ürün verileri: Open Food Facts (ODbL)';
 }

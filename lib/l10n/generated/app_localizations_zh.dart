@@ -879,9 +879,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filterColorantDesc => 'E1 series colorants and dyes.';
 
   @override
-  String get personalFilterWarning => 'Personal Filter Warning';
-
-  @override
   String containsFilteredItem(Object filterName) {
     return 'Contains \"$filterName\".';
   }
@@ -2439,7 +2436,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalFitNoAdditives => '无添加剂';
 
   @override
+  String personalFitNotCompatible(String name) {
+    return '$name：不适合';
+  }
+
+  @override
   String personalFitContains(String name) {
     return '含有：$name';
   }
+
+  @override
+  String get openFoodFactsAttribution => '产品数据：Open Food Facts (ODbL)';
 }

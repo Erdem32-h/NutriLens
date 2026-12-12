@@ -312,7 +312,6 @@
   "filterNitriteDesc": "E250 vb. işlenmiş et koruyucuları.",
   "filterColorant": "Yapay Renklendiriciler",
   "filterColorantDesc": "E1 serisi renklendiriciler ve boyalar.",
-  "personalFilterWarning": "Kişisel Filtre Uyarısı",
   "containsFilteredItem": "\"{filterName}\" içerir.",
   "tabBarcode": "Barkod",
   "tabAiAnalysis": "AI Analiz",
@@ -1106,6 +1105,14 @@
     }
   },
   "personalFitNoAdditives": "Katkı maddesi yok",
+  "personalFitNotCompatible": "{name}: uygun değil",
+  "@personalFitNotCompatible": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "personalFitContains": "İçeriyor: {name}",
   "@personalFitContains": {
     "placeholders": {
@@ -1113,5 +1120,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "openFoodFactsAttribution": "Ürün verileri: Open Food Facts (ODbL)"
 }

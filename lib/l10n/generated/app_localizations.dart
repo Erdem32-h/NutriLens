@@ -1792,12 +1792,6 @@ abstract class AppLocalizations {
   /// **'E1 serisi renklendiriciler ve boyalar.'**
   String get filterColorantDesc;
 
-  /// No description provided for @personalFilterWarning.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kişisel Filtre Uyarısı'**
-  String get personalFilterWarning;
-
   /// No description provided for @containsFilteredItem.
   ///
   /// In tr, this message translates to:
@@ -4672,11 +4666,23 @@ abstract class AppLocalizations {
   /// **'Katkı maddesi yok'**
   String get personalFitNoAdditives;
 
+  /// No description provided for @personalFitNotCompatible.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: uygun değil'**
+  String personalFitNotCompatible(String name);
+
   /// No description provided for @personalFitContains.
   ///
   /// In tr, this message translates to:
   /// **'İçeriyor: {name}'**
   String personalFitContains(String name);
+
+  /// No description provided for @openFoodFactsAttribution.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ürün verileri: Open Food Facts (ODbL)'**
+  String get openFoodFactsAttribution;
 }
 
 class _AppLocalizationsDelegate

@@ -312,7 +312,6 @@
   "filterNitriteDesc": "E250 and similar processed meat preservatives.",
   "filterColorant": "Artificial Colorants",
   "filterColorantDesc": "E1 series colorants and dyes.",
-  "personalFilterWarning": "Personal Filter Warning",
   "containsFilteredItem": "Contains \"{filterName}\".",
   "tabBarcode": "条形码",
   "tabAiAnalysis": "AI 智能解析",
@@ -1037,5 +1036,7 @@
   "personalFitReasonGrams": "{name}：每 100 克 {value} 克",
   "personalFitAdditivesFound": "{count} 种添加剂",
   "personalFitNoAdditives": "无添加剂",
-  "personalFitContains": "含有：{name}"
+  "personalFitNotCompatible": "{name}：不适合",
+  "personalFitContains": "含有：{name}",
+  "openFoodFactsAttribution": "产品数据：Open Food Facts (ODbL)"
 }

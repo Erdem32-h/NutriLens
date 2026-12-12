@@ -891,9 +891,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterColorantDesc => 'E1 series colorants and dyes.';
 
   @override
-  String get personalFilterWarning => 'Personal Filter Warning';
-
-  @override
   String containsFilteredItem(Object filterName) {
     return 'Contains \"$filterName\".';
   }
@@ -2511,7 +2508,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get personalFitNoAdditives => 'بدون إضافات';
 
   @override
+  String personalFitNotCompatible(String name) {
+    return '$name: غير مناسب';
+  }
+
+  @override
   String personalFitContains(String name) {
     return 'يحتوي على: $name';
   }
+
+  @override
+  String get openFoodFactsAttribution =>
+      'بيانات المنتجات: Open Food Facts (ODbL)';
 }
