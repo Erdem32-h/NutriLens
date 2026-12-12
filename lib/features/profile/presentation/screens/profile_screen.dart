@@ -216,7 +216,7 @@ class ProfileScreen extends ConsumerWidget {
             title: l10n.personalPriorities,
             subtitle: l10n.personalPrioritiesTileSubtitle,
             tint: cozy.mint,
-            onTap: () => context.goNamed(RouteNames.personalPriorities),
+            onTap: () => context.pushNamed(RouteNames.personalPriorities),
           ),
           _SettingsTile(
             icon: Icons.groups_rounded,

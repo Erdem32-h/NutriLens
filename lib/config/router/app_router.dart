@@ -191,11 +191,6 @@ GoRouter createRouter(WidgetRef ref) {
                 builder: (context, state) => const ChemicalFilterScreen(),
               ),
               GoRoute(
-                path: 'priorities',
-                name: RouteNames.personalPriorities,
-                builder: (context, state) => const PersonalPrioritiesScreen(),
-              ),
-              GoRoute(
                 path: 'family',
                 name: RouteNames.familyProfiles,
                 builder: (context, state) => const FamilyProfilesScreen(),
@@ -310,6 +305,14 @@ GoRouter createRouter(WidgetRef ref) {
         name: RouteNames.subscription,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const SubscriptionScreen(),
+      ),
+      // Outside the shell: product and meal results push this screen, and
+      // pushing a shell child from there mounts a second, blank shell.
+      GoRoute(
+        path: '/priorities',
+        name: RouteNames.personalPriorities,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const PersonalPrioritiesScreen(),
       ),
       GoRoute(
         path: '/shopping',
