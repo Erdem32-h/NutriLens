@@ -28,6 +28,16 @@ void main() {
         'gazli_icecek',
       );
     });
+    test('maps bread before generic cereals-and-potatoes', () {
+      expect(
+        CategoryMapper.fromOffTags([
+          'en:plant-based-foods',
+          'en:cereals-and-potatoes',
+          'en:breads',
+        ]),
+        'ekmek',
+      );
+    });
     test('returns null for empty', () {
       expect(CategoryMapper.fromOffTags(const []), isNull);
     });
