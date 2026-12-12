@@ -500,7 +500,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alternativesTip =>
-      'Products with a health score of 1 or 2 are minimally processed with the cleanest ingredients. Switching to lower-scored alternatives can significantly improve your overall health.';
+      'كلما اقتربت النتيجة الصحية من 100، كانت مكونات المنتج وقيمه الغذائية أفضل. عند تصفح البدائل، اختر ذات النتيجة الأعلى.';
 
   @override
   String get alternativesComingSoon => 'Healthier alternatives coming soon';
@@ -889,11 +889,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get filterColorantDesc => 'E1 series colorants and dyes.';
-
-  @override
-  String containsFilteredItem(Object filterName) {
-    return 'Contains \"$filterName\".';
-  }
 
   @override
   String get tabBarcode => 'الباركود';

@@ -10,6 +10,8 @@ import '../../../../config/router/route_names.dart';
 import '../../domain/entities/product_entity.dart';
 import '../../../additive/presentation/providers/additive_provider.dart';
 import '../../../profile/presentation/providers/health_filters_provider.dart';
+import '../../../profile/presentation/widgets/personal_fit_section.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class ContentAnalysisSection extends ConsumerWidget {
   final ProductEntity product;
@@ -209,30 +211,10 @@ class _WarningCard extends StatelessWidget {
     );
   }
 
-  String _resolveMessage(dynamic l10n, ContentWarning warning) {
+  String _resolveMessage(AppLocalizations l10n, ContentWarning warning) {
     if (warning.messageKey == 'containsFilteredItem' &&
         warning.placeholderKey != null) {
-      final filterName = switch (warning.placeholderKey) {
-        'filterGluten' => l10n.filterGluten,
-        'filterLactose' => l10n.filterLactose,
-        'filterPeanut' => l10n.filterPeanut,
-        'filterSoy' => l10n.filterSoy,
-        'filterEgg' => l10n.filterEgg,
-        'filterFish' => l10n.filterFish,
-        'filterVegan' => l10n.filterVegan,
-        'filterVegetarian' => l10n.filterVegetarian,
-        'filterHalal' => l10n.filterHalal,
-        'filterPalmOil' => l10n.filterPalmOil,
-        'filterTransFat' => l10n.filterTransFat,
-        'filterCanola' => l10n.filterCanola,
-        'filterMsg' => l10n.filterMsg,
-        'filterAspartame' => l10n.filterAspartame,
-        'filterHfcs' => l10n.filterHfcs,
-        'filterNitrite' => l10n.filterNitrite,
-        'filterColorant' => l10n.filterColorant,
-        _ => warning.placeholderKey!,
-      };
-      return l10n.containsFilteredItem(filterName);
+      return fitConflictText(l10n, warning.placeholderKey!);
     }
 
     return switch (warning.messageKey) {

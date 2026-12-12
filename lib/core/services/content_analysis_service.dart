@@ -172,7 +172,9 @@ abstract final class ContentAnalysisService {
 
     for (final id in activeIds) {
       final option = options.where((o) => o.id == id).firstOrNull;
-      if (option != null) {
+      // Gluten is both an allergen and a diet: warn once.
+      final reported = warnings.any((w) => w.placeholderKey == option?.nameKey);
+      if (option != null && !reported) {
         final allTriggers = [...option.triggersTr, ...option.triggersEn];
         if (_containsAny(ingredients, allTriggers)) {
           warnings.add(

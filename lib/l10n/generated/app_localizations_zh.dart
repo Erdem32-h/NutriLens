@@ -491,8 +491,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get didYouKnow => 'Did you know?';
 
   @override
-  String get alternativesTip =>
-      'Products with a health score of 1 or 2 are minimally processed with the cleanest ingredients. Switching to lower-scored alternatives can significantly improve your overall health.';
+  String get alternativesTip => '健康评分越接近 100，产品的配料和营养就越好。浏览替代品时，请选择评分更高的产品。';
 
   @override
   String get alternativesComingSoon => 'Healthier alternatives coming soon';
@@ -877,11 +876,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get filterColorantDesc => 'E1 series colorants and dyes.';
-
-  @override
-  String containsFilteredItem(Object filterName) {
-    return 'Contains \"$filterName\".';
-  }
 
   @override
   String get tabBarcode => '条形码';

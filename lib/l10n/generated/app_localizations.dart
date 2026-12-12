@@ -1069,7 +1069,7 @@ abstract class AppLocalizations {
   /// No description provided for @alternativesTip.
   ///
   /// In tr, this message translates to:
-  /// **'Sağlık skoru 1 veya 2 olan ürünler, minimum işlenmiş ve en temiz içerikli seçeneklerdir. Daha düşük puanlı alternatiflere geçmek genel sağlığınızı belirgin şekilde iyileştirir.'**
+  /// **'Sağlık skoru 100\'e ne kadar yakınsa ürünün içeriği ve besin değerleri o kadar iyi demektir. Alternatiflere bakarken daha yüksek puanlı olanları seç.'**
   String get alternativesTip;
 
   /// No description provided for @alternativesComingSoon.
@@ -1791,12 +1791,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'E1 serisi renklendiriciler ve boyalar.'**
   String get filterColorantDesc;
-
-  /// No description provided for @containsFilteredItem.
-  ///
-  /// In tr, this message translates to:
-  /// **'\"{filterName}\" içerir.'**
-  String containsFilteredItem(Object filterName);
 
   /// No description provided for @tabBarcode.
   ///

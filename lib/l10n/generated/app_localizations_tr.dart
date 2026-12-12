@@ -500,7 +500,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get alternativesTip =>
-      'Sağlık skoru 1 veya 2 olan ürünler, minimum işlenmiş ve en temiz içerikli seçeneklerdir. Daha düşük puanlı alternatiflere geçmek genel sağlığınızı belirgin şekilde iyileştirir.';
+      'Sağlık skoru 100\'e ne kadar yakınsa ürünün içeriği ve besin değerleri o kadar iyi demektir. Alternatiflere bakarken daha yüksek puanlı olanları seç.';
 
   @override
   String get alternativesComingSoon =>
@@ -892,11 +892,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get filterColorantDesc => 'E1 serisi renklendiriciler ve boyalar.';
-
-  @override
-  String containsFilteredItem(Object filterName) {
-    return '\"$filterName\" içerir.';
-  }
 
   @override
   String get tabBarcode => 'Barkod';
