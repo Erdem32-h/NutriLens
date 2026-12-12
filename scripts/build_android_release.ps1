@@ -1,4 +1,4 @@
-# Build a production Android AAB with the same dart-defines as Codemagic's
+﻿# Build a production Android AAB with the same dart-defines as Codemagic's
 # `android-internal` workflow. Run from anywhere:
 #     pwsh scripts/build_android_release.ps1
 #
@@ -82,7 +82,11 @@ if ($termsUrl)   { $defines += "--dart-define=TERMS_OF_USE_URL=$termsUrl" }
 $ver = (Select-String -Path 'pubspec.yaml' -Pattern '^version:\s*(.+)$').Matches[0].Groups[1].Value
 Write-Host "Building release AAB  (version: $ver)" -ForegroundColor Cyan
 
-flutter build appbundle --release @defines
+if (Get-Command fvm -ErrorAction SilentlyContinue) {
+  fvm flutter build appbundle --release @defines
+} else {
+  flutter build appbundle --release @defines
+}
 if ($LASTEXITCODE -ne 0) { throw 'flutter build failed.' }
 
 Write-Host ''

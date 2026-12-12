@@ -85,7 +85,14 @@ frameworks_group = project.frameworks_group
 end
 
 # 4. Build settings ───────────────────────────────────────────────────────
+# Attach Flutter/Generated.xcconfig so FLUTTER_BUILD_NAME and
+# FLUTTER_BUILD_NUMBER resolve identically for Runner and the widget
+# extension (prevents ITMS-90473 version mismatch on App Store Connect).
+generated_xcconfig = project.files.find { |f| f.path == 'Flutter/Generated.xcconfig' } ||
+                     project.main_group.find_subpath('Flutter', true).new_file('Generated.xcconfig')
+
 widget.build_configurations.each do |config|
+  config.base_configuration_reference = generated_xcconfig
   config.build_settings.merge!(
     'INFOPLIST_FILE'                  => "#{WIDGET_FOLDER}/Info.plist",
     'PRODUCT_BUNDLE_IDENTIFIER'       => WIDGET_BUNDLE,
@@ -106,8 +113,8 @@ widget.build_configurations.each do |config|
     'SKIP_INSTALL'                    => 'NO',
     'LD_RUNPATH_SEARCH_PATHS'         =>
       '$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks',
-    'MARKETING_VERSION'               => '$(MARKETING_VERSION)',
-    'CURRENT_PROJECT_VERSION'         => '$(CURRENT_PROJECT_VERSION)',
+    'MARKETING_VERSION'               => '$(FLUTTER_BUILD_NAME)',
+    'CURRENT_PROJECT_VERSION'         => '$(FLUTTER_BUILD_NUMBER)',
     'INFOPLIST_KEY_CFBundleDisplayName' => 'NutriLens Widget'
   )
 end

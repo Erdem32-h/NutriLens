@@ -17,7 +17,9 @@ workflows:
         # step below, using the cert that this integration provisioned.
         bundle_identifier: app.nutrilens.ios
       flutter: 3.47.9  # local + GitHub CI ile ayni; surum degisince pubspec.lock da guncellenir
-      xcode: latest
+      # Pinned: `latest` would jump to Xcode 27 (iOS 27 SDK needs UIScene),
+      # matching .github/workflows/ios-release.yml.
+      xcode: 26.6
       cocoapods: default
       vars:
         BUNDLE_ID: app.nutrilens.ios
@@ -189,6 +191,13 @@ workflows:
           /usr/libexec/PlistBuddy -c "Print :CFBundlePackageType" "$WIDGET_DIR/Info.plist"
           /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$WIDGET_DIR/Info.plist"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundlePackageType' "$WIDGET_DIR/Info.plist")" = "XPC!"
+          APP_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$TMP_DIR/Payload/Runner.app/Info.plist")
+          APP_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$TMP_DIR/Payload/Runner.app/Info.plist")
+          W_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$WIDGET_DIR/Info.plist")
+          W_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$WIDGET_DIR/Info.plist")
+          echo "Runner version: $APP_VER ($APP_BUILD) | Widget version: $W_VER ($W_BUILD)"
+          test "$APP_VER" = "$W_VER"
+          test "$APP_BUILD" = "$W_BUILD"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
