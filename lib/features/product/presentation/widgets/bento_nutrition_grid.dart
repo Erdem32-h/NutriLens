@@ -156,6 +156,7 @@ class BentoNutritionGrid extends StatelessWidget {
                           value: nutriments.proteins,
                           dailyRef: _dailyProtein,
                           unit: 'g',
+                          moreIsBetter: true,
                         )
                       : const SizedBox(),
                 ),
@@ -310,11 +311,15 @@ class _MacroCard extends StatelessWidget {
   final double dailyRef;
   final String unit;
 
+  /// Protein: a high share is good news, so it never gets a warning level.
+  final bool moreIsBetter;
+
   const _MacroCard({
     required this.label,
     required this.value,
     required this.dailyRef,
     required this.unit,
+    this.moreIsBetter = false,
   });
 
   @override
@@ -324,8 +329,13 @@ class _MacroCard extends StatelessWidget {
 
     final amount = value ?? 0.0;
     final percent = (amount / dailyRef * 100).clamp(0, 999).toDouble();
-    final risk = BentoNutritionGrid._riskLevel(percent);
-    final riskColor = colors.gaugeColor(risk);
+    final level = BentoNutritionGrid._riskLevel(percent);
+    final risk = moreIsBetter ? math.min(level, 3) : level;
+    final riskColor = !moreIsBetter
+        ? colors.gaugeColor(risk)
+        : risk == 3
+        ? colors.gaugeColor(1)
+        : colors.textMuted;
 
     final riskLabel = switch (risk) {
       1 => l10n.lowLevel,
