@@ -318,13 +318,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get english => '英语';
 
   @override
-  String get tabHealth => 'HEALTH';
+  String get tabHealth => '健康';
 
   @override
-  String get tabNutrient => 'NUTRIENT';
+  String get tabNutrient => '营养';
 
   @override
-  String get tabAlternative => 'ALTERNATIVE';
+  String get tabAlternative => '替代品';
 
   @override
   String get healthScoreLabel => '健康评分';
@@ -333,10 +333,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scoreBreakdownWhy => '评分为何是';
 
   @override
-  String get scoreBreakdownSubtitle => 'See how the score is built';
+  String get scoreBreakdownSubtitle => '查看评分的计算方式';
 
   @override
-  String get scoreBreakdownBase => 'Base score';
+  String get scoreBreakdownBase => '基础分';
 
   @override
   String get scoreBreakdownChemical => '添加剂与化学负荷';
@@ -348,38 +348,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scoreBreakdownRisk => '成分风险等级';
 
   @override
-  String get scoreBreakdownRiskSub => 'Sugar · salt · saturated fat';
+  String get scoreBreakdownRiskSub => '糖 · 盐 · 饱和脂肪';
 
   @override
   String get scoreBreakdownNutri => '营养质量';
 
   @override
-  String get scoreBreakdownPenalty => 'Ingredient penalty';
+  String get scoreBreakdownPenalty => '配料扣分';
 
   @override
-  String get scoreBreakdownPenaltySub => 'Refined carbs / sweet-fatty snack';
+  String get scoreBreakdownPenaltySub => '精制碳水 / 高糖高脂零食';
 
   @override
-  String get scoreBreakdownResult => 'Result';
+  String get scoreBreakdownResult => '结果';
 
   @override
-  String get scoreBreakdownCritical =>
-      'Critical ingredient (e.g. palm oil, glucose syrup) detected — score is locked to the lowest level.';
+  String get scoreBreakdownCritical => '检测到关键风险配料（如棕榈油、葡萄糖浆）——评分已锁定为最低等级。';
 
   @override
-  String get nova1Label => 'Unprocessed / minimally processed';
+  String get nova1Label => '未加工 / 最低限度加工';
 
   @override
-  String get nova2Label => 'Processed culinary ingredient';
+  String get nova2Label => '加工烹饪配料';
 
   @override
-  String get nova3Label => 'Processed food';
+  String get nova3Label => '加工食品';
 
   @override
-  String get nova4Label => 'Ultra-processed';
+  String get nova4Label => '超加工食品';
 
   @override
-  String get novaUnknownLabel => 'Unknown';
+  String get novaUnknownLabel => '未知';
 
   @override
   String get novaEstimated => '推测';
@@ -388,10 +387,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hundredIsBest => '(100 分为最佳)';
 
   @override
-  String get bestScore => 'BEST';
+  String get bestScore => '最佳';
 
   @override
-  String get worstScore => 'WORST';
+  String get worstScore => '最差';
 
   @override
   String get contentAnalysis => '成分分析';
@@ -469,10 +468,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get veryHighLevel => '非常高';
 
   @override
-  String get dailyValue => 'Daily Value';
+  String get dailyValue => '每日参考值';
 
   @override
-  String get detailedContent => 'Detailed Content (100g)';
+  String get detailedContent => '详细成分 (100g)';
 
   @override
   String get fiberLabel => '膳食纤维';
@@ -484,29 +483,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get carbohydrateLabel => '碳水化合物';
 
   @override
-  String get dailyValueNote =>
-      '* Percent Daily Values are based on a 2,000 calorie adult diet.';
+  String get dailyValueNote => '* 每日参考值百分比基于成人每日 2000 千卡的饮食计算。';
 
   @override
-  String get didYouKnow => 'Did you know?';
+  String get didYouKnow => '你知道吗？';
 
   @override
   String get alternativesTip => '健康评分越接近 100，产品的配料和营养就越好。浏览替代品时，请选择评分更高的产品。';
 
   @override
-  String get alternativesComingSoon => 'Healthier alternatives coming soon';
+  String get alternativesComingSoon => '更健康的替代品即将推出';
 
   @override
   String get noAdditives => '无添加剂';
 
   @override
-  String get noNutrientData => 'Nutritional information not available';
+  String get noNutrientData => '暂无营养成分信息';
 
   @override
   String get portion100g => '100g';
 
   @override
-  String get nutritionBasisPortion => 'portion';
+  String get nutritionBasisPortion => '份';
 
   @override
   String nutritionBasisGrams(int grams) {
@@ -515,50 +513,50 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String dailyValueNotePersonal(int kcal) {
-    return '* Percentages are based on your personal daily target of $kcal kcal.';
+    return '* 百分比基于你的个人每日目标 $kcal 千卡计算。';
   }
 
   @override
-  String get foodCategory => 'FOOD';
+  String get foodCategory => '食品';
 
   @override
-  String get delete => 'Delete';
+  String get delete => '删除';
 
   @override
-  String get edit => 'Edit';
+  String get edit => '编辑';
 
   @override
-  String get addedToFavorites => 'Added to favorites';
+  String get addedToFavorites => '已添加到收藏夹';
 
   @override
-  String get removedFromFavorites => 'Removed from favorites';
+  String get removedFromFavorites => '已从收藏夹移除';
 
   @override
-  String get deletedFromHistory => 'Deleted from history';
+  String get deletedFromHistory => '已从历史中删除';
 
   @override
-  String get alreadyInFavorites => 'Already in favorites';
+  String get alreadyInFavorites => '已在收藏夹中';
 
   @override
   String get editProduct => '编辑产品信息';
 
   @override
-  String get productName => 'Product Name';
+  String get productName => '产品名称';
 
   @override
-  String get brandName => 'Brand';
+  String get brandName => '品牌';
 
   @override
-  String get ingredientsTextLabel => 'Ingredients';
+  String get ingredientsTextLabel => '配料表';
 
   @override
   String get takePhoto => '拍照';
 
   @override
-  String get chooseFromGallery => 'Choose from Gallery';
+  String get chooseFromGallery => '从相册选择';
 
   @override
-  String get productPhoto => 'Product Photo';
+  String get productPhoto => '产品照片';
 
   @override
   String get saveChanges => '保存修改';
@@ -567,10 +565,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cancel => '取消';
 
   @override
-  String get saving => 'Saving...';
+  String get saving => '保存中...';
 
   @override
-  String get savedSuccessfully => 'Saved successfully';
+  String get savedSuccessfully => '保存成功';
 
   @override
   String contributionCreditsEarned(int count) {
@@ -578,7 +576,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get saveFailed => 'Save failed';
+  String get saveFailed => '保存失败';
 
   @override
   String get privacy => '隐私';
@@ -600,21 +598,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get userData => '用户数据';
 
   @override
-  String get deleteAllDataTitle => 'Delete all data?';
+  String get deleteAllDataTitle => '要删除所有数据吗？';
 
   @override
   String get deleteAllDataMessage =>
-      'Your scan history, favorites, blacklist, meals, and profile filters will be deleted. Products added by users will remain in the app database.';
+      '你的扫描历史、收藏夹、黑名单、饮食记录和个人筛选条件将被删除。用户添加的产品会保留在应用数据库中。';
 
   @override
-  String get keepData => 'Cancel';
+  String get keepData => '取消';
 
   @override
-  String get userDataDeleted => 'Your user data has been deleted.';
+  String get userDataDeleted => '你的用户数据已删除。';
 
   @override
   String deleteDataFailed(Object error) {
-    return 'Could not delete data: $error';
+    return '无法删除数据：$error';
   }
 
   @override
@@ -624,75 +622,73 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permanent => '永久';
 
   @override
-  String get deleteAccountTitle => 'Delete account permanently?';
+  String get deleteAccountTitle => '要永久注销账号吗？';
 
   @override
   String get deleteAccountMessage =>
-      'Your personal data will be cleared first, then your account will be permanently deleted. Products added by users will remain in the app database.';
+      '系统会先清除你的个人数据，然后永久注销你的账号。用户添加的产品会保留在应用数据库中。';
 
   @override
-  String get deleteAccountButton => 'Delete account';
+  String get deleteAccountButton => '注销账号';
 
   @override
   String get accountDeleted => '账号已成功注销';
 
   @override
   String deleteAccountFailed(Object error) {
-    return 'Could not delete account: $error';
+    return '无法注销账号：$error';
   }
 
   @override
-  String get missingInfo => 'Missing info can be completed';
+  String get missingInfo => '可补全缺失信息';
 
   @override
-  String get noProductName => 'Unnamed Product';
+  String get noProductName => '未命名产品';
 
   @override
-  String get fieldRequired => 'This field is required';
+  String get fieldRequired => '此项为必填项';
 
   @override
   String get newProductHint => '该产品尚未收录到我们的数据库。只需登记一次——之后扫描即可立即打开，其他用户也能受益。';
 
   @override
-  String get completeProductInfo =>
-      'Some information is missing. Please complete the required fields.';
+  String get completeProductInfo => '部分信息缺失，请填写必填项。';
 
   @override
-  String get noHealthierAlternative =>
-      'No healthier alternative found in this category.';
+  String get noHealthierAlternative => '在此类别中未找到更健康的替代品。';
 
   @override
   String get share => '分享';
 
   @override
-  String get shareScannedWith => 'Scanned with NutriLens';
+  String get shareScannedWith => '由 NutriLens 扫描';
 
   @override
-  String get shareCalculatedWith => 'Calculated with NutriLens';
+  String get shareCalculatedWith => '由 NutriLens 计算';
 
   @override
-  String get shareFailed => 'Sharing failed';
+  String get shareFailed => '分享失败';
 
   @override
-  String get shareCompared => 'Compared with NutriLens';
+  String get shareCompared => '由 NutriLens 对比';
 
   @override
-  String get shareHealthier => 'Healthier';
+  String get shareHealthier => '更健康';
 
   @override
   String get compare => '对比';
 
   @override
-  String get comparePickSecond => 'Pick a second product to compare';
+  String get comparePickSecond => '选择第二款产品进行对比';
 
   @override
-  String get compareMaxTwo => 'You can select at most 2 products';
+  String get compareMaxTwo => '最多可选择 2 款产品';
 
   @override
-  String get comparePickerEmpty => 'No products to compare';
+  String get comparePickerEmpty => '没有可对比的产品';
 
   @override
-  String get compareHintStrip => '提示：可以并排对比两款产品——请查看 ALTERNATIVE 标签页。';
+  String get compareHintStrip => '提示：可以并排对比两款产品——请查看“替代品”标签页。';
 
   @override
   String get compareCaption => '并排查看两款产品的营养成分、添加剂和评分。';
@@ -707,70 +703,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nutriScoreLabel => 'Nutri-Score';
 
   @override
-  String get compareLoadError => 'Couldn\'t load products';
+  String get compareLoadError => '无法加载产品';
 
   @override
   String get category => '类别';
 
   @override
-  String get saveAndView => 'Save & View Product';
+  String get saveAndView => '保存并查看产品';
 
   @override
-  String get invalidBarcode =>
-      'This is not a product barcode. Please scan a product barcode.';
+  String get invalidBarcode => '这不是产品条形码。请扫描产品条形码。';
 
   @override
-  String get ingredientsPhoto => 'Ingredients Photo';
+  String get ingredientsPhoto => '配料表照片';
 
   @override
-  String get ingredientsPhotoHint =>
-      'Take a photo of the ingredients list on the packaging';
+  String get ingredientsPhotoHint => '拍摄包装上的配料表';
 
   @override
-  String get nutritionPhoto => 'Nutrition Facts Photo';
+  String get nutritionPhoto => '营养成分表照片';
 
   @override
-  String get nutritionPhotoHint =>
-      'Take a photo of the nutrition facts table on the packaging';
+  String get nutritionPhotoHint => '拍摄包装上的营养成分表';
 
   @override
-  String get photoAdded => 'Photo added';
+  String get photoAdded => '照片已添加';
 
   @override
-  String get tapToAddPhoto => 'Tap to add photo';
+  String get tapToAddPhoto => '点击添加照片';
 
   @override
-  String get scanIngredients => 'Scan Ingredients from Photo';
+  String get scanIngredients => '从照片识别配料表';
 
   @override
-  String get scanNutrition => 'Scan Nutrition from Photo';
+  String get scanNutrition => '从照片识别营养成分';
 
   @override
-  String get ocrProcessing => 'Reading text from photo...';
+  String get ocrProcessing => '正在读取照片中的文字...';
 
   @override
-  String get ocrSuccess => 'Text extracted successfully';
+  String get ocrSuccess => '文字提取成功';
 
   @override
-  String get ocrFailed =>
-      'Could not read text from photo. Please enter manually.';
+  String get ocrFailed => '无法读取照片中的文字，请手动输入。';
 
   @override
-  String get ocrNoText => 'No text found in photo. Try a clearer image.';
+  String get ocrNoText => '照片中未找到文字，请换一张更清晰的照片。';
 
   @override
-  String get saveFailedAuth => 'You must be logged in to save.';
+  String get saveFailedAuth => '请先登录再保存。';
 
   @override
-  String get saveFailedUpload => 'Failed to upload product photo.';
+  String get saveFailedUpload => '产品照片上传失败。';
 
   @override
-  String get saveFailedDatabase =>
-      'Failed to save to database. Please try again.';
+  String get saveFailedDatabase => '无法保存到数据库，请重试。';
 
   @override
-  String get saveFailedNetwork =>
-      'Network error. Check your connection and try again.';
+  String get saveFailedNetwork => '网络错误。请检查网络连接后重试。';
 
   @override
   String get filterGluten => '麸质';
@@ -881,68 +871,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabAiAnalysis => 'AI 智能解析';
 
   @override
-  String get aiAnalysisHint => 'Frame the food in the viewfinder';
+  String get aiAnalysisHint => '请将食物置于取景框内';
 
   @override
-  String get aiAnalyzing => 'AI is analyzing...';
+  String get aiAnalyzing => 'AI 正在分析...';
 
   @override
-  String get aiAnalysisResult => 'AI Analysis Result';
+  String get aiAnalysisResult => 'AI 分析结果';
 
   @override
-  String get aiEstimatedPortion => 'Estimated portion';
+  String get aiEstimatedPortion => '预估分量';
 
   @override
-  String get aiConfidence => 'AI accuracy estimate';
+  String get aiConfidence => 'AI 准确度估计';
 
   @override
-  String get aiSaveToHistory => 'Save to History';
+  String get aiSaveToHistory => '保存到历史';
 
   @override
-  String get aiRetake => 'Retake Photo';
+  String get aiRetake => '重新拍照';
 
   @override
-  String get aiSaved => 'AI analysis result saved';
+  String get aiSaved => 'AI 分析结果已保存';
 
   @override
-  String get aiFailed => 'AI analysis failed. Please try again.';
+  String get aiFailed => 'AI 分析失败，请重试。';
 
   @override
-  String get aiServiceUnavailable =>
-      'AI service unavailable — using fallback scan, results may be less accurate.';
+  String get aiServiceUnavailable => 'AI 服务不可用——正在使用备用扫描，结果可能不够准确。';
 
   @override
-  String get aiServiceUnavailableNoFallback =>
-      'AI service is currently unavailable. Please try again in a few minutes.';
+  String get aiServiceUnavailableNoFallback => 'AI 服务当前不可用，请几分钟后重试。';
 
   @override
   String get aiNetworkError => '无法连接服务器。请检查网络连接后重试。';
 
   @override
-  String get aiServiceDownTitle => 'AI Service Unavailable';
+  String get aiServiceDownTitle => 'AI 服务不可用';
 
   @override
-  String get aiServiceDownBody =>
-      'The ingredient reading service isn\'t responding right now. Please try again in a few minutes or enter the ingredients manually.';
+  String get aiServiceDownBody => '配料识别服务暂时没有响应。请几分钟后重试，或手动输入配料。';
 
   @override
-  String get tryAgain => 'Try Again';
+  String get tryAgain => '重试';
 
   @override
-  String get aiLowConfidence => 'Low confidence — results are estimates';
+  String get aiLowConfidence => '可信度较低——结果仅为估计';
 
   @override
-  String get aiEstimate => 'AI Estimate';
+  String get aiEstimate => 'AI 估算';
 
   @override
-  String get aiPackagedTitle => 'Packaged Product Detected';
+  String get aiPackagedTitle => '检测到包装食品';
 
   @override
-  String get aiPackagedBody =>
-      'This looks like a packaged retail product. For an accurate health score, scan its barcode instead. You can still continue to analyze it as a meal.';
+  String get aiPackagedBody => '这看起来是包装食品。为获得准确的健康评分，建议扫描其条形码。你也可以继续将其作为餐食分析。';
 
   @override
-  String get aiAnalyzeAnyway => 'Analyze anyway';
+  String get aiAnalyzeAnyway => '仍然分析';
 
   @override
   String get aiNotFoodTitle => '未识别到食物';
@@ -951,13 +937,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiNotFoodBody => '这张照片中没有看到食物或饮料，因此不会保存为餐食。请将餐盘置于取景框内后重新拍摄。';
 
   @override
-  String get carbohydrates => 'Carbohydrates';
+  String get carbohydrates => '碳水化合物';
 
   @override
-  String get description => 'Description';
+  String get description => '说明';
 
   @override
-  String get turkishCodex => 'Turkish Codex';
+  String get turkishCodex => '土耳其食品法典';
 
   @override
   String get riskLevel => '风险等级';
@@ -981,14 +967,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get counterfeitWarningTitle => '警告：已列入假冒/掺假产品名单！';
 
   @override
-  String get counterfeitViewSource => 'View Ministry of Agriculture source';
+  String get counterfeitViewSource => '查看农业部来源';
 
   @override
-  String get counterfeitShareSource =>
-      'Source: Ministry of Agriculture and Forestry of Türkiye';
+  String get counterfeitShareSource => '来源：土耳其农业和林业部';
 
   @override
-  String get counterfeitSyncing => 'Updating counterfeit product list...';
+  String get counterfeitSyncing => '正在更新假冒产品名单...';
 
   @override
   String get noCounterfeitFound => '未在假冒产品名单中找到';
@@ -1015,7 +1000,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get allergenWarningTitle => '警告：含有过敏原';
 
   @override
-  String get continueAsGuest => 'Continue as guest';
+  String get continueAsGuest => '以游客身份继续';
 
   @override
   String get guestUser => '游客用户';
@@ -1030,24 +1015,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createAccountBackupSubtitle => '在所有设备间同步扫描历史和饮食打卡';
 
   @override
-  String get guestLastFreeScan =>
-      'Your last free scan. Sign up to keep your history.';
+  String get guestLastFreeScan => '这是你最后一次免费扫描。注册即可保留历史记录。';
 
   @override
   String get guestLastDailyScan => '今天的最后一次扫描！明天还有 2 次。';
 
   @override
-  String get cameraRationaleTitle => 'Camera access needed';
+  String get cameraRationaleTitle => '需要相机权限';
 
   @override
-  String get cameraRationaleBody =>
-      'We need the camera so you can photograph your plate or scan a product barcode. It is only used while you are scanning.';
+  String get cameraRationaleBody => '我们需要使用相机，以便你拍摄餐食或扫描产品条形码。相机仅在你扫描时使用。';
 
   @override
-  String get cameraRationaleContinue => 'Continue';
+  String get cameraRationaleContinue => '继续';
 
   @override
-  String get cameraRationaleNotNow => 'Not now';
+  String get cameraRationaleNotNow => '暂不';
 
   @override
   String get guestScanLimitTitle => '今天的免费扫描次数已用完';
@@ -1057,7 +1040,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guestFeatureLockedTitle(String feature) {
-    return '$feature requires an account';
+    return '$feature需要账号';
   }
 
   @override
@@ -1270,7 +1253,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get portionLittle => '少量';
 
   @override
-  String get portionNormal => 'Normal';
+  String get portionNormal => '正常';
 
   @override
   String get portionLots => '较多';
@@ -1419,16 +1402,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumActivated => 'Premium 会员已激活！🎉';
 
   @override
-  String get premiumFeatureUnlimitedScans => 'Unlimited scans';
+  String get premiumFeatureUnlimitedScans => '无限次扫描';
 
   @override
-  String get premiumFeatureNoAds => 'Ad-free experience';
+  String get premiumFeatureNoAds => '无广告体验';
 
   @override
-  String get premiumFeatureUnlimitedAi => 'Unlimited AI analysis';
+  String get premiumFeatureUnlimitedAi => '无限次 AI 分析';
 
   @override
-  String get premiumFeaturePrioritySupport => 'Priority support';
+  String get premiumFeaturePrioritySupport => '优先支持';
 
   @override
   String get premiumFeatureCloudSync => '跨设备同步餐食记录';
@@ -1440,19 +1423,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumFeatureDetailedNutrition => '详细营养成分表';
 
   @override
-  String get premiumPlanAnnual => 'Annual';
+  String get premiumPlanAnnual => '年付';
 
   @override
-  String get premiumPlanMonthly => 'Monthly';
+  String get premiumPlanMonthly => '月付';
 
   @override
   String premiumPerMonth(Object price) {
-    return '$price/mo';
+    return '$price/月';
   }
 
   @override
   String premiumBilledAnnually(Object price) {
-    return 'Billed $price per year';
+    return '每年收费 $price';
   }
 
   @override
@@ -1534,101 +1517,100 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumTermsOfUse => '使用条款';
 
   @override
-  String get scanLimitTitle => 'Daily Scan Limit Reached';
+  String get scanLimitTitle => '今日扫描次数已用完';
 
   @override
-  String get scanLimitSubtitle => 'Go Premium for unlimited scans.';
+  String get scanLimitSubtitle => '升级 Premium，畅享无限次扫描。';
 
   @override
-  String get scanLimitGoPremium => 'Get Premium';
+  String get scanLimitGoPremium => '获取 Premium';
 
   @override
-  String get scanLimitWatchAd => 'Watch Ad → +1 Scan';
+  String get scanLimitWatchAd => '观看广告 → +1 次扫描';
 
   @override
-  String get scanLimitClose => 'Close';
+  String get scanLimitClose => '关闭';
 
   @override
-  String get enterBarcodeManually => 'Enter Barcode Manually';
+  String get enterBarcodeManually => '手动输入条形码';
 
   @override
-  String get barcodeInputHint => 'Enter 8 or 13 digit barcode';
+  String get barcodeInputHint => '请输入 8 位或 13 位条形码';
 
   @override
-  String get barcodeInputLabel => 'Barcode';
+  String get barcodeInputLabel => '条形码';
 
   @override
   String get search => '搜索';
 
   @override
-  String get startFree => 'Start free';
+  String get startFree => '免费开始';
 
   @override
-  String get alreadyHaveAccountSignIn => 'I already have an account';
+  String get alreadyHaveAccountSignIn => '我已有账号';
 
   @override
-  String get verifyIngredientsTitle => 'Verify Ingredients';
+  String get verifyIngredientsTitle => '核对配料';
 
   @override
-  String get ocrIngredientsHint => 'Ingredients text read by OCR...';
+  String get ocrIngredientsHint => 'OCR 识别的配料文字...';
 
   @override
-  String get hideRawOcr => 'Hide raw OCR text';
+  String get hideRawOcr => '隐藏 OCR 原始文字';
 
   @override
-  String get showRawOcr => 'Show raw OCR text';
+  String get showRawOcr => '显示 OCR 原始文字';
 
   @override
-  String get detectedAdditives => 'Detected Additives';
+  String get detectedAdditives => '检测到的添加剂';
 
   @override
-  String get unknownECodes => 'E Numbers Not Found in Database';
+  String get unknownECodes => '数据库中未找到的 E 编号';
 
   @override
   String ocrConfidence(String percent) {
-    return 'OCR confidence: $percent%';
+    return 'OCR 可信度：$percent%';
   }
 
   @override
-  String get retakePhoto => 'Retake';
+  String get retakePhoto => '重拍';
 
   @override
-  String get confirmAndSave => 'Confirm and Save';
+  String get confirmAndSave => '确认并保存';
 
   @override
-  String get ingredientsSectionNotFound => 'Ingredients Section Not Found';
+  String get ingredientsSectionNotFound => '未找到配料表部分';
 
   @override
   String get ingredientsSectionNotFoundBody =>
-      'The \"Ingredients:\" section couldn\'t be read in the photo. Please:\n\n• Hold the package flat (text horizontal)\n• Centre the ingredients section\n• Avoid glare and reflections\n• Keep the text sharp and close enough to read';
+      '无法读取照片中的“配料：”部分。请：\n\n• 将包装放平（文字保持水平）\n• 将配料表置于画面中央\n• 避免反光\n• 确保文字清晰、距离足够近';
 
   @override
-  String get textUnreadable => 'Text Unreadable';
+  String get textUnreadable => '文字无法识别';
 
   @override
-  String get textUnreadableBody =>
-      'The ingredients list couldn\'t be read. Please take a closer, sharper photo.';
+  String get textUnreadableBody => '无法读取配料表。请靠近一些，拍摄更清晰的照片。';
 
   @override
-  String get ingredientsPhotoTitle => 'Ingredients Photo';
+  String get ingredientsPhotoTitle => '配料表照片';
 
   @override
-  String get analyzingIngredients => 'Analysing ingredients...';
+  String get analyzingIngredients => '正在分析配料...';
 
   @override
-  String get photographIngredientsList => 'Photograph the ingredients list';
+  String get photographIngredientsList => '拍摄配料表';
 
   @override
-  String get tipHoldFlat => 'Hold the package flat, text horizontal';
+  String get tipHoldFlat => '将包装放平，文字保持水平';
 
   @override
-  String get tipCenterIngredients => 'Centre the \"Ingredients\" section';
+  String get tipCenterIngredients => '将“配料”部分置于画面中央';
 
   @override
-  String get tipAvoidGlare => 'Avoid glare and reflections';
+  String get tipAvoidGlare => '避免反光';
 
   @override
-  String get tipZoomIn => 'Move closer so the text is sharp';
+  String get tipZoomIn => '靠近一些，让文字更清晰';
 
   @override
   String get welcomeBack => '欢迎回来';
@@ -1808,7 +1790,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noHistoryScanCta => '扫描条形码';
 
   @override
-  String get historyLoadError => 'History could not be loaded.';
+  String get historyLoadError => '无法加载历史记录。';
 
   @override
   String get metricsSexStepTitle => '你的性别是？';

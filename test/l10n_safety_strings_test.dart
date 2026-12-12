@@ -1,5 +1,6 @@
-// Alerjen ve sağlık uyarıları kullanıcının dilinde olmalı: bir dönem es, pt,
-// ar ve zh dosyalarında İngilizce kalmışlardı.
+// Kullanıcıya görünen metinler kullanıcının dilinde olmalı: bir dönem es, pt,
+// ar ve zh dosyalarında alerjen uyarıları dahil yüzlerce metin İngilizce
+// kalmıştı. İngilizceyle aynı kalan her metin burada bilerek listelenir.
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,43 +10,47 @@ Map<String, dynamic> _arb(String l) =>
     jsonDecode(File('lib/l10n/app_$l.arb').readAsStringSync())
         as Map<String, dynamic>;
 
-void main() {
-  // Yazımı İngilizceyle meşru olarak aynı olabilen adlar.
-  const sameSpellingOk = {'filterGluten', 'filterMsg', 'filterLactose'};
-  const warnings = {
-    'allergenWarningTitle',
-    'containsPalmOil',
-    'mayContainTransFat',
-    'containsFlavoring',
-    'highSugar',
-    'moderateSugar',
-    'highSaturatedFat',
-    'highSalt',
-    'lowLevel',
-    'highLevel',
-    'criticalLevel',
-    'veryHighLevel',
-    'risky',
-    'caution',
-    'safeLabel',
-    'bannedAdditive',
-    'counterfeitWarningTitle',
-  };
+/// Marka adları: hiçbir dilde çevrilmez.
+const _brands = {'appTitle', 'premiumTitle', 'nutriScoreLabel'};
 
-  for (final locale in ['es', 'pt', 'ar', 'zh']) {
-    test('$locale: alerjen ve uyarı metinleri çevrilmiş', () {
-      final en = _arb('en');
+/// Yazımı İngilizceyle gerçekten aynı olan kelimeler, birimler ve biçimler.
+const _sameInSpanishAndPortuguese = {
+  'naturalLabel',
+  'halal',
+  'portionNormal',
+  'macroLevelNormal',
+  'calorieCardTotal',
+  'catChocolate',
+  'ramadanImsakIftar',
+  'nutritionBasisGrams',
+  'dailyCalorieSummary',
+  'personalFitReasonGrams',
+};
+
+const _sameAsEnglish = {
+  'es': {..._brands, ..._sameInSpanishAndPortuguese, 'filterGluten'},
+  'pt': {
+    ..._brands,
+    ..._sameInSpanishAndPortuguese,
+    'filterLactose',
+    'scanner',
+  },
+  'ar': {..._brands, 'emailHint'},
+  'zh': {..._brands, 'emailHint', 'portion100g', 'nutritionBasisGrams'},
+};
+
+void main() {
+  final en = _arb('en');
+
+  for (final MapEntry(key: locale, value: allowed) in _sameAsEnglish.entries) {
+    test('$locale: izinli olanlar dışında İngilizce metin kalmamış', () {
       final arb = _arb(locale);
-      final keys = en.keys.where(
-        (k) =>
-            (k.startsWith('filter') && !sameSpellingOk.contains(k)) ||
-            warnings.contains(k),
-      );
-      final untranslated = [
-        for (final k in keys)
-          if (en[k] is String && arb[k] == en[k]) k,
-      ];
-      expect(untranslated, isEmpty);
+      final sameOrMissing = {
+        for (final k in en.keys)
+          if (!k.startsWith('@') && (arb[k] == null || arb[k] == en[k])) k,
+      };
+      // Tam eşitlik: sonradan çevrilen anahtar izin listesinde unutulmasın.
+      expect(sameOrMissing, allowed);
     });
   }
 }

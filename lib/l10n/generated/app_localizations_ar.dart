@@ -326,13 +326,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get english => 'الإنجليزية';
 
   @override
-  String get tabHealth => 'HEALTH';
+  String get tabHealth => 'الصحة';
 
   @override
-  String get tabNutrient => 'NUTRIENT';
+  String get tabNutrient => 'المغذيات';
 
   @override
-  String get tabAlternative => 'ALTERNATIVE';
+  String get tabAlternative => 'البدائل';
 
   @override
   String get healthScoreLabel => 'درجة الصحة';
@@ -341,10 +341,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scoreBreakdownWhy => 'لماذا التقييم هو';
 
   @override
-  String get scoreBreakdownSubtitle => 'See how the score is built';
+  String get scoreBreakdownSubtitle => 'اعرف كيف تُحسب الدرجة';
 
   @override
-  String get scoreBreakdownBase => 'Base score';
+  String get scoreBreakdownBase => 'الدرجة الأساسية';
 
   @override
   String get scoreBreakdownChemical => 'المواد المضافة والعبء الكيميائي';
@@ -356,38 +356,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scoreBreakdownRisk => 'مستوى خطر المكونات';
 
   @override
-  String get scoreBreakdownRiskSub => 'Sugar · salt · saturated fat';
+  String get scoreBreakdownRiskSub => 'السكر · الملح · الدهون المشبعة';
 
   @override
   String get scoreBreakdownNutri => 'الجودة الغذائية';
 
   @override
-  String get scoreBreakdownPenalty => 'Ingredient penalty';
+  String get scoreBreakdownPenalty => 'خصم المكونات';
 
   @override
-  String get scoreBreakdownPenaltySub => 'Refined carbs / sweet-fatty snack';
+  String get scoreBreakdownPenaltySub =>
+      'كربوهيدرات مكررة / وجبة خفيفة حلوة ودسمة';
 
   @override
-  String get scoreBreakdownResult => 'Result';
+  String get scoreBreakdownResult => 'النتيجة';
 
   @override
   String get scoreBreakdownCritical =>
-      'Critical ingredient (e.g. palm oil, glucose syrup) detected — score is locked to the lowest level.';
+      'تم اكتشاف مكوّن حرج (مثل زيت النخيل أو شراب الجلوكوز) — ثُبّتت الدرجة عند أدنى مستوى.';
 
   @override
-  String get nova1Label => 'Unprocessed / minimally processed';
+  String get nova1Label => 'غير معالج / معالج بالحد الأدنى';
 
   @override
-  String get nova2Label => 'Processed culinary ingredient';
+  String get nova2Label => 'مكوّن طهي معالج';
 
   @override
-  String get nova3Label => 'Processed food';
+  String get nova3Label => 'غذاء معالج';
 
   @override
-  String get nova4Label => 'Ultra-processed';
+  String get nova4Label => 'فائق المعالجة';
 
   @override
-  String get novaUnknownLabel => 'Unknown';
+  String get novaUnknownLabel => 'غير معروف';
 
   @override
   String get novaEstimated => 'تقديري';
@@ -396,10 +397,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hundredIsBest => '(100 هو الأفضل)';
 
   @override
-  String get bestScore => 'BEST';
+  String get bestScore => 'الأفضل';
 
   @override
-  String get worstScore => 'WORST';
+  String get worstScore => 'الأسوأ';
 
   @override
   String get contentAnalysis => 'تحليل المحتوى';
@@ -477,10 +478,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get veryHighLevel => 'مرتفع جدًا';
 
   @override
-  String get dailyValue => 'Daily Value';
+  String get dailyValue => 'القيمة اليومية';
 
   @override
-  String get detailedContent => 'Detailed Content (100g)';
+  String get detailedContent => 'المحتوى التفصيلي (100 غ)';
 
   @override
   String get fiberLabel => 'الألياف الغذائية';
@@ -493,81 +494,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyValueNote =>
-      '* Percent Daily Values are based on a 2,000 calorie adult diet.';
+      '* النسب المئوية للقيم اليومية محسوبة على أساس نظام غذائي للبالغين يحتوي على 2000 سعرة حرارية.';
 
   @override
-  String get didYouKnow => 'Did you know?';
+  String get didYouKnow => 'هل تعلم؟';
 
   @override
   String get alternativesTip =>
       'كلما اقتربت النتيجة الصحية من 100، كانت مكونات المنتج وقيمه الغذائية أفضل. عند تصفح البدائل، اختر ذات النتيجة الأعلى.';
 
   @override
-  String get alternativesComingSoon => 'Healthier alternatives coming soon';
+  String get alternativesComingSoon => 'بدائل أكثر صحة قريبًا';
 
   @override
   String get noAdditives => 'خالي من المواد المضافة';
 
   @override
-  String get noNutrientData => 'Nutritional information not available';
+  String get noNutrientData => 'القيم الغذائية غير متوفرة';
 
   @override
-  String get portion100g => '100g';
+  String get portion100g => '100 غ';
 
   @override
-  String get nutritionBasisPortion => 'portion';
+  String get nutritionBasisPortion => 'حصة';
 
   @override
   String nutritionBasisGrams(int grams) {
-    return '$grams g';
+    return '$grams غ';
   }
 
   @override
   String dailyValueNotePersonal(int kcal) {
-    return '* Percentages are based on your personal daily target of $kcal kcal.';
+    return '* النسب المئوية محسوبة على أساس هدفك اليومي الشخصي البالغ $kcal سعرة.';
   }
 
   @override
-  String get foodCategory => 'FOOD';
+  String get foodCategory => 'أغذية';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'حذف';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'تعديل';
 
   @override
-  String get addedToFavorites => 'Added to favorites';
+  String get addedToFavorites => 'تمت الإضافة إلى المفضلة';
 
   @override
-  String get removedFromFavorites => 'Removed from favorites';
+  String get removedFromFavorites => 'تمت الإزالة من المفضلة';
 
   @override
-  String get deletedFromHistory => 'Deleted from history';
+  String get deletedFromHistory => 'تم الحذف من السجل';
 
   @override
-  String get alreadyInFavorites => 'Already in favorites';
+  String get alreadyInFavorites => 'موجود بالفعل في المفضلة';
 
   @override
   String get editProduct => 'تعديل معلومات المنتج';
 
   @override
-  String get productName => 'Product Name';
+  String get productName => 'اسم المنتج';
 
   @override
-  String get brandName => 'Brand';
+  String get brandName => 'العلامة التجارية';
 
   @override
-  String get ingredientsTextLabel => 'Ingredients';
+  String get ingredientsTextLabel => 'المكونات';
 
   @override
   String get takePhoto => 'التقاط صورة';
 
   @override
-  String get chooseFromGallery => 'Choose from Gallery';
+  String get chooseFromGallery => 'اختيار من المعرض';
 
   @override
-  String get productPhoto => 'Product Photo';
+  String get productPhoto => 'صورة المنتج';
 
   @override
   String get saveChanges => 'حفظ التغييرات';
@@ -576,10 +577,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
-  String get saving => 'Saving...';
+  String get saving => 'جاري الحفظ...';
 
   @override
-  String get savedSuccessfully => 'Saved successfully';
+  String get savedSuccessfully => 'تم الحفظ بنجاح';
 
   @override
   String contributionCreditsEarned(int count) {
@@ -587,7 +588,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get saveFailed => 'Save failed';
+  String get saveFailed => 'فشل الحفظ';
 
   @override
   String get privacy => 'الخصوصية';
@@ -609,21 +610,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get userData => 'بيانات المستخدم';
 
   @override
-  String get deleteAllDataTitle => 'Delete all data?';
+  String get deleteAllDataTitle => 'هل تريد حذف جميع البيانات؟';
 
   @override
   String get deleteAllDataMessage =>
-      'Your scan history, favorites, blacklist, meals, and profile filters will be deleted. Products added by users will remain in the app database.';
+      'سيتم حذف سجل المسح والمفضلة والقائمة السوداء والوجبات ومرشحات ملفك الشخصي. ستبقى المنتجات التي أضافها المستخدمون في قاعدة بيانات التطبيق.';
 
   @override
-  String get keepData => 'Cancel';
+  String get keepData => 'إلغاء';
 
   @override
-  String get userDataDeleted => 'Your user data has been deleted.';
+  String get userDataDeleted => 'تم حذف بيانات المستخدم الخاصة بك.';
 
   @override
   String deleteDataFailed(Object error) {
-    return 'Could not delete data: $error';
+    return 'تعذر حذف البيانات: $error';
   }
 
   @override
@@ -633,31 +634,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get permanent => 'دائم';
 
   @override
-  String get deleteAccountTitle => 'Delete account permanently?';
+  String get deleteAccountTitle => 'هل تريد حذف الحساب نهائيًا؟';
 
   @override
   String get deleteAccountMessage =>
-      'Your personal data will be cleared first, then your account will be permanently deleted. Products added by users will remain in the app database.';
+      'سيتم مسح بياناتك الشخصية أولًا، ثم سيُحذف حسابك نهائيًا. ستبقى المنتجات التي أضافها المستخدمون في قاعدة بيانات التطبيق.';
 
   @override
-  String get deleteAccountButton => 'Delete account';
+  String get deleteAccountButton => 'حذف الحساب';
 
   @override
   String get accountDeleted => 'تم حذف الحساب بنجاح';
 
   @override
   String deleteAccountFailed(Object error) {
-    return 'Could not delete account: $error';
+    return 'تعذر حذف الحساب: $error';
   }
 
   @override
-  String get missingInfo => 'Missing info can be completed';
+  String get missingInfo => 'يمكن استكمال المعلومات الناقصة';
 
   @override
-  String get noProductName => 'Unnamed Product';
+  String get noProductName => 'منتج بدون اسم';
 
   @override
-  String get fieldRequired => 'This field is required';
+  String get fieldRequired => 'هذا الحقل مطلوب';
 
   @override
   String get newProductHint =>
@@ -665,45 +666,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get completeProductInfo =>
-      'Some information is missing. Please complete the required fields.';
+      'بعض المعلومات ناقصة. يرجى إكمال الحقول المطلوبة.';
 
   @override
   String get noHealthierAlternative =>
-      'No healthier alternative found in this category.';
+      'لم يتم العثور على بديل أكثر صحة في هذه الفئة.';
 
   @override
   String get share => 'مشاركة';
 
   @override
-  String get shareScannedWith => 'Scanned with NutriLens';
+  String get shareScannedWith => 'تم المسح باستخدام NutriLens';
 
   @override
-  String get shareCalculatedWith => 'Calculated with NutriLens';
+  String get shareCalculatedWith => 'تم الحساب باستخدام NutriLens';
 
   @override
-  String get shareFailed => 'Sharing failed';
+  String get shareFailed => 'فشلت المشاركة';
 
   @override
-  String get shareCompared => 'Compared with NutriLens';
+  String get shareCompared => 'تمت المقارنة باستخدام NutriLens';
 
   @override
-  String get shareHealthier => 'Healthier';
+  String get shareHealthier => 'أكثر صحة';
 
   @override
   String get compare => 'مقارنة';
 
   @override
-  String get comparePickSecond => 'Pick a second product to compare';
+  String get comparePickSecond => 'اختر منتجًا ثانيًا للمقارنة';
 
   @override
-  String get compareMaxTwo => 'You can select at most 2 products';
+  String get compareMaxTwo => 'يمكنك اختيار منتجين كحد أقصى';
 
   @override
-  String get comparePickerEmpty => 'No products to compare';
+  String get comparePickerEmpty => 'لا توجد منتجات للمقارنة';
 
   @override
   String get compareHintStrip =>
-      'نصيحة: يمكنك مقارنة منتجين جنبًا إلى جنب — انظر تبويب ALTERNATIVE.';
+      'نصيحة: يمكنك مقارنة منتجين جنبًا إلى جنب — انظر تبويب البدائل.';
 
   @override
   String get compareCaption =>
@@ -720,70 +721,66 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nutriScoreLabel => 'Nutri-Score';
 
   @override
-  String get compareLoadError => 'Couldn\'t load products';
+  String get compareLoadError => 'تعذر تحميل المنتجات';
 
   @override
   String get category => 'الفئة';
 
   @override
-  String get saveAndView => 'Save & View Product';
+  String get saveAndView => 'حفظ وعرض المنتج';
 
   @override
-  String get invalidBarcode =>
-      'This is not a product barcode. Please scan a product barcode.';
+  String get invalidBarcode => 'هذا ليس باركود منتج. يرجى مسح باركود منتج.';
 
   @override
-  String get ingredientsPhoto => 'Ingredients Photo';
+  String get ingredientsPhoto => 'صورة المكونات';
 
   @override
-  String get ingredientsPhotoHint =>
-      'Take a photo of the ingredients list on the packaging';
+  String get ingredientsPhotoHint => 'التقط صورة لقائمة المكونات على العبوة';
 
   @override
-  String get nutritionPhoto => 'Nutrition Facts Photo';
+  String get nutritionPhoto => 'صورة القيم الغذائية';
 
   @override
-  String get nutritionPhotoHint =>
-      'Take a photo of the nutrition facts table on the packaging';
+  String get nutritionPhotoHint => 'التقط صورة لجدول القيم الغذائية على العبوة';
 
   @override
-  String get photoAdded => 'Photo added';
+  String get photoAdded => 'تمت إضافة الصورة';
 
   @override
-  String get tapToAddPhoto => 'Tap to add photo';
+  String get tapToAddPhoto => 'انقر لإضافة صورة';
 
   @override
-  String get scanIngredients => 'Scan Ingredients from Photo';
+  String get scanIngredients => 'مسح المكونات من صورة';
 
   @override
-  String get scanNutrition => 'Scan Nutrition from Photo';
+  String get scanNutrition => 'مسح القيم الغذائية من صورة';
 
   @override
-  String get ocrProcessing => 'Reading text from photo...';
+  String get ocrProcessing => 'جاري قراءة النص من الصورة...';
 
   @override
-  String get ocrSuccess => 'Text extracted successfully';
+  String get ocrSuccess => 'تم استخراج النص بنجاح';
 
   @override
-  String get ocrFailed =>
-      'Could not read text from photo. Please enter manually.';
+  String get ocrFailed => 'تعذرت قراءة النص من الصورة. يرجى إدخاله يدويًا.';
 
   @override
-  String get ocrNoText => 'No text found in photo. Try a clearer image.';
+  String get ocrNoText => 'لم يتم العثور على نص في الصورة. جرّب صورة أوضح.';
 
   @override
-  String get saveFailedAuth => 'You must be logged in to save.';
+  String get saveFailedAuth => 'يجب تسجيل الدخول للحفظ.';
 
   @override
-  String get saveFailedUpload => 'Failed to upload product photo.';
+  String get saveFailedUpload => 'تعذر رفع صورة المنتج.';
 
   @override
   String get saveFailedDatabase =>
-      'Failed to save to database. Please try again.';
+      'تعذر الحفظ في قاعدة البيانات. يرجى المحاولة مرة أخرى.';
 
   @override
   String get saveFailedNetwork =>
-      'Network error. Check your connection and try again.';
+      'خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.';
 
   @override
   String get filterGluten => 'الغلوتين';
@@ -899,69 +896,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabAiAnalysis => 'تحليل الذكاء الاصطناعي';
 
   @override
-  String get aiAnalysisHint => 'Frame the food in the viewfinder';
+  String get aiAnalysisHint => 'ضع الطعام داخل الإطار';
 
   @override
-  String get aiAnalyzing => 'AI is analyzing...';
+  String get aiAnalyzing => 'الذكاء الاصطناعي يحلل...';
 
   @override
-  String get aiAnalysisResult => 'AI Analysis Result';
+  String get aiAnalysisResult => 'نتيجة تحليل الذكاء الاصطناعي';
 
   @override
-  String get aiEstimatedPortion => 'Estimated portion';
+  String get aiEstimatedPortion => 'الحصة المقدّرة';
 
   @override
-  String get aiConfidence => 'AI accuracy estimate';
+  String get aiConfidence => 'الدقة المقدّرة للذكاء الاصطناعي';
 
   @override
-  String get aiSaveToHistory => 'Save to History';
+  String get aiSaveToHistory => 'حفظ في السجل';
 
   @override
-  String get aiRetake => 'Retake Photo';
+  String get aiRetake => 'إعادة التقاط الصورة';
 
   @override
-  String get aiSaved => 'AI analysis result saved';
+  String get aiSaved => 'تم حفظ نتيجة تحليل الذكاء الاصطناعي';
 
   @override
-  String get aiFailed => 'AI analysis failed. Please try again.';
+  String get aiFailed => 'فشل تحليل الذكاء الاصطناعي. يرجى المحاولة مرة أخرى.';
 
   @override
   String get aiServiceUnavailable =>
-      'AI service unavailable — using fallback scan, results may be less accurate.';
+      'خدمة الذكاء الاصطناعي غير متاحة — يُستخدم المسح الاحتياطي وقد تكون النتائج أقل دقة.';
 
   @override
   String get aiServiceUnavailableNoFallback =>
-      'AI service is currently unavailable. Please try again in a few minutes.';
+      'خدمة الذكاء الاصطناعي غير متاحة حاليًا. يرجى المحاولة مرة أخرى بعد بضع دقائق.';
 
   @override
   String get aiNetworkError =>
       'تعذّر الوصول إلى الخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.';
 
   @override
-  String get aiServiceDownTitle => 'AI Service Unavailable';
+  String get aiServiceDownTitle => 'خدمة الذكاء الاصطناعي غير متاحة';
 
   @override
   String get aiServiceDownBody =>
-      'The ingredient reading service isn\'t responding right now. Please try again in a few minutes or enter the ingredients manually.';
+      'خدمة قراءة المكونات لا تستجيب حاليًا. حاول مرة أخرى بعد بضع دقائق أو أدخل المكونات يدويًا.';
 
   @override
-  String get tryAgain => 'Try Again';
+  String get tryAgain => 'إعادة المحاولة';
 
   @override
-  String get aiLowConfidence => 'Low confidence — results are estimates';
+  String get aiLowConfidence => 'ثقة منخفضة — النتائج تقديرية';
 
   @override
-  String get aiEstimate => 'AI Estimate';
+  String get aiEstimate => 'تقدير الذكاء الاصطناعي';
 
   @override
-  String get aiPackagedTitle => 'Packaged Product Detected';
+  String get aiPackagedTitle => 'تم اكتشاف منتج مُغلّف';
 
   @override
   String get aiPackagedBody =>
-      'This looks like a packaged retail product. For an accurate health score, scan its barcode instead. You can still continue to analyze it as a meal.';
+      'يبدو أن هذا منتج مُغلّف. للحصول على درجة صحة دقيقة، امسح الباركود الخاص به. يمكنك أيضًا المتابعة وتحليله كوجبة.';
 
   @override
-  String get aiAnalyzeAnyway => 'Analyze anyway';
+  String get aiAnalyzeAnyway => 'التحليل على أي حال';
 
   @override
   String get aiNotFoodTitle => 'لم يتم العثور على طعام';
@@ -971,13 +968,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم نرَ أي طعام أو شراب في هذه الصورة، لذلك لن نحفظها كوجبة. ضع طبقك في الإطار والتقط صورة أخرى.';
 
   @override
-  String get carbohydrates => 'Carbohydrates';
+  String get carbohydrates => 'الكربوهيدرات';
 
   @override
-  String get description => 'Description';
+  String get description => 'الوصف';
 
   @override
-  String get turkishCodex => 'Turkish Codex';
+  String get turkishCodex => 'الدستور التركي للأغذية';
 
   @override
   String get riskLevel => 'مستوى الخطورة';
@@ -1003,14 +1000,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'تحذير: مدرج في قائمة المنتجات المغشوشة/المقلدة!';
 
   @override
-  String get counterfeitViewSource => 'View Ministry of Agriculture source';
+  String get counterfeitViewSource => 'عرض مصدر وزارة الزراعة';
 
   @override
-  String get counterfeitShareSource =>
-      'Source: Ministry of Agriculture and Forestry of Türkiye';
+  String get counterfeitShareSource => 'المصدر: وزارة الزراعة والغابات التركية';
 
   @override
-  String get counterfeitSyncing => 'Updating counterfeit product list...';
+  String get counterfeitSyncing => 'جاري تحديث قائمة المنتجات المغشوشة...';
 
   @override
   String get noCounterfeitFound => 'غير مدرج في قائمة المنتجات المغشوشة';
@@ -1037,7 +1033,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allergenWarningTitle => 'تحذير: يحتوي على مسبب للحساسية';
 
   @override
-  String get continueAsGuest => 'Continue as guest';
+  String get continueAsGuest => 'المتابعة كزائر';
 
   @override
   String get guestUser => 'مستخدم زائر';
@@ -1055,24 +1051,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guestLastFreeScan =>
-      'Your last free scan. Sign up to keep your history.';
+      'آخر عملية مسح مجانية لك. أنشئ حسابًا للاحتفاظ بسجلك.';
 
   @override
   String get guestLastDailyScan =>
       'آخر عملية مسح لليوم. عمليتان إضافيتان غدًا.';
 
   @override
-  String get cameraRationaleTitle => 'Camera access needed';
+  String get cameraRationaleTitle => 'يلزم الوصول إلى الكاميرا';
 
   @override
   String get cameraRationaleBody =>
-      'We need the camera so you can photograph your plate or scan a product barcode. It is only used while you are scanning.';
+      'نحتاج إلى الكاميرا لتتمكن من تصوير طبقك أو مسح باركود منتج. لا تُستخدم إلا أثناء قيامك بالمسح.';
 
   @override
-  String get cameraRationaleContinue => 'Continue';
+  String get cameraRationaleContinue => 'متابعة';
 
   @override
-  String get cameraRationaleNotNow => 'Not now';
+  String get cameraRationaleNotNow => 'ليس الآن';
 
   @override
   String get guestScanLimitTitle => 'انتهت عمليات المسح المجانية اليوم';
@@ -1083,7 +1079,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String guestFeatureLockedTitle(String feature) {
-    return '$feature requires an account';
+    return '$feature: يلزم وجود حساب';
   }
 
   @override
@@ -1225,7 +1221,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dailyCalorieSummary(int consumed, int target) {
-    return '$consumed / $target kcal';
+    return '$consumed / $target سعرة';
   }
 
   @override
@@ -1302,7 +1298,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get portionLittle => 'قليل';
 
   @override
-  String get portionNormal => 'Normal';
+  String get portionNormal => 'عادي';
 
   @override
   String get portionLots => 'كثير';
@@ -1459,16 +1455,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premiumActivated => 'تم تفعيل Premium! 🎉';
 
   @override
-  String get premiumFeatureUnlimitedScans => 'Unlimited scans';
+  String get premiumFeatureUnlimitedScans => 'عمليات مسح غير محدودة';
 
   @override
-  String get premiumFeatureNoAds => 'Ad-free experience';
+  String get premiumFeatureNoAds => 'تجربة بدون إعلانات';
 
   @override
-  String get premiumFeatureUnlimitedAi => 'Unlimited AI analysis';
+  String get premiumFeatureUnlimitedAi => 'تحليل غير محدود بالذكاء الاصطناعي';
 
   @override
-  String get premiumFeaturePrioritySupport => 'Priority support';
+  String get premiumFeaturePrioritySupport => 'دعم ذو أولوية';
 
   @override
   String get premiumFeatureCloudSync => 'مزامنة الوجبات بين الأجهزة';
@@ -1480,19 +1476,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premiumFeatureDetailedNutrition => 'جدول تفصيلي للقيم الغذائية';
 
   @override
-  String get premiumPlanAnnual => 'Annual';
+  String get premiumPlanAnnual => 'سنوي';
 
   @override
-  String get premiumPlanMonthly => 'Monthly';
+  String get premiumPlanMonthly => 'شهري';
 
   @override
   String premiumPerMonth(Object price) {
-    return '$price/mo';
+    return '$price/شهر';
   }
 
   @override
   String premiumBilledAnnually(Object price) {
-    return 'Billed $price per year';
+    return 'تُحصَّل $price سنويًا';
   }
 
   @override
@@ -1576,101 +1572,101 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premiumTermsOfUse => 'شروط الاستخدام';
 
   @override
-  String get scanLimitTitle => 'Daily Scan Limit Reached';
+  String get scanLimitTitle => 'تم بلوغ حد المسح اليومي';
 
   @override
-  String get scanLimitSubtitle => 'Go Premium for unlimited scans.';
+  String get scanLimitSubtitle => 'اشترك في Premium لعمليات مسح غير محدودة.';
 
   @override
-  String get scanLimitGoPremium => 'Get Premium';
+  String get scanLimitGoPremium => 'احصل على Premium';
 
   @override
-  String get scanLimitWatchAd => 'Watch Ad → +1 Scan';
+  String get scanLimitWatchAd => 'شاهد إعلانًا ← +1 مسح';
 
   @override
-  String get scanLimitClose => 'Close';
+  String get scanLimitClose => 'إغلاق';
 
   @override
-  String get enterBarcodeManually => 'Enter Barcode Manually';
+  String get enterBarcodeManually => 'إدخال الباركود يدويًا';
 
   @override
-  String get barcodeInputHint => 'Enter 8 or 13 digit barcode';
+  String get barcodeInputHint => 'أدخل باركود من 8 أو 13 رقمًا';
 
   @override
-  String get barcodeInputLabel => 'Barcode';
+  String get barcodeInputLabel => 'الباركود';
 
   @override
   String get search => 'بحث';
 
   @override
-  String get startFree => 'Start free';
+  String get startFree => 'ابدأ مجانًا';
 
   @override
-  String get alreadyHaveAccountSignIn => 'I already have an account';
+  String get alreadyHaveAccountSignIn => 'لدي حساب بالفعل';
 
   @override
-  String get verifyIngredientsTitle => 'Verify Ingredients';
+  String get verifyIngredientsTitle => 'التحقق من المكونات';
 
   @override
-  String get ocrIngredientsHint => 'Ingredients text read by OCR...';
+  String get ocrIngredientsHint => 'نص المكونات المقروء عبر OCR...';
 
   @override
-  String get hideRawOcr => 'Hide raw OCR text';
+  String get hideRawOcr => 'إخفاء نص OCR الأصلي';
 
   @override
-  String get showRawOcr => 'Show raw OCR text';
+  String get showRawOcr => 'عرض نص OCR الأصلي';
 
   @override
-  String get detectedAdditives => 'Detected Additives';
+  String get detectedAdditives => 'المواد المضافة المكتشفة';
 
   @override
-  String get unknownECodes => 'E Numbers Not Found in Database';
+  String get unknownECodes => 'أرقام E غير موجودة في قاعدة البيانات';
 
   @override
   String ocrConfidence(String percent) {
-    return 'OCR confidence: $percent%';
+    return 'مستوى ثقة OCR: $percent%';
   }
 
   @override
-  String get retakePhoto => 'Retake';
+  String get retakePhoto => 'إعادة الالتقاط';
 
   @override
-  String get confirmAndSave => 'Confirm and Save';
+  String get confirmAndSave => 'تأكيد وحفظ';
 
   @override
-  String get ingredientsSectionNotFound => 'Ingredients Section Not Found';
+  String get ingredientsSectionNotFound => 'لم يتم العثور على قسم المكونات';
 
   @override
   String get ingredientsSectionNotFoundBody =>
-      'The \"Ingredients:\" section couldn\'t be read in the photo. Please:\n\n• Hold the package flat (text horizontal)\n• Centre the ingredients section\n• Avoid glare and reflections\n• Keep the text sharp and close enough to read';
+      'تعذرت قراءة قسم \"المكونات:\" في الصورة. يرجى:\n\n• إبقاء العبوة مستوية (النص أفقي)\n• وضع قسم المكونات في المنتصف\n• تجنب الوهج والانعكاسات\n• إبقاء النص واضحًا وقريبًا بما يكفي للقراءة';
 
   @override
-  String get textUnreadable => 'Text Unreadable';
+  String get textUnreadable => 'النص غير مقروء';
 
   @override
   String get textUnreadableBody =>
-      'The ingredients list couldn\'t be read. Please take a closer, sharper photo.';
+      'تعذرت قراءة قائمة المكونات. يرجى التقاط صورة أقرب وأوضح.';
 
   @override
-  String get ingredientsPhotoTitle => 'Ingredients Photo';
+  String get ingredientsPhotoTitle => 'صورة المكونات';
 
   @override
-  String get analyzingIngredients => 'Analysing ingredients...';
+  String get analyzingIngredients => 'جاري تحليل المكونات...';
 
   @override
-  String get photographIngredientsList => 'Photograph the ingredients list';
+  String get photographIngredientsList => 'صوّر قائمة المكونات';
 
   @override
-  String get tipHoldFlat => 'Hold the package flat, text horizontal';
+  String get tipHoldFlat => 'أبقِ العبوة مستوية والنص أفقيًا';
 
   @override
-  String get tipCenterIngredients => 'Centre the \"Ingredients\" section';
+  String get tipCenterIngredients => 'ضع قسم \"المكونات\" في المنتصف';
 
   @override
-  String get tipAvoidGlare => 'Avoid glare and reflections';
+  String get tipAvoidGlare => 'تجنب الوهج والانعكاسات';
 
   @override
-  String get tipZoomIn => 'Move closer so the text is sharp';
+  String get tipZoomIn => 'اقترب أكثر ليكون النص واضحًا';
 
   @override
   String get welcomeBack => 'مرحباً بعودتك';
@@ -1853,7 +1849,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noHistoryScanCta => 'مسح الباركود';
 
   @override
-  String get historyLoadError => 'History could not be loaded.';
+  String get historyLoadError => 'تعذر تحميل السجل.';
 
   @override
   String get metricsSexStepTitle => 'ما هو جنسك؟';
