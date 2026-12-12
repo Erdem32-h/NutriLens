@@ -2723,4 +2723,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyCoachError => 'تعذر رد المدرب الآن، حاول مرة أخرى.';
+
+  @override
+  String get weightTitle => 'الوزن';
+
+  @override
+  String get weightAdd => 'إضافة';
+
+  @override
+  String get weightAddTitle => 'وزنك اليوم';
+
+  @override
+  String get weightEditTitle => 'تعديل السجل';
+
+  @override
+  String weightValue(String value) {
+    return '$value كغ';
+  }
+
+  @override
+  String weightGoalValue(String value) {
+    return 'الهدف $value كغ';
+  }
+
+  @override
+  String weightGoalProgress(String done, String total) {
+    return '$done / $total كغ';
+  }
+
+  @override
+  String weightLast30Days(String change) {
+    return 'آخر 30 يومًا: $change كغ';
+  }
+
+  @override
+  String get weightGoalReached => 'لقد بلغت هدفك';
+
+  @override
+  String get weightSetupTitle => 'تابع وزنك';
+
+  @override
+  String get weightSetupBody => 'أدخل وزنك وهدفك لترى تقدمك هنا.';
+
+  @override
+  String get weightSetGoal => 'تحديد هدف';
+
+  @override
+  String get weightChangeGoal => 'تغيير الهدف';
+
+  @override
+  String get weightRemoveGoal => 'إزالة الهدف';
+
+  @override
+  String get weightLast90Days => 'آخر 90 يومًا';
+
+  @override
+  String get weightChartEmpty => 'أضف وزنك في يوم آخر ليظهر الرسم البياني هنا.';
+
+  @override
+  String get weightHistory => 'السجل';
+
+  @override
+  String get weightDeleteConfirm => 'هل تريد حذف سجل الوزن هذا؟';
+
+  @override
+  String get weightReminderSwitch => 'تذكير أسبوعي بالوزن';
+
+  @override
+  String get weightReminderSchedule => 'بعد أسبوع من آخر سجل، الساعة 09:00';
+
+  @override
+  String get weightReminderTitle => 'سجّل وزنك';
+
+  @override
+  String get weightReminderBody => 'إن كان لديك دقيقة، أضف وزن هذا الأسبوع.';
+
+  @override
+  String get weightLowGoalNote =>
+      'هذا الهدف أقل من النطاق الصحي لطولك، لذلك لا نخفض هدف السعرات اليومي. ننصحك باستشارة مختص صحي.';
 }

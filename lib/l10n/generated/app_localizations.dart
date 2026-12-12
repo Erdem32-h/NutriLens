@@ -5025,6 +5025,144 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Koç şu an yanıt veremedi, lütfen tekrar dene.'**
   String get dailyCoachError;
+
+  /// No description provided for @weightTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilo'**
+  String get weightTitle;
+
+  /// No description provided for @weightAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get weightAdd;
+
+  /// No description provided for @weightAddTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü kilon'**
+  String get weightAddTitle;
+
+  /// No description provided for @weightEditTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydı düzelt'**
+  String get weightEditTitle;
+
+  /// No description provided for @weightValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} kg'**
+  String weightValue(String value);
+
+  /// No description provided for @weightGoalValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef {value} kg'**
+  String weightGoalValue(String value);
+
+  /// No description provided for @weightGoalProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} kg'**
+  String weightGoalProgress(String done, String total);
+
+  /// No description provided for @weightLast30Days.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 30 gün: {change} kg'**
+  String weightLast30Days(String change);
+
+  /// No description provided for @weightGoalReached.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefine ulaştın'**
+  String get weightGoalReached;
+
+  /// No description provided for @weightSetupTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilonu takip et'**
+  String get weightSetupTitle;
+
+  /// No description provided for @weightSetupBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilonu ve hedefini gir, ilerlemeni burada gör.'**
+  String get weightSetupBody;
+
+  /// No description provided for @weightSetGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef belirle'**
+  String get weightSetGoal;
+
+  /// No description provided for @weightChangeGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefi değiştir'**
+  String get weightChangeGoal;
+
+  /// No description provided for @weightRemoveGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefi kaldır'**
+  String get weightRemoveGoal;
+
+  /// No description provided for @weightLast90Days.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 90 gün'**
+  String get weightLast90Days;
+
+  /// No description provided for @weightChartEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir gün de kilonu ekleyince grafik burada görünür.'**
+  String get weightChartEmpty;
+
+  /// No description provided for @weightHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get weightHistory;
+
+  /// No description provided for @weightDeleteConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kilo kaydı silinsin mi?'**
+  String get weightDeleteConfirm;
+
+  /// No description provided for @weightReminderSwitch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık kilo hatırlatması'**
+  String get weightReminderSwitch;
+
+  /// No description provided for @weightReminderSchedule.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son kaydından bir hafta sonra, 09:00\'da'**
+  String get weightReminderSchedule;
+
+  /// No description provided for @weightReminderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilonu kaydet'**
+  String get weightReminderTitle;
+
+  /// No description provided for @weightReminderBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir dakikan varsa bu haftaki kilonu ekle.'**
+  String get weightReminderBody;
+
+  /// No description provided for @weightLowGoalNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz.'**
+  String get weightLowGoalNote;
 }
 
 class _AppLocalizationsDelegate

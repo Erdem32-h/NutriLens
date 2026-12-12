@@ -274,8 +274,13 @@ abstract final class FunnelEvents {
   static const waterGlassAdded = 'water_glass_added';
   static const waterReminderEnabled = 'water_reminder_enabled';
 
+  /// Weight tracking. Never carries the weight itself — health data stays out
+  /// of analytics. props: `source` (card|screen)
+  static const weightLogged = 'weight_logged';
+  static const weightReminderEnabled = 'weight_reminder_enabled';
+
   /// A reminder notification was tapped. props: `type` (water | meal |
-  /// ramadan | fasting | other). The only signal that a reminder brought
+  /// ramadan | fasting | weight | other). The only signal that a reminder brought
   /// someone back.
   static const notificationOpened = 'notification_opened';
 

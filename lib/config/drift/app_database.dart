@@ -4,6 +4,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'dart:io';
 
+import '../../features/water/domain/water_day.dart' show waterDayKey;
 import 'tables/food_products_table.dart';
 import 'tables/additives_table.dart';
 import 'tables/allergens_table.dart';
@@ -18,6 +19,7 @@ import 'tables/fasting_days_table.dart';
 import 'tables/fasting_sessions_table.dart';
 import 'tables/shopping_list_items_table.dart';
 import 'tables/product_snapshots_table.dart';
+import 'tables/weight_entries_table.dart';
 
 part 'app_database.g.dart';
 
@@ -37,6 +39,7 @@ part 'app_database.g.dart';
     FastingSessions,
     ShoppingListItems,
     ProductSnapshots,
+    WeightEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -45,7 +48,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration {
@@ -90,6 +93,30 @@ class AppDatabase extends _$AppDatabase {
         }
         if (from < 9 && to >= 9) {
           await m.createTable(productSnapshots);
+        }
+        if (from < 10 && to >= 10) {
+          await m.createTable(weightEntries);
+          // The weight already on file becomes the first point of the
+          // history, so existing users don't start from an empty chart.
+          // Raw SELECT so a later user_metrics column can't break this step;
+          // the date is converted in Dart because SQLite's 'localtime' yields
+          // NULL on builds without a C localtime.
+          final rows = await customSelect(
+            'SELECT user_id, updated_at, weight_kg, target_weight_kg '
+            'FROM user_metrics',
+          ).get();
+          for (final row in rows) {
+            await customInsert(
+              'INSERT INTO weight_entries '
+              '(user_id, day, weight_kg, target_weight_kg) VALUES (?, ?, ?, ?)',
+              variables: [
+                Variable(row.read<String>('user_id')),
+                Variable(waterDayKey(row.read<DateTime>('updated_at'))),
+                Variable(row.read<double>('weight_kg')),
+                Variable(row.readNullable<double>('target_weight_kg')),
+              ],
+            );
+          }
         }
       },
     );

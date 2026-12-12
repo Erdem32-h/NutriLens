@@ -1095,5 +1095,49 @@
   "dailyCoachQFiber": "Como está minha fibra nos últimos 7 dias?",
   "dailyCoachQSugar": "De quais refeições vem mais açúcar?",
   "dailyCoachQProtein": "O que devo comer hoje para minha meta de proteína?",
-  "dailyCoachError": "O coach não pôde responder agora, tente novamente."
+  "dailyCoachError": "O coach não pôde responder agora, tente novamente.",
+  "weightTitle": "Peso",
+  "weightAdd": "Adicionar",
+  "weightAddTitle": "Seu peso de hoje",
+  "weightEditTitle": "Editar registro",
+  "weightValue": "{value} kg",
+  "@weightValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalValue": "Meta: {value} kg",
+  "@weightGoalValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalProgress": "{done} / {total} kg",
+  "@weightGoalProgress": {
+    "placeholders": {
+      "done": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "weightLast30Days": "Últimos 30 dias: {change} kg",
+  "@weightLast30Days": {
+    "placeholders": {
+      "change": { "type": "String" }
+    }
+  },
+  "weightGoalReached": "Você atingiu sua meta",
+  "weightSetupTitle": "Acompanhe seu peso",
+  "weightSetupBody": "Informe seu peso e sua meta para ver seu progresso aqui.",
+  "weightSetGoal": "Definir meta",
+  "weightChangeGoal": "Alterar meta",
+  "weightRemoveGoal": "Remover meta",
+  "weightLast90Days": "Últimos 90 dias",
+  "weightChartEmpty": "Adicione seu peso em outro dia para ver o gráfico aqui.",
+  "weightHistory": "Histórico",
+  "weightDeleteConfirm": "Excluir este registro de peso?",
+  "weightReminderSwitch": "Lembrete semanal de peso",
+  "weightReminderSchedule": "Uma semana após seu último registro, às 09:00",
+  "weightReminderTitle": "Registre seu peso",
+  "weightReminderBody": "Se tiver um minuto, adicione seu peso desta semana.",
+  "weightLowGoalNote": "Esta meta está abaixo da faixa saudável para sua altura, por isso não reduzimos sua meta diária de calorias. Recomendamos consultar um profissional de saúde."
 }

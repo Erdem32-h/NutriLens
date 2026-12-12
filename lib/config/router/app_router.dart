@@ -38,6 +38,7 @@ import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen
 import '../../features/comparison/presentation/screens/comparison_screen.dart';
 import '../../features/shopping/presentation/screens/shopping_list_screen.dart';
 import '../../features/water/presentation/screens/water_screen.dart';
+import '../../features/weight/presentation/screens/weight_screen.dart';
 import '../../features/fasting/presentation/screens/fasting_screen.dart';
 import '../../features/ramadan/presentation/screens/ramadan_screen.dart';
 import 'route_names.dart';
@@ -282,6 +283,12 @@ GoRouter createRouter(WidgetRef ref) {
         name: RouteNames.dailyCoach,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const DailyCoachScreen(),
+      ),
+      GoRoute(
+        path: '/weight',
+        name: RouteNames.weight,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const WeightScreen(),
       ),
       GoRoute(
         path: '/water',

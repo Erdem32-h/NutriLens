@@ -2759,4 +2759,86 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get dailyCoachError =>
       'El coach no pudo responder ahora, inténtalo de nuevo.';
+
+  @override
+  String get weightTitle => 'Peso';
+
+  @override
+  String get weightAdd => 'Añadir';
+
+  @override
+  String get weightAddTitle => 'Tu peso de hoy';
+
+  @override
+  String get weightEditTitle => 'Editar registro';
+
+  @override
+  String weightValue(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String weightGoalValue(String value) {
+    return 'Meta: $value kg';
+  }
+
+  @override
+  String weightGoalProgress(String done, String total) {
+    return '$done / $total kg';
+  }
+
+  @override
+  String weightLast30Days(String change) {
+    return 'Últimos 30 días: $change kg';
+  }
+
+  @override
+  String get weightGoalReached => 'Alcanzaste tu meta';
+
+  @override
+  String get weightSetupTitle => 'Sigue tu peso';
+
+  @override
+  String get weightSetupBody =>
+      'Introduce tu peso y tu meta para ver aquí tu progreso.';
+
+  @override
+  String get weightSetGoal => 'Definir meta';
+
+  @override
+  String get weightChangeGoal => 'Cambiar meta';
+
+  @override
+  String get weightRemoveGoal => 'Quitar meta';
+
+  @override
+  String get weightLast90Days => 'Últimos 90 días';
+
+  @override
+  String get weightChartEmpty =>
+      'Añade tu peso otro día para ver aquí el gráfico.';
+
+  @override
+  String get weightHistory => 'Historial';
+
+  @override
+  String get weightDeleteConfirm => '¿Eliminar este registro de peso?';
+
+  @override
+  String get weightReminderSwitch => 'Recordatorio semanal de peso';
+
+  @override
+  String get weightReminderSchedule =>
+      'Una semana después de tu último registro, a las 09:00';
+
+  @override
+  String get weightReminderTitle => 'Registra tu peso';
+
+  @override
+  String get weightReminderBody =>
+      'Si tienes un minuto, añade tu peso de esta semana.';
+
+  @override
+  String get weightLowGoalNote =>
+      'Esta meta está por debajo del rango saludable para tu altura, por eso no reducimos tu objetivo diario de calorías. Te recomendamos consultar a un profesional de la salud.';
 }

@@ -171,4 +171,29 @@ void main() {
       expect(mode, AndroidScheduleMode.inexactAllowWhileIdle);
     },
   );
+
+  test('kilo hatirlatmasi yalniz 5000-5003 idlerini kullanir', () async {
+    final now = DateTime.now();
+    await service.rescheduleWeightReminders(
+      times: [for (var i = 1; i <= 5; i++) now.add(Duration(days: 7 * i))],
+      title: 't',
+      body: 'b',
+    );
+    for (var id = 5000; id <= 5003; id++) {
+      verify(() => plugin.cancel(id: id)).called(1);
+    }
+    final ids = verify(
+      () => plugin.zonedSchedule(
+        id: captureAny(named: 'id'),
+        title: any(named: 'title'),
+        body: any(named: 'body'),
+        scheduledDate: any(named: 'scheduledDate'),
+        notificationDetails: any(named: 'notificationDetails'),
+        androidScheduleMode: any(named: 'androidScheduleMode'),
+      ),
+    ).captured;
+    expect(ids, [5000, 5001, 5002, 5003]);
+    expect(NotificationService.typeForId(5003), 'weight');
+    expect(NotificationService.typeForId(5004), 'other');
+  });
 }

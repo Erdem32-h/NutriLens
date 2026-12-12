@@ -2737,4 +2737,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dailyCoachError =>
       'Coach could not respond right now, please try again.';
+
+  @override
+  String get weightTitle => 'Weight';
+
+  @override
+  String get weightAdd => 'Add';
+
+  @override
+  String get weightAddTitle => 'Today\'s weight';
+
+  @override
+  String get weightEditTitle => 'Edit entry';
+
+  @override
+  String weightValue(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String weightGoalValue(String value) {
+    return 'Goal $value kg';
+  }
+
+  @override
+  String weightGoalProgress(String done, String total) {
+    return '$done / $total kg';
+  }
+
+  @override
+  String weightLast30Days(String change) {
+    return 'Last 30 days: $change kg';
+  }
+
+  @override
+  String get weightGoalReached => 'You reached your goal';
+
+  @override
+  String get weightSetupTitle => 'Track your weight';
+
+  @override
+  String get weightSetupBody =>
+      'Enter your weight and goal to see your progress here.';
+
+  @override
+  String get weightSetGoal => 'Set a goal';
+
+  @override
+  String get weightChangeGoal => 'Change goal';
+
+  @override
+  String get weightRemoveGoal => 'Remove goal';
+
+  @override
+  String get weightLast90Days => 'Last 90 days';
+
+  @override
+  String get weightChartEmpty =>
+      'Add your weight on another day to see the chart here.';
+
+  @override
+  String get weightHistory => 'History';
+
+  @override
+  String get weightDeleteConfirm => 'Delete this weight entry?';
+
+  @override
+  String get weightReminderSwitch => 'Weekly weigh-in reminder';
+
+  @override
+  String get weightReminderSchedule => 'A week after your last entry, at 09:00';
+
+  @override
+  String get weightReminderTitle => 'Log your weight';
+
+  @override
+  String get weightReminderBody =>
+      'If you have a minute, add this week\'s weight.';
+
+  @override
+  String get weightLowGoalNote =>
+      'This goal is below the healthy range for your height, so we are not lowering your daily calorie goal. We recommend talking to a health professional.';
 }

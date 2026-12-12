@@ -46,6 +46,9 @@ abstract final class RouteNames {
   // Water
   static const String water = 'water';
 
+  // Weight
+  static const String weight = 'weight';
+
   // Ramadan
   static const String ramadan = 'ramadan';
 

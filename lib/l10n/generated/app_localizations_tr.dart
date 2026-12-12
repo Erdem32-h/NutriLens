@@ -2740,4 +2740,85 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyCoachError => 'Koç şu an yanıt veremedi, lütfen tekrar dene.';
+
+  @override
+  String get weightTitle => 'Kilo';
+
+  @override
+  String get weightAdd => 'Ekle';
+
+  @override
+  String get weightAddTitle => 'Bugünkü kilon';
+
+  @override
+  String get weightEditTitle => 'Kaydı düzelt';
+
+  @override
+  String weightValue(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String weightGoalValue(String value) {
+    return 'Hedef $value kg';
+  }
+
+  @override
+  String weightGoalProgress(String done, String total) {
+    return '$done / $total kg';
+  }
+
+  @override
+  String weightLast30Days(String change) {
+    return 'Son 30 gün: $change kg';
+  }
+
+  @override
+  String get weightGoalReached => 'Hedefine ulaştın';
+
+  @override
+  String get weightSetupTitle => 'Kilonu takip et';
+
+  @override
+  String get weightSetupBody =>
+      'Kilonu ve hedefini gir, ilerlemeni burada gör.';
+
+  @override
+  String get weightSetGoal => 'Hedef belirle';
+
+  @override
+  String get weightChangeGoal => 'Hedefi değiştir';
+
+  @override
+  String get weightRemoveGoal => 'Hedefi kaldır';
+
+  @override
+  String get weightLast90Days => 'Son 90 gün';
+
+  @override
+  String get weightChartEmpty =>
+      'Başka bir gün de kilonu ekleyince grafik burada görünür.';
+
+  @override
+  String get weightHistory => 'Geçmiş';
+
+  @override
+  String get weightDeleteConfirm => 'Bu kilo kaydı silinsin mi?';
+
+  @override
+  String get weightReminderSwitch => 'Haftalık kilo hatırlatması';
+
+  @override
+  String get weightReminderSchedule =>
+      'Son kaydından bir hafta sonra, 09:00\'da';
+
+  @override
+  String get weightReminderTitle => 'Kilonu kaydet';
+
+  @override
+  String get weightReminderBody => 'Bir dakikan varsa bu haftaki kilonu ekle.';
+
+  @override
+  String get weightLowGoalNote =>
+      'Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz.';
 }

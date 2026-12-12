@@ -395,6 +395,34 @@ void main() {
       });
     }
   });
+
+  test('kilo gecmisini, ayarini ve hatirlatmalarini siler', () async {
+    var cancelled = 0;
+    await prefs.setBool('weight_reminder_enabled', true);
+    for (final id in ['user-1', 'user-2']) {
+      await db
+          .into(db.weightEntries)
+          .insert(
+            WeightEntriesCompanion.insert(
+              userId: id,
+              day: '2026-12-01',
+              weightKg: 80,
+            ),
+          );
+    }
+    final cleaner = UserDataDeletionService(
+      db: db,
+      remoteStore: remote,
+      preferences: prefs,
+      cancelWeightReminders: () async => cancelled++,
+    );
+
+    await cleaner.deleteAllUserData('user-1');
+
+    expect((await db.select(db.weightEntries).get()).single.userId, 'user-2');
+    expect(prefs.getBool('weight_reminder_enabled'), isNull);
+    expect(cancelled, 1);
+  });
 }
 
 class _RecordingRemoteUserDataStore implements RemoteUserDataStore {

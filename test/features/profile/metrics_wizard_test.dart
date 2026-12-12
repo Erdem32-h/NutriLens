@@ -16,6 +16,8 @@ import 'package:nutrilens/features/profile/data/datasources/user_metrics_remote_
 import 'package:nutrilens/features/profile/domain/entities/user_metrics_entity.dart';
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
 import 'package:nutrilens/features/profile/presentation/screens/metrics_wizard_screen.dart';
+import 'package:nutrilens/features/weight/data/weight_local_datasource.dart';
+import 'package:nutrilens/features/weight/presentation/providers/weight_provider.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -79,6 +81,19 @@ class _ThrowingUserMetricsRemoteDataSource
 /// dugmesi disinda cikis yolu birakmamaliydi (bkz. metrics_wizard_screen.dart
 /// `_handleFinish`). `get`/`reassignOwner`/`deleteFor` bu senaryoda hic
 /// cagrilmiyor, o yuzden implement etmiyoruz bile.
+/// Wizard'in kilo gecmisine yazip yazmadigini sayar.
+class _FakeWeightLocalDataSource extends Fake implements WeightLocalDataSource {
+  static int recorded = 0;
+
+  @override
+  Future<void> recordMetrics({
+    required String userId,
+    required DateTime now,
+  }) async {
+    recorded++;
+  }
+}
+
 class _ThrowingUserMetricsLocalDataSource
     implements UserMetricsLocalDataSource {
   @override
@@ -141,6 +156,9 @@ Future<_FakeUserMetricsLocalDataSource> _pumpWizard(
       analyticsServiceProvider.overrideWithValue(analytics),
       appSessionProvider.overrideWithValue(session),
       effectiveUserIdProvider.overrideWithValue('test-user'),
+      weightLocalDataSourceProvider.overrideWithValue(
+        _FakeWeightLocalDataSource(),
+      ),
       userMetricsLocalDataSourceProvider.overrideWithValue(
         localDataSource ?? fakeDataSource,
       ),
@@ -240,6 +258,7 @@ void main() {
     expect(saved.weightKg, 70);
     expect(saved.targetWeightKg, 65);
     expect(saved.activity, ActivityLevel.moderate);
+    expect(_FakeWeightLocalDataSource.recorded, greaterThan(0));
   });
 
   testWidgets(

@@ -32,6 +32,7 @@ import '../../../ramadan/presentation/widgets/ramadan_countdown_card.dart';
 import '../../../ramadan/presentation/widgets/ramadan_offer_card.dart';
 import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
 import '../../../water/presentation/widgets/water_card.dart';
+import '../../../weight/presentation/widgets/weight_card.dart';
 
 class MealsScreen extends ConsumerWidget {
   const MealsScreen({super.key});
@@ -76,6 +77,12 @@ class MealsScreen extends ConsumerWidget {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
                 child: _DailyTargetSummary(),
+              ),
+            ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+                child: WeightCard(),
               ),
             ),
             // CozyTile carries its own 20px side margin.

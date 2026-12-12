@@ -194,6 +194,8 @@ void main() {
       // gelene kadarki ara karede grafik yerine spinner gelirse tüm bölüm
       // ~40px'e çöker ve alttaki öğün listesi yukarı zıplar — kullanıcı bug'ı.
       // Ara kareyi görmek için pumpAndSettle DEĞİL tek pump kullanılır.
+      await tester.ensureVisible(find.text('Gün'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Gün'));
       await tester.pump();
 
@@ -279,6 +281,8 @@ void main() {
     );
     expect(chart.targetKcal, 1800);
 
+    await tester.ensureVisible(find.text('Gün'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Gün'));
     await tester.pumpAndSettle();
 

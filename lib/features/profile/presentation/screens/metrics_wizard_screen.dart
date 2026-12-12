@@ -12,6 +12,7 @@ import '../../../../core/session/app_session.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
 import '../../../../core/widgets/app_tap_card.dart';
+import '../../../weight/presentation/providers/weight_provider.dart';
 import '../../domain/entities/user_metrics_entity.dart';
 import '../providers/user_metrics_provider.dart';
 import '../widgets/metrics_step_scaffold.dart';
@@ -222,6 +223,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
     var localSaveFailed = false;
     try {
       await ref.read(userMetricsLocalDataSourceProvider).save(entity);
+      await ref.read(weightControllerProvider).recordMetrics();
     } catch (e) {
       debugPrint('[MetricsWizard] local save failed: $e');
       localSaveFailed = true;
@@ -659,6 +661,20 @@ class _ResultStep extends StatelessWidget {
               l10n.metricsResultKcalPerDay,
               style: TextStyle(fontSize: 14, color: colors.textMuted),
             ),
+            if (complete &&
+                targetWeightKg != null &&
+                targetWeightKg! < weightKg! &&
+                isBelowHealthyRange(
+                  heightCm: heightCm!,
+                  weightKg: targetWeightKg!,
+                )) ...[
+              const SizedBox(height: 16),
+              Text(
+                l10n.weightLowGoalNote,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: colors.textSecondary),
+              ),
+            ],
           ],
         ),
       ),
@@ -773,6 +789,9 @@ class _NumberField extends StatelessWidget {
       controller: controller,
       keyboardType: TextInputType.numberWithOptions(decimal: allowDecimal),
       inputFormatters: [
+        // Turkish and most European decimal pads only offer a comma.
+        if (allowDecimal)
+          FilteringTextInputFormatter.deny(',', replacementString: '.'),
         if (allowDecimal)
           FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))
         else

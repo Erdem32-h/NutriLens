@@ -2620,4 +2620,81 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailyCoachError => '教练暂时无法回复，请重试。';
+
+  @override
+  String get weightTitle => '体重';
+
+  @override
+  String get weightAdd => '添加';
+
+  @override
+  String get weightAddTitle => '今天的体重';
+
+  @override
+  String get weightEditTitle => '修改记录';
+
+  @override
+  String weightValue(String value) {
+    return '$value 公斤';
+  }
+
+  @override
+  String weightGoalValue(String value) {
+    return '目标 $value 公斤';
+  }
+
+  @override
+  String weightGoalProgress(String done, String total) {
+    return '$done / $total 公斤';
+  }
+
+  @override
+  String weightLast30Days(String change) {
+    return '近 30 天：$change 公斤';
+  }
+
+  @override
+  String get weightGoalReached => '已达成目标';
+
+  @override
+  String get weightSetupTitle => '记录体重';
+
+  @override
+  String get weightSetupBody => '填写体重和目标，在这里查看进展。';
+
+  @override
+  String get weightSetGoal => '设定目标';
+
+  @override
+  String get weightChangeGoal => '更改目标';
+
+  @override
+  String get weightRemoveGoal => '移除目标';
+
+  @override
+  String get weightLast90Days => '近 90 天';
+
+  @override
+  String get weightChartEmpty => '改天再记录一次体重，图表就会显示在这里。';
+
+  @override
+  String get weightHistory => '历史记录';
+
+  @override
+  String get weightDeleteConfirm => '要删除这条体重记录吗？';
+
+  @override
+  String get weightReminderSwitch => '每周称重提醒';
+
+  @override
+  String get weightReminderSchedule => '距上次记录一周后的 09:00';
+
+  @override
+  String get weightReminderTitle => '记录体重';
+
+  @override
+  String get weightReminderBody => '有空的话，记录一下本周的体重吧。';
+
+  @override
+  String get weightLowGoalNote => '这个目标低于您身高对应的健康范围，因此我们不会降低每日热量目标。建议咨询专业医护人员。';
 }

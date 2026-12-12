@@ -15,6 +15,8 @@ import '../ramadan/presentation/providers/ramadan_provider.dart';
 import '../ramadan/presentation/ramadan_actions.dart';
 import '../water/presentation/providers/water_provider.dart';
 import '../water/presentation/water_actions.dart';
+import '../weight/presentation/providers/weight_provider.dart';
+import '../weight/presentation/weight_actions.dart';
 import 'widgets/nutrilens_nav_bar.dart';
 
 class AppShellScreen extends ConsumerStatefulWidget {
@@ -47,6 +49,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       _ensureWaterReminders();
       _ensureRamadanState();
       _ensureFastingState();
+      _ensureWeightReminders();
     });
 
     // A process kept alive overnight (warm resume, never cold-launched)
@@ -99,6 +102,15 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     await ref
         .read(waterControllerProvider)
         .rescheduleReminders(waterReminderCopy(context.l10n));
+  }
+
+  /// Re-arms the weekly weigh-in slots. Disabled or signed-out → cancels.
+  /// Never throws.
+  Future<void> _ensureWeightReminders() async {
+    if (!mounted) return;
+    await ref
+        .read(weightControllerProvider)
+        .rescheduleReminders(weightReminderCopy(context.l10n));
   }
 
   /// Turns Ramadan mode off once Ramadan has ended, then re-arms sahur/iftar

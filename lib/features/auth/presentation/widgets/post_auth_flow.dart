@@ -7,6 +7,8 @@ import '../../../../core/session/guest_migration_service.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../fasting/presentation/fasting_actions.dart';
 import '../../../fasting/presentation/providers/fasting_provider.dart';
+import '../../../weight/presentation/providers/weight_provider.dart';
+import '../../../weight/presentation/weight_actions.dart';
 import 'guest_migration_prompt_sheet.dart';
 
 /// Single cross-cutting hook run by both login + register screens
@@ -42,6 +44,7 @@ Future<void> runPostAuthFlow(
   // active fast (and its armed alert) may belong to another owner, so it is
   // re-synced below. `of` (nullable) because only a mounted app has l10n.
   final fasting = ref.read(fastingControllerProvider);
+  final weight = ref.read(weightControllerProvider);
   final l10n = AppLocalizations.of(context);
   final summary = await migration.inspectPending();
 
@@ -70,6 +73,9 @@ Future<void> runPostAuthFlow(
   // After exitGuestMode so the owner is the signed-in user: a migrated fast
   // is re-armed, a discarded guest fast leaves no ghost alert behind.
   if (l10n != null) await fasting.onResume(fastingCopy(l10n));
+  // The calorie target and weight card cached "no metrics" for this account
+  // before the guest rows were moved onto it.
+  if (l10n != null) await weight.onOwnerChanged(weightReminderCopy(l10n));
 
   if (!context.mounted) return;
   context.go('/meals');

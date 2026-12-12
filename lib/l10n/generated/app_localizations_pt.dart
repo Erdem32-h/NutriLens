@@ -2756,4 +2756,86 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get dailyCoachError =>
       'O coach não pôde responder agora, tente novamente.';
+
+  @override
+  String get weightTitle => 'Peso';
+
+  @override
+  String get weightAdd => 'Adicionar';
+
+  @override
+  String get weightAddTitle => 'Seu peso de hoje';
+
+  @override
+  String get weightEditTitle => 'Editar registro';
+
+  @override
+  String weightValue(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String weightGoalValue(String value) {
+    return 'Meta: $value kg';
+  }
+
+  @override
+  String weightGoalProgress(String done, String total) {
+    return '$done / $total kg';
+  }
+
+  @override
+  String weightLast30Days(String change) {
+    return 'Últimos 30 dias: $change kg';
+  }
+
+  @override
+  String get weightGoalReached => 'Você atingiu sua meta';
+
+  @override
+  String get weightSetupTitle => 'Acompanhe seu peso';
+
+  @override
+  String get weightSetupBody =>
+      'Informe seu peso e sua meta para ver seu progresso aqui.';
+
+  @override
+  String get weightSetGoal => 'Definir meta';
+
+  @override
+  String get weightChangeGoal => 'Alterar meta';
+
+  @override
+  String get weightRemoveGoal => 'Remover meta';
+
+  @override
+  String get weightLast90Days => 'Últimos 90 dias';
+
+  @override
+  String get weightChartEmpty =>
+      'Adicione seu peso em outro dia para ver o gráfico aqui.';
+
+  @override
+  String get weightHistory => 'Histórico';
+
+  @override
+  String get weightDeleteConfirm => 'Excluir este registro de peso?';
+
+  @override
+  String get weightReminderSwitch => 'Lembrete semanal de peso';
+
+  @override
+  String get weightReminderSchedule =>
+      'Uma semana após seu último registro, às 09:00';
+
+  @override
+  String get weightReminderTitle => 'Registre seu peso';
+
+  @override
+  String get weightReminderBody =>
+      'Se tiver um minuto, adicione seu peso desta semana.';
+
+  @override
+  String get weightLowGoalNote =>
+      'Esta meta está abaixo da faixa saudável para sua altura, por isso não reduzimos sua meta diária de calorias. Recomendamos consultar um profissional de saúde.';
 }

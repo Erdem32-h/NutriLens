@@ -1095,5 +1095,49 @@
   "dailyCoachQFiber": "过去7天我的膳食纤维摄入如何？",
   "dailyCoachQSugar": "哪些餐食给我带来了最多糖分？",
   "dailyCoachQProtein": "今天吃什么可以达到蛋白质目标？",
-  "dailyCoachError": "教练暂时无法回复，请重试。"
+  "dailyCoachError": "教练暂时无法回复，请重试。",
+  "weightTitle": "体重",
+  "weightAdd": "添加",
+  "weightAddTitle": "今天的体重",
+  "weightEditTitle": "修改记录",
+  "weightValue": "{value} 公斤",
+  "@weightValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalValue": "目标 {value} 公斤",
+  "@weightGoalValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalProgress": "{done} / {total} 公斤",
+  "@weightGoalProgress": {
+    "placeholders": {
+      "done": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "weightLast30Days": "近 30 天：{change} 公斤",
+  "@weightLast30Days": {
+    "placeholders": {
+      "change": { "type": "String" }
+    }
+  },
+  "weightGoalReached": "已达成目标",
+  "weightSetupTitle": "记录体重",
+  "weightSetupBody": "填写体重和目标，在这里查看进展。",
+  "weightSetGoal": "设定目标",
+  "weightChangeGoal": "更改目标",
+  "weightRemoveGoal": "移除目标",
+  "weightLast90Days": "近 90 天",
+  "weightChartEmpty": "改天再记录一次体重，图表就会显示在这里。",
+  "weightHistory": "历史记录",
+  "weightDeleteConfirm": "要删除这条体重记录吗？",
+  "weightReminderSwitch": "每周称重提醒",
+  "weightReminderSchedule": "距上次记录一周后的 09:00",
+  "weightReminderTitle": "记录体重",
+  "weightReminderBody": "有空的话，记录一下本周的体重吧。",
+  "weightLowGoalNote": "这个目标低于您身高对应的健康范围，因此我们不会降低每日热量目标。建议咨询专业医护人员。"
 }

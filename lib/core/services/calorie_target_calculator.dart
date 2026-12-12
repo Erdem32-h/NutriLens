@@ -23,6 +23,15 @@ const double _maxWeightKg = 300;
 /// Mutlak alt taban. BMR bunun altındaysa bile hedef buraya çekilir.
 const int _absoluteFloorKcal = 1200;
 
+/// DSÖ yetişkin alt sınırı. Altındaki bir hedef kilo için açık önerilmez.
+const double _minHealthyBmi = 18.5;
+
+/// [weightKg] bu boy için sağlıklı aralığın (BKİ 18,5) altında mı?
+bool isBelowHealthyRange({required int heightCm, required double weightKg}) {
+  final meters = heightCm / 100;
+  return weightKg / (meters * meters) < _minHealthyBmi;
+}
+
 enum BiologicalSex { male, female, unspecified }
 
 enum ActivityLevel {
@@ -100,7 +109,9 @@ CalorieTargetResult calculateCalorieTarget(CalorieTargetInput input) {
   if (target != null) {
     final clampedTarget = target.clamp(_minWeightKg, _maxWeightKg);
     if (clampedTarget < weightKg - 1) {
-      adjusted = tdeeRounded * 0.85;
+      if (!isBelowHealthyRange(heightCm: heightCm, weightKg: clampedTarget)) {
+        adjusted = tdeeRounded * 0.85;
+      }
     } else if (clampedTarget > weightKg + 1) {
       adjusted = tdeeRounded * 1.10;
     }

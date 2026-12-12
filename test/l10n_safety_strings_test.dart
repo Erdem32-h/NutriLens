@@ -24,11 +24,18 @@ const _sameInSpanishAndPortuguese = {
   'ramadanImsakIftar',
   'nutritionBasisGrams',
   'dailyCalorieSummary',
+  'weightValue',
+  'weightGoalProgress',
   'personalFitReasonGrams',
 };
 
 const _sameAsEnglish = {
-  'es': {..._brands, ..._sameInSpanishAndPortuguese, 'filterGluten'},
+  'es': {
+    ..._brands,
+    ..._sameInSpanishAndPortuguese,
+    'filterGluten',
+    'shoppingDefaultList',
+  },
   'pt': {
     ..._brands,
     ..._sameInSpanishAndPortuguese,

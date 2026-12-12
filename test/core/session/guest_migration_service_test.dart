@@ -15,6 +15,7 @@ import 'package:nutrilens/features/profile/data/datasources/user_metrics_local_d
 import 'package:nutrilens/features/profile/domain/entities/user_metrics_entity.dart';
 import 'package:nutrilens/features/ramadan/data/fasting_days_local_datasource.dart';
 import 'package:nutrilens/features/water/data/datasources/water_local_datasource.dart';
+import 'package:nutrilens/features/weight/data/weight_local_datasource.dart';
 
 class _MockSupabaseClient extends Mock implements SupabaseClient {}
 
@@ -41,6 +42,7 @@ void main() {
       mealDs: MealLocalDataSourceImpl(db),
       metricsDs: metricsDs,
       waterDs: waterDs,
+      weightDs: WeightLocalDataSourceImpl(db),
       fastingDs: fastingDs,
       fastingSessionsDs: fastingSessionsDs,
       supabase: _MockSupabaseClient(),
@@ -206,5 +208,21 @@ void main() {
     await service.discard();
 
     expect(await fastingSessionsDs.active(kGuestUserId), isNull);
+  });
+
+  test('kilo gecmisi hesaba tasinir, discard ile silinir', () async {
+    final weightDs = WeightLocalDataSourceImpl(db);
+    Future<void> log() => weightDs.log(
+      userId: kGuestUserId,
+      now: DateTime(2026, 12, 1),
+      weightKg: 70,
+    );
+    await log();
+    await service.discard();
+    expect(await weightDs.getAll(kGuestUserId), isEmpty);
+
+    await log();
+    await weightDs.reassignOwner(fromUserId: kGuestUserId, toUserId: 'u');
+    expect(await weightDs.getAll('u'), hasLength(1));
   });
 }

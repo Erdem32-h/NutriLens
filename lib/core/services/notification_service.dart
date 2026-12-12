@@ -42,6 +42,11 @@ class NotificationService {
   static const _fastingChannelId = 'fasting_reminder';
   static const _fastingChannelName = 'Oruç Hatırlatma';
 
+  static const _weightBaseId = 5000;
+  static const _weightMaxCount = 4;
+  static const _weightChannelId = 'weight_reminder';
+  static const _weightChannelName = 'Kilo Hatırlatma';
+
   final FlutterLocalNotificationsPlugin _plugin;
   bool _tzReady = false;
 
@@ -58,6 +63,9 @@ class NotificationService {
     }
     if (id >= 3000 && id < 3010 + _ramadanIftarIdRange) return 'ramadan';
     if (id == _fastingTargetId) return 'fasting';
+    if (id >= _weightBaseId && id < _weightBaseId + _weightMaxCount) {
+      return 'weight';
+    }
     return 'other';
   }
 
@@ -247,6 +255,54 @@ class NotificationService {
         ),
       );
       armed++;
+    }
+  }
+
+  /// Replaces every pending weigh-in reminder with [times] (wall-clock,
+  /// local), same contract as [rescheduleWaterReminders].
+  Future<void> rescheduleWeightReminders({
+    required List<DateTime> times,
+    required String title,
+    required String body,
+  }) async {
+    await cancelWeightReminders();
+    if (times.isEmpty) return;
+
+    await _ensureTimezone();
+    final count = math.min(times.length, _weightMaxCount);
+    for (var i = 0; i < count; i++) {
+      final t = times[i];
+      final scheduled = tz.TZDateTime(
+        tz.local,
+        t.year,
+        t.month,
+        t.day,
+        t.hour,
+        t.minute,
+      );
+      if (!scheduled.isAfter(tz.TZDateTime.now(tz.local))) continue;
+      await _plugin.zonedSchedule(
+        id: _weightBaseId + i,
+        title: title,
+        body: body,
+        scheduledDate: scheduled,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _weightChannelId,
+            _weightChannelName,
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+      );
+    }
+  }
+
+  Future<void> cancelWeightReminders() async {
+    for (var i = 0; i < _weightMaxCount; i++) {
+      await _plugin.cancel(id: _weightBaseId + i);
     }
   }
 

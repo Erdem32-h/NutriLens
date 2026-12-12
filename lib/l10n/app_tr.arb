@@ -1250,5 +1250,49 @@
   "dailyCoachQFiber": "Son 7 günde lif tüketimim nasıl?",
   "dailyCoachQSugar": "En çok hangi öğünlerden şeker alıyorum?",
   "dailyCoachQProtein": "Bugün protein hedefim için ne yemeliyim?",
-  "dailyCoachError": "Koç şu an yanıt veremedi, lütfen tekrar dene."
+  "dailyCoachError": "Koç şu an yanıt veremedi, lütfen tekrar dene.",
+  "weightTitle": "Kilo",
+  "weightAdd": "Ekle",
+  "weightAddTitle": "Bugünkü kilon",
+  "weightEditTitle": "Kaydı düzelt",
+  "weightValue": "{value} kg",
+  "@weightValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalValue": "Hedef {value} kg",
+  "@weightGoalValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalProgress": "{done} / {total} kg",
+  "@weightGoalProgress": {
+    "placeholders": {
+      "done": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "weightLast30Days": "Son 30 gün: {change} kg",
+  "@weightLast30Days": {
+    "placeholders": {
+      "change": { "type": "String" }
+    }
+  },
+  "weightGoalReached": "Hedefine ulaştın",
+  "weightSetupTitle": "Kilonu takip et",
+  "weightSetupBody": "Kilonu ve hedefini gir, ilerlemeni burada gör.",
+  "weightSetGoal": "Hedef belirle",
+  "weightChangeGoal": "Hedefi değiştir",
+  "weightRemoveGoal": "Hedefi kaldır",
+  "weightLast90Days": "Son 90 gün",
+  "weightChartEmpty": "Başka bir gün de kilonu ekleyince grafik burada görünür.",
+  "weightHistory": "Geçmiş",
+  "weightDeleteConfirm": "Bu kilo kaydı silinsin mi?",
+  "weightReminderSwitch": "Haftalık kilo hatırlatması",
+  "weightReminderSchedule": "Son kaydından bir hafta sonra, 09:00'da",
+  "weightReminderTitle": "Kilonu kaydet",
+  "weightReminderBody": "Bir dakikan varsa bu haftaki kilonu ekle.",
+  "weightLowGoalNote": "Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz."
 }

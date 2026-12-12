@@ -1095,5 +1095,49 @@
   "dailyCoachQFiber": "كيف كان استهلاك الألياف في آخر 7 أيام؟",
   "dailyCoachQSugar": "ما أكثر الوجبات احتواءً على السكر؟",
   "dailyCoachQProtein": "ماذا أتناول اليوم لتحقيق هدف البروتين؟",
-  "dailyCoachError": "تعذر رد المدرب الآن، حاول مرة أخرى."
+  "dailyCoachError": "تعذر رد المدرب الآن، حاول مرة أخرى.",
+  "weightTitle": "الوزن",
+  "weightAdd": "إضافة",
+  "weightAddTitle": "وزنك اليوم",
+  "weightEditTitle": "تعديل السجل",
+  "weightValue": "{value} كغ",
+  "@weightValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalValue": "الهدف {value} كغ",
+  "@weightGoalValue": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "weightGoalProgress": "{done} / {total} كغ",
+  "@weightGoalProgress": {
+    "placeholders": {
+      "done": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "weightLast30Days": "آخر 30 يومًا: {change} كغ",
+  "@weightLast30Days": {
+    "placeholders": {
+      "change": { "type": "String" }
+    }
+  },
+  "weightGoalReached": "لقد بلغت هدفك",
+  "weightSetupTitle": "تابع وزنك",
+  "weightSetupBody": "أدخل وزنك وهدفك لترى تقدمك هنا.",
+  "weightSetGoal": "تحديد هدف",
+  "weightChangeGoal": "تغيير الهدف",
+  "weightRemoveGoal": "إزالة الهدف",
+  "weightLast90Days": "آخر 90 يومًا",
+  "weightChartEmpty": "أضف وزنك في يوم آخر ليظهر الرسم البياني هنا.",
+  "weightHistory": "السجل",
+  "weightDeleteConfirm": "هل تريد حذف سجل الوزن هذا؟",
+  "weightReminderSwitch": "تذكير أسبوعي بالوزن",
+  "weightReminderSchedule": "بعد أسبوع من آخر سجل، الساعة 09:00",
+  "weightReminderTitle": "سجّل وزنك",
+  "weightReminderBody": "إن كان لديك دقيقة، أضف وزن هذا الأسبوع.",
+  "weightLowGoalNote": "هذا الهدف أقل من النطاق الصحي لطولك، لذلك لا نخفض هدف السعرات اليومي. ننصحك باستشارة مختص صحي."
 }

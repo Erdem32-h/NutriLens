@@ -10,6 +10,7 @@ import '../../../fasting/data/fasting_settings_store.dart';
 import '../../../meals/data/datasources/meal_remote_datasource.dart';
 import '../../../ramadan/data/ramadan_settings_store.dart';
 import '../../../water/data/water_settings_store.dart';
+import '../../../weight/data/weight_settings_store.dart';
 import 'account_deletion_service.dart';
 import 'storage_folder_cleaner.dart';
 
@@ -120,6 +121,7 @@ class UserDataDeletionService implements UserDataCleaner {
   final Future<void> Function()? _cancelWaterReminders;
   final Future<void> Function()? _cancelRamadanNotifications;
   final Future<void> Function()? _cancelFastingNotifications;
+  final Future<void> Function()? _cancelWeightReminders;
 
   const UserDataDeletionService({
     required AppDatabase db,
@@ -129,13 +131,15 @@ class UserDataDeletionService implements UserDataCleaner {
     Future<void> Function()? cancelWaterReminders,
     Future<void> Function()? cancelRamadanNotifications,
     Future<void> Function()? cancelFastingNotifications,
+    Future<void> Function()? cancelWeightReminders,
   }) : _db = db,
        _remoteStore = remoteStore,
        _preferences = preferences,
        _currentUserId = currentUserId,
        _cancelWaterReminders = cancelWaterReminders,
        _cancelRamadanNotifications = cancelRamadanNotifications,
-       _cancelFastingNotifications = cancelFastingNotifications;
+       _cancelFastingNotifications = cancelFastingNotifications,
+       _cancelWeightReminders = cancelWeightReminders;
 
   @override
   Future<void> deleteAllUserData(String userId) async {
@@ -217,6 +221,9 @@ class UserDataDeletionService implements UserDataCleaner {
         _db.userMetrics,
       )..where((table) => table.userId.equals(userId))).go();
       await (_db.delete(
+        _db.weightEntries,
+      )..where((table) => table.userId.equals(userId))).go();
+      await (_db.delete(
         _db.waterLogs,
       )..where((table) => table.userId.equals(userId))).go();
       await (_db.delete(
@@ -250,6 +257,11 @@ class UserDataDeletionService implements UserDataCleaner {
       } catch (e) {
         debugPrint('[UserDataDeletion] fasting notification cancel failed: $e');
       }
+      try {
+        await _cancelWeightReminders?.call();
+      } catch (e) {
+        debugPrint('[UserDataDeletion] weight reminder cancel failed: $e');
+      }
     }
   }
 
@@ -259,6 +271,7 @@ class UserDataDeletionService implements UserDataCleaner {
       ...WaterSettingsStore.keys,
       ...RamadanSettingsStore.keys,
       ...FastingSettingsStore.keys,
+      ...WeightSettingsStore.keys,
     ]) {
       await _preferences.remove(key);
     }

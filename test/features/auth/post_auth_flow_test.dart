@@ -22,6 +22,7 @@ import 'package:nutrilens/features/profile/data/datasources/user_metrics_local_d
 import 'package:nutrilens/features/profile/domain/entities/user_metrics_entity.dart';
 import 'package:nutrilens/features/ramadan/data/fasting_days_local_datasource.dart';
 import 'package:nutrilens/features/water/data/datasources/water_local_datasource.dart';
+import 'package:nutrilens/features/weight/data/weight_local_datasource.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 
 /// Holds `inspectPending` open so a test can dispose the caller mid-flight —
@@ -254,6 +255,7 @@ void main() {
           mealDs: MealLocalDataSourceImpl(db),
           metricsDs: metricsDs,
           waterDs: WaterLocalDataSourceImpl(db),
+          weightDs: WeightLocalDataSourceImpl(db),
           fastingDs: FastingDaysLocalDataSourceImpl(db),
           fastingSessionsDs: FastingSessionsLocalDataSourceImpl(db),
           supabase: _MockSupabaseClient(),
