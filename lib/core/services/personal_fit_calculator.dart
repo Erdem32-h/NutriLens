@@ -116,6 +116,8 @@ abstract final class PersonalFitCalculator {
     for (final (activeIds, options) in groups) {
       for (final option in options) {
         if (!activeIds.contains(option.id)) continue;
+        // Gluten is both an allergen and a diet: report it once.
+        if (out.any((r) => r.filterNameKey == option.nameKey)) continue;
         final triggers = [...option.triggersTr, ...option.triggersEn];
         if (triggers.any(text.contains)) {
           out.add(

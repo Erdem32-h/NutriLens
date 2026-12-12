@@ -6,13 +6,11 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
-import '../../../../core/services/content_analysis_service.dart';
 import '../../../../core/session/guest_gate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../counterfeit/presentation/widgets/counterfeit_warning_banner.dart';
 import '../../../history/presentation/providers/history_provider.dart';
 import '../../../comparison/presentation/widgets/product_picker_sheet.dart';
-import '../../../profile/presentation/providers/health_filters_provider.dart';
 import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../domain/entities/product_entity.dart';
 import '../../../../core/constants/product_categories.dart';
@@ -456,7 +454,6 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             if (widget.digitalLink != null)
               DigitalLinkCard(link: widget.digitalLink!),
             _buildBlacklistedBanner(),
-            _buildFilterWarningBanner(product),
             PillTabBar(
               selectedIndex: _selectedTab,
               onTabChanged: (i) => setState(() => _selectedTab = i),
@@ -512,104 +509,6 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       },
       orElse: () => const SizedBox.shrink(),
     );
-  }
-
-  /// Shows a prominent banner when the product triggers the user's personal
-  /// health filters (allergens, diets, oils, chemicals).
-  Widget _buildFilterWarningBanner(ProductEntity product) {
-    final filters = ref.watch(healthFiltersProvider);
-    final hasAnyFilter =
-        filters.allergens.isNotEmpty ||
-        filters.diets.isNotEmpty ||
-        filters.oils.isNotEmpty ||
-        filters.chemicals.isNotEmpty;
-
-    if (!hasAnyFilter) return const SizedBox.shrink();
-
-    final warnings = ContentAnalysisService.analyzeIngredients(
-      product: product,
-      activeAllergens: filters.allergens,
-      activeDiets: filters.diets,
-      activeOils: filters.oils,
-      activeChemicals: filters.chemicals,
-    );
-
-    // Only show personal filter warnings (containsFilteredItem), not general ones
-    final filterWarnings = warnings
-        .where((w) => w.messageKey == 'containsFilteredItem')
-        .toList();
-
-    if (filterWarnings.isEmpty) return const SizedBox.shrink();
-
-    final l10n = context.l10n;
-    final colors = context.colors;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: colors.error.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: colors.error.withValues(alpha: 0.25)),
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.warning_amber_rounded, color: colors.error, size: 22),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.personalFilterWarning,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: colors.error,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    filterWarnings
-                        .map((w) => _resolveFilterName(l10n, w))
-                        .join(', '),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: colors.error.withValues(alpha: 0.8),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  String _resolveFilterName(dynamic l10n, ContentWarning warning) {
-    if (warning.placeholderKey == null) return '';
-    return switch (warning.placeholderKey) {
-      'filterGluten' => l10n.filterGluten,
-      'filterLactose' => l10n.filterLactose,
-      'filterPeanut' => l10n.filterPeanut,
-      'filterSoy' => l10n.filterSoy,
-      'filterEgg' => l10n.filterEgg,
-      'filterFish' => l10n.filterFish,
-      'filterVegan' => l10n.filterVegan,
-      'filterVegetarian' => l10n.filterVegetarian,
-      'filterHalal' => l10n.filterHalal,
-      'filterPalmOil' => l10n.filterPalmOil,
-      'filterTransFat' => l10n.filterTransFat,
-      'filterCanola' => l10n.filterCanola,
-      'filterMsg' => l10n.filterMsg,
-      'filterAspartame' => l10n.filterAspartame,
-      'filterHfcs' => l10n.filterHfcs,
-      'filterNitrite' => l10n.filterNitrite,
-      'filterColorant' => l10n.filterColorant,
-      _ => warning.placeholderKey!,
-    };
   }
 
   List<Widget> _buildHealthTab(ProductEntity product) {

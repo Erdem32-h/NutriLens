@@ -23,6 +23,7 @@ const _a = ProductEntity(
 const _b = ProductEntity(
   barcode: '222',
   productName: 'Ürün B',
+  ingredientsText: 'şeker, süt tozu, soya lesitini',
   nutriments: NutrimentsEntity(sugars: 30),
 );
 
@@ -92,5 +93,31 @@ void main() {
   testWidgets('öncelik ve filtre yoksa satır yok', (tester) async {
     await _pump(tester, {});
     expect(find.text('Senin için'), findsNothing);
+  });
+
+  testWidgets('✕ alan ürünün altında sebep yazar, kilidin dışında', (
+    tester,
+  ) async {
+    await _pump(tester, {
+      'personal_priorities': ['lowSugar'],
+      'health_filters_allergens': ['lactose', 'soy'],
+    });
+
+    expect(find.text('✕'), findsOneWidget);
+    final reason = find.text('İçeriyor: Laktoz\nİçeriyor: Soya');
+    expect(reason, findsOneWidget);
+    expect(
+      find.ancestor(of: reason, matching: find.byType(PremiumBlurGate)),
+      findsNothing,
+    );
+    // Under product B's column, not A's.
+    expect(tester.getCenter(reason).dx, greaterThan(400));
+  });
+
+  testWidgets('çakışma yoksa sebep satırı yok', (tester) async {
+    await _pump(tester, {
+      'personal_priorities': ['lowSugar'],
+    });
+    expect(find.textContaining('İçeriyor'), findsNothing);
   });
 }

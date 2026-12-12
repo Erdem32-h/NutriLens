@@ -17,6 +17,8 @@ import '../../../share/domain/share_caption.dart';
 import '../../../share/presentation/widgets/comparison_share_card.dart';
 import '../../../profile/presentation/providers/health_filters_provider.dart';
 import '../../../profile/presentation/providers/personal_priorities_provider.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../../../profile/presentation/widgets/personal_fit_section.dart';
 import '../../domain/product_comparison.dart';
 import '../providers/comparison_provider.dart';
 
@@ -43,6 +45,14 @@ class ComparisonScreen extends ConsumerWidget {
       activeOils: filters.oils,
       activeChemicals: filters.chemicals,
     );
+  }
+
+  /// Why a product got "✕", one conflict per line; null when there is none.
+  String? _conflictNote(AppLocalizations l10n, PersonalFit fit) {
+    if (fit.level != FitLevel.notSuitable) return null;
+    return fit.reasons
+        .map((r) => fitConflictText(l10n, r.filterNameKey ?? ''))
+        .join('\n');
   }
 
   BetterSide _hpWinner(int? a, int? b) {
@@ -160,10 +170,9 @@ class ComparisonScreen extends ConsumerWidget {
         },
         data: (pair) {
           final rows = comparisonMetrics(pair.a, pair.b);
-          final fitRow = personalFitRow(
-            _fitOf(ref, pair.a),
-            _fitOf(ref, pair.b),
-          );
+          final fitA = _fitOf(ref, pair.a);
+          final fitB = _fitOf(ref, pair.b);
+          final fitRow = personalFitRow(fitA, fitB);
           return CustomScrollView(
             slivers: [
               SliverPersistentHeader(
@@ -173,7 +182,13 @@ class ComparisonScreen extends ConsumerWidget {
               // Personal fit sits outside the premium gate: an allergen or
               // diet conflict is safety information and is never paywalled.
               if (fitRow != null)
-                SliverToBoxAdapter(child: _ComparisonRowTile(row: fitRow)),
+                SliverToBoxAdapter(
+                  child: _ComparisonRowTile(
+                    row: fitRow,
+                    noteA: _conflictNote(l10n, fitA),
+                    noteB: _conflictNote(l10n, fitB),
+                  ),
+                ),
               // Boxed (not a SliverList) so the whole metric breakdown can
               // sit under a single PremiumBlurGate — the header above (photo,
               // name, HP gauge) stays free as the teaser, the row-by-row
@@ -335,7 +350,11 @@ class _HeaderCard extends StatelessWidget {
 class _ComparisonRowTile extends StatelessWidget {
   final ComparisonRow row;
 
-  const _ComparisonRowTile({required this.row});
+  /// Optional explanation under each product's value.
+  final String? noteA;
+  final String? noteB;
+
+  const _ComparisonRowTile({required this.row, this.noteA, this.noteB});
 
   @override
   Widget build(BuildContext context) {
@@ -343,39 +362,68 @@ class _ComparisonRowTile extends StatelessWidget {
     final unit = _unit(row.metric);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Row(
+      child: Column(
         children: [
-          Expanded(
-            flex: 3,
-            child: _valueCell(
-              context,
-              display: row.displayA,
-              unit: unit,
-              isBetter: row.betterSide == BetterSide.a,
-            ),
+          Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: _valueCell(
+                  context,
+                  display: row.displayA,
+                  unit: unit,
+                  isBetter: row.betterSide == BetterSide.a,
+                ),
+              ),
+              Expanded(
+                flex: 4,
+                child: Text(
+                  _label(context, row.metric),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: colors.textMuted,
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 3,
+                child: _valueCell(
+                  context,
+                  display: row.displayB,
+                  unit: unit,
+                  isBetter: row.betterSide == BetterSide.b,
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            flex: 4,
-            child: Text(
-              _label(context, row.metric),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: colors.textMuted,
+          if (noteA != null || noteB != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 3, child: _note(colors, noteA)),
+                  const Spacer(flex: 4),
+                  Expanded(flex: 3, child: _note(colors, noteB)),
+                ],
               ),
             ),
-          ),
-          Expanded(
-            flex: 3,
-            child: _valueCell(
-              context,
-              display: row.displayB,
-              unit: unit,
-              isBetter: row.betterSide == BetterSide.b,
-            ),
-          ),
         ],
+      ),
+    );
+  }
+
+  Widget _note(AppColorsExtension colors, String? note) {
+    if (note == null) return const SizedBox.shrink();
+    return Text(
+      note,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: colors.error,
       ),
     );
   }

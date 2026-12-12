@@ -179,4 +179,50 @@ void main() {
 
     expect(find.text('Senin için'), findsNothing);
   });
+
+  testWidgets('sert çakışmaların hepsi yazılır, ikiyle sınırlanmaz', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      prefs: {
+        'health_filters_allergens': ['lactose', 'soy', 'egg'],
+      },
+      ingredientsText: 'süt tozu, soya lesitini, yumurta',
+    );
+
+    expect(find.text('İçeriyor: Laktoz'), findsOneWidget);
+    expect(find.text('İçeriyor: Soya'), findsOneWidget);
+    expect(find.text('İçeriyor: Yumurta'), findsOneWidget);
+  });
+
+  testWidgets('diyet çakışması "İçeriyor: Vegan" diye yazılmaz', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      prefs: {
+        'health_filters_diets': ['vegan'],
+      },
+      ingredientsText: 'şeker, süt tozu',
+    );
+
+    expect(find.text('Vegan: uygun değil'), findsOneWidget);
+    expect(find.text('İçeriyor: Vegan'), findsNothing);
+  });
+
+  testWidgets('gluten hem alerjen hem diyet seçiliyse bir kez yazılır', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      prefs: {
+        'health_filters_allergens': ['gluten'],
+        'health_filters_diets': ['gluten'],
+      },
+      ingredientsText: 'buğday unu',
+    );
+
+    expect(find.text('İçeriyor: Gluten'), findsOneWidget);
+  });
 }

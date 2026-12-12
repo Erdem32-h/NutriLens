@@ -24,7 +24,8 @@ enum PersonalFitSurface { product, meal }
 ///
 /// * No priorities and no filters → a one-line prompt to pick priorities.
 /// * Nothing could be evaluated (missing data) → hidden.
-/// * Otherwise level + score + at most two reasons, worst first.
+/// * Otherwise level + score + at most two reasons, worst first. Hard
+///   conflicts (allergen, diet…) are always listed in full.
 ///
 /// Logs `personal_fit_shown` once per mounted card, the first time it shows
 /// something; later rebuilds (e.g. priorities changed) do not log again.
@@ -114,6 +115,19 @@ class _PersonalFitSectionState extends ConsumerState<PersonalFitSection> {
           );
     });
   }
+}
+
+/// One-line text of a hard conflict. Vegan / vegetarian / halal name what the
+/// user wants, not what the product contains, so "Contains: Vegan" would say
+/// the opposite of what is meant.
+String fitConflictText(AppLocalizations l10n, String filterNameKey) {
+  final name = filterOptionName(l10n, filterNameKey);
+  return switch (filterNameKey) {
+    'filterVegan' ||
+    'filterVegetarian' ||
+    'filterHalal' => l10n.personalFitNotCompatible(name),
+    _ => l10n.personalFitContains(name),
+  };
 }
 
 class _PickPrioritiesPrompt extends StatelessWidget {
@@ -243,8 +257,10 @@ class _FitCard extends StatelessWidget {
     );
   }
 
-  /// At most two; greens only when nothing is wrong.
+  /// At most two; greens only when nothing is wrong. Hard conflicts are
+  /// safety information and are never cut.
   static List<FitReason> _reasonsToShow(List<FitReason> reasons) {
+    if (reasons.any((r) => r.criterion == null)) return reasons;
     final problems = reasons.where((r) => r.signal != FitSignal.green);
     return (problems.isNotEmpty ? problems : reasons).take(2).toList();
   }
@@ -263,9 +279,7 @@ class _FitCard extends StatelessWidget {
   ) {
     final criterion = r.criterion;
     if (criterion == null) {
-      return l10n.personalFitContains(
-        filterOptionName(l10n, r.filterNameKey ?? ''),
-      );
+      return fitConflictText(l10n, r.filterNameKey ?? '');
     }
     if (criterion == FitCriterion.avoidAdditives) {
       final count = r.value?.round() ?? 0;
