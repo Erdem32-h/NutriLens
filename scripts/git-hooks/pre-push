@@ -8,6 +8,17 @@ command -v dart >/dev/null 2>&1 || {
   exit 0
 }
 
+dart_bin=$(command -v dart)
+# On Windows (especially GitHub Desktop's bundled sh), invoking the Flutter
+# `dart` shell wrapper via `C:/.../bin/dart` can fail with "No such file or
+# directory". Prefer the underlying `dart.exe` when present.
+dart_dir=$(dirname "$dart_bin")
+if [ -x "$dart_dir/cache/dart-sdk/bin/dart.exe" ]; then
+  dart_bin="$dart_dir/cache/dart-sdk/bin/dart.exe"
+elif [ -x "$dart_dir/dart.exe" ]; then
+  dart_bin="$dart_dir/dart.exe"
+fi
+
 root=$(git rev-parse --show-toplevel) || exit 1
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
@@ -20,7 +31,7 @@ while read -r _ sha _ _; do
     tar -x -C "$dir" || exit 1
   # dart format picks its style from the package's language version.
   cp "$root/.dart_tool/package_config.json" "$dir/.dart_tool/" 2>/dev/null
-  if ! out=$(cd "$dir" && dart format --output=none --set-exit-if-changed lib test 2>&1); then
+  if ! out=$(cd "$dir" && "$dart_bin" format --output=none --set-exit-if-changed lib test 2>&1); then
     echo "$out" >&2
     echo "pre-push: push blocked. Run: dart format lib test   then commit and push again." >&2
     exit 1
