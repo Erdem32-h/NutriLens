@@ -1087,5 +1087,13 @@
   "shoppingNewListHint": "Nombre de lista (ej. Semanal)",
   "shoppingWeeklyBudget": "Presupuesto semanal",
   "shoppingSetBudget": "Definir presupuesto",
-  "shoppingBudgetHint": "Presupuesto semanal (₺)"
+  "shoppingBudgetHint": "Presupuesto semanal (₺)",
+  "dailyCoachTitle": "Coach nutricional diario",
+  "dailyCoachSubtitle": "Responde de forma breve basándose únicamente en tus comidas registradas en NutriLens.",
+  "dailyCoachInputHint": "Pregunta sobre tu alimentación...",
+  "dailyCoachQToday": "¿Cómo comí hoy?",
+  "dailyCoachQFiber": "¿Cómo va mi fibra en los últimos 7 días?",
+  "dailyCoachQSugar": "¿De qué comidas obtengo más azúcar?",
+  "dailyCoachQProtein": "¿Qué debería comer hoy para mi meta de proteína?",
+  "dailyCoachError": "El coach no pudo responder ahora, inténtalo de nuevo."
 }

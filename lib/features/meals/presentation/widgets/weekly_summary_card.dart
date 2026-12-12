@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../config/router/route_names.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
@@ -156,6 +158,16 @@ class WeeklySummaryCard extends ConsumerWidget {
                 ],
               ),
             ],
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const Key('weekly_open_coach_btn'),
+                icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                label: Text(l10n.dailyCoachTitle),
+                onPressed: () => context.pushNamed(RouteNames.dailyCoach),
+              ),
+            ),
           ],
         ),
       ),

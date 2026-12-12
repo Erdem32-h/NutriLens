@@ -3,6 +3,7 @@ export const publicActions = new Set([
   "recalc_nutrition",
   "ocr_ingredients_image",
   "ocr_nutrition_image",
+  "daily_coach",
 ]);
 const actions = new Set([
   ...publicActions,

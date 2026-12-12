@@ -4977,6 +4977,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Haftalık bütçe (₺)'**
   String get shoppingBudgetHint;
+
+  /// No description provided for @dailyCoachTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük Beslenme Koçu'**
+  String get dailyCoachTitle;
+
+  /// No description provided for @dailyCoachSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca NutriLens\'teki kayıtlı öğünlerine dayanarak kısa ve net yanıtlar verir.'**
+  String get dailyCoachSubtitle;
+
+  /// No description provided for @dailyCoachInputHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beslenmen hakkında bir soru sor...'**
+  String get dailyCoachInputHint;
+
+  /// No description provided for @dailyCoachQToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün nasıl beslendim?'**
+  String get dailyCoachQToday;
+
+  /// No description provided for @dailyCoachQFiber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 günde lif tüketimim nasıl?'**
+  String get dailyCoachQFiber;
+
+  /// No description provided for @dailyCoachQSugar.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok hangi öğünlerden şeker alıyorum?'**
+  String get dailyCoachQSugar;
+
+  /// No description provided for @dailyCoachQProtein.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün protein hedefim için ne yemeliyim?'**
+  String get dailyCoachQProtein;
+
+  /// No description provided for @dailyCoachError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koç şu an yanıt veremedi, lütfen tekrar dene.'**
+  String get dailyCoachError;
 }
 
 class _AppLocalizationsDelegate

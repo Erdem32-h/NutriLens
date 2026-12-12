@@ -1242,5 +1242,13 @@
   "shoppingNewListHint": "Liste adı (ör. Haftalık Market)",
   "shoppingWeeklyBudget": "Haftalık Bütçe",
   "shoppingSetBudget": "Bütçe belirle",
-  "shoppingBudgetHint": "Haftalık bütçe (₺)"
+  "shoppingBudgetHint": "Haftalık bütçe (₺)",
+  "dailyCoachTitle": "Günlük Beslenme Koçu",
+  "dailyCoachSubtitle": "Yalnızca NutriLens'teki kayıtlı öğünlerine dayanarak kısa ve net yanıtlar verir.",
+  "dailyCoachInputHint": "Beslenmen hakkında bir soru sor...",
+  "dailyCoachQToday": "Bugün nasıl beslendim?",
+  "dailyCoachQFiber": "Son 7 günde lif tüketimim nasıl?",
+  "dailyCoachQSugar": "En çok hangi öğünlerden şeker alıyorum?",
+  "dailyCoachQProtein": "Bugün protein hedefim için ne yemeliyim?",
+  "dailyCoachError": "Koç şu an yanıt veremedi, lütfen tekrar dene."
 }

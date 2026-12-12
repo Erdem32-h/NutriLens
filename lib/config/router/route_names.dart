@@ -41,6 +41,7 @@ abstract final class RouteNames {
 
   // Meals
   static const String mealDetail = 'mealDetail';
+  static const String dailyCoach = 'dailyCoach';
 
   // Water
   static const String water = 'water';

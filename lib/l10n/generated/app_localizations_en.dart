@@ -2710,4 +2710,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingBudgetHint => 'Weekly budget (₺)';
+
+  @override
+  String get dailyCoachTitle => 'Daily Nutrition Coach';
+
+  @override
+  String get dailyCoachSubtitle =>
+      'Gives concise answers grounded strictly in your recorded NutriLens meals.';
+
+  @override
+  String get dailyCoachInputHint => 'Ask about your nutrition...';
+
+  @override
+  String get dailyCoachQToday => 'How did I eat today?';
+
+  @override
+  String get dailyCoachQFiber => 'How is my fiber intake over the last 7 days?';
+
+  @override
+  String get dailyCoachQSugar => 'Which meals give me the most sugar?';
+
+  @override
+  String get dailyCoachQProtein =>
+      'What should I eat to hit my protein goal today?';
+
+  @override
+  String get dailyCoachError =>
+      'Coach could not respond right now, please try again.';
 }

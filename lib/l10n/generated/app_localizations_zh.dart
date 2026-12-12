@@ -2596,4 +2596,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shoppingBudgetHint => '每周预算 (₺)';
+
+  @override
+  String get dailyCoachTitle => '每日营养教练';
+
+  @override
+  String get dailyCoachSubtitle => '仅基于你在 NutriLens 中记录的餐食给出简明建议。';
+
+  @override
+  String get dailyCoachInputHint => '询问关于你的饮食...';
+
+  @override
+  String get dailyCoachQToday => '我今天吃得怎么样？';
+
+  @override
+  String get dailyCoachQFiber => '过去7天我的膳食纤维摄入如何？';
+
+  @override
+  String get dailyCoachQSugar => '哪些餐食给我带来了最多糖分？';
+
+  @override
+  String get dailyCoachQProtein => '今天吃什么可以达到蛋白质目标？';
+
+  @override
+  String get dailyCoachError => '教练暂时无法回复，请重试。';
 }

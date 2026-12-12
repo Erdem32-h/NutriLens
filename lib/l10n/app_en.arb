@@ -1087,5 +1087,13 @@
   "shoppingNewListHint": "List name (e.g. Weekly Groceries)",
   "shoppingWeeklyBudget": "Weekly Budget",
   "shoppingSetBudget": "Set budget",
-  "shoppingBudgetHint": "Weekly budget (₺)"
+  "shoppingBudgetHint": "Weekly budget (₺)",
+  "dailyCoachTitle": "Daily Nutrition Coach",
+  "dailyCoachSubtitle": "Gives concise answers grounded strictly in your recorded NutriLens meals.",
+  "dailyCoachInputHint": "Ask about your nutrition...",
+  "dailyCoachQToday": "How did I eat today?",
+  "dailyCoachQFiber": "How is my fiber intake over the last 7 days?",
+  "dailyCoachQSugar": "Which meals give me the most sugar?",
+  "dailyCoachQProtein": "What should I eat to hit my protein goal today?",
+  "dailyCoachError": "Coach could not respond right now, please try again."
 }

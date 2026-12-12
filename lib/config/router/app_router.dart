@@ -22,6 +22,7 @@ import '../../features/product/presentation/screens/edit_product_screen.dart';
 import '../../features/scanner/presentation/screens/food_result_screen.dart';
 import '../../features/meals/presentation/screens/meals_screen.dart';
 import '../../features/meals/presentation/screens/meal_detail_screen.dart';
+import '../../features/meals/presentation/screens/daily_coach_screen.dart';
 import '../../features/meals/domain/entities/meal_entry_entity.dart';
 import '../../features/premium/presentation/screens/paywall_screen.dart';
 import '../../features/premium/presentation/screens/subscription_screen.dart';
@@ -275,6 +276,12 @@ GoRouter createRouter(WidgetRef ref) {
           }
           return MealDetailScreen(meal: meal);
         },
+      ),
+      GoRoute(
+        path: '/meals/coach',
+        name: RouteNames.dailyCoach,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const DailyCoachScreen(),
       ),
       GoRoute(
         path: '/water',

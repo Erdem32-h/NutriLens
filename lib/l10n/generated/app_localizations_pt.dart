@@ -2729,4 +2729,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shoppingBudgetHint => 'Orçamento semanal (₺)';
+
+  @override
+  String get dailyCoachTitle => 'Coach nutricional diário';
+
+  @override
+  String get dailyCoachSubtitle =>
+      'Responde de forma objetiva com base apenas nas suas refeições registradas no NutriLens.';
+
+  @override
+  String get dailyCoachInputHint => 'Pergunte sobre sua alimentação...';
+
+  @override
+  String get dailyCoachQToday => 'Como me alimentei hoje?';
+
+  @override
+  String get dailyCoachQFiber => 'Como está minha fibra nos últimos 7 dias?';
+
+  @override
+  String get dailyCoachQSugar => 'De quais refeições vem mais açúcar?';
+
+  @override
+  String get dailyCoachQProtein =>
+      'O que devo comer hoje para minha meta de proteína?';
+
+  @override
+  String get dailyCoachError =>
+      'O coach não pôde responder agora, tente novamente.';
 }

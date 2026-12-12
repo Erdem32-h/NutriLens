@@ -1087,5 +1087,13 @@
   "shoppingNewListHint": "清单名称（如 每周采购）",
   "shoppingWeeklyBudget": "每周预算",
   "shoppingSetBudget": "设置预算",
-  "shoppingBudgetHint": "每周预算 (₺)"
+  "shoppingBudgetHint": "每周预算 (₺)",
+  "dailyCoachTitle": "每日营养教练",
+  "dailyCoachSubtitle": "仅基于你在 NutriLens 中记录的餐食给出简明建议。",
+  "dailyCoachInputHint": "询问关于你的饮食...",
+  "dailyCoachQToday": "我今天吃得怎么样？",
+  "dailyCoachQFiber": "过去7天我的膳食纤维摄入如何？",
+  "dailyCoachQSugar": "哪些餐食给我带来了最多糖分？",
+  "dailyCoachQProtein": "今天吃什么可以达到蛋白质目标？",
+  "dailyCoachError": "教练暂时无法回复，请重试。"
 }

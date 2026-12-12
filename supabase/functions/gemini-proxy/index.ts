@@ -461,6 +461,7 @@ interface RequestBody {
     | "food_recognition"
     | "meal_analysis"
     | "recalc_nutrition"
+    | "daily_coach"
     | "classify_category";
   payload: {
     text?: string;
@@ -487,7 +488,8 @@ async function handleOpenRouterAction(
     | "meal_analysis"
     | "recalc_nutrition"
     | "ocr_ingredients_image"
-    | "ocr_nutrition_image",
+    | "ocr_nutrition_image"
+    | "daily_coach",
   payload: RequestBody["payload"],
 ): Promise<Response> {
   const jsonHeaders = {
@@ -547,6 +549,19 @@ async function handleOpenRouterAction(
     );
     useImage = false;
     maxTokens = 700;
+  } else if (action === "daily_coach") {
+    const ln = languageName(payload.language_code);
+    promptText =
+      `You are NutriLens Daily Coach. Answer strictly in ${ln}, concise (max 4 short sentences).\n` +
+      `Rules:\n` +
+      `- Base your answer ONLY on the recorded NutriLens meal data below. Never invent meals or totals.\n` +
+      `- If logged_days < 3 or meals list is empty, explicitly state that records are incomplete before suggesting anything.\n` +
+      `- No medical claims, diagnoses, or prescriptions. Speak in practical food terms.\n\n` +
+      `User question and recorded meal context:\n${payload.text ?? ""}`;
+    useImage = false;
+    json = false;
+    temperature = 0.3;
+    maxTokens = 450;
   } else {
     // ocr_ingredients_image | ocr_nutrition_image — reuse the exact Gemini
     // prompt text (single source of truth in buildPrompt) but send it through
@@ -996,7 +1011,8 @@ Deno.serve(async (req: Request) => {
     });
     const { action, payload } = parsed;
     if (action === "meal_analysis" || action === "recalc_nutrition" ||
-        action === "ocr_ingredients_image" || action === "ocr_nutrition_image") {
+        action === "ocr_ingredients_image" || action === "ocr_nutrition_image" ||
+        action === "daily_coach") {
       return await handleOpenRouterAction(action, payload);
     }
     // Validate API key

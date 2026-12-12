@@ -2715,4 +2715,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shoppingBudgetHint => 'Haftalık bütçe (₺)';
+
+  @override
+  String get dailyCoachTitle => 'Günlük Beslenme Koçu';
+
+  @override
+  String get dailyCoachSubtitle =>
+      'Yalnızca NutriLens\'teki kayıtlı öğünlerine dayanarak kısa ve net yanıtlar verir.';
+
+  @override
+  String get dailyCoachInputHint => 'Beslenmen hakkında bir soru sor...';
+
+  @override
+  String get dailyCoachQToday => 'Bugün nasıl beslendim?';
+
+  @override
+  String get dailyCoachQFiber => 'Son 7 günde lif tüketimim nasıl?';
+
+  @override
+  String get dailyCoachQSugar => 'En çok hangi öğünlerden şeker alıyorum?';
+
+  @override
+  String get dailyCoachQProtein => 'Bugün protein hedefim için ne yemeliyim?';
+
+  @override
+  String get dailyCoachError => 'Koç şu an yanıt veremedi, lütfen tekrar dene.';
 }

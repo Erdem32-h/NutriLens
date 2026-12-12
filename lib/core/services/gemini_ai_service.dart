@@ -351,6 +351,28 @@ class GeminiAiService {
     return AnthropicAiService.parseRecalcResponseText(result);
   }
 
+  /// Daily nutrition coach grounded strictly in the user's recorded meals.
+  Future<String?> askDailyCoach({
+    required String question,
+    required String mealContextJson,
+    required String languageCode,
+    required String deviceHash,
+  }) async {
+    final response = await _invoke(
+      'daily_coach',
+      {
+        'text': 'Question: $question\nRecordedData: $mealContextJson',
+        'language_code': languageCode,
+        'device_hash': deviceHash,
+      },
+      requireAuth: false,
+      timeout: _mealTimeout,
+    );
+    final result = (response['result'] as String?)?.trim();
+    if (result == null || result.isEmpty) return null;
+    return result;
+  }
+
   /// Classify a product into one canonical category id via the proxy.
   /// Returns a trimmed lowercase id, or `null` when the service failed or
   /// returned nothing usable (caller falls back to the manual dropdown).
