@@ -26,25 +26,27 @@ final comparisonProvider =
 
 /// Resolves 2..4 products concurrently by a comma-joined barcode key
 /// (String key ensures stable Riverpod family equality).
-final multiComparisonProvider = FutureProvider.family<List<ProductEntity>, String>(
-  (ref, joinedBarcodes) async {
-    final barcodes = joinedBarcodes
-        .split(',')
-        .map((b) => b.trim())
-        .where((b) => b.isNotEmpty)
-        .toList();
-    final futures = [
-      for (final barcode in barcodes)
-        ref.read(productByBarcodeProvider(barcode).future),
-    ];
-    final resolved = await Future.wait(futures);
-    final products = <ProductEntity>[];
-    for (final p in resolved) {
-      if (p == null) {
-        throw Exception('comparison: product not resolved');
+final multiComparisonProvider =
+    FutureProvider.family<List<ProductEntity>, String>((
+      ref,
+      joinedBarcodes,
+    ) async {
+      final barcodes = joinedBarcodes
+          .split(',')
+          .map((b) => b.trim())
+          .where((b) => b.isNotEmpty)
+          .toList();
+      final futures = [
+        for (final barcode in barcodes)
+          ref.read(productByBarcodeProvider(barcode).future),
+      ];
+      final resolved = await Future.wait(futures);
+      final products = <ProductEntity>[];
+      for (final p in resolved) {
+        if (p == null) {
+          throw Exception('comparison: product not resolved');
+        }
+        products.add(p);
       }
-      products.add(p);
-    }
-    return products;
-  },
-);
+      return products;
+    });

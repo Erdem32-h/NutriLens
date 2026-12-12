@@ -285,7 +285,9 @@ List<MultiComparisonRow> multiComparisonMetrics(List<ProductEntity> products) {
       metric: ComparisonMetric.nutriScore,
       displays: products.map((p) => _fmtGrade(p.nutriscoreGrade)).toList(),
       winnerIndices: _multiWinners(
-        products.map((p) => _nutriOrdinal(p.nutriscoreGrade)?.toDouble()).toList(),
+        products
+            .map((p) => _nutriOrdinal(p.nutriscoreGrade)?.toDouble())
+            .toList(),
         higherBetter: false,
       ),
     ),

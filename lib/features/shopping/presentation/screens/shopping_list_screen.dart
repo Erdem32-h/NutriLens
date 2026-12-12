@@ -144,10 +144,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                 child: CircularProgressIndicator(color: colors.primary),
               ),
               error: (e, _) => Center(
-                child: Text(
-                  '$e',
-                  style: TextStyle(color: colors.textMuted),
-                ),
+                child: Text('$e', style: TextStyle(color: colors.textMuted)),
               ),
               data: (rows) {
                 if (rows.isEmpty) {
@@ -197,7 +194,8 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                     return _ShoppingItemCard(
                       item: item,
                       expanded: isExpanded,
-                      onPicked: () => setState(() => _expandedIds.remove(item.id)),
+                      onPicked: () =>
+                          setState(() => _expandedIds.remove(item.id)),
                       onToggleExpand: item.category != null
                           ? () => setState(() {
                               if (isExpanded) {

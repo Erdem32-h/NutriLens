@@ -22,10 +22,7 @@ class ProductPickerSheet extends ConsumerWidget {
     String? excludeBarcode,
     Set<String> excludeBarcodes = const {},
   }) {
-    final excluded = {
-      ...excludeBarcodes,
-      ?excludeBarcode,
-    };
+    final excluded = {...excludeBarcodes, ?excludeBarcode};
     return showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,

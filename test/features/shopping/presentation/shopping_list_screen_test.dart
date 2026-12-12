@@ -32,72 +32,76 @@ void main() {
     await db.close();
   });
 
-  testWidgets('adding "süt" shows top-3 category suggestions and swapping binds product', (
-    tester,
-  ) async {
-    const milkProduct = ProductEntity(
-      barcode: '8690000000001',
-      productName: 'Organik Süt',
-      category: 'sut',
-      hpScore: 88,
-      nutriments: NutrimentsEntity(sugars: 4.5),
-    );
-    const rankedMilk = RankedAlternative(
-      product: milkProduct,
-      fit: PersonalFit(
-        level: FitLevel.good,
-        score: 100,
-        reasons: [
-          FitReason(
-            criterion: FitCriterion.lowSugar,
-            signal: FitSignal.green,
-            value: 4.5,
-          ),
-        ],
-      ),
-    );
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          appDatabaseProvider.overrideWithValue(db),
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          categoryRecommendationsProvider('sut').overrideWith(
-            (_) async => [rankedMilk],
-          ),
-        ].cast(),
-        child: MaterialApp(
-          theme: AppTheme.light,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('tr'),
-          home: const ShoppingListScreen(),
+  testWidgets(
+    'adding "süt" shows top-3 category suggestions and swapping binds product',
+    (tester) async {
+      const milkProduct = ProductEntity(
+        barcode: '8690000000001',
+        productName: 'Organik Süt',
+        category: 'sut',
+        hpScore: 88,
+        nutriments: NutrimentsEntity(sugars: 4.5),
+      );
+      const rankedMilk = RankedAlternative(
+        product: milkProduct,
+        fit: PersonalFit(
+          level: FitLevel.good,
+          score: 100,
+          reasons: [
+            FitReason(
+              criterion: FitCriterion.lowSugar,
+              signal: FitSignal.green,
+              value: 4.5,
+            ),
+          ],
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
 
-    expect(find.text('Alışveriş listen boş'), findsOneWidget);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            categoryRecommendationsProvider(
+              'sut',
+            ).overrideWith((_) async => [rankedMilk]),
+          ].cast(),
+          child: MaterialApp(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('tr'),
+            home: const ShoppingListScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    await tester.enterText(find.byKey(const Key('shopping_add_input')), 'süt');
-    await tester.tap(find.byKey(const Key('shopping_add_btn')));
-    await tester.pumpAndSettle();
+      expect(find.text('Alışveriş listen boş'), findsOneWidget);
 
-    // Free-text item + its top suggestion appear
-    expect(find.text('süt'), findsOneWidget);
-    expect(find.text('Organik Süt'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('shopping_add_input')),
+        'süt',
+      );
+      await tester.tap(find.byKey(const Key('shopping_add_btn')));
+      await tester.pumpAndSettle();
 
-    // Pick suggestion -> item binds to Organik Süt and shows average HP score
-    await tester.tap(find.text('Seç'));
-    await tester.pumpAndSettle();
+      // Free-text item + its top suggestion appear
+      expect(find.text('süt'), findsOneWidget);
+      expect(find.text('Organik Süt'), findsOneWidget);
 
-    expect(find.text('Ortalama HP Puanı'), findsOneWidget);
-    final rows = await db.select(db.shoppingListItems).get();
-    expect(rows.single.barcode, '8690000000001');
-    expect(rows.single.freeText, 'Organik Süt');
+      // Pick suggestion -> item binds to Organik Süt and shows average HP score
+      await tester.tap(find.text('Seç'));
+      await tester.pumpAndSettle();
 
-    // Dispose ProviderScope & flush Drift QueryStream's cancel timer cleanly.
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(Duration.zero);
-  });
+      expect(find.text('Ortalama HP Puanı'), findsOneWidget);
+      final rows = await db.select(db.shoppingListItems).get();
+      expect(rows.single.barcode, '8690000000001');
+      expect(rows.single.freeText, 'Organik Süt');
+
+      // Dispose ProviderScope & flush Drift QueryStream's cancel timer cleanly.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(Duration.zero);
+    },
+  );
 }

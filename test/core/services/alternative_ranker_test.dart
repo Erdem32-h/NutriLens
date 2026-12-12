@@ -88,40 +88,46 @@ void main() {
       expect(result.map((r) => r.product.barcode), ['b', 'a']);
     });
 
-    test('without priorities preserves HP score order while filtering conflicts', () {
-      final p1 = _product(barcode: '1', hpScore: 55, ingredients: 'su');
-      final p2 = _product(barcode: '2', hpScore: 80, ingredients: 'su');
-      final p3 = _product(
-        barcode: '3',
-        hpScore: 95,
-        ingredients: 'buğday unu, gluten',
-      );
+    test(
+      'without priorities preserves HP score order while filtering conflicts',
+      () {
+        final p1 = _product(barcode: '1', hpScore: 55, ingredients: 'su');
+        final p2 = _product(barcode: '2', hpScore: 80, ingredients: 'su');
+        final p3 = _product(
+          barcode: '3',
+          hpScore: 95,
+          ingredients: 'buğday unu, gluten',
+        );
 
-      final result = AlternativeRanker.rank(
-        candidates: [p1, p2, p3],
-        priorities: const {},
-        activeAllergens: ['gluten'],
-      );
+        final result = AlternativeRanker.rank(
+          candidates: [p1, p2, p3],
+          priorities: const {},
+          activeAllergens: ['gluten'],
+        );
 
-      expect(result.map((r) => r.product.barcode), ['2', '1']);
-      expect(result.first.fit.score, isNull);
-    });
+        expect(result.map((r) => r.product.barcode), ['2', '1']);
+        expect(result.first.fit.score, isNull);
+      },
+    );
 
-    test('puts candidates with missing nutrition data below scored ones and caps at limit', () {
-      final candidates = [
-        _product(barcode: 'missing', hpScore: 95),
-        _product(barcode: 's1', hpScore: 60, sugars: 4),
-        _product(barcode: 's2', hpScore: 70, sugars: 4),
-        _product(barcode: 's3', hpScore: 80, sugars: 4),
-      ];
+    test(
+      'puts candidates with missing nutrition data below scored ones and caps at limit',
+      () {
+        final candidates = [
+          _product(barcode: 'missing', hpScore: 95),
+          _product(barcode: 's1', hpScore: 60, sugars: 4),
+          _product(barcode: 's2', hpScore: 70, sugars: 4),
+          _product(barcode: 's3', hpScore: 80, sugars: 4),
+        ];
 
-      final result = AlternativeRanker.rank(
-        candidates: candidates,
-        priorities: {FitCriterion.lowSugar},
-        limit: 3,
-      );
+        final result = AlternativeRanker.rank(
+          candidates: candidates,
+          priorities: {FitCriterion.lowSugar},
+          limit: 3,
+        );
 
-      expect(result.map((r) => r.product.barcode), ['s3', 's2', 's1']);
-    });
+        expect(result.map((r) => r.product.barcode), ['s3', 's2', 's1']);
+      },
+    );
   });
 }

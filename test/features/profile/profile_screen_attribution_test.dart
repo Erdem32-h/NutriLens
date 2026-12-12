@@ -38,9 +38,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     final router = GoRouter(
-      routes: [
-        GoRoute(path: '/', builder: (_, _) => const ProfileScreen()),
-      ],
+      routes: [GoRoute(path: '/', builder: (_, _) => const ProfileScreen())],
     );
     await tester.pumpWidget(
       ProviderScope(
@@ -61,9 +59,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Ürün verileri: Open Food Facts (ODbL)'),
-      findsOneWidget,
-    );
+    expect(find.text('Ürün verileri: Open Food Facts (ODbL)'), findsOneWidget);
   });
 }

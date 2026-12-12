@@ -257,7 +257,8 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                         feature: 'comparison',
                         child: Column(
                           children: [
-                            for (final row in rows) _ComparisonRowTile(row: row),
+                            for (final row in rows)
+                              _ComparisonRowTile(row: row),
                           ],
                         ),
                       ),

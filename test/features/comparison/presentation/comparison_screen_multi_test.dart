@@ -41,10 +41,8 @@ void main() {
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => const ComparisonScreen(
-            barcodeA: '111',
-            barcodeB: '222',
-          ),
+          builder: (_, _) =>
+              const ComparisonScreen(barcodeA: '111', barcodeB: '222'),
         ),
         GoRoute(
           path: '/paywall',
@@ -58,9 +56,10 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           isPremiumProvider.overrideWithValue(false),
-          comparisonProvider((barcodeA: '111', barcodeB: '222')).overrideWith(
-            (_) async => (a: a, b: b),
-          ),
+          comparisonProvider((
+            barcodeA: '111',
+            barcodeB: '222',
+          )).overrideWith((_) async => (a: a, b: b)),
         ].cast(),
         child: MaterialApp.router(
           routerConfig: router,
@@ -98,10 +97,8 @@ void main() {
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => const ComparisonScreen(
-            barcodeA: '111',
-            barcodeB: '222',
-          ),
+          builder: (_, _) =>
+              const ComparisonScreen(barcodeA: '111', barcodeB: '222'),
         ),
       ],
     );
@@ -111,12 +108,13 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           isPremiumProvider.overrideWithValue(true),
-          comparisonProvider((barcodeA: '111', barcodeB: '222')).overrideWith(
-            (_) async => (a: a, b: b),
-          ),
-          multiComparisonProvider('111,222,333').overrideWith(
-            (_) async => [a, b, c],
-          ),
+          comparisonProvider((
+            barcodeA: '111',
+            barcodeB: '222',
+          )).overrideWith((_) async => (a: a, b: b)),
+          multiComparisonProvider(
+            '111,222,333',
+          ).overrideWith((_) async => [a, b, c]),
           favoritesProvider.overrideWith((_) async => const []),
           scanHistoryProvider.overrideWith((_) async => [historyItemC]),
         ].cast(),
