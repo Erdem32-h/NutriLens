@@ -28,56 +28,57 @@ void main() {
     await db.close();
   });
 
-  testWidgets('shows banner on sugar & allergen change and clears after confirm', (
-    tester,
-  ) async {
-    await db
-        .into(db.productSnapshots)
-        .insert(
-          ProductSnapshotsCompanion.insert(
-            barcode: '8690000000001',
-            takenAt: Value(DateTime.utc(2026, 12, 1)),
-            ingredientsText: const Value('su, kakao, şeker'),
-            sugars: const Value(10.0),
-            allergensTags: const Value('[]'),
-            additivesTags: const Value('[]'),
-          ),
-        );
+  testWidgets(
+    'shows banner on sugar & allergen change and clears after confirm',
+    (tester) async {
+      await db
+          .into(db.productSnapshots)
+          .insert(
+            ProductSnapshotsCompanion.insert(
+              barcode: '8690000000001',
+              takenAt: Value(DateTime.utc(2026, 12, 1)),
+              ingredientsText: const Value('su, kakao, şeker'),
+              sugars: const Value(10.0),
+              allergensTags: const Value('[]'),
+              additivesTags: const Value('[]'),
+            ),
+          );
 
-    const updatedProduct = ProductEntity(
-      barcode: '8690000000001',
-      productName: 'Test Çikolata',
-      ingredientsText: 'su, kakao, şeker, süt tozu',
-      allergensTags: ['en:milk'],
-      nutriments: NutrimentsEntity(sugars: 18.0),
-    );
+      const updatedProduct = ProductEntity(
+        barcode: '8690000000001',
+        productName: 'Test Çikolata',
+        ingredientsText: 'su, kakao, şeker, süt tozu',
+        allergensTags: ['en:milk'],
+        nutriments: NutrimentsEntity(sugars: 18.0),
+      );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)].cast(),
-        child: MaterialApp(
-          theme: AppTheme.light,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('tr'),
-          home: const Scaffold(
-            body: IngredientChangeBanner(product: updatedProduct),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [appDatabaseProvider.overrideWithValue(db)].cast(),
+          child: MaterialApp(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('tr'),
+            home: const Scaffold(
+              body: IngredientChangeBanner(product: updatedProduct),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('İçerik değişmiş olabilir'), findsOneWidget);
-    expect(find.textContaining('Yeni alerjen: milk'), findsOneWidget);
-    expect(find.textContaining('Şeker arttı'), findsOneWidget);
+      expect(find.text('İçerik değişmiş olabilir'), findsOneWidget);
+      expect(find.textContaining('Yeni alerjen: milk'), findsOneWidget);
+      expect(find.textContaining('Şeker arttı'), findsOneWidget);
 
-    // Confirming updates baseline snapshot and hides the banner
-    await tester.tap(find.byKey(const Key('ingredient_change_ack_btn')));
-    await tester.pumpAndSettle();
+      // Confirming updates baseline snapshot and hides the banner
+      await tester.tap(find.byKey(const Key('ingredient_change_ack_btn')));
+      await tester.pumpAndSettle();
 
-    expect(find.text('İçerik değişmiş olabilir'), findsNothing);
-    final saved = await db.select(db.productSnapshots).getSingle();
-    expect(saved.sugars, 18.0);
-  });
+      expect(find.text('İçerik değişmiş olabilir'), findsNothing);
+      final saved = await db.select(db.productSnapshots).getSingle();
+      expect(saved.sugars, 18.0);
+    },
+  );
 }

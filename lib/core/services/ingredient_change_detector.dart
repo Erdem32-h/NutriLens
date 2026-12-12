@@ -86,8 +86,14 @@ abstract final class IngredientChangeDetector {
     final changes = <IngredientChange>[];
 
     // 1. New allergens (highest priority)
-    final oldAllergens = baseline.allergensTags.map(_cleanTag).where((t) => t.isNotEmpty).toSet();
-    final newAllergens = current.allergensTags.map(_cleanTag).where((t) => t.isNotEmpty).toSet();
+    final oldAllergens = baseline.allergensTags
+        .map(_cleanTag)
+        .where((t) => t.isNotEmpty)
+        .toSet();
+    final newAllergens = current.allergensTags
+        .map(_cleanTag)
+        .where((t) => t.isNotEmpty)
+        .toSet();
     for (final tag in newAllergens.difference(oldAllergens)) {
       changes.add(
         IngredientChange(type: IngredientChangeType.newAllergen, detail: tag),
@@ -128,8 +134,14 @@ abstract final class IngredientChangeDetector {
     }
 
     // 3. New E-code additives
-    final oldAdditives = baseline.additivesTags.map(_cleanTag).where((t) => t.isNotEmpty).toSet();
-    final newAdditives = current.additivesTags.map(_cleanTag).where((t) => t.isNotEmpty).toSet();
+    final oldAdditives = baseline.additivesTags
+        .map(_cleanTag)
+        .where((t) => t.isNotEmpty)
+        .toSet();
+    final newAdditives = current.additivesTags
+        .map(_cleanTag)
+        .where((t) => t.isNotEmpty)
+        .toSet();
     for (final code in newAdditives.difference(oldAdditives)) {
       changes.add(
         IngredientChange(
@@ -140,7 +152,10 @@ abstract final class IngredientChangeDetector {
     }
 
     // 4. Substantial ingredients text change (only when both non-empty)
-    if (_substantialTextChange(baseline.ingredientsText, current.ingredientsText)) {
+    if (_substantialTextChange(
+      baseline.ingredientsText,
+      current.ingredientsText,
+    )) {
       changes.add(
         const IngredientChange(type: IngredientChangeType.ingredientsChanged),
       );

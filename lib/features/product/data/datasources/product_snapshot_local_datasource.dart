@@ -54,9 +54,9 @@ class ProductSnapshotLocalDatasource {
   }
 
   Future<void> delete(String barcode) async {
-    await (_db.delete(_db.productSnapshots)
-          ..where((t) => t.barcode.equals(barcode)))
-        .go();
+    await (_db.delete(
+      _db.productSnapshots,
+    )..where((t) => t.barcode.equals(barcode))).go();
   }
 
   static List<String> _decodeList(String raw) {

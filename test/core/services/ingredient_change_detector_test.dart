@@ -23,18 +23,21 @@ ProductSnapshotData _snap({
 
 void main() {
   group('IngredientChangeDetector.detect', () {
-    test('returns null when product is unchanged or changes are below floor', () {
-      final base = _snap();
-      final minor = _snap(
-        sugars: 11.5, // +1.5g (<2g floor and <20%)
-        salt: 0.55, // +0.05g (<0.2g floor)
-        satFat: 2.3, // +0.3g (<1g floor)
-      );
-      expect(
-        IngredientChangeDetector.detect(baseline: base, current: minor),
-        isNull,
-      );
-    });
+    test(
+      'returns null when product is unchanged or changes are below floor',
+      () {
+        final base = _snap();
+        final minor = _snap(
+          sugars: 11.5, // +1.5g (<2g floor and <20%)
+          salt: 0.55, // +0.05g (<0.2g floor)
+          satFat: 2.3, // +0.3g (<1g floor)
+        );
+        expect(
+          IngredientChangeDetector.detect(baseline: base, current: minor),
+          isNull,
+        );
+      },
+    );
 
     test('detects new allergen, >=20% nutrient increases, and new E-code', () {
       final base = _snap();
@@ -62,24 +65,27 @@ void main() {
       expect(report.changes.last.detail, 'E471');
     });
 
-    test('detects substantial ingredients text change via Jaccard similarity', () {
-      final base = _snap(ingredients: 'tam buğday unu, su, ekşi maya, tuz');
-      final changed = _snap(
-        ingredients: 'beyaz un, glikoz şurubu, palm yağı, aroma verici, tuz',
-      );
+    test(
+      'detects substantial ingredients text change via Jaccard similarity',
+      () {
+        final base = _snap(ingredients: 'tam buğday unu, su, ekşi maya, tuz');
+        final changed = _snap(
+          ingredients: 'beyaz un, glikoz şurubu, palm yağı, aroma verici, tuz',
+        );
 
-      final report = IngredientChangeDetector.detect(
-        baseline: base,
-        current: changed,
-      );
-      expect(report, isNotNull);
-      expect(
-        report!.changes.any(
-          (c) => c.type == IngredientChangeType.ingredientsChanged,
-        ),
-        isTrue,
-      );
-    });
+        final report = IngredientChangeDetector.detect(
+          baseline: base,
+          current: changed,
+        );
+        expect(report, isNotNull);
+        expect(
+          report!.changes.any(
+            (c) => c.type == IngredientChangeType.ingredientsChanged,
+          ),
+          isTrue,
+        );
+      },
+    );
 
     test('does not fabricate changes when values are null', () {
       final base = _snap(
