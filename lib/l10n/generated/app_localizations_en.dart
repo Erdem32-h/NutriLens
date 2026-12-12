@@ -2624,4 +2624,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String shoppingCostPer10gFiber(String cost) {
     return '10 g fiber: ₺$cost';
   }
+
+  @override
+  String get weeklySummaryTitle => 'Last 7 Days Summary';
+
+  @override
+  String weeklySummaryDaysBadge(int days) {
+    return '$days/7 days';
+  }
+
+  @override
+  String weeklySummarySparseNote(int days) {
+    return 'Incomplete logs ($days days) — summary of logged meals only, not full daily intake.';
+  }
+
+  @override
+  String weeklySummaryTopSugar(String meal) {
+    return 'Top sugar source: $meal';
+  }
+
+  @override
+  String get weeklyInsightLowFiber =>
+      'Fiber looks low in your logs; consider adding legumes or vegetables.';
+
+  @override
+  String get weeklyInsightHighSugar =>
+      'Average sugar looks high in your logged meals; try lower-sugar alternatives.';
+
+  @override
+  String get weeklyInsightLowProtein =>
+      'Average protein looks low; consider adding eggs, yogurt, or legumes.';
+
+  @override
+  String get weeklyInsightSteady =>
+      'Your logging consistency over the last 7 days looks solid.';
+
+  @override
+  String get familyProfilesTitle => 'Family Profiles';
+
+  @override
+  String get familyProfilesSubtitle =>
+      'Shared product suitability for adult family members';
+
+  @override
+  String get familyAddMember => 'Add member';
+
+  @override
+  String get familyAdultOnlyNote =>
+      'Designed for adult family profiles. Child nutrition scoring requires age-specific specialist validation and is not yet supported.';
+
+  @override
+  String get familyEmptyState =>
+      'No family members yet. Added adult members\' allergens and priorities are checked together on product pages.';
+
+  @override
+  String familyMemberSummary(int allergens, int priorities) {
+    return '$allergens allergens · $priorities priorities';
+  }
+
+  @override
+  String get familyNameHint => 'Name (e.g. Partner, Mom)';
+
+  @override
+  String get familyPrimaryProfileName => 'You';
+
+  @override
+  String familyFitSummary(int compatible, int total) {
+    return 'Suitable for $compatible/$total family profiles';
+  }
 }

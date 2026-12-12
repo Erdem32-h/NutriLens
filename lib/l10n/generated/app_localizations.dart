@@ -4839,6 +4839,108 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'10 g lif: ₺{cost}'**
   String shoppingCostPer10gFiber(String cost);
+
+  /// No description provided for @weeklySummaryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 Gün Özeti'**
+  String get weeklySummaryTitle;
+
+  /// No description provided for @weeklySummaryDaysBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days}/7 gün'**
+  String weeklySummaryDaysBadge(int days);
+
+  /// No description provided for @weeklySummarySparseNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlar eksik ({days} gün) — kesin günlük tüketim yerine kayıtlı öğünlerin özeti.'**
+  String weeklySummarySparseNote(int days);
+
+  /// No description provided for @weeklySummaryTopSugar.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yüksek şeker kaynağı: {meal}'**
+  String weeklySummaryTopSugar(String meal);
+
+  /// No description provided for @weeklyInsightLowFiber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lif tüketimin düşük görünüyor; öğünlerine baklagil veya sebze eklemeyi değerlendirebilirsin.'**
+  String get weeklyInsightLowFiber;
+
+  /// No description provided for @weeklyInsightHighSugar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı öğünlerde şeker ortalaması yüksek; şekersiz alternatifleri inceleyebilirsin.'**
+  String get weeklyInsightHighSugar;
+
+  /// No description provided for @weeklyInsightLowProtein.
+  ///
+  /// In tr, this message translates to:
+  /// **'Protein ortalaması düşük görünüyor; öğünlere yumurta, yoğurt veya baklagil ekleyebilirsin.'**
+  String get weeklyInsightLowProtein;
+
+  /// No description provided for @weeklyInsightSteady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 gündeki kayıt düzenin gayet tutarlı görünüyor.'**
+  String get weeklyInsightSteady;
+
+  /// No description provided for @familyProfilesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile Profilleri'**
+  String get familyProfilesTitle;
+
+  /// No description provided for @familyProfilesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkin aile bireyleri için ortak ürün uygunluğu'**
+  String get familyProfilesSubtitle;
+
+  /// No description provided for @familyAddMember.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üye ekle'**
+  String get familyAddMember;
+
+  /// No description provided for @familyAdultOnlyNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkin aile profilleri için tasarlanmıştır. Çocuklara yönelik beslenme değerlendirmesi uzman onayı gerektirdiğinden henüz desteklenmez.'**
+  String get familyAdultOnlyNote;
+
+  /// No description provided for @familyEmptyState.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz aile üyesi eklenmedi. Eklediğin yetişkin bireylerin alerjen ve öncelikleri ürün detayında birlikte değerlendirilir.'**
+  String get familyEmptyState;
+
+  /// No description provided for @familyMemberSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{allergens} alerjen · {priorities} öncelik'**
+  String familyMemberSummary(int allergens, int priorities);
+
+  /// No description provided for @familyNameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad (ör. Eşim, Anne)'**
+  String get familyNameHint;
+
+  /// No description provided for @familyPrimaryProfileName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get familyPrimaryProfileName;
+
+  /// No description provided for @familyFitSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ailede {compatible}/{total} profile uygun'**
+  String familyFitSummary(int compatible, int total);
 }
 
 class _AppLocalizationsDelegate

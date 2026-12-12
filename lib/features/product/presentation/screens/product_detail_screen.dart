@@ -26,6 +26,7 @@ import '../../../share/domain/share_caption.dart';
 import '../../../share/presentation/widgets/product_share_card.dart';
 import '../providers/product_provider.dart';
 import '../providers/product_snapshot_provider.dart';
+import '../../../profile/presentation/widgets/family_fit_banner.dart';
 import '../../../profile/presentation/widgets/personal_fit_section.dart';
 import '../widgets/ingredient_change_banner.dart';
 import '../widgets/alternative_placeholder.dart';
@@ -536,6 +537,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         additivesTags: product.additivesTags,
         isBeverage: ProductCategories.beverages.contains(product.category),
       ),
+      FamilyFitBanner(product: product),
       IngredientChangeBanner(product: product),
       const SizedBox(height: 8),
       ProductBentoSummary(product: product),

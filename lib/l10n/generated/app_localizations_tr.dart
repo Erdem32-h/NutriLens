@@ -2629,4 +2629,72 @@ class AppLocalizationsTr extends AppLocalizations {
   String shoppingCostPer10gFiber(String cost) {
     return '10 g lif: ₺$cost';
   }
+
+  @override
+  String get weeklySummaryTitle => 'Son 7 Gün Özeti';
+
+  @override
+  String weeklySummaryDaysBadge(int days) {
+    return '$days/7 gün';
+  }
+
+  @override
+  String weeklySummarySparseNote(int days) {
+    return 'Kayıtlar eksik ($days gün) — kesin günlük tüketim yerine kayıtlı öğünlerin özeti.';
+  }
+
+  @override
+  String weeklySummaryTopSugar(String meal) {
+    return 'En yüksek şeker kaynağı: $meal';
+  }
+
+  @override
+  String get weeklyInsightLowFiber =>
+      'Lif tüketimin düşük görünüyor; öğünlerine baklagil veya sebze eklemeyi değerlendirebilirsin.';
+
+  @override
+  String get weeklyInsightHighSugar =>
+      'Kayıtlı öğünlerde şeker ortalaması yüksek; şekersiz alternatifleri inceleyebilirsin.';
+
+  @override
+  String get weeklyInsightLowProtein =>
+      'Protein ortalaması düşük görünüyor; öğünlere yumurta, yoğurt veya baklagil ekleyebilirsin.';
+
+  @override
+  String get weeklyInsightSteady =>
+      'Son 7 gündeki kayıt düzenin gayet tutarlı görünüyor.';
+
+  @override
+  String get familyProfilesTitle => 'Aile Profilleri';
+
+  @override
+  String get familyProfilesSubtitle =>
+      'Yetişkin aile bireyleri için ortak ürün uygunluğu';
+
+  @override
+  String get familyAddMember => 'Üye ekle';
+
+  @override
+  String get familyAdultOnlyNote =>
+      'Yetişkin aile profilleri için tasarlanmıştır. Çocuklara yönelik beslenme değerlendirmesi uzman onayı gerektirdiğinden henüz desteklenmez.';
+
+  @override
+  String get familyEmptyState =>
+      'Henüz aile üyesi eklenmedi. Eklediğin yetişkin bireylerin alerjen ve öncelikleri ürün detayında birlikte değerlendirilir.';
+
+  @override
+  String familyMemberSummary(int allergens, int priorities) {
+    return '$allergens alerjen · $priorities öncelik';
+  }
+
+  @override
+  String get familyNameHint => 'Ad (ör. Eşim, Anne)';
+
+  @override
+  String get familyPrimaryProfileName => 'Sen';
+
+  @override
+  String familyFitSummary(int compatible, int total) {
+    return 'Ailede $compatible/$total profile uygun';
+  }
 }

@@ -1064,5 +1064,22 @@
   "shoppingSetPrice": "Set price",
   "shoppingPriceHint": "Price (₺)",
   "shoppingCostPer10gProtein": "10 g protein: ₺{cost}",
-  "shoppingCostPer10gFiber": "10 g fiber: ₺{cost}"
+  "shoppingCostPer10gFiber": "10 g fiber: ₺{cost}",
+  "weeklySummaryTitle": "Last 7 Days Summary",
+  "weeklySummaryDaysBadge": "{days}/7 days",
+  "weeklySummarySparseNote": "Incomplete logs ({days} days) — summary of logged meals only, not full daily intake.",
+  "weeklySummaryTopSugar": "Top sugar source: {meal}",
+  "weeklyInsightLowFiber": "Fiber looks low in your logs; consider adding legumes or vegetables.",
+  "weeklyInsightHighSugar": "Average sugar looks high in your logged meals; try lower-sugar alternatives.",
+  "weeklyInsightLowProtein": "Average protein looks low; consider adding eggs, yogurt, or legumes.",
+  "weeklyInsightSteady": "Your logging consistency over the last 7 days looks solid.",
+  "familyProfilesTitle": "Family Profiles",
+  "familyProfilesSubtitle": "Shared product suitability for adult family members",
+  "familyAddMember": "Add member",
+  "familyAdultOnlyNote": "Designed for adult family profiles. Child nutrition scoring requires age-specific specialist validation and is not yet supported.",
+  "familyEmptyState": "No family members yet. Added adult members' allergens and priorities are checked together on product pages.",
+  "familyMemberSummary": "{allergens} allergens · {priorities} priorities",
+  "familyNameHint": "Name (e.g. Partner, Mom)",
+  "familyPrimaryProfileName": "You",
+  "familyFitSummary": "Suitable for {compatible}/{total} family profiles"
 }

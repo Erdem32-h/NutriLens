@@ -30,6 +30,7 @@ import '../../features/profile/presentation/screens/diet_filter_screen.dart';
 import '../../features/profile/presentation/screens/oil_filter_screen.dart';
 import '../../features/profile/presentation/screens/chemical_filter_screen.dart';
 import '../../features/profile/presentation/screens/personal_priorities_screen.dart';
+import '../../features/profile/presentation/screens/family_profiles_screen.dart';
 import '../../features/product/presentation/screens/additive_detail_screen.dart';
 import '../../features/nutrient_guide/presentation/screens/nutrient_detail_screen.dart';
 import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen.dart';
@@ -193,6 +194,11 @@ GoRouter createRouter(WidgetRef ref) {
                 path: 'priorities',
                 name: RouteNames.personalPriorities,
                 builder: (context, state) => const PersonalPrioritiesScreen(),
+              ),
+              GoRoute(
+                path: 'family',
+                name: RouteNames.familyProfiles,
+                builder: (context, state) => const FamilyProfilesScreen(),
               ),
             ],
           ),

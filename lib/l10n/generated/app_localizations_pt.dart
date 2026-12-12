@@ -2635,4 +2635,72 @@ class AppLocalizationsPt extends AppLocalizations {
   String shoppingCostPer10gFiber(String cost) {
     return '10 g fibra: ₺$cost';
   }
+
+  @override
+  String get weeklySummaryTitle => 'Resumo dos últimos 7 dias';
+
+  @override
+  String weeklySummaryDaysBadge(int days) {
+    return '$days/7 dias';
+  }
+
+  @override
+  String weeklySummarySparseNote(int days) {
+    return 'Registros incompletos ($days dias): resumo apenas das refeições registradas.';
+  }
+
+  @override
+  String weeklySummaryTopSugar(String meal) {
+    return 'Maior fonte de açúcar: $meal';
+  }
+
+  @override
+  String get weeklyInsightLowFiber =>
+      'A fibra parece baixa; considere adicionar leguminosas ou vegetais.';
+
+  @override
+  String get weeklyInsightHighSugar =>
+      'O açúcar médio parece alto nas refeições registradas.';
+
+  @override
+  String get weeklyInsightLowProtein =>
+      'A proteína média parece baixa; considere adicionar ovos, iogurte ou leguminosas.';
+
+  @override
+  String get weeklyInsightSteady =>
+      'Sua constância nos registros dos últimos 7 dias está ótima.';
+
+  @override
+  String get familyProfilesTitle => 'Perfis da família';
+
+  @override
+  String get familyProfilesSubtitle =>
+      'Adequação compartilhada para adultos da família';
+
+  @override
+  String get familyAddMember => 'Adicionar membro';
+
+  @override
+  String get familyAdultOnlyNote =>
+      'Projetado para perfis adultos. A avaliação nutricional infantil exige validação especializada e ainda não é suportada.';
+
+  @override
+  String get familyEmptyState =>
+      'Nenhum membro ainda. Alérgenos e prioridades adicionados são verificados juntos em cada produto.';
+
+  @override
+  String familyMemberSummary(int allergens, int priorities) {
+    return '$allergens alérgenos · $priorities prioridades';
+  }
+
+  @override
+  String get familyNameHint => 'Nome (ex. Parceiro, Mãe)';
+
+  @override
+  String get familyPrimaryProfileName => 'Você';
+
+  @override
+  String familyFitSummary(int compatible, int total) {
+    return 'Adequado para $compatible/$total perfis da família';
+  }
 }

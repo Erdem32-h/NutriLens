@@ -1064,5 +1064,22 @@
   "shoppingSetPrice": "输入价格",
   "shoppingPriceHint": "价格 (₺)",
   "shoppingCostPer10gProtein": "每10g蛋白质：₺{cost}",
-  "shoppingCostPer10gFiber": "每10g纤维：₺{cost}"
+  "shoppingCostPer10gFiber": "每10g纤维：₺{cost}",
+  "weeklySummaryTitle": "过去7天摘要",
+  "weeklySummaryDaysBadge": "{days}/7 天",
+  "weeklySummarySparseNote": "记录不完整（{days} 天）——仅汇总已记录的餐食，非完整每日摄入。",
+  "weeklySummaryTopSugar": "主要糖分来源：{meal}",
+  "weeklyInsightLowFiber": "记录中的膳食纤维偏低，可考虑增加豆类或蔬菜。",
+  "weeklyInsightHighSugar": "已记录餐食的平均糖分偏高，可尝试低糖替代品。",
+  "weeklyInsightLowProtein": "平均蛋白质偏低，可考虑增加鸡蛋、酸奶或豆类。",
+  "weeklyInsightSteady": "过去7天的饮食记录非常稳定。",
+  "familyProfilesTitle": "家庭成员档案",
+  "familyProfilesSubtitle": "为成年家庭成员共享商品适配评估",
+  "familyAddMember": "添加成员",
+  "familyAdultOnlyNote": "仅适用于成年家庭成员。儿童营养评估需要专业人士按年龄验证，暂不支持。",
+  "familyEmptyState": "暂未添加成员。添加后将在商品详情页同时检查所有成年成员的过敏原和偏好。",
+  "familyMemberSummary": "{allergens} 项过敏原 · {priorities} 项偏好",
+  "familyNameHint": "称呼（如 伴侣、妈妈）",
+  "familyPrimaryProfileName": "我",
+  "familyFitSummary": "适合 {compatible}/{total} 位家庭成员"
 }

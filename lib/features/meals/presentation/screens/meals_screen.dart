@@ -25,6 +25,7 @@ import '../widgets/calorie_period_selector.dart';
 import '../widgets/calorie_stacked_bar_chart.dart';
 import '../widgets/macro_balance_card.dart';
 import '../widgets/meal_sync_banner.dart';
+import '../widgets/weekly_summary_card.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
 import '../../../nutrient_guide/presentation/widgets/nutrient_guide_entry_tile.dart';
 import '../../../ramadan/presentation/widgets/ramadan_countdown_card.dart';
@@ -90,6 +91,7 @@ class MealsScreen extends ConsumerWidget {
                 child: _CalorieInsights(),
               ),
             ),
+            const SliverToBoxAdapter(child: WeeklySummaryCard()),
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 0),

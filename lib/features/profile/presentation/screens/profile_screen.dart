@@ -219,6 +219,13 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () => context.goNamed(RouteNames.personalPriorities),
           ),
           _SettingsTile(
+            icon: Icons.groups_rounded,
+            title: l10n.familyProfilesTitle,
+            subtitle: l10n.familyProfilesSubtitle,
+            tint: cozy.sky,
+            onTap: () => context.goNamed(RouteNames.familyProfiles),
+          ),
+          _SettingsTile(
             icon: Icons.warning_amber_rounded,
             title: l10n.allergens,
             subtitle: l10n.allergenTypes,

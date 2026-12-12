@@ -1064,5 +1064,22 @@
   "shoppingSetPrice": "Definir preço",
   "shoppingPriceHint": "Preço (₺)",
   "shoppingCostPer10gProtein": "10 g proteína: ₺{cost}",
-  "shoppingCostPer10gFiber": "10 g fibra: ₺{cost}"
+  "shoppingCostPer10gFiber": "10 g fibra: ₺{cost}",
+  "weeklySummaryTitle": "Resumo dos últimos 7 dias",
+  "weeklySummaryDaysBadge": "{days}/7 dias",
+  "weeklySummarySparseNote": "Registros incompletos ({days} dias): resumo apenas das refeições registradas.",
+  "weeklySummaryTopSugar": "Maior fonte de açúcar: {meal}",
+  "weeklyInsightLowFiber": "A fibra parece baixa; considere adicionar leguminosas ou vegetais.",
+  "weeklyInsightHighSugar": "O açúcar médio parece alto nas refeições registradas.",
+  "weeklyInsightLowProtein": "A proteína média parece baixa; considere adicionar ovos, iogurte ou leguminosas.",
+  "weeklyInsightSteady": "Sua constância nos registros dos últimos 7 dias está ótima.",
+  "familyProfilesTitle": "Perfis da família",
+  "familyProfilesSubtitle": "Adequação compartilhada para adultos da família",
+  "familyAddMember": "Adicionar membro",
+  "familyAdultOnlyNote": "Projetado para perfis adultos. A avaliação nutricional infantil exige validação especializada e ainda não é suportada.",
+  "familyEmptyState": "Nenhum membro ainda. Alérgenos e prioridades adicionados são verificados juntos em cada produto.",
+  "familyMemberSummary": "{allergens} alérgenos · {priorities} prioridades",
+  "familyNameHint": "Nome (ex. Parceiro, Mãe)",
+  "familyPrimaryProfileName": "Você",
+  "familyFitSummary": "Adequado para {compatible}/{total} perfis da família"
 }

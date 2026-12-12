@@ -1064,5 +1064,22 @@
   "shoppingSetPrice": "أضف السعر",
   "shoppingPriceHint": "السعر (₺)",
   "shoppingCostPer10gProtein": "10 غ بروتين: ₺{cost}",
-  "shoppingCostPer10gFiber": "10 غ ألياف: ₺{cost}"
+  "shoppingCostPer10gFiber": "10 غ ألياف: ₺{cost}",
+  "weeklySummaryTitle": "ملخص آخر 7 أيام",
+  "weeklySummaryDaysBadge": "{days}/7 أيام",
+  "weeklySummarySparseNote": "سجلات غير مكتملة ({days} أيام) — ملخص للوجبات المسجلة فقط.",
+  "weeklySummaryTopSugar": "أعلى مصدر للسكر: {meal}",
+  "weeklyInsightLowFiber": "يبدو تناول الألياف منخفضاً؛ يمكنك إضافة البقوليات أو الخضروات.",
+  "weeklyInsightHighSugar": "متوسط السكر مرتفع في وجباتك المسجلة.",
+  "weeklyInsightLowProtein": "متوسط البروتين منخفض؛ يمكنك إضافة البيض أو الزبادي أو البقوليات.",
+  "weeklyInsightSteady": "انتظامك في تسجيل الوجبات خلال آخر 7 أيام ممتاز.",
+  "familyProfilesTitle": "ملفات العائلة",
+  "familyProfilesSubtitle": "ملاءمة المنتجات لأفراد العائلة البالغين",
+  "familyAddMember": "إضافة فرد",
+  "familyAdultOnlyNote": "مصمم للبالغين فقط. تقييم تغذية الأطفال يتطلب اعتماداً متخصصاً ولا يُدعم حالياً.",
+  "familyEmptyState": "لم يُضف أفراد بعد. تُفحص مسببات الحساسية والأولويات معاً في صفحة كل منتج.",
+  "familyMemberSummary": "{allergens} مسببات حساسية · {priorities} أولويات",
+  "familyNameHint": "الاسم (مثل الشريك، الأم)",
+  "familyPrimaryProfileName": "أنت",
+  "familyFitSummary": "مناسب لـ {compatible}/{total} من ملفات العائلة"
 }

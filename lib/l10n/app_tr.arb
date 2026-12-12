@@ -1198,5 +1198,43 @@
     "placeholders": {
       "cost": { "type": "String" }
     }
+  },
+  "weeklySummaryTitle": "Son 7 Gün Özeti",
+  "weeklySummaryDaysBadge": "{days}/7 gün",
+  "@weeklySummaryDaysBadge": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "weeklySummarySparseNote": "Kayıtlar eksik ({days} gün) — kesin günlük tüketim yerine kayıtlı öğünlerin özeti.",
+  "@weeklySummarySparseNote": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "weeklySummaryTopSugar": "En yüksek şeker kaynağı: {meal}",
+  "@weeklySummaryTopSugar": {
+    "placeholders": { "meal": { "type": "String" } }
+  },
+  "weeklyInsightLowFiber": "Lif tüketimin düşük görünüyor; öğünlerine baklagil veya sebze eklemeyi değerlendirebilirsin.",
+  "weeklyInsightHighSugar": "Kayıtlı öğünlerde şeker ortalaması yüksek; şekersiz alternatifleri inceleyebilirsin.",
+  "weeklyInsightLowProtein": "Protein ortalaması düşük görünüyor; öğünlere yumurta, yoğurt veya baklagil ekleyebilirsin.",
+  "weeklyInsightSteady": "Son 7 gündeki kayıt düzenin gayet tutarlı görünüyor.",
+  "familyProfilesTitle": "Aile Profilleri",
+  "familyProfilesSubtitle": "Yetişkin aile bireyleri için ortak ürün uygunluğu",
+  "familyAddMember": "Üye ekle",
+  "familyAdultOnlyNote": "Yetişkin aile profilleri için tasarlanmıştır. Çocuklara yönelik beslenme değerlendirmesi uzman onayı gerektirdiğinden henüz desteklenmez.",
+  "familyEmptyState": "Henüz aile üyesi eklenmedi. Eklediğin yetişkin bireylerin alerjen ve öncelikleri ürün detayında birlikte değerlendirilir.",
+  "familyMemberSummary": "{allergens} alerjen · {priorities} öncelik",
+  "@familyMemberSummary": {
+    "placeholders": {
+      "allergens": { "type": "int" },
+      "priorities": { "type": "int" }
+    }
+  },
+  "familyNameHint": "Ad (ör. Eşim, Anne)",
+  "familyPrimaryProfileName": "Sen",
+  "familyFitSummary": "Ailede {compatible}/{total} profile uygun",
+  "@familyFitSummary": {
+    "placeholders": {
+      "compatible": { "type": "int" },
+      "total": { "type": "int" }
+    }
   }
 }

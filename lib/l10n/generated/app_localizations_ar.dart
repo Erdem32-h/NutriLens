@@ -2615,4 +2615,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String shoppingCostPer10gFiber(String cost) {
     return '10 غ ألياف: ₺$cost';
   }
+
+  @override
+  String get weeklySummaryTitle => 'ملخص آخر 7 أيام';
+
+  @override
+  String weeklySummaryDaysBadge(int days) {
+    return '$days/7 أيام';
+  }
+
+  @override
+  String weeklySummarySparseNote(int days) {
+    return 'سجلات غير مكتملة ($days أيام) — ملخص للوجبات المسجلة فقط.';
+  }
+
+  @override
+  String weeklySummaryTopSugar(String meal) {
+    return 'أعلى مصدر للسكر: $meal';
+  }
+
+  @override
+  String get weeklyInsightLowFiber =>
+      'يبدو تناول الألياف منخفضاً؛ يمكنك إضافة البقوليات أو الخضروات.';
+
+  @override
+  String get weeklyInsightHighSugar => 'متوسط السكر مرتفع في وجباتك المسجلة.';
+
+  @override
+  String get weeklyInsightLowProtein =>
+      'متوسط البروتين منخفض؛ يمكنك إضافة البيض أو الزبادي أو البقوليات.';
+
+  @override
+  String get weeklyInsightSteady =>
+      'انتظامك في تسجيل الوجبات خلال آخر 7 أيام ممتاز.';
+
+  @override
+  String get familyProfilesTitle => 'ملفات العائلة';
+
+  @override
+  String get familyProfilesSubtitle =>
+      'ملاءمة المنتجات لأفراد العائلة البالغين';
+
+  @override
+  String get familyAddMember => 'إضافة فرد';
+
+  @override
+  String get familyAdultOnlyNote =>
+      'مصمم للبالغين فقط. تقييم تغذية الأطفال يتطلب اعتماداً متخصصاً ولا يُدعم حالياً.';
+
+  @override
+  String get familyEmptyState =>
+      'لم يُضف أفراد بعد. تُفحص مسببات الحساسية والأولويات معاً في صفحة كل منتج.';
+
+  @override
+  String familyMemberSummary(int allergens, int priorities) {
+    return '$allergens مسببات حساسية · $priorities أولويات';
+  }
+
+  @override
+  String get familyNameHint => 'الاسم (مثل الشريك، الأم)';
+
+  @override
+  String get familyPrimaryProfileName => 'أنت';
+
+  @override
+  String familyFitSummary(int compatible, int total) {
+    return 'مناسب لـ $compatible/$total من ملفات العائلة';
+  }
 }

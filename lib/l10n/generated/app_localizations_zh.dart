@@ -2540,4 +2540,65 @@ class AppLocalizationsZh extends AppLocalizations {
   String shoppingCostPer10gFiber(String cost) {
     return '每10g纤维：₺$cost';
   }
+
+  @override
+  String get weeklySummaryTitle => '过去7天摘要';
+
+  @override
+  String weeklySummaryDaysBadge(int days) {
+    return '$days/7 天';
+  }
+
+  @override
+  String weeklySummarySparseNote(int days) {
+    return '记录不完整（$days 天）——仅汇总已记录的餐食，非完整每日摄入。';
+  }
+
+  @override
+  String weeklySummaryTopSugar(String meal) {
+    return '主要糖分来源：$meal';
+  }
+
+  @override
+  String get weeklyInsightLowFiber => '记录中的膳食纤维偏低，可考虑增加豆类或蔬菜。';
+
+  @override
+  String get weeklyInsightHighSugar => '已记录餐食的平均糖分偏高，可尝试低糖替代品。';
+
+  @override
+  String get weeklyInsightLowProtein => '平均蛋白质偏低，可考虑增加鸡蛋、酸奶或豆类。';
+
+  @override
+  String get weeklyInsightSteady => '过去7天的饮食记录非常稳定。';
+
+  @override
+  String get familyProfilesTitle => '家庭成员档案';
+
+  @override
+  String get familyProfilesSubtitle => '为成年家庭成员共享商品适配评估';
+
+  @override
+  String get familyAddMember => '添加成员';
+
+  @override
+  String get familyAdultOnlyNote => '仅适用于成年家庭成员。儿童营养评估需要专业人士按年龄验证，暂不支持。';
+
+  @override
+  String get familyEmptyState => '暂未添加成员。添加后将在商品详情页同时检查所有成年成员的过敏原和偏好。';
+
+  @override
+  String familyMemberSummary(int allergens, int priorities) {
+    return '$allergens 项过敏原 · $priorities 项偏好';
+  }
+
+  @override
+  String get familyNameHint => '称呼（如 伴侣、妈妈）';
+
+  @override
+  String get familyPrimaryProfileName => '我';
+
+  @override
+  String familyFitSummary(int compatible, int total) {
+    return '适合 $compatible/$total 位家庭成员';
+  }
 }

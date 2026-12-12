@@ -2638,4 +2638,72 @@ class AppLocalizationsEs extends AppLocalizations {
   String shoppingCostPer10gFiber(String cost) {
     return '10 g fibra: ₺$cost';
   }
+
+  @override
+  String get weeklySummaryTitle => 'Resumen de los últimos 7 días';
+
+  @override
+  String weeklySummaryDaysBadge(int days) {
+    return '$days/7 días';
+  }
+
+  @override
+  String weeklySummarySparseNote(int days) {
+    return 'Registros incompletos ($days días): solo resume las comidas registradas.';
+  }
+
+  @override
+  String weeklySummaryTopSugar(String meal) {
+    return 'Mayor fuente de azúcar: $meal';
+  }
+
+  @override
+  String get weeklyInsightLowFiber =>
+      'La fibra parece baja; considera añadir legumbres o verduras.';
+
+  @override
+  String get weeklyInsightHighSugar =>
+      'El azúcar promedio parece alto en tus comidas registradas.';
+
+  @override
+  String get weeklyInsightLowProtein =>
+      'La proteína promedio parece baja; considera añadir huevos, yogur o legumbres.';
+
+  @override
+  String get weeklyInsightSteady =>
+      'Tu constancia registrando comidas en los últimos 7 días es muy buena.';
+
+  @override
+  String get familyProfilesTitle => 'Perfiles familiares';
+
+  @override
+  String get familyProfilesSubtitle =>
+      'Idoneidad compartida para adultos de la familia';
+
+  @override
+  String get familyAddMember => 'Añadir miembro';
+
+  @override
+  String get familyAdultOnlyNote =>
+      'Diseñado para perfiles de adultos. La evaluación nutricional infantil requiere validación especializada y aún no está disponible.';
+
+  @override
+  String get familyEmptyState =>
+      'Aún no hay miembros. Los alérgenos y prioridades añadidos se verifican juntos en cada producto.';
+
+  @override
+  String familyMemberSummary(int allergens, int priorities) {
+    return '$allergens alérgenos · $priorities prioridades';
+  }
+
+  @override
+  String get familyNameHint => 'Nombre (ej. Pareja, Mamá)';
+
+  @override
+  String get familyPrimaryProfileName => 'Tú';
+
+  @override
+  String familyFitSummary(int compatible, int total) {
+    return 'Apto para $compatible/$total perfiles familiares';
+  }
 }
