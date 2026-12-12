@@ -927,19 +927,23 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Row(
-              children: [
-                _buildBadge(
-                  '${l10n.aiEstimatedPortion}: ~${scaledPortion}g',
-                  colors,
-                ),
-                const SizedBox(width: 8),
-                _buildBadge(
-                  '${l10n.aiConfidence}: %$confidencePercent',
-                  colors,
-                  isWarning: result.confidence < 0.6,
-                ),
-              ],
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  _buildBadge(
+                    '${l10n.aiEstimatedPortion}: ~${scaledPortion}g',
+                    colors,
+                  ),
+                  _buildBadge(
+                    '${l10n.aiConfidence}: %$confidencePercent',
+                    colors,
+                    isWarning: result.confidence < 0.6,
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 6),

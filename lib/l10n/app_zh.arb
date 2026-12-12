@@ -575,7 +575,7 @@
   "premiumAutoRenewNote": "订阅将自动续订。您可随时取消。",
   "premiumTrialAutoRenewNote": "试用结束后转为付费订阅。试用期内可随时取消。",
   "premiumTrustCancelAnytime": "随时可取消",
-  "premiumTrustSecurePayment": "安全支付 Guarantee",
+  "premiumTrustSecurePayment": "安全支付",
   "premiumTrustInstantAccess": "即刻解锁特权",
   "premiumPackagesLoadError": "无法加载订阅套餐。",
   "premiumPackagesUnavailable": "暂无可用套餐。",

@@ -319,7 +319,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get lightMode => 'Modo Claro';
 
   @override
-  String get systemMode => 'Padrão do Sistema';
+  String get systemMode => 'Sistema';
 
   @override
   String get turkish => 'Turco';

@@ -130,7 +130,13 @@ class CozyTile extends StatelessWidget {
                 trailing!
               else if (value != null) ...[
                 const SizedBox(width: 12),
-                CozyValuePill(value!, tint: tint),
+                // Capped so a long translation cannot squeeze the title out.
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.35,
+                  ),
+                  child: CozyValuePill(value!, tint: tint),
+                ),
               ],
               if (onTap != null) ...[
                 const SizedBox(width: 4),
@@ -165,6 +171,8 @@ class CozyValuePill extends StatelessWidget {
       ),
       child: Text(
         value,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
           color: tint.ink,
           fontWeight: FontWeight.w700,

@@ -1504,12 +1504,19 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                 color: isSelected ? colors.primary : Colors.white70,
               ),
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected ? colors.primary : Colors.white70,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: isSelected ? colors.primary : Colors.white70,
+                    ),
+                  ),
                 ),
               ),
             ],

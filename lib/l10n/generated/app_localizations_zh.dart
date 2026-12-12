@@ -1472,7 +1472,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumTrustCancelAnytime => '随时可取消';
 
   @override
-  String get premiumTrustSecurePayment => '安全支付 Guarantee';
+  String get premiumTrustSecurePayment => '安全支付';
 
   @override
   String get premiumTrustInstantAccess => '即刻解锁特权';

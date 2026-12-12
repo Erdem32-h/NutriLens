@@ -323,7 +323,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lightMode => 'Modo Claro';
 
   @override
-  String get systemMode => 'Predeterminado del Sistema';
+  String get systemMode => 'Sistema';
 
   @override
   String get turkish => 'Turco';

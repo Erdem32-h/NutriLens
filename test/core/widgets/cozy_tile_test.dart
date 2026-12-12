@@ -17,6 +17,33 @@ Widget _host(Widget child, {Size size = const Size(400, 800)}) {
 
 void main() {
   group('CozyTile', () {
+    // "Predeterminado del Sistema" pushed the row past the screen edge and
+    // left the title one letter wide.
+    testWidgets('a long value leaves the title readable on a narrow phone', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        _host(
+          CozyTile(
+            tint: AppColorsExtension.light.cozy.lilac,
+            icon: Icons.brightness_auto_rounded,
+            title: 'Tema',
+            subtitle: 'Elige',
+            value: 'Predeterminado del Sistema',
+            onTap: () {},
+          ),
+          size: const Size(360, 800),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(tester.getSize(find.text('Tema')).height, lessThan(40));
+    });
+
     testWidgets('shows the value pill only when a value is given', (
       tester,
     ) async {
