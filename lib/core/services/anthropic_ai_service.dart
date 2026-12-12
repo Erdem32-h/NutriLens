@@ -679,8 +679,12 @@ String _languageName(String languageCode) {
       return 'French';
     case 'es':
       return 'Spanish';
+    case 'pt':
+      return 'Portuguese';
     case 'ar':
       return 'Arabic';
+    case 'zh':
+      return 'Simplified Chinese';
     case 'tr':
     default:
       return 'Turkish';
