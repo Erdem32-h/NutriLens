@@ -16,7 +16,10 @@ import '../../domain/entities/product_entity.dart';
 import '../../../../core/constants/product_categories.dart';
 import '../../../../core/constants/score_constants.dart';
 import '../../../../core/constants/app_links.dart';
+import '../../../../core/services/alternative_ranker.dart';
+import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../../core/services/share_service.dart';
+import '../../../profile/presentation/screens/personal_priorities_screen.dart';
 import '../../../share/domain/share_caption.dart';
 import '../../../share/presentation/widgets/product_share_card.dart';
 import '../providers/product_provider.dart';
@@ -656,13 +659,27 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
-                  height: 160,
+                  height: 184,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.only(right: 24),
                     itemCount: alts.length,
                     separatorBuilder: (context, i) => const SizedBox(width: 12),
-                    itemBuilder: (_, i) => _AlternativeCard(product: alts[i]),
+                    itemBuilder: (_, i) => _AlternativeCard(
+                      ranked: alts[i],
+                      onTap: () {
+                        ref
+                            .read(analyticsServiceProvider)
+                            .track(
+                              FunnelEvents.alternativeTapped,
+                              props: {
+                                'has_fit': alts[i].fit.score != null,
+                                'surface': 'product',
+                              },
+                            );
+                        context.push('/product/${alts[i].product.barcode}');
+                      },
+                    ),
                   ),
                 ),
               ],
@@ -725,20 +742,28 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
   }
 }
 
-/// Small card showing an alternative product in the horizontal list.
+/// Small card showing a personally ranked alternative product in the
+/// horizontal list.
 class _AlternativeCard extends StatelessWidget {
-  final ProductEntity product;
+  final RankedAlternative ranked;
+  final VoidCallback onTap;
 
-  const _AlternativeCard({required this.product});
+  const _AlternativeCard({required this.ranked, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final product = ranked.product;
+    final fit = ranked.fit;
+    final highlight = ranked.highlightReason;
     final colors = context.colors;
     final gauge = ScoreConstants.hpToGauge(product.calculatedHpScore);
     final gaugeColor = colors.gaugeColor(gauge);
+    final fitColor = fit.level == FitLevel.good
+        ? colors.success
+        : colors.warning;
 
     return AppTapCard(
-      onTap: () => context.push('/product/${product.barcode}'),
+      onTap: onTap,
       semanticLabel: product.productName,
       borderRadius: BorderRadius.circular(20),
       decoration: BoxDecoration(
@@ -746,7 +771,7 @@ class _AlternativeCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: SizedBox(
-        width: 130,
+        width: 140,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
@@ -766,23 +791,64 @@ class _AlternativeCard extends StatelessWidget {
                     : _placeholder(colors),
               ),
               const SizedBox(height: 8),
-              // HP gauge badge
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: gaugeColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  product.calculatedHpScore == null
-                      ? '—'
-                      : '${ScoreConstants.displayHp(product.calculatedHpScore!)}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: gaugeColor,
+              // HP gauge badge + optional personal fit pill
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: gaugeColor.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      product.calculatedHpScore == null
+                          ? '—'
+                          : '${ScoreConstants.displayHp(product.calculatedHpScore!)}',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: gaugeColor,
+                      ),
+                    ),
                   ),
-                ),
+                  if (fit.score != null) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: fitColor.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            fit.level == FitLevel.good
+                                ? Icons.check_circle_rounded
+                                : Icons.info_outline_rounded,
+                            size: 11,
+                            color: fitColor,
+                          ),
+                          const SizedBox(width: 3),
+                          Text(
+                            '${fit.score}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: fitColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(height: 4),
               // Product name
@@ -797,6 +863,19 @@ class _AlternativeCard extends StatelessWidget {
                   height: 1.3,
                 ),
               ),
+              if (highlight?.criterion != null) ...[
+                const SizedBox(height: 3),
+                Text(
+                  priorityTexts(context.l10n, highlight!.criterion!).$1,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: colors.success,
+                  ),
+                ),
+              ],
             ],
           ),
         ),

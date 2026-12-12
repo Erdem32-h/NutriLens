@@ -8,9 +8,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../config/drift/app_database.dart';
 import '../../../../core/network/connectivity_provider.dart';
+import '../../../../core/services/alternative_ranker.dart';
 import '../../../../core/services/gemini_ai_service.dart';
 import '../../../../core/services/hp_score_calculator.dart';
 import '../../../../core/services/product_score_enricher.dart';
+import '../../../profile/presentation/providers/health_filters_provider.dart';
+import '../../../profile/presentation/providers/personal_priorities_provider.dart';
 import '../../data/datasources/barcode_lookup_source.dart';
 import '../../data/datasources/community_product_source.dart';
 import '../../data/datasources/off_product_source.dart';
@@ -215,17 +218,32 @@ Future<void> _autoImportToCommunity(Ref ref, ProductEntity product) async {
 // --- Alternatives ---
 
 /// Up to 5 same-category community products with a strictly better HP score
-/// than the current product. Returns [] when the category is unknown.
+/// than the current product, filtered against active health filters and ranked
+/// by personal fit score (tie-breaking on HP Score). Returns [] when category
+/// is unknown.
 final alternativesProvider =
     FutureProvider.family<
-      List<ProductEntity>,
+      List<RankedAlternative>,
       ({String barcode, double hpScore, String? category})
     >((ref, args) async {
       final source = ref.watch(communityProductSourceProvider);
-      return source.getAlternatives(
+      final priorities = ref.watch(personalPrioritiesProvider);
+      final filters = ref.watch(healthFiltersProvider);
+
+      final candidates = await source.getAlternatives(
         category: args.category,
         selfBarcode: args.barcode,
         currentHpScore: args.hpScore,
+        limit: 25,
+      );
+      return AlternativeRanker.rank(
+        candidates: candidates,
+        priorities: priorities,
+        activeAllergens: filters.allergens,
+        activeDiets: filters.diets,
+        activeOils: filters.oils,
+        activeChemicals: filters.chemicals,
+        limit: 5,
       );
     });
 

@@ -337,4 +337,18 @@ abstract final class FunnelEvents {
 
   /// The pick-priorities prompt was tapped. props: `surface`.
   static const prioritiesCtaTapped = 'priorities_cta_tapped';
+
+  // ── Smart Shopping (Akıllı Alışveriş, Faz C) ────────────────────────────
+
+  /// A ranked alternative card was tapped from Product Detail or Shopping List.
+  /// props: `has_fit` (bool), `surface` (product|shopping).
+  static const alternativeTapped = 'alternative_tapped';
+
+  /// An item was added to the shopping list.
+  /// props: `source` (barcode|text).
+  static const shoppingItemAdded = 'shopping_item_added';
+
+  /// User swapped a shopping list item with a suggested healthier alternative.
+  /// props: `category` (String?).
+  static const alternativeSwapped = 'alternative_swapped';
 }
