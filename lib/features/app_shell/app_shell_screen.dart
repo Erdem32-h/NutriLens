@@ -5,14 +5,18 @@ import 'package:go_router/go_router.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/providers/monetization_provider.dart';
 import '../../core/services/notification_service.dart';
+import '../../core/services/retention_notifications.dart';
 import '../../core/session/app_session.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/ad_banner_widget.dart';
+import '../counterfeit/presentation/providers/counterfeit_provider.dart';
 import '../fasting/presentation/fasting_actions.dart';
 import '../fasting/presentation/providers/fasting_provider.dart';
 import '../meals/presentation/providers/meal_provider.dart';
+import '../profile/presentation/providers/personal_priorities_provider.dart';
 import '../ramadan/presentation/providers/ramadan_provider.dart';
 import '../ramadan/presentation/ramadan_actions.dart';
+import '../water/domain/water_day.dart';
 import '../water/presentation/providers/water_provider.dart';
 import '../water/presentation/water_actions.dart';
 import '../weight/presentation/providers/weight_provider.dart';
@@ -34,9 +38,11 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
   @override
   void initState() {
     super.initState();
-    // Pre-load rewarded ad for scan limit flow
-    final adService = ref.read(adServiceProvider);
-    adService.loadRewardedAd();
+    // Pre-load rewarded ad for non-premium scan limit flow.
+    // Reading `adServiceProvider` once triggers `loadRewardedAd()`.
+    if (!ref.read(isPremiumProvider)) {
+      ref.read(adServiceProvider);
+    }
 
     // Re-arm the daily meal reminder on every app launch. Covers the case
     // where a previous day's one-shot already fired (or was never armed,
@@ -50,6 +56,8 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       _ensureRamadanState();
       _ensureFastingState();
       _ensureWeightReminders();
+      _ensureRetentionReminders();
+      _checkPastScanCounterfeits();
     });
 
     // A process kept alive overnight (warm resume, never cold-launched)
@@ -63,6 +71,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         _ensureWaterReminders();
         _ensureRamadanState();
         _ensureFastingState();
+        _ensureRetentionReminders();
       },
     );
   }
@@ -132,6 +141,73 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     await ref.read(fastingControllerProvider).onResume(fastingCopy(l10n));
   }
 
+  Future<void> _ensureRetentionReminders() async {
+    if (!mounted) return;
+    final userId = ref.read(effectiveUserIdProvider);
+    if (userId == null) return;
+    try {
+      final notifications = ref.read(notificationServiceProvider);
+      if (!await notifications.notificationsPermitted()) return;
+      final now = DateTime.now();
+      final weekAgo = DateTime(now.year, now.month, now.day).subtract(
+        const Duration(days: 6),
+      );
+      final meals = await ref
+          .read(mealLocalDataSourceProvider)
+          .getMealsInRange(userId: userId, from: weekAgo, to: now);
+      final waterDays = await ref
+          .read(waterLocalDataSourceProvider)
+          .getRange(
+            userId: userId,
+            fromDay: waterDayKey(weekAgo),
+            toDay: waterDayKey(now),
+          );
+      final totalGlasses = waterDays.fold<int>(0, (s, d) => s + d.glasses);
+      if (!mounted) return;
+      final l10n = context.l10n;
+      await notifications.scheduleWeeklySummary(
+        at: nextWeeklySummaryTime(now),
+        title: l10n.weeklySummaryNotifTitle,
+        body: l10n.weeklySummaryNotifBody(meals.length, totalGlasses),
+      );
+      await notifications.scheduleDormantReengage(
+        at: dormantReengageTime(now),
+        title: l10n.dormantReengageTitle,
+        body: l10n.dormantReengageBody,
+      );
+    } catch (e) {
+      debugPrint('[AppShell] retention reminders failed: $e');
+    }
+  }
+
+  Future<void> _checkPastScanCounterfeits() async {
+    if (!mounted) return;
+    final userId = ref.read(effectiveUserIdProvider);
+    if (userId == null) return;
+    try {
+      final checker = ref.read(pastScanCounterfeitCheckerProvider);
+      if (checker == null) return;
+      final result = await checker.check(userId: userId);
+      if (result.newMatches.isEmpty) return;
+      final notifications = ref.read(notificationServiceProvider);
+      if (await notifications.notificationsPermitted() && mounted) {
+        final first = result.newMatches.first;
+        final label = first.productName ?? first.counterfeit.productName;
+        await notifications.showCounterfeitAlert(
+          title: context.l10n.pastScanCounterfeitTitle,
+          body: context.l10n.pastScanCounterfeitBody(
+            label,
+            first.counterfeit.brandName,
+          ),
+        );
+      }
+      await checker.markNotified(result.newMatches);
+      ref.invalidate(pastScanCounterfeitAlertsProvider);
+    } catch (e) {
+      debugPrint('[AppShell] past scan counterfeit check failed: $e');
+    }
+  }
+
   // Tab order: 0 meals · 1 history · 2 scanner (center) · 3 favorites · 4 profile
   static const _paths = [
     '/meals',
@@ -152,6 +228,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(personalPreferencesSyncProvider);
     final currentIndex = _currentIndex(context);
     final l10n = context.l10n;
 

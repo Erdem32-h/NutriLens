@@ -1,4 +1,5 @@
 import '../../features/product/domain/entities/nutriments_entity.dart';
+import '../../features/profile/domain/personal_thresholds.dart';
 import '../constants/health_filter_options.dart';
 
 /// A nutrition priority the user can opt into.
@@ -72,6 +73,7 @@ abstract final class PersonalFitCalculator {
     List<String> activeDiets = const [],
     List<String> activeOils = const [],
     List<String> activeChemicals = const [],
+    PersonalThresholds thresholds = const PersonalThresholds(),
   }) {
     final conflicts = _hardConflicts(ingredientsText, [
       (activeAllergens, HealthFilterOptions.allergens),
@@ -86,7 +88,14 @@ abstract final class PersonalFitCalculator {
     final reasons = <FitReason>[
       for (final c in FitCriterion.values)
         if (priorities.contains(c))
-          ?_evaluate(c, per100g, isBeverage, ingredientsText, additivesTags),
+          ?_evaluate(
+            c,
+            per100g,
+            isBeverage,
+            ingredientsText,
+            additivesTags,
+            thresholds,
+          ),
     ]..sort((a, b) => a.signal.index.compareTo(b.signal.index));
 
     if (reasons.isEmpty) {
@@ -135,35 +144,38 @@ abstract final class PersonalFitCalculator {
     bool isBeverage,
     String? ingredientsText,
     List<String> additivesTags,
+    PersonalThresholds thresholds,
   ) {
     switch (c) {
       case FitCriterion.lowSugar:
-        return _lowerIsBetter(
-          c,
-          n.sugars,
-          low: isBeverage ? 2.5 : 5,
-          high: isBeverage ? 11.25 : 22.5,
-        );
+        final custom = thresholds.maxSugarPer100g;
+        final high = custom != null
+            ? (isBeverage ? custom * 0.5 : custom)
+            : (isBeverage ? 11.25 : 22.5);
+        final low = custom != null ? high * 0.35 : (isBeverage ? 2.5 : 5.0);
+        return _lowerIsBetter(c, n.sugars, low: low, high: high);
       case FitCriterion.lowSalt:
-        return _lowerIsBetter(
-          c,
-          n.salt,
-          low: 0.3,
-          high: isBeverage ? 0.75 : 1.5,
-        );
+        final custom = thresholds.maxSaltPer100g;
+        final high = custom != null
+            ? (isBeverage ? custom * 0.5 : custom)
+            : (isBeverage ? 0.75 : 1.5);
+        final low = custom != null ? high * 0.35 : 0.3;
+        return _lowerIsBetter(c, n.salt, low: low, high: high);
       case FitCriterion.lowSatFat:
-        return _lowerIsBetter(
-          c,
-          n.saturatedFat,
-          low: isBeverage ? 0.75 : 1.5,
-          high: isBeverage ? 2.5 : 5,
-        );
+        final custom = thresholds.maxSatFatPer100g;
+        final high = custom != null
+            ? (isBeverage ? custom * 0.5 : custom)
+            : (isBeverage ? 2.5 : 5.0);
+        final low = custom != null ? high * 0.35 : (isBeverage ? 0.75 : 1.5);
+        return _lowerIsBetter(c, n.saturatedFat, low: low, high: high);
       case FitCriterion.highFiber:
         if (isBeverage) return null;
-        return _higherIsBetter(c, n.fiber, good: 6, ok: 3);
+        final good = thresholds.minFiberPer100g ?? 6.0;
+        return _higherIsBetter(c, n.fiber, good: good, ok: good * 0.5);
       case FitCriterion.highProtein:
         if (isBeverage) return null;
-        return _higherIsBetter(c, n.proteins, good: 10, ok: 5);
+        final good = thresholds.minProteinPer100g ?? 10.0;
+        return _higherIsBetter(c, n.proteins, good: good, ok: good * 0.5);
       case FitCriterion.avoidAdditives:
         if (additivesTags.isNotEmpty) {
           return FitReason(

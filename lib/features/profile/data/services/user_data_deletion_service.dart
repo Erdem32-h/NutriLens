@@ -6,11 +6,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../config/drift/app_database.dart';
+import '../../../activity/data/activity_settings_store.dart';
+import '../../../counterfeit/data/services/past_scan_counterfeit_checker.dart';
 import '../../../fasting/data/fasting_settings_store.dart';
 import '../../../meals/data/datasources/meal_remote_datasource.dart';
 import '../../../ramadan/data/ramadan_settings_store.dart';
 import '../../../water/data/water_settings_store.dart';
 import '../../../weight/data/weight_settings_store.dart';
+import '../../presentation/providers/personal_priorities_provider.dart';
+import '../adaptive_calorie_store.dart';
 import 'account_deletion_service.dart';
 import 'storage_folder_cleaner.dart';
 
@@ -63,6 +67,7 @@ class SupabaseRemoteUserDataStore implements RemoteUserDataStore {
     'weight_kg': null,
     'target_weight_kg': null,
     'activity_level': null,
+    'preferences': <String, Object?>{},
   };
 
   @override
@@ -122,6 +127,7 @@ class UserDataDeletionService implements UserDataCleaner {
   final Future<void> Function()? _cancelRamadanNotifications;
   final Future<void> Function()? _cancelFastingNotifications;
   final Future<void> Function()? _cancelWeightReminders;
+  final Future<void> Function()? _cancelRetentionNotifications;
 
   const UserDataDeletionService({
     required AppDatabase db,
@@ -132,6 +138,7 @@ class UserDataDeletionService implements UserDataCleaner {
     Future<void> Function()? cancelRamadanNotifications,
     Future<void> Function()? cancelFastingNotifications,
     Future<void> Function()? cancelWeightReminders,
+    Future<void> Function()? cancelRetentionNotifications,
   }) : _db = db,
        _remoteStore = remoteStore,
        _preferences = preferences,
@@ -139,7 +146,8 @@ class UserDataDeletionService implements UserDataCleaner {
        _cancelWaterReminders = cancelWaterReminders,
        _cancelRamadanNotifications = cancelRamadanNotifications,
        _cancelFastingNotifications = cancelFastingNotifications,
-       _cancelWeightReminders = cancelWeightReminders;
+       _cancelWeightReminders = cancelWeightReminders,
+       _cancelRetentionNotifications = cancelRetentionNotifications;
 
   @override
   Future<void> deleteAllUserData(String userId) async {
@@ -262,6 +270,11 @@ class UserDataDeletionService implements UserDataCleaner {
       } catch (e) {
         debugPrint('[UserDataDeletion] weight reminder cancel failed: $e');
       }
+      try {
+        await _cancelRetentionNotifications?.call();
+      } catch (e) {
+        debugPrint('[UserDataDeletion] retention notification cancel failed: $e');
+      }
     }
   }
 
@@ -272,6 +285,10 @@ class UserDataDeletionService implements UserDataCleaner {
       ...RamadanSettingsStore.keys,
       ...FastingSettingsStore.keys,
       ...WeightSettingsStore.keys,
+      ...ActivitySettingsStore.keys,
+      ...AdaptiveCalorieStore.keys,
+      ...personalPreferenceKeys,
+      ...PastScanCounterfeitChecker.keys,
     ]) {
       await _preferences.remove(key);
     }

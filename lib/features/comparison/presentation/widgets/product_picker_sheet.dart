@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -143,12 +144,14 @@ class _PickTile extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: item.imageUrl != null
-                  ? Image.network(
-                      item.imageUrl!,
+                  ? CachedNetworkImage(
+                      imageUrl: item.imageUrl!,
                       width: 44,
                       height: 44,
                       fit: BoxFit.cover,
-                      errorBuilder: (ctx, error, stackTrace) =>
+                      memCacheWidth: 132,
+                      memCacheHeight: 132,
+                      errorWidget: (ctx, error, stackTrace) =>
                           Icon(Icons.image_outlined, color: colors.textMuted),
                     )
                   : Icon(Icons.image_outlined, color: colors.textMuted),

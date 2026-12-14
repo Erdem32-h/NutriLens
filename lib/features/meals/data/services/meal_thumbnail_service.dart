@@ -1,9 +1,28 @@
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
+Uint8List? _encodeThumbnailSync(Uint8List imageBytes) {
+  try {
+    final decoded = img.decodeImage(imageBytes);
+    if (decoded == null) return null;
+
+    final upright = img.bakeOrientation(decoded);
+    final thumb = img.copyResize(
+      upright,
+      width: upright.width >= upright.height ? 360 : null,
+      height: upright.height > upright.width ? 360 : null,
+      interpolation: img.Interpolation.average,
+    );
+
+    return Uint8List.fromList(img.encodeJpg(thumb, quality: 72));
+  } catch (_) {
+    return null;
+  }
+}
 
 class MealThumbnailService {
   const MealThumbnailService();
@@ -22,19 +41,11 @@ class MealThumbnailService {
     required Uint8List imageBytes,
   }) async {
     try {
-      final decoded = img.decodeImage(imageBytes);
-      if (decoded == null) return null;
-
-      final upright = img.bakeOrientation(decoded);
-      final thumb = img.copyResize(
-        upright,
-        width: upright.width >= upright.height ? 360 : null,
-        height: upright.height > upright.width ? 360 : null,
-        interpolation: img.Interpolation.average,
-      );
+      final encoded = await compute(_encodeThumbnailSync, imageBytes);
+      if (encoded == null) return null;
 
       final file = await _fileFor(mealId);
-      await file.writeAsBytes(img.encodeJpg(thumb, quality: 72), flush: true);
+      await file.writeAsBytes(encoded, flush: true);
       return file.path;
     } catch (_) {
       return null;

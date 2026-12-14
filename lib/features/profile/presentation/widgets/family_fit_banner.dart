@@ -27,6 +27,7 @@ class FamilyFitBanner extends ConsumerWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final priorities = ref.watch(personalPrioritiesProvider);
+    final thresholds = ref.watch(personalThresholdsProvider);
     final filters = ref.watch(healthFiltersProvider);
     final isBeverage = ProductCategories.beverages.contains(product.category);
 
@@ -40,6 +41,7 @@ class FamilyFitBanner extends ConsumerWidget {
       activeDiets: filters.diets,
       activeOils: filters.oils,
       activeChemicals: filters.chemicals,
+      thresholds: thresholds,
     );
 
     final eval = FamilyFitEvaluation.evaluate(

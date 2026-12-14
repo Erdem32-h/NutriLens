@@ -48,4 +48,31 @@ void main() {
       expect(await dataSource.isStale('8690000000001'), isFalse);
     },
   );
+
+  group('getProductsByBarcodes', () {
+    test('returns empty map for empty list', () async {
+      expect(await dataSource.getProductsByBarcodes(const []), isEmpty);
+    });
+
+    test('batch-fetches matching rows, deduplicates, and ignores missing', () async {
+      await dataSource.cacheProduct(
+        const ProductEntity(barcode: '111', productName: 'One', hpScore: 80),
+      );
+      await dataSource.cacheProduct(
+        const ProductEntity(barcode: '222', productName: 'Two', hpScore: 60),
+      );
+
+      final result = await dataSource.getProductsByBarcodes([
+        '111',
+        '222',
+        '111',
+        'missing',
+      ]);
+
+      expect(result.keys.toSet(), {'111', '222'});
+      expect(result['111']?.productName, 'One');
+      expect(result['222']?.productName, 'Two');
+      expect(result['missing'], isNull);
+    });
+  });
 }

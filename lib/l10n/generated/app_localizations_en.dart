@@ -2818,4 +2818,146 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get weightLowGoalNote =>
       'This goal is below the healthy range for your height, so we are not lowering your daily calorie goal. We recommend talking to a health professional.';
+
+  @override
+  String get activityTitle => 'Today\'s activity';
+
+  @override
+  String get activityRefresh => 'Refresh';
+
+  @override
+  String get activityDisconnect => 'Disconnect';
+
+  @override
+  String get activityNoData => 'No activity data for today yet.';
+
+  @override
+  String get activityStepsLabel => 'Steps';
+
+  @override
+  String get activityBurnedLabel => 'Active kcal burned';
+
+  @override
+  String get activityNotAddedNote =>
+      'Not added to your food budget; shown for info only.';
+
+  @override
+  String get activityConnectBody =>
+      'Read steps and active calories from your device (read-only).';
+
+  @override
+  String get activityConnectFailed =>
+      'Health permission not granted or unavailable on this device.';
+
+  @override
+  String get activityConnectCta => 'Connect';
+
+  @override
+  String get adaptiveCalorieTitle => 'Adaptive calorie target';
+
+  @override
+  String adaptiveCalorieBody(
+    int avgIntakeKcal,
+    int suggestedTargetKcal,
+    String deltaText,
+  ) {
+    return 'Based on your $avgIntakeKcal kcal average intake and weight trend, you can adjust your daily target to $suggestedTargetKcal kcal ($deltaText).';
+  }
+
+  @override
+  String adaptiveCalorieApply(int kcal) {
+    return 'Apply $kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieDismiss => 'Not now';
+
+  @override
+  String adaptiveCalorieActive(int kcal) {
+    return 'Adaptive target active: $kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieReset => 'Use formula';
+
+  @override
+  String get weeklySummaryNotifTitle => 'Your weekly summary is ready';
+
+  @override
+  String weeklySummaryNotifBody(int meals, int glasses) {
+    return 'This week you logged $meals meals and $glasses glasses of water.';
+  }
+
+  @override
+  String get dormantReengageTitle => 'Pick up where you left off';
+
+  @override
+  String get dormantReengageBody =>
+      'Whenever you want to log a meal or water today, we\'re here.';
+
+  @override
+  String weeklySummaryShareMeals(int count) {
+    return '$count meals';
+  }
+
+  @override
+  String get weeklySummaryShareAvgKcal => 'Average daily calories';
+
+  @override
+  String updateBannerTitle(String version) {
+    return 'Update available ($version)';
+  }
+
+  @override
+  String get updateBannerBody =>
+      'Update the app for the latest features and improvements.';
+
+  @override
+  String get updateBannerAction => 'Update';
+
+  @override
+  String get updateBannerLater => 'Later';
+
+  @override
+  String get pastScanCounterfeitTitle =>
+      'A scanned product matched the official list';
+
+  @override
+  String pastScanCounterfeitBody(String product, String brand) {
+    return '$product ($brand) matched the official food safety list.';
+  }
+
+  @override
+  String get firstContributorThanks =>
+      'You\'re the first person to add this product! Future scanners will benefit from it.';
+
+  @override
+  String firstContributorWithCredits(int credits) {
+    return 'You\'re the first person to add this product! Future scanners will benefit (+$credits scan credits).';
+  }
+
+  @override
+  String get customThresholdsTitle => 'Custom nutrient thresholds (Premium)';
+
+  @override
+  String get customThresholdsReset => 'Reset defaults';
+
+  @override
+  String get customThresholdsSubtitle =>
+      'Set your personal limits per 100 g (halved for drinks).';
+
+  @override
+  String get thresholdMaxSugar => 'Max sugar (100 g)';
+
+  @override
+  String get thresholdMaxSalt => 'Max salt (100 g)';
+
+  @override
+  String get thresholdMaxSatFat => 'Max saturated fat (100 g)';
+
+  @override
+  String get thresholdMinFiber => 'Min fiber (100 g)';
+
+  @override
+  String get thresholdMinProtein => 'Min protein (100 g)';
 }

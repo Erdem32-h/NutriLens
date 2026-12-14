@@ -45,38 +45,40 @@ class CalorieStackedBarChart extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: _chartHeight + _labelRowHeight,
-          child: Stack(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (var i = 0; i < data.buckets.length; i++)
-                    Expanded(child: _bar(context, i, effectiveMax)),
-                ],
-              ),
-              if (targetKcal != null && effectiveMax > 0)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  // Kesikli çizginin taşan barları işaretlediği durum
-                  // (target < effectiveMax) zaten `bottom`u chartHeight'in
-                  // içinde tutar. targetKcal >= effectiveMax olduğunda
-                  // (yani hedef hiçbir barı aşmadığı en yaygın durumda)
-                  // ham hesap `bottom`u Stack'in tam yüksekliğine, hatta
-                  // üstüne taşırıp çizgiyi Clip.hardEdge ile keserdi — bu
-                  // yüzden en fazla "üst kenara yaslı" konuma clamp'liyoruz.
-                  bottom: math.min(
-                    _labelRowHeight + _chartHeight - _TargetLine.height,
-                    _labelRowHeight +
-                        _chartHeight * (targetKcal! / effectiveMax),
-                  ),
-                  child: IgnorePointer(
-                    child: _TargetLine(color: colors.textSecondary),
-                  ),
+        RepaintBoundary(
+          child: SizedBox(
+            height: _chartHeight + _labelRowHeight,
+            child: Stack(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (var i = 0; i < data.buckets.length; i++)
+                      Expanded(child: _bar(context, i, effectiveMax)),
+                  ],
                 ),
-            ],
+                if (targetKcal != null && effectiveMax > 0)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    // Kesikli çizginin taşan barları işaretlediği durum
+                    // (target < effectiveMax) zaten `bottom`u chartHeight'in
+                    // içinde tutar. targetKcal >= effectiveMax olduğunda
+                    // (yani hedef hiçbir barı aşmadığı en yaygın durumda)
+                    // ham hesap `bottom`u Stack'in tam yüksekliğine, hatta
+                    // üstüne taşırıp çizgiyi Clip.hardEdge ile keserdi — bu
+                    // yüzden en fazla "üst kenara yaslı" konuma clamp'liyoruz.
+                    bottom: math.min(
+                      _labelRowHeight + _chartHeight - _TargetLine.height,
+                      _labelRowHeight +
+                          _chartHeight * (targetKcal! / effectiveMax),
+                    ),
+                    child: IgnorePointer(
+                      child: _TargetLine(color: colors.textSecondary),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 12),

@@ -287,75 +287,77 @@ class _ScannerButtonState extends State<_ScannerButton>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
-                width: 72,
-                height: 72,
-                child: AnimatedBuilder(
-                  animation: Listenable.merge([
-                    _scanController,
-                    _pulseController,
-                  ]),
-                  builder: (context, _) {
-                    final pulse = math.sin(
-                      _pulseController.value * math.pi * 2,
-                    );
-                    final glow = (0.18 + 0.12 * (pulse + 1) / 2).clamp(
-                      0.18,
-                      0.30,
-                    );
-                    return Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        // Outer pulse ring (always running, subtler when inactive)
-                        Container(
-                          width: 72,
-                          height: 72,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colors.primary.withValues(
-                              alpha: widget.active ? glow : 0.12,
-                            ),
-                          ),
-                        ),
-                        // Scanner button core
-                        Container(
-                          width: 60,
-                          height: 60,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: colors.primaryGradient,
-                            boxShadow: [
-                              BoxShadow(
-                                color: colors.primary.withValues(alpha: 0.40),
-                                blurRadius: 18,
-                                offset: const Offset(0, 8),
-                              ),
-                            ],
-                          ),
-                        ),
-                        // Viewfinder corners + scanning line — gives the
-                        // "tarama yapıyor" feel without blocking the icon.
-                        SizedBox(
-                          width: 60,
-                          height: 60,
-                          child: ClipOval(
-                            child: CustomPaint(
-                              painter: _ViewfinderPainter(
-                                scan: _scanController.value,
-                                color: Colors.white.withValues(alpha: 0.85),
-                                active: widget.active,
+              RepaintBoundary(
+                child: SizedBox(
+                  width: 72,
+                  height: 72,
+                  child: AnimatedBuilder(
+                    animation: Listenable.merge([
+                      _scanController,
+                      _pulseController,
+                    ]),
+                    builder: (context, _) {
+                      final pulse = math.sin(
+                        _pulseController.value * math.pi * 2,
+                      );
+                      final glow = (0.18 + 0.12 * (pulse + 1) / 2).clamp(
+                        0.18,
+                        0.30,
+                      );
+                      return Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          // Outer pulse ring (always running, subtler when inactive)
+                          Container(
+                            width: 72,
+                            height: 72,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: colors.primary.withValues(
+                                alpha: widget.active ? glow : 0.12,
                               ),
                             ),
                           ),
-                        ),
-                        Icon(
-                          Icons.qr_code_scanner_rounded,
-                          size: 30,
-                          color: Colors.white,
-                        ),
-                      ],
-                    );
-                  },
+                          // Scanner button core
+                          Container(
+                            width: 60,
+                            height: 60,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: colors.primaryGradient,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: colors.primary.withValues(alpha: 0.40),
+                                  blurRadius: 18,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Viewfinder corners + scanning line — gives the
+                          // "tarama yapıyor" feel without blocking the icon.
+                          SizedBox(
+                            width: 60,
+                            height: 60,
+                            child: ClipOval(
+                              child: CustomPaint(
+                                painter: _ViewfinderPainter(
+                                  scan: _scanController.value,
+                                  color: Colors.white.withValues(alpha: 0.85),
+                                  active: widget.active,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.qr_code_scanner_rounded,
+                            size: 30,
+                            color: Colors.white,
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ),
               ),
               const SizedBox(height: 4),

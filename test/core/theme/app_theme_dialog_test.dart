@@ -54,4 +54,10 @@ void main() {
       );
     });
   }
+
+  test('AppTheme.light and AppTheme.dark return cached instances', () {
+    expect(identical(AppTheme.light, AppTheme.light), isTrue);
+    expect(identical(AppTheme.dark, AppTheme.dark), isTrue);
+    expect(identical(AppTheme.light, AppTheme.dark), isFalse);
+  });
 }

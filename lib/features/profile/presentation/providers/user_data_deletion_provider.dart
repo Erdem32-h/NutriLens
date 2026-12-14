@@ -27,6 +27,9 @@ final userDataDeletionServiceProvider = Provider<UserDataDeletionService>((
     cancelWeightReminders: ref
         .watch(notificationServiceProvider)
         .cancelWeightReminders,
+    cancelRetentionNotifications: ref
+        .watch(notificationServiceProvider)
+        .cancelRetentionNotifications,
   );
 });
 

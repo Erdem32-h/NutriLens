@@ -1,4 +1,5 @@
 import '../../features/product/domain/entities/product_entity.dart';
+import '../../features/profile/domain/personal_thresholds.dart';
 import '../constants/product_categories.dart';
 import 'personal_fit_calculator.dart';
 
@@ -34,6 +35,7 @@ abstract final class AlternativeRanker {
     List<String> activeDiets = const [],
     List<String> activeOils = const [],
     List<String> activeChemicals = const [],
+    PersonalThresholds thresholds = const PersonalThresholds(),
     int limit = 5,
   }) {
     final ranked = <RankedAlternative>[];
@@ -48,6 +50,7 @@ abstract final class AlternativeRanker {
         activeDiets: activeDiets,
         activeOils: activeOils,
         activeChemicals: activeChemicals,
+        thresholds: thresholds,
       );
       if (fit.level == FitLevel.notSuitable) continue;
       ranked.add(RankedAlternative(product: product, fit: fit));

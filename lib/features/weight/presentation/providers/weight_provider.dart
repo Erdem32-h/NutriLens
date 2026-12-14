@@ -8,10 +8,12 @@ import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/session/app_session.dart';
+import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../product/presentation/providers/product_provider.dart';
 import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../data/weight_local_datasource.dart';
 import '../../data/weight_settings_store.dart';
+import '../../domain/adaptive_calorie_target.dart';
 import '../../domain/weight_entry.dart';
 import '../../domain/weight_progress.dart';
 
@@ -59,6 +61,7 @@ class WeightController {
     _ref.invalidate(weightEntriesProvider);
     // The calorie target and the suggested water goal both read this.
     _ref.invalidate(userMetricsProvider);
+    _ref.invalidate(adaptiveCalorieSuggestionProvider);
   }
 
   Future<void> _afterWrite(String userId, WeightReminderCopy copy) async {
@@ -130,6 +133,10 @@ class WeightController {
       ),
     );
     await _ds.recordMetrics(userId: userId, now: _now());
+    try {
+      await _ref.read(adaptiveCalorieStoreProvider)?.clear();
+      _ref.invalidate(adaptedCalorieTargetProvider);
+    } catch (_) {}
     await _afterWrite(userId, copy);
   }
 
@@ -187,3 +194,35 @@ class WeightController {
 final weightControllerProvider = Provider<WeightController>(
   WeightController.new,
 );
+
+final adaptiveCalorieSuggestionProvider =
+    FutureProvider<AdaptiveCalorieSuggestion?>((ref) async {
+      final metrics = ref.watch(userMetricsProvider).value;
+      final userId = ref.watch(effectiveUserIdProvider);
+      if (metrics == null || userId == null) return null;
+
+      final store = ref.watch(adaptiveCalorieStoreProvider);
+      final now = ref.watch(weightClockProvider)();
+      if (store != null && store.isInCooldown(now)) return null;
+
+      final entries =
+          ref.watch(weightEntriesProvider).value ?? const <WeightEntry>[];
+      final currentTarget = ref.watch(dailyCalorieTargetProvider);
+      final todayStart = DateTime(now.year, now.month, now.day);
+      final from = todayStart.subtract(const Duration(days: 13));
+      final meals = await ref
+          .watch(mealLocalDataSourceProvider)
+          .getMealsInRange(
+            userId: userId,
+            from: from,
+            to: todayStart.add(const Duration(days: 1)),
+          );
+
+      return computeAdaptiveCalorieSuggestion(
+        metrics: metrics,
+        currentTargetKcal: currentTarget,
+        weightEntries: entries,
+        recentMeals: meals,
+        now: now,
+      );
+    });

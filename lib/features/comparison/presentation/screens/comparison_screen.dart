@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,6 +87,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
       activeDiets: filters.diets,
       activeOils: filters.oils,
       activeChemicals: filters.chemicals,
+      thresholds: ref.watch(personalThresholdsProvider),
     );
   }
 
@@ -391,12 +393,14 @@ class _HeaderCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: product.imageUrl != null
-                ? Image.network(
-                    product.imageUrl!,
+                ? CachedNetworkImage(
+                    imageUrl: product.imageUrl!,
                     height: 56,
                     width: 56,
                     fit: BoxFit.cover,
-                    errorBuilder: (ctx, e, s) => _imgPlaceholder(colors),
+                    memCacheWidth: 168,
+                    memCacheHeight: 168,
+                    errorWidget: (ctx, e, s) => _imgPlaceholder(colors),
                   )
                 : _imgPlaceholder(colors),
           ),

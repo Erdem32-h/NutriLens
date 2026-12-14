@@ -826,7 +826,11 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
             borderRadius: BorderRadius.circular(24),
             child: AspectRatio(
               aspectRatio: 16 / 9,
-              child: Image.memory(widget.imageBytes, fit: BoxFit.cover),
+              child: Image.memory(
+                widget.imageBytes,
+                fit: BoxFit.cover,
+                cacheWidth: 1080,
+              ),
             ),
           ),
           const SizedBox(height: 32),
@@ -878,7 +882,11 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
               borderRadius: BorderRadius.circular(24),
               child: AspectRatio(
                 aspectRatio: 16 / 9,
-                child: Image.memory(widget.imageBytes, fit: BoxFit.cover),
+                child: Image.memory(
+                  widget.imageBytes,
+                  fit: BoxFit.cover,
+                  cacheWidth: 1080,
+                ),
               ),
             ),
           ),

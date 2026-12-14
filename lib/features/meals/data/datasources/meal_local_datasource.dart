@@ -115,15 +115,16 @@ final class MealLocalDataSourceImpl implements MealLocalDataSource {
     required DateTime to,
   }) async {
     try {
-      final rows =
-          await (_db.select(_db.mealEntries)..where(
-                (t) =>
-                    t.userId.equals(userId) &
-                    t.capturedAt.isBiggerOrEqualValue(from) &
-                    t.capturedAt.isSmallerThanValue(to),
-              ))
-              .get();
-      return rows.fold<double>(0, (sum, row) => sum + row.calories);
+      final sumExpr = _db.mealEntries.calories.sum();
+      final query = _db.selectOnly(_db.mealEntries)
+        ..addColumns([sumExpr])
+        ..where(
+          _db.mealEntries.userId.equals(userId) &
+              _db.mealEntries.capturedAt.isBiggerOrEqualValue(from) &
+              _db.mealEntries.capturedAt.isSmallerThanValue(to),
+        );
+      final row = await query.getSingle();
+      return row.read(sumExpr) ?? 0.0;
     } catch (e) {
       throw CacheException('Failed to summarize meal calories: $e');
     }
@@ -162,10 +163,9 @@ final class MealLocalDataSourceImpl implements MealLocalDataSource {
   @override
   Future<int> countByUser(String userId) async {
     try {
-      final rows = await (_db.select(
-        _db.mealEntries,
-      )..where((t) => t.userId.equals(userId))).get();
-      return rows.length;
+      return await _db.mealEntries
+          .count(where: (t) => t.userId.equals(userId))
+          .getSingle();
     } catch (e) {
       throw CacheException('Failed to count meals: $e');
     }

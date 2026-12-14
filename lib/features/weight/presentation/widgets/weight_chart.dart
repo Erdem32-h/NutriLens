@@ -46,21 +46,23 @@ class WeightChart extends StatelessWidget {
             SizedBox(
               height: 170,
               width: double.infinity,
-              child: CustomPaint(
-                painter: _WeightPainter(
-                  entries: entries,
-                  targetKg: target,
-                  firstLabel: firstKg,
-                  lastLabel: lastKg,
-                  targetLabel: target == null
-                      ? null
-                      : l10n.weightGoalValue(formatKg(context, target)),
-                  line: colors.cozy.mint.ink,
-                  surface: colors.background,
-                  text: colors.textPrimary,
-                  muted: colors.textMuted,
-                  fontFamily: DefaultTextStyle.of(context).style.fontFamily,
-                  textScaler: MediaQuery.textScalerOf(context),
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: _WeightPainter(
+                    entries: entries,
+                    targetKg: target,
+                    firstLabel: firstKg,
+                    lastLabel: lastKg,
+                    targetLabel: target == null
+                        ? null
+                        : l10n.weightGoalValue(formatKg(context, target)),
+                    line: colors.cozy.mint.ink,
+                    surface: colors.background,
+                    text: colors.textPrimary,
+                    muted: colors.textMuted,
+                    fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+                    textScaler: MediaQuery.textScalerOf(context),
+                  ),
                 ),
               ),
             ),

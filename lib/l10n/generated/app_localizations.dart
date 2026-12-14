@@ -5163,6 +5163,238 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz.'**
   String get weightLowGoalNote;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü hareket'**
+  String get activityTitle;
+
+  /// No description provided for @activityRefresh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenile'**
+  String get activityRefresh;
+
+  /// No description provided for @activityDisconnect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıyı kes'**
+  String get activityDisconnect;
+
+  /// No description provided for @activityNoData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için henüz hareket verisi yok.'**
+  String get activityNoData;
+
+  /// No description provided for @activityStepsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım'**
+  String get activityStepsLabel;
+
+  /// No description provided for @activityBurnedLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakılan aktif kalori'**
+  String get activityBurnedLabel;
+
+  /// No description provided for @activityNotAddedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yemek bütçesine eklenmez, yalnızca bilgi amaçlıdır.'**
+  String get activityNotAddedNote;
+
+  /// No description provided for @activityConnectBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım ve yakılan kaloriyi cihazından salt okuma ile gör.'**
+  String get activityConnectBody;
+
+  /// No description provided for @activityConnectFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağlık verisi izni verilmedi veya cihazda kullanılamıyor.'**
+  String get activityConnectFailed;
+
+  /// No description provided for @activityConnectCta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağla'**
+  String get activityConnectCta;
+
+  /// No description provided for @adaptiveCalorieTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarlanan kalori hedefi'**
+  String get adaptiveCalorieTitle;
+
+  /// No description provided for @adaptiveCalorieBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son öğün ortalaman {avgIntakeKcal} kcal ve kilo gidişatına göre günlük hedefin {suggestedTargetKcal} kcal ({deltaText}) olarak güncellenebilir.'**
+  String adaptiveCalorieBody(
+    int avgIntakeKcal,
+    int suggestedTargetKcal,
+    String deltaText,
+  );
+
+  /// No description provided for @adaptiveCalorieApply.
+  ///
+  /// In tr, this message translates to:
+  /// **'{kcal} kcal uygula'**
+  String adaptiveCalorieApply(int kcal);
+
+  /// No description provided for @adaptiveCalorieDismiss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get adaptiveCalorieDismiss;
+
+  /// No description provided for @adaptiveCalorieActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarlanmış hedef aktif: {kcal} kcal'**
+  String adaptiveCalorieActive(int kcal);
+
+  /// No description provided for @adaptiveCalorieReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Formüle dön'**
+  String get adaptiveCalorieReset;
+
+  /// No description provided for @weeklySummaryNotifTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık özetin hazır'**
+  String get weeklySummaryNotifTitle;
+
+  /// No description provided for @weeklySummaryNotifBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta {meals} öğün ve {glasses} bardak su kaydettin.'**
+  String weeklySummaryNotifBody(int meals, int glasses);
+
+  /// No description provided for @dormantReengageTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'NutriLens\'te kaldığın yerden devam et'**
+  String get dormantReengageTitle;
+
+  /// No description provided for @dormantReengageBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün bir öğün veya su kaydı eklemek istersen buradayız.'**
+  String get dormantReengageBody;
+
+  /// No description provided for @weeklySummaryShareMeals.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} öğün'**
+  String weeklySummaryShareMeals(int count);
+
+  /// No description provided for @weeklySummaryShareAvgKcal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük ortalama kalori'**
+  String get weeklySummaryShareAvgKcal;
+
+  /// No description provided for @updateBannerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sürüm hazır ({version})'**
+  String updateBannerTitle(String version);
+
+  /// No description provided for @updateBannerBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncel özellikler ve iyileştirmeler için uygulamayı güncelleyebilirsin.'**
+  String get updateBannerBody;
+
+  /// No description provided for @updateBannerAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelle'**
+  String get updateBannerAction;
+
+  /// No description provided for @updateBannerLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get updateBannerLater;
+
+  /// No description provided for @pastScanCounterfeitTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taradığın bir ürün resmi listede'**
+  String get pastScanCounterfeitTitle;
+
+  /// No description provided for @pastScanCounterfeitBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{product} ({brand}) Tarım Bakanlığı listesinde eşleşti.'**
+  String pastScanCounterfeitBody(String product, String brand);
+
+  /// No description provided for @firstContributorThanks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ürünü ekleyen ilk kişisin! Sonraki tarayanlar bundan faydalanacak.'**
+  String get firstContributorThanks;
+
+  /// No description provided for @firstContributorWithCredits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ürünü ekleyen ilk kişisin! Sonraki tarayanlar bundan faydalanacak (+{credits} tarama hakkı).'**
+  String firstContributorWithCredits(int credits);
+
+  /// No description provided for @customThresholdsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel besin eşikleri (Premium)'**
+  String get customThresholdsTitle;
+
+  /// No description provided for @customThresholdsReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılana dön'**
+  String get customThresholdsReset;
+
+  /// No description provided for @customThresholdsSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'100 g başına kişisel sınırlarını belirle (sıvılarda yarıya iner).'**
+  String get customThresholdsSubtitle;
+
+  /// No description provided for @thresholdMaxSugar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maks. şeker (100 g)'**
+  String get thresholdMaxSugar;
+
+  /// No description provided for @thresholdMaxSalt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maks. tuz (100 g)'**
+  String get thresholdMaxSalt;
+
+  /// No description provided for @thresholdMaxSatFat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maks. doymuş yağ (100 g)'**
+  String get thresholdMaxSatFat;
+
+  /// No description provided for @thresholdMinFiber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Min. lif (100 g)'**
+  String get thresholdMinFiber;
+
+  /// No description provided for @thresholdMinProtein.
+  ///
+  /// In tr, this message translates to:
+  /// **'Min. protein (100 g)'**
+  String get thresholdMinProtein;
 }
 
 class _AppLocalizationsDelegate

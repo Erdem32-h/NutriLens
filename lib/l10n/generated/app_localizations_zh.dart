@@ -2697,4 +2697,138 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weightLowGoalNote => '这个目标低于您身高对应的健康范围，因此我们不会降低每日热量目标。建议咨询专业医护人员。';
+
+  @override
+  String get activityTitle => '今日活动';
+
+  @override
+  String get activityRefresh => '刷新';
+
+  @override
+  String get activityDisconnect => '断开连接';
+
+  @override
+  String get activityNoData => '今天还没有活动数据。';
+
+  @override
+  String get activityStepsLabel => '步数';
+
+  @override
+  String get activityBurnedLabel => '消耗活动热量';
+
+  @override
+  String get activityNotAddedNote => '不计入饮食热量预算，仅供参考。';
+
+  @override
+  String get activityConnectBody => '从设备只读获取步数与消耗热量。';
+
+  @override
+  String get activityConnectFailed => '未授予健康权限或此设备不支持。';
+
+  @override
+  String get activityConnectCta => '连接';
+
+  @override
+  String get adaptiveCalorieTitle => '自适应热量目标';
+
+  @override
+  String adaptiveCalorieBody(
+    int avgIntakeKcal,
+    int suggestedTargetKcal,
+    String deltaText,
+  ) {
+    return '根据您近期的平均摄入 $avgIntakeKcal kcal 和体重趋势，建议将每日目标调整为 $suggestedTargetKcal kcal（$deltaText）。';
+  }
+
+  @override
+  String adaptiveCalorieApply(int kcal) {
+    return '应用 $kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieDismiss => '暂不';
+
+  @override
+  String adaptiveCalorieActive(int kcal) {
+    return '已启用自适应目标：$kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieReset => '恢复公式计算';
+
+  @override
+  String get weeklySummaryNotifTitle => '您的每周摘要已准备好';
+
+  @override
+  String weeklySummaryNotifBody(int meals, int glasses) {
+    return '本周您记录了 $meals 餐和 $glasses 杯水。';
+  }
+
+  @override
+  String get dormantReengageTitle => '从上次离开的地方继续';
+
+  @override
+  String get dormantReengageBody => '今天想记录餐食或饮水时，随时打开即可。';
+
+  @override
+  String weeklySummaryShareMeals(int count) {
+    return '$count 餐';
+  }
+
+  @override
+  String get weeklySummaryShareAvgKcal => '每日平均热量';
+
+  @override
+  String updateBannerTitle(String version) {
+    return '有新版本可用 ($version)';
+  }
+
+  @override
+  String get updateBannerBody => '更新应用即可体验最新功能与优化。';
+
+  @override
+  String get updateBannerAction => '更新';
+
+  @override
+  String get updateBannerLater => '稍后';
+
+  @override
+  String get pastScanCounterfeitTitle => '曾扫描的产品出现在官方名单中';
+
+  @override
+  String pastScanCounterfeitBody(String product, String brand) {
+    return '$product（$brand）与官方食品安全名单匹配。';
+  }
+
+  @override
+  String get firstContributorThanks => '您是首位添加该产品的用户！后续扫描的用户都将受益。';
+
+  @override
+  String firstContributorWithCredits(int credits) {
+    return '您是首位添加该产品的用户！后续扫描的用户都将受益（+$credits 次扫描额度）。';
+  }
+
+  @override
+  String get customThresholdsTitle => '自定义营养阈值（会员）';
+
+  @override
+  String get customThresholdsReset => '恢复默认';
+
+  @override
+  String get customThresholdsSubtitle => '设置每 100 克个人上限（饮品减半）。';
+
+  @override
+  String get thresholdMaxSugar => '最高糖分 (100 g)';
+
+  @override
+  String get thresholdMaxSalt => '最高盐分 (100 g)';
+
+  @override
+  String get thresholdMaxSatFat => '最高饱和脂肪 (100 g)';
+
+  @override
+  String get thresholdMinFiber => '最低膳食纤维 (100 g)';
+
+  @override
+  String get thresholdMinProtein => '最低蛋白质 (100 g)';
 }

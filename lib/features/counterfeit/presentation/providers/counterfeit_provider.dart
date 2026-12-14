@@ -2,9 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../config/drift/app_database.dart';
+import '../../../../core/providers/locale_provider.dart';
+import '../../../../core/session/app_session.dart';
+import '../../../history/presentation/providers/history_provider.dart';
 import '../../../product/presentation/providers/product_provider.dart';
 import '../../data/datasources/counterfeit_local_datasource.dart';
 import '../../data/repositories/counterfeit_repository_impl.dart';
+import '../../data/services/past_scan_counterfeit_checker.dart';
 import '../../domain/entities/counterfeit_entity.dart';
 import '../../domain/usecases/check_counterfeit_usecase.dart';
 
@@ -53,3 +57,31 @@ Future<void> syncCounterfeitList(AppDatabase db) async {
   );
   await repo.syncFromSupabase();
 }
+
+final pastScanCounterfeitCheckerProvider = Provider<PastScanCounterfeitChecker?>(
+  (ref) {
+    try {
+      return PastScanCounterfeitChecker(
+        history: ref.watch(scanHistoryLocalDataSourceProvider),
+        counterfeit: ref.watch(counterfeitLocalDsProvider),
+        prefs: ref.watch(sharedPreferencesProvider),
+      );
+    } catch (_) {
+      return null;
+    }
+  },
+);
+
+final pastScanCounterfeitAlertsProvider =
+    FutureProvider<List<PastScanCounterfeitMatch>>((ref) async {
+      final userId = ref.watch(effectiveUserIdProvider);
+      if (userId == null) return const [];
+      final checker = ref.watch(pastScanCounterfeitCheckerProvider);
+      if (checker == null) return const [];
+      try {
+        final result = await checker.check(userId: userId);
+        return result.activeMatches;
+      } catch (_) {
+        return const [];
+      }
+    });

@@ -44,20 +44,6 @@ Future<void> bootstrap() async {
   _milestone(1, 'entered');
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Step 2 — Android-only portrait lock. iOS gets to be free-form to
-  // avoid the iPad multitasking conflict observed in 1.0(6).
-  _milestone(2, 'orientation');
-  if (!Platform.isIOS) {
-    await _guard(
-      'orientation',
-      () => SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ]),
-      timeout: const Duration(seconds: 2),
-    );
-  }
-
   // Step 3 — Drift. Construction is synchronous; the file open happens
   // lazily on first query so this never blocks.
   _milestone(3, 'drift');
@@ -67,15 +53,34 @@ Future<void> bootstrap() async {
   _milestone(4, 'seed-bg');
   unawaited(_seedAdditivesIfRequired(database));
 
-  // Step 5 — Supabase. Already timeout-protected via the static helper.
-  _milestone(5, 'supabase');
-  await _guard('supabase', () async {
-    await SupabaseConfig.initialize().timeout(const Duration(seconds: 10));
-  }, timeout: const Duration(seconds: 12));
+  // Step 2/5/9 — Independent local & network init in parallel.
+  // Orientation lock, HomeWidget app-group setup, and Supabase (`.env` +
+  // session restore) have no mutual dependencies, so running them concurrently
+  // cuts cold-start latency.
+  _milestone(2, 'parallel-init');
+  await Future.wait([
+    if (!Platform.isIOS)
+      _guard(
+        'orientation',
+        () => SystemChrome.setPreferredOrientations([
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ]),
+        timeout: const Duration(seconds: 2),
+      ),
+    _guard(
+      'home-widget-init',
+      () => HomeWidgetService.initialize(),
+      timeout: const Duration(seconds: 3),
+    ),
+    _guard('supabase', () async {
+      await SupabaseConfig.initialize().timeout(const Duration(seconds: 10));
+    }, timeout: const Duration(seconds: 12)),
+  ]);
 
-  // Step 6 — RevenueCat. If the iOS API key is missing, our impl
-  // returns immediately. With a real key, configure() is fast (no
-  // server round-trip). Still guard for paranoia.
+  // Step 6 — RevenueCat. Depends on dotenv loaded by SupabaseConfig.initialize().
+  // If the iOS API key is missing, our impl returns immediately. With a real
+  // key, configure() is fast (no server round-trip). Still guard for paranoia.
   _milestone(6, 'revenuecat-init');
   subscriptionService = RevenueCatSubscriptionService();
   await _guard(
@@ -85,38 +90,33 @@ Future<void> bootstrap() async {
   );
 
   // Step 7 — auth link to RevenueCat (only if Supabase had a session).
+  // Non-blocking: customer-info updates flow reactively via statusStream.
   _milestone(7, 'revenuecat-login');
   final currentUser = SupabaseConfig.isInitialized
       ? SupabaseConfig.client.auth.currentUser
       : null;
   if (currentUser != null) {
-    await _guard(
-      'revenuecat-login',
-      () => subscriptionService.logIn(currentUser.id),
-      timeout: const Duration(seconds: 6),
+    unawaited(
+      _guard(
+        'revenuecat-login',
+        () => subscriptionService.logIn(currentUser.id),
+        timeout: const Duration(seconds: 6),
+      ),
     );
   }
 
-  // Step 8 — AdMob. iOS only initialises when a real App ID + at least
-  // one unit ID are present (see AdConstants.isAdMobEnabled). The
-  // initialise call itself can stall on devices that ask for ATT
-  // permission, so the timeout is generous but firm.
+  // Step 8 — AdMob. Non-blocking; ad loaders await `AdService.ready`.
   _milestone(8, 'admob');
-  await _guard(
-    'admob',
-    () => AdService.initialize(),
-    timeout: const Duration(seconds: 8),
+  unawaited(
+    _guard(
+      'admob',
+      () => AdService.initialize(),
+      timeout: const Duration(seconds: 8),
+    ),
   );
 
-  // Step 9 — Home-screen widget app-group write. Pure UserDefaults
-  // call, no network. Wrapped just so a future change can't surprise
-  // us.
-  _milestone(9, 'home-widget');
-  await _guard(
-    'home-widget-init',
-    () => HomeWidgetService.initialize(),
-    timeout: const Duration(seconds: 3),
-  );
+  // Step 9 — Refresh home-screen widget snapshot in the background.
+  _milestone(9, 'home-widget-refresh');
   unawaited(HomeWidgetService(database).refresh(userId: currentUser?.id));
 
   _milestone(10, 'done');

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +8,8 @@ import '../../../../core/constants/score_constants.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/session/guest_gate.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../counterfeit/data/services/past_scan_counterfeit_checker.dart';
+import '../../../counterfeit/presentation/providers/counterfeit_provider.dart';
 import '../../data/datasources/scan_history_local_datasource.dart';
 import '../providers/history_provider.dart';
 import '../../../../core/widgets/app_tap_card.dart';
@@ -23,6 +26,8 @@ class HistoryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final historyAsync = ref.watch(scanHistoryProvider);
+    final counterfeitAlerts =
+        ref.watch(pastScanCounterfeitAlertsProvider).asData?.value ?? const [];
 
     return Scaffold(
       backgroundColor: context.colors.background,
@@ -32,6 +37,8 @@ class HistoryScreen extends ConsumerWidget {
       body: Column(
         children: [
           CozyHeader(title: l10n.scanHistory, subtitle: l10n.historySubtitle),
+          if (counterfeitAlerts.isNotEmpty)
+            _PastScanCounterfeitBanner(match: counterfeitAlerts.first),
           Expanded(
             child: historyAsync.when(
               loading: () => Center(
@@ -121,18 +128,20 @@ class HistoryScreen extends ConsumerWidget {
 }
 
 class _HistoryTile extends ConsumerWidget {
+  static final _dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'tr');
+
   final ScanHistoryWithProduct item;
 
   const _HistoryTile({required this.item});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'tr');
     final isAiFood = item.barcode.startsWith('ai_');
     final displayName = item.productName ?? item.barcode;
     final subtitle = isAiFood
         ? context.l10n.aiEstimate
         : (item.brands ?? item.barcode);
+    final effectiveScore = item.effectiveHpScore;
 
     return AppTapCard(
       onLongPress: () => _showContextMenu(context, ref),
@@ -161,10 +170,12 @@ class _HistoryTile extends ConsumerWidget {
                   : item.imageUrl != null
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        item.imageUrl!,
+                      child: CachedNetworkImage(
+                        imageUrl: item.imageUrl!,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => Icon(
+                        memCacheWidth: 160,
+                        memCacheHeight: 160,
+                        errorWidget: (_, _, _) => Icon(
                           Icons.inventory_2_outlined,
                           color: context.colors.textMuted,
                         ),
@@ -204,7 +215,7 @@ class _HistoryTile extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    dateFormat.format(item.scannedAt),
+                    _dateFormat.format(item.scannedAt),
                     style: TextStyle(
                       fontSize: 11,
                       color: context.colors.textMuted.withValues(alpha: 0.7),
@@ -215,13 +226,11 @@ class _HistoryTile extends ConsumerWidget {
             ),
 
             // HP Score badge (0-100)
-            if (item.effectiveHpScore != null) ...[
+            if (effectiveScore != null) ...[
               const SizedBox(width: 8),
               Builder(
                 builder: (context) {
-                  final gauge = ScoreConstants.hpToGauge(
-                    item.effectiveHpScore!,
-                  );
+                  final gauge = ScoreConstants.hpToGauge(effectiveScore);
                   final color = context.colors.gaugeColor(gauge);
                   return Container(
                     padding: const EdgeInsets.symmetric(
@@ -233,7 +242,7 @@ class _HistoryTile extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      '${ScoreConstants.displayHp(item.effectiveHpScore!)}/100',
+                      '${ScoreConstants.displayHp(effectiveScore)}/100',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -390,5 +399,73 @@ class _HistoryTile extends ConsumerWidget {
 
   void _handleEdit(BuildContext context) {
     context.push('/product/${item.barcode}/edit');
+  }
+}
+
+class _PastScanCounterfeitBanner extends ConsumerWidget {
+  final PastScanCounterfeitMatch match;
+
+  const _PastScanCounterfeitBanner({required this.match});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final productLabel = match.productName ?? match.counterfeit.productName;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: cozyCardDecoration(
+          context,
+        ).copyWith(color: colors.error.withValues(alpha: 0.12)),
+        child: Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: colors.error),
+            const SizedBox(width: 10),
+            Expanded(
+              child: InkWell(
+                onTap: () => context.push('/product/${match.barcode}'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.pastScanCounterfeitTitle,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: colors.error,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.pastScanCounterfeitBody(
+                        productLabel,
+                        match.counterfeit.brandName,
+                      ),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              icon: Icon(Icons.close_rounded, size: 18, color: colors.textMuted),
+              onPressed: () async {
+                await ref
+                    .read(pastScanCounterfeitCheckerProvider)
+                    ?.dismiss(match.alertKey);
+                ref.invalidate(pastScanCounterfeitAlertsProvider);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

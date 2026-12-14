@@ -1,12 +1,23 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../config/drift/app_database.dart';
 import '../../../../core/services/hp_score_calculator.dart';
 import '../../domain/entities/additive_entity.dart';
 import '../../domain/entities/allergen_entity.dart';
 import '../models/additive_json_model.dart';
+
+List<AdditiveEntity> _parseAdditivesJson(String jsonContent) {
+  final Map<String, dynamic> root =
+      jsonDecode(jsonContent) as Map<String, dynamic>;
+  final List<dynamic> items = root['additives'] as List<dynamic>;
+  return [
+    for (final item in items)
+      AdditiveJsonModel.fromJson(item as Map<String, dynamic>),
+  ];
+}
 
 abstract interface class AdditiveLocalDataSource {
   Future<List<AdditiveEntity>> getAdditivesByCodes(List<String> eCodes);
@@ -60,17 +71,13 @@ class AdditiveLocalDataSourceImpl implements AdditiveLocalDataSource {
 
   @override
   Future<void> seedFromJson(String jsonContent) async {
-    final Map<String, dynamic> root =
-        jsonDecode(jsonContent) as Map<String, dynamic>;
-    final List<dynamic> items = root['additives'] as List<dynamic>;
+    final entities = await compute(_parseAdditivesJson, jsonContent);
+    final companions = entities
+        .map(_entityToCompanion)
+        .toList(growable: false);
 
-    await _db.transaction(() async {
-      for (final item in items) {
-        final entity = AdditiveJsonModel.fromJson(item as Map<String, dynamic>);
-        await _db
-            .into(_db.additives)
-            .insertOnConflictUpdate(_entityToCompanion(entity));
-      }
+    await _db.batch((batch) {
+      batch.insertAllOnConflictUpdate(_db.additives, companions);
     });
   }
 

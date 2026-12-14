@@ -192,6 +192,8 @@ class _ProductThumbnail extends StatelessWidget {
             ? CachedNetworkImage(
                 imageUrl: imageUrl!,
                 fit: BoxFit.cover,
+                memCacheWidth: 256,
+                memCacheHeight: 256,
                 placeholder: (_, _) => Container(
                   color: colors.surfaceCard,
                   child: Icon(

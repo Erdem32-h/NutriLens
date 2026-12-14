@@ -4,11 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../config/router/route_names.dart';
+import '../../../../core/constants/app_links.dart';
 import '../../../../core/extensions/l10n_extension.dart';
+import '../../../../core/services/share_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../profile/presentation/providers/personal_priorities_provider.dart';
+import '../../../share/presentation/widgets/weekly_summary_share_card.dart';
 import '../../domain/weekly_nutrition_summary.dart';
 import '../providers/meal_provider.dart';
 
@@ -56,6 +59,17 @@ class WeeklySummaryCard extends ConsumerWidget {
                       color: colors.textPrimary,
                     ),
                   ),
+                ),
+                IconButton(
+                  key: const Key('weekly_share_btn'),
+                  tooltip: l10n.share,
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    Icons.ios_share_rounded,
+                    size: 18,
+                    color: colors.primary,
+                  ),
+                  onPressed: () => _shareWeekly(context, ref, summary, l10n),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -181,6 +195,42 @@ class WeeklySummaryCard extends ConsumerWidget {
       WeeklyInsightKind.lowProtein => l10n.weeklyInsightLowProtein,
       WeeklyInsightKind.steadyLogging => l10n.weeklyInsightSteady,
     };
+  }
+
+  Future<void> _shareWeekly(
+    BuildContext context,
+    WidgetRef ref,
+    WeeklyNutritionSummary summary,
+    AppLocalizations l10n,
+  ) async {
+    try {
+      final card = WeeklySummaryShareCard(
+        loggedDays: summary.loggedDays,
+        totalMeals: summary.totalMeals,
+        avgDailyCalories: summary.avgDailyCalories.round(),
+        title: l10n.weeklySummaryTitle,
+        daysLabel: l10n.weeklySummaryDaysBadge(summary.loggedDays),
+        mealsLabel: l10n.weeklySummaryShareMeals(summary.totalMeals),
+        avgCaloriesLabel: l10n.weeklySummaryShareAvgKcal,
+        footer: l10n.shareScannedWith,
+      );
+      await ref
+          .read(shareServiceProvider)
+          .captureAndShare(
+            context: context,
+            card: card,
+            logicalSize: const Size(360, 360),
+            pixelRatio: 3.0,
+            fileName: 'nutrilens_weekly_summary.png',
+            caption: '${l10n.weeklySummaryTitle} • ${AppLinks.shareStoreUrl}',
+          );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.shareFailed)));
+      }
+    }
   }
 }
 

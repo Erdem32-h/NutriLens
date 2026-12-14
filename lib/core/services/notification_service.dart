@@ -47,6 +47,12 @@ class NotificationService {
   static const _weightChannelId = 'weight_reminder';
   static const _weightChannelName = 'Kilo Hatırlatma';
 
+  static const _weeklySummaryId = 6000;
+  static const _reengageId = 6001;
+  static const _counterfeitAlertId = 6002;
+  static const _retentionChannelId = 'retention_reminder';
+  static const _retentionChannelName = 'Haftalık Özet ve Bilgilendirme';
+
   final FlutterLocalNotificationsPlugin _plugin;
   bool _tzReady = false;
 
@@ -66,6 +72,9 @@ class NotificationService {
     if (id >= _weightBaseId && id < _weightBaseId + _weightMaxCount) {
       return 'weight';
     }
+    if (id == _weeklySummaryId) return 'weekly_summary';
+    if (id == _reengageId) return 'reengage';
+    if (id == _counterfeitAlertId) return 'counterfeit';
     return 'other';
   }
 
@@ -438,6 +447,106 @@ class NotificationService {
 
   Future<void> cancelFastingTarget() async {
     await _plugin.cancel(id: _fastingTargetId);
+  }
+
+  /// Pazar akşamı tek seferlik haftalık özet bildirimi (id 6000).
+  Future<void> scheduleWeeklySummary({
+    required DateTime at,
+    required String title,
+    required String body,
+  }) async {
+    await _plugin.cancel(id: _weeklySummaryId);
+    await _ensureTimezone();
+    final scheduled = tz.TZDateTime(
+      tz.local,
+      at.year,
+      at.month,
+      at.day,
+      at.hour,
+      at.minute,
+    );
+    if (!scheduled.isAfter(tz.TZDateTime.now(tz.local))) return;
+
+    await _plugin.zonedSchedule(
+      id: _weeklySummaryId,
+      title: title,
+      body: body,
+      scheduledDate: scheduled,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _retentionChannelId,
+          _retentionChannelName,
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+    );
+  }
+
+  /// 7 gün sessizlik sonrası tek seferlik geri çağırma (id 6001).
+  Future<void> scheduleDormantReengage({
+    required DateTime at,
+    required String title,
+    required String body,
+  }) async {
+    await _plugin.cancel(id: _reengageId);
+    await _ensureTimezone();
+    final scheduled = tz.TZDateTime(
+      tz.local,
+      at.year,
+      at.month,
+      at.day,
+      at.hour,
+      at.minute,
+    );
+    if (!scheduled.isAfter(tz.TZDateTime.now(tz.local))) return;
+
+    await _plugin.zonedSchedule(
+      id: _reengageId,
+      title: title,
+      body: body,
+      scheduledDate: scheduled,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _retentionChannelId,
+          _retentionChannelName,
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+    );
+  }
+
+  /// Geçmişte taranan bir ürün yeni Tarım Bakanlığı listesiyle eşleşince
+  /// tek seferlik yerel bilgilendirme gösterir (id 6002).
+  Future<void> showCounterfeitAlert({
+    required String title,
+    required String body,
+  }) async {
+    await _plugin.show(
+      id: _counterfeitAlertId,
+      title: title,
+      body: body,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _retentionChannelId,
+          _retentionChannelName,
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+    );
+  }
+
+  Future<void> cancelRetentionNotifications() async {
+    await _plugin.cancel(id: _weeklySummaryId);
+    await _plugin.cancel(id: _reengageId);
+    await _plugin.cancel(id: _counterfeitAlertId);
   }
 
   /// Whether the OS currently permits exact alarms (Android 12+'s "Alarms &

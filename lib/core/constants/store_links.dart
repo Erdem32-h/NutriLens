@@ -16,10 +16,22 @@ abstract final class StoreLinks {
       'https://play.google.com/store/account/subscriptions';
   static const _appStoreSubscriptions =
       'https://apps.apple.com/account/subscriptions';
+  static const _playListing =
+      'https://play.google.com/store/apps/details?id=com.nutrilensapp.android';
+  static const _appStoreListing = String.fromEnvironment(
+    'IOS_APP_STORE_URL',
+    defaultValue: 'https://apps.apple.com/app/nutrilens',
+  );
 
   static String subscriptionsFor(TargetPlatform platform) {
     return platform == TargetPlatform.iOS || platform == TargetPlatform.macOS
         ? _appStoreSubscriptions
         : _playSubscriptions;
+  }
+
+  static String appListingFor(TargetPlatform platform) {
+    return platform == TargetPlatform.iOS || platform == TargetPlatform.macOS
+        ? _appStoreListing
+        : _playListing;
   }
 }

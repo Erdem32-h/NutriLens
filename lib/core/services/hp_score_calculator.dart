@@ -26,7 +26,18 @@ class HpScoreResult {
 class HpScoreCalculator {
   final AppDatabase _db;
 
-  const HpScoreCalculator(this._db);
+  static final RegExp _eCodePattern = RegExp(r'^e(\d{3,4}[a-z]?)$');
+  static final RegExp _extractECodePattern = RegExp(
+    r'\bE[\s\-]?(\d{3,4}[a-z]?)\b',
+    caseSensitive: false,
+  );
+  static final RegExp _parenPattern = RegExp(r'\s*\([^)]*\)');
+  static final RegExp _refinedFlourUnPattern = RegExp(r'(^|[^a-z])un([^a-z]|$)');
+
+  List<({String eNumber, List<String> normNames})>? _cachedNameIndex;
+  Map<String, int>? _cachedRiskByCode;
+
+  HpScoreCalculator(this._db);
 
   /// Normalize E-code tags from various formats to "E471" format.
   /// Handles: "en:e471", "E471", "e471", "E 471", "E-471"
@@ -39,7 +50,7 @@ class HpScoreCalculator {
     // Remove spaces and hyphens
     code = code.replaceAll(' ', '').replaceAll('-', '');
     // Ensure starts with 'e' followed by digits
-    final match = RegExp(r'^e(\d{3,4}[a-z]?)$').firstMatch(code);
+    final match = _eCodePattern.firstMatch(code);
     if (match == null) return tag; // Return original if no match
     return 'E${match.group(1)!}';
   }
@@ -49,10 +60,7 @@ class HpScoreCalculator {
   static List<String> extractECodesFromText(String? ingredientsText) {
     if (ingredientsText == null || ingredientsText.isEmpty) return [];
 
-    final matches = RegExp(
-      r'\bE[\s\-]?(\d{3,4}[a-z]?)\b',
-      caseSensitive: false,
-    ).allMatches(ingredientsText);
+    final matches = _extractECodePattern.allMatches(ingredientsText);
 
     final codes = <String>{};
     for (final m in matches) {
@@ -184,71 +192,83 @@ class HpScoreCalculator {
     return codes.toList();
   }
 
+  Future<void> _ensureAdditiveCacheLoaded() async {
+    if (_cachedRiskByCode != null && _cachedNameIndex != null) return;
+    try {
+      final allRows = await _db.select(_db.additives).get();
+      // Do not cache empty results: background seeding may not have completed
+      // yet on first launch, and tests may insert rows after construction.
+      if (allRows.isEmpty) return;
+
+      final riskByCode = <String, int>{};
+      final nameIndex = <({String eNumber, List<String> normNames})>[];
+
+      for (final row in allRows) {
+        riskByCode[row.eNumber] = row.riskLevel;
+
+        final normNames = <String>[];
+        if (row.nameTr != null && row.nameTr!.isNotEmpty) {
+          final cleanTr = row.nameTr!.replaceAll(_parenPattern, '').trim();
+          if (cleanTr.length >= 6) {
+            normNames.add(ScoreConstants.normalizeTurkish(cleanTr));
+          }
+        }
+        final cleanEn = row.nameEn.replaceAll(_parenPattern, '').trim();
+        if (cleanEn.length >= 6) {
+          normNames.add(ScoreConstants.normalizeTurkish(cleanEn));
+        }
+
+        if (normNames.isNotEmpty) {
+          nameIndex.add((eNumber: row.eNumber, normNames: normNames));
+        }
+      }
+
+      _cachedRiskByCode = riskByCode;
+      _cachedNameIndex = nameIndex;
+    } catch (_) {
+      // Leave cache unset so transient DB errors can recover on next call.
+    }
+  }
+
   /// Look up additives in the local DB whose Turkish or English name appears
   /// in [ingredientsText].  Uses normalised (ASCII) comparison so that OCR
   /// errors and missing Turkish diacritics don't prevent matching.
   Future<List<String>> _extractAdditivesByName(String ingredientsText) async {
-    try {
-      final allRows = await _db.select(_db.additives).get();
-      if (allRows.isEmpty) return [];
+    await _ensureAdditiveCacheLoaded();
+    final nameIndex = _cachedNameIndex;
+    if (nameIndex == null || nameIndex.isEmpty) return [];
 
-      final normText = ScoreConstants.normalizeTurkish(ingredientsText);
-      final found = <String>{};
+    final normText = ScoreConstants.normalizeTurkish(ingredientsText);
+    final found = <String>{};
 
-      for (final row in allRows) {
-        // Build candidate names: try Turkish first, then English
-        final candidates = <String>[];
-        if (row.nameTr != null && row.nameTr!.isNotEmpty) {
-          candidates.add(row.nameTr!);
-        }
-        candidates.add(row.nameEn);
-
-        for (final rawName in candidates) {
-          // Strip parenthetical suffixes: "Poligliserol Polirisinoleat (PGPR)"
-          // → "Poligliserol Polirisinoleat"
-          final clean = rawName.replaceAll(RegExp(r'\s*\([^)]*\)'), '').trim();
-
-          // Ignore very short names to avoid false positives
-          if (clean.length < 6) continue;
-
-          final normName = ScoreConstants.normalizeTurkish(clean);
-          if (normText.contains(normName)) {
-            found.add(row.eNumber);
-            break; // Found via this additive, no need to check English name
-          }
+    for (final entry in nameIndex) {
+      for (final normName in entry.normNames) {
+        if (normText.contains(normName)) {
+          found.add(entry.eNumber);
+          break; // Found via this additive, no need to check English name
         }
       }
-
-      return found.toList();
-    } catch (_) {
-      return [];
     }
+
+    return found.toList();
   }
 
   Future<double> _calculateChemicalLoad(List<String> additivesTags) async {
     if (additivesTags.isEmpty) return 0.0;
 
+    await _ensureAdditiveCacheLoaded();
+    final riskByCode = _cachedRiskByCode;
+
     double totalPenalty = 0.0;
 
     for (final tag in additivesTags) {
       final eCode = normalizeECode(tag);
-      final riskLevel = await _getAdditiveRiskLevel(eCode);
+      final riskLevel = riskByCode?[eCode] ?? 3; // Default moderate if not found
       totalPenalty += ScoreConstants.additivePenalties[riskLevel] ?? 10.0;
     }
 
     // Normalize to 0-100 scale, cap at 100
     return min(totalPenalty, 100.0);
-  }
-
-  Future<int> _getAdditiveRiskLevel(String eCode) async {
-    try {
-      final query = _db.select(_db.additives)
-        ..where((t) => t.eNumber.equals(eCode));
-      final row = await query.getSingleOrNull();
-      return row?.riskLevel ?? 3; // Default moderate if not found
-    } catch (_) {
-      return 3; // Default moderate on error
-    }
   }
 
   double _calculateRiskFactor(NutrimentsEntity n) {
@@ -296,7 +316,7 @@ class HpScoreCalculator {
     final hasAddedSugar = ScoreConstants.addedSugarPatterns.any(text.contains);
     final hasRefinedFlour =
         ScoreConstants.refinedFlourPatterns.any(text.contains) ||
-        RegExp(r'(^|[^a-z])un([^a-z]|$)').hasMatch(text);
+        _refinedFlourUnPattern.hasMatch(text);
 
     var penalty = 0.0;
     if (hasAddedSugar) penalty += ScoreConstants.addedSugarPenalty;

@@ -2838,4 +2838,146 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get weightLowGoalNote =>
       'Esta meta está abaixo da faixa saudável para sua altura, por isso não reduzimos sua meta diária de calorias. Recomendamos consultar um profissional de saúde.';
+
+  @override
+  String get activityTitle => 'Atividade de hoje';
+
+  @override
+  String get activityRefresh => 'Atualizar';
+
+  @override
+  String get activityDisconnect => 'Desconectar';
+
+  @override
+  String get activityNoData => 'Ainda não há dados de atividade para hoje.';
+
+  @override
+  String get activityStepsLabel => 'Passos';
+
+  @override
+  String get activityBurnedLabel => 'Calorias ativas';
+
+  @override
+  String get activityNotAddedNote =>
+      'Não é somado ao seu limite alimentar; apenas informativo.';
+
+  @override
+  String get activityConnectBody =>
+      'Veja passos e calorias ativas do dispositivo (somente leitura).';
+
+  @override
+  String get activityConnectFailed =>
+      'Permissão de saúde não concedida ou indisponível neste dispositivo.';
+
+  @override
+  String get activityConnectCta => 'Conectar';
+
+  @override
+  String get adaptiveCalorieTitle => 'Meta calórica adaptativa';
+
+  @override
+  String adaptiveCalorieBody(
+    int avgIntakeKcal,
+    int suggestedTargetKcal,
+    String deltaText,
+  ) {
+    return 'Com base na média de $avgIntakeKcal kcal e na tendência do peso, você pode ajustar sua meta diária para $suggestedTargetKcal kcal ($deltaText).';
+  }
+
+  @override
+  String adaptiveCalorieApply(int kcal) {
+    return 'Aplicar $kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieDismiss => 'Agora não';
+
+  @override
+  String adaptiveCalorieActive(int kcal) {
+    return 'Meta adaptativa ativa: $kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieReset => 'Usar fórmula';
+
+  @override
+  String get weeklySummaryNotifTitle => 'Seu resumo semanal está pronto';
+
+  @override
+  String weeklySummaryNotifBody(int meals, int glasses) {
+    return 'Nesta semana você registrou $meals refeições e $glasses copos de água.';
+  }
+
+  @override
+  String get dormantReengageTitle => 'Continue de onde parou';
+
+  @override
+  String get dormantReengageBody =>
+      'Quando quiser registrar uma refeição ou água hoje, estamos aqui.';
+
+  @override
+  String weeklySummaryShareMeals(int count) {
+    return '$count refeições';
+  }
+
+  @override
+  String get weeklySummaryShareAvgKcal => 'Média diária de calorias';
+
+  @override
+  String updateBannerTitle(String version) {
+    return 'Nova versão disponível ($version)';
+  }
+
+  @override
+  String get updateBannerBody =>
+      'Atualize o app para receber as últimas melhorias.';
+
+  @override
+  String get updateBannerAction => 'Atualizar';
+
+  @override
+  String get updateBannerLater => 'Depois';
+
+  @override
+  String get pastScanCounterfeitTitle =>
+      'Um produto escaneado está na lista oficial';
+
+  @override
+  String pastScanCounterfeitBody(String product, String brand) {
+    return '$product ($brand) corresponde à lista oficial de segurança alimentar.';
+  }
+
+  @override
+  String get firstContributorThanks =>
+      'Você foi a primeira pessoa a adicionar este produto! Os próximos usuários serão beneficiados.';
+
+  @override
+  String firstContributorWithCredits(int credits) {
+    return 'Você foi a primeira pessoa a adicionar este produto! Os próximos usuários serão beneficiados (+$credits créditos).';
+  }
+
+  @override
+  String get customThresholdsTitle => 'Limites personalizados (Premium)';
+
+  @override
+  String get customThresholdsReset => 'Restaurar padrões';
+
+  @override
+  String get customThresholdsSubtitle =>
+      'Defina seus limites por 100 g (metade para bebidas).';
+
+  @override
+  String get thresholdMaxSugar => 'Máx. açúcar (100 g)';
+
+  @override
+  String get thresholdMaxSalt => 'Máx. sal (100 g)';
+
+  @override
+  String get thresholdMaxSatFat => 'Máx. gordura saturada (100 g)';
+
+  @override
+  String get thresholdMinFiber => 'Mín. fibra (100 g)';
+
+  @override
+  String get thresholdMinProtein => 'Mín. proteína (100 g)';
 }

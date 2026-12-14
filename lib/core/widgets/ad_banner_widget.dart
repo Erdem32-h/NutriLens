@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../constants/ad_constants.dart';
 import '../providers/monetization_provider.dart';
+import '../services/ad_service.dart';
 
 /// Space reserved under the banner for the scanner button's overhang.
 ///
@@ -22,6 +23,7 @@ class AdBannerWidget extends ConsumerStatefulWidget {
 class _AdBannerWidgetState extends ConsumerState<AdBannerWidget> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
+  bool _isLoading = false;
 
   @override
   void didChangeDependencies() {
@@ -30,29 +32,44 @@ class _AdBannerWidgetState extends ConsumerState<AdBannerWidget> {
   }
 
   Future<void> _loadAd() async {
-    if (!AdConstants.isAdMobEnabled) return;
+    if (!AdConstants.isAdMobEnabled ||
+        _isLoading ||
+        _bannerAd != null ||
+        ref.read(isPremiumProvider)) {
+      return;
+    }
 
-    final adSize = await AdSize.getAnchoredAdaptiveBannerAdSize(
-      Orientation.portrait,
-      MediaQuery.of(context).size.width.truncate(),
-    );
+    final width = MediaQuery.sizeOf(context).width.truncate();
+    _isLoading = true;
+    try {
+      await AdService.ready;
+      if (!mounted || ref.read(isPremiumProvider)) return;
 
-    if (adSize == null) return;
+      final adSize = await AdSize.getAnchoredAdaptiveBannerAdSize(
+        Orientation.portrait,
+        width,
+      );
 
-    _bannerAd = BannerAd(
-      adUnitId: AdConstants.bannerAdUnitId,
-      size: adSize,
-      request: AdConstants.adRequest,
-      listener: BannerAdListener(
-        onAdLoaded: (_) {
-          if (mounted) setState(() => _isLoaded = true);
-        },
-        onAdFailedToLoad: (ad, error) {
-          ad.dispose();
-          debugPrint('[AdBanner] Failed to load: ${error.message}');
-        },
-      ),
-    )..load();
+      if (adSize == null || !mounted || ref.read(isPremiumProvider)) return;
+
+      _bannerAd = BannerAd(
+        adUnitId: AdConstants.bannerAdUnitId,
+        size: adSize,
+        request: AdConstants.adRequest,
+        listener: BannerAdListener(
+          onAdLoaded: (_) {
+            if (mounted) setState(() => _isLoaded = true);
+          },
+          onAdFailedToLoad: (ad, error) {
+            ad.dispose();
+            _bannerAd = null;
+            debugPrint('[AdBanner] Failed to load: ${error.message}');
+          },
+        ),
+      )..load();
+    } finally {
+      _isLoading = false;
+    }
   }
 
   @override
@@ -63,6 +80,14 @@ class _AdBannerWidgetState extends ConsumerState<AdBannerWidget> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<bool>(isPremiumProvider, (_, isPrem) {
+      if (isPrem && _bannerAd != null) {
+        _bannerAd!.dispose();
+        _bannerAd = null;
+        if (mounted) setState(() => _isLoaded = false);
+      }
+    });
+
     final isPremium = ref.watch(isPremiumProvider);
 
     if (isPremium || !_isLoaded || _bannerAd == null) {

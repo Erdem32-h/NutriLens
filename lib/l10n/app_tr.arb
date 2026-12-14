@@ -1294,5 +1294,87 @@
   "weightReminderSchedule": "Son kaydından bir hafta sonra, 09:00'da",
   "weightReminderTitle": "Kilonu kaydet",
   "weightReminderBody": "Bir dakikan varsa bu haftaki kilonu ekle.",
-  "weightLowGoalNote": "Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz."
+  "weightLowGoalNote": "Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz.",
+  "activityTitle": "Bugünkü hareket",
+  "activityRefresh": "Yenile",
+  "activityDisconnect": "Bağlantıyı kes",
+  "activityNoData": "Bugün için henüz hareket verisi yok.",
+  "activityStepsLabel": "Adım",
+  "activityBurnedLabel": "Yakılan aktif kalori",
+  "activityNotAddedNote": "Yemek bütçesine eklenmez, yalnızca bilgi amaçlıdır.",
+  "activityConnectBody": "Adım ve yakılan kaloriyi cihazından salt okuma ile gör.",
+  "activityConnectFailed": "Sağlık verisi izni verilmedi veya cihazda kullanılamıyor.",
+  "activityConnectCta": "Bağla",
+  "adaptiveCalorieTitle": "Uyarlanan kalori hedefi",
+  "adaptiveCalorieBody": "Son öğün ortalaman {avgIntakeKcal} kcal ve kilo gidişatına göre günlük hedefin {suggestedTargetKcal} kcal ({deltaText}) olarak güncellenebilir.",
+  "@adaptiveCalorieBody": {
+    "placeholders": {
+      "avgIntakeKcal": { "type": "int" },
+      "suggestedTargetKcal": { "type": "int" },
+      "deltaText": { "type": "String" }
+    }
+  },
+  "adaptiveCalorieApply": "{kcal} kcal uygula",
+  "@adaptiveCalorieApply": {
+    "placeholders": {
+      "kcal": { "type": "int" }
+    }
+  },
+  "adaptiveCalorieDismiss": "Şimdi değil",
+  "adaptiveCalorieActive": "Uyarlanmış hedef aktif: {kcal} kcal",
+  "@adaptiveCalorieActive": {
+    "placeholders": {
+      "kcal": { "type": "int" }
+    }
+  },
+  "adaptiveCalorieReset": "Formüle dön",
+  "weeklySummaryNotifTitle": "Haftalık özetin hazır",
+  "weeklySummaryNotifBody": "Bu hafta {meals} öğün ve {glasses} bardak su kaydettin.",
+  "@weeklySummaryNotifBody": {
+    "placeholders": {
+      "meals": { "type": "int" },
+      "glasses": { "type": "int" }
+    }
+  },
+  "dormantReengageTitle": "NutriLens'te kaldığın yerden devam et",
+  "dormantReengageBody": "Bugün bir öğün veya su kaydı eklemek istersen buradayız.",
+  "weeklySummaryShareMeals": "{count} öğün",
+  "@weeklySummaryShareMeals": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "weeklySummaryShareAvgKcal": "Günlük ortalama kalori",
+  "updateBannerTitle": "Yeni sürüm hazır ({version})",
+  "@updateBannerTitle": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "updateBannerBody": "Güncel özellikler ve iyileştirmeler için uygulamayı güncelleyebilirsin.",
+  "updateBannerAction": "Güncelle",
+  "updateBannerLater": "Sonra",
+  "pastScanCounterfeitTitle": "Taradığın bir ürün resmi listede",
+  "pastScanCounterfeitBody": "{product} ({brand}) Tarım Bakanlığı listesinde eşleşti.",
+  "@pastScanCounterfeitBody": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "brand": { "type": "String" }
+    }
+  },
+  "firstContributorThanks": "Bu ürünü ekleyen ilk kişisin! Sonraki tarayanlar bundan faydalanacak.",
+  "firstContributorWithCredits": "Bu ürünü ekleyen ilk kişisin! Sonraki tarayanlar bundan faydalanacak (+{credits} tarama hakkı).",
+  "@firstContributorWithCredits": {
+    "placeholders": {
+      "credits": { "type": "int" }
+    }
+  },
+  "customThresholdsTitle": "Özel besin eşikleri (Premium)",
+  "customThresholdsReset": "Varsayılana dön",
+  "customThresholdsSubtitle": "100 g başına kişisel sınırlarını belirle (sıvılarda yarıya iner).",
+  "thresholdMaxSugar": "Maks. şeker (100 g)",
+  "thresholdMaxSalt": "Maks. tuz (100 g)",
+  "thresholdMaxSatFat": "Maks. doymuş yağ (100 g)",
+  "thresholdMinFiber": "Min. lif (100 g)",
+  "thresholdMinProtein": "Min. protein (100 g)"
 }

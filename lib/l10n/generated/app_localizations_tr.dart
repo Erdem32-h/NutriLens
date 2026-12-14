@@ -2821,4 +2821,145 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get weightLowGoalNote =>
       'Bu hedef, boyuna göre sağlıklı aralığın altında. Günlük kalori hedefini bu yüzden düşürmüyoruz. Bir sağlık uzmanına danışmanı öneririz.';
+
+  @override
+  String get activityTitle => 'Bugünkü hareket';
+
+  @override
+  String get activityRefresh => 'Yenile';
+
+  @override
+  String get activityDisconnect => 'Bağlantıyı kes';
+
+  @override
+  String get activityNoData => 'Bugün için henüz hareket verisi yok.';
+
+  @override
+  String get activityStepsLabel => 'Adım';
+
+  @override
+  String get activityBurnedLabel => 'Yakılan aktif kalori';
+
+  @override
+  String get activityNotAddedNote =>
+      'Yemek bütçesine eklenmez, yalnızca bilgi amaçlıdır.';
+
+  @override
+  String get activityConnectBody =>
+      'Adım ve yakılan kaloriyi cihazından salt okuma ile gör.';
+
+  @override
+  String get activityConnectFailed =>
+      'Sağlık verisi izni verilmedi veya cihazda kullanılamıyor.';
+
+  @override
+  String get activityConnectCta => 'Bağla';
+
+  @override
+  String get adaptiveCalorieTitle => 'Uyarlanan kalori hedefi';
+
+  @override
+  String adaptiveCalorieBody(
+    int avgIntakeKcal,
+    int suggestedTargetKcal,
+    String deltaText,
+  ) {
+    return 'Son öğün ortalaman $avgIntakeKcal kcal ve kilo gidişatına göre günlük hedefin $suggestedTargetKcal kcal ($deltaText) olarak güncellenebilir.';
+  }
+
+  @override
+  String adaptiveCalorieApply(int kcal) {
+    return '$kcal kcal uygula';
+  }
+
+  @override
+  String get adaptiveCalorieDismiss => 'Şimdi değil';
+
+  @override
+  String adaptiveCalorieActive(int kcal) {
+    return 'Uyarlanmış hedef aktif: $kcal kcal';
+  }
+
+  @override
+  String get adaptiveCalorieReset => 'Formüle dön';
+
+  @override
+  String get weeklySummaryNotifTitle => 'Haftalık özetin hazır';
+
+  @override
+  String weeklySummaryNotifBody(int meals, int glasses) {
+    return 'Bu hafta $meals öğün ve $glasses bardak su kaydettin.';
+  }
+
+  @override
+  String get dormantReengageTitle => 'NutriLens\'te kaldığın yerden devam et';
+
+  @override
+  String get dormantReengageBody =>
+      'Bugün bir öğün veya su kaydı eklemek istersen buradayız.';
+
+  @override
+  String weeklySummaryShareMeals(int count) {
+    return '$count öğün';
+  }
+
+  @override
+  String get weeklySummaryShareAvgKcal => 'Günlük ortalama kalori';
+
+  @override
+  String updateBannerTitle(String version) {
+    return 'Yeni sürüm hazır ($version)';
+  }
+
+  @override
+  String get updateBannerBody =>
+      'Güncel özellikler ve iyileştirmeler için uygulamayı güncelleyebilirsin.';
+
+  @override
+  String get updateBannerAction => 'Güncelle';
+
+  @override
+  String get updateBannerLater => 'Sonra';
+
+  @override
+  String get pastScanCounterfeitTitle => 'Taradığın bir ürün resmi listede';
+
+  @override
+  String pastScanCounterfeitBody(String product, String brand) {
+    return '$product ($brand) Tarım Bakanlığı listesinde eşleşti.';
+  }
+
+  @override
+  String get firstContributorThanks =>
+      'Bu ürünü ekleyen ilk kişisin! Sonraki tarayanlar bundan faydalanacak.';
+
+  @override
+  String firstContributorWithCredits(int credits) {
+    return 'Bu ürünü ekleyen ilk kişisin! Sonraki tarayanlar bundan faydalanacak (+$credits tarama hakkı).';
+  }
+
+  @override
+  String get customThresholdsTitle => 'Özel besin eşikleri (Premium)';
+
+  @override
+  String get customThresholdsReset => 'Varsayılana dön';
+
+  @override
+  String get customThresholdsSubtitle =>
+      '100 g başına kişisel sınırlarını belirle (sıvılarda yarıya iner).';
+
+  @override
+  String get thresholdMaxSugar => 'Maks. şeker (100 g)';
+
+  @override
+  String get thresholdMaxSalt => 'Maks. tuz (100 g)';
+
+  @override
+  String get thresholdMaxSatFat => 'Maks. doymuş yağ (100 g)';
+
+  @override
+  String get thresholdMinFiber => 'Min. lif (100 g)';
+
+  @override
+  String get thresholdMinProtein => 'Min. protein (100 g)';
 }

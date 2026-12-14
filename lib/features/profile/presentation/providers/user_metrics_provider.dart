@@ -1,11 +1,27 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/services/calorie_target_calculator.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../product/presentation/providers/product_provider.dart';
+import '../../data/adaptive_calorie_store.dart';
 import '../../data/datasources/user_metrics_local_datasource.dart';
 import '../../data/datasources/user_metrics_remote_datasource.dart';
 import '../../domain/entities/user_metrics_entity.dart';
+
+final adaptiveCalorieStoreProvider = Provider<AdaptiveCalorieStore?>((ref) {
+  try {
+    return AdaptiveCalorieStore(ref.watch(sharedPreferencesProvider));
+  } catch (_) {
+    return null;
+  }
+});
+
+final adaptedCalorieTargetProvider = Provider<int?>((ref) {
+  return ref.watch(adaptiveCalorieStoreProvider)?.adaptedTargetKcal;
+});
 
 final userMetricsLocalDataSourceProvider = Provider<UserMetricsLocalDataSource>(
   (ref) => UserMetricsLocalDataSourceImpl(ref.watch(appDatabaseProvider)),
@@ -31,13 +47,20 @@ final userMetricsProvider = FutureProvider<UserMetricsEntity?>((ref) async {
 
 /// Günlük kalori hedefi. Metrics girilmemişse besin etiketlerinin klasik
 /// 2000 kcal varsayımına düşer — hiçbir ekran metrics'in varlığına bağımlı
-/// olmamalı.
+/// olmamalı. Uyarlanmış hedef kayıtlıysa ve güvenli tabanın (max(BMR, 1200))
+/// üzerindeyse o kullanılır.
 final dailyCalorieTargetProvider = Provider<int>((ref) {
   final metrics = ref.watch(userMetricsProvider).value;
   if (metrics == null) return kDefaultDailyCalories;
-  return calculateCalorieTarget(
+  final calc = calculateCalorieTarget(
     metrics.toCalculatorInput(DateTime.now()),
-  ).target;
+  );
+  final adapted = ref.watch(adaptedCalorieTargetProvider);
+  final safeFloor = math.max(calc.bmr, 1200);
+  if (adapted != null && adapted >= safeFloor) {
+    return adapted;
+  }
+  return calc.target;
 });
 
 /// Kişisel hedef VARSA değeri, yoksa null. Dipnotun/yüzdeliklerin hangi metni

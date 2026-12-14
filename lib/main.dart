@@ -162,24 +162,25 @@ void _bootApp() {
 
       // Wrap bootstrap so a hung or failing init step can never starve
       // runApp(). The total timeout is intentionally larger than the
-      // sum of internal step timeouts as a safety net.
-      await bootstrap().timeout(
+      // sum of internal step timeouts as a safety net. Load SharedPreferences
+      // concurrently with bootstrap().
+      final prefsFuture = SharedPreferences.getInstance()
+          .timeout(const Duration(seconds: 5))
+          .then<SharedPreferences?>((p) => p)
+          .catchError((Object e) {
+            // ignore: avoid_print
+            print('[boot prefs] SharedPreferences failed: $e');
+            return null;
+          });
+      final bootFuture = bootstrap().timeout(
         const Duration(seconds: 35),
         onTimeout: () {
           // ignore: avoid_print
           print('[boot 99] bootstrap total timeout — proceeding anyway');
         },
       );
-
-      SharedPreferences? sharedPreferences;
-      try {
-        sharedPreferences = await SharedPreferences.getInstance().timeout(
-          const Duration(seconds: 5),
-        );
-      } catch (e) {
-        // ignore: avoid_print
-        print('[boot prefs] SharedPreferences failed: $e');
-      }
+      await Future.wait<void>([bootFuture, prefsFuture]);
+      final sharedPreferences = await prefsFuture;
 
       // Supabase client access can throw if `Supabase.initialize` never
       // finished. We default to passing it through only when we KNOW it

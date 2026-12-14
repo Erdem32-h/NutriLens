@@ -1,7 +1,7 @@
 name: nutrilens
 description: "KlikTag-inspired food barcode scanner with health scoring, additive analysis, and personalized dietary filtering."
 publish_to: 'none'
-version: 1.5.6+26
+version: 1.5.7+27
 
 environment:
   sdk: ^3.9.2
@@ -100,6 +100,7 @@ dependencies:
   flutter_timezone: ^5.1.0
   adhan_dart: ^2.0.1
   geolocator: ^14.0.2
+  health: 13.3.1
   sign_in_with_apple: ^8.1.0
 
 dev_dependencies:

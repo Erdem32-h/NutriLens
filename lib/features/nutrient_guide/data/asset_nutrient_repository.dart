@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../domain/entities/nutrient_entity.dart';
@@ -20,7 +21,9 @@ class AssetNutrientRepository implements NutrientRepository {
     final cached = _cache;
     if (cached != null) return cached;
 
-    final load = _bundle.loadString(assetPath).then(parseNutrients);
+    final load = _bundle
+        .loadString(assetPath)
+        .then((raw) => compute(parseNutrients, raw));
     _cache = load;
     // A failed load must not stick: the screen's "try again" re-calls getAll.
     load.catchError((Object _) {

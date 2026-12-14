@@ -2801,4 +2801,144 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get weightLowGoalNote =>
       'هذا الهدف أقل من النطاق الصحي لطولك، لذلك لا نخفض هدف السعرات اليومي. ننصحك باستشارة مختص صحي.';
+
+  @override
+  String get activityTitle => 'نشاط اليوم';
+
+  @override
+  String get activityRefresh => 'تحديث';
+
+  @override
+  String get activityDisconnect => 'فصل الاتصال';
+
+  @override
+  String get activityNoData => 'لا توجد بيانات نشاط لليوم بعد.';
+
+  @override
+  String get activityStepsLabel => 'الخطوات';
+
+  @override
+  String get activityBurnedLabel => 'السعرات النشطة المحروقة';
+
+  @override
+  String get activityNotAddedNote => 'لا تُضاف إلى ميزانية الطعام، للعلم فقط.';
+
+  @override
+  String get activityConnectBody =>
+      'اعرض الخطوات والسعرات النشطة من جهازك (للقراءة فقط).';
+
+  @override
+  String get activityConnectFailed =>
+      'لم يتم منح إذن الصحة أو غير متاح على هذا الجهاز.';
+
+  @override
+  String get activityConnectCta => 'ربط';
+
+  @override
+  String get adaptiveCalorieTitle => 'هدف السعرات المتكيّف';
+
+  @override
+  String adaptiveCalorieBody(
+    int avgIntakeKcal,
+    int suggestedTargetKcal,
+    String deltaText,
+  ) {
+    return 'بناءً على متوسط تناولك $avgIntakeKcal سعرة واتجاه الوزن، يمكنك تعديل هدفك اليومي إلى $suggestedTargetKcal سعرة ($deltaText).';
+  }
+
+  @override
+  String adaptiveCalorieApply(int kcal) {
+    return 'تطبيق $kcal سعرة';
+  }
+
+  @override
+  String get adaptiveCalorieDismiss => 'ليس الآن';
+
+  @override
+  String adaptiveCalorieActive(int kcal) {
+    return 'الهدف المتكيّف نشط: $kcal سعرة';
+  }
+
+  @override
+  String get adaptiveCalorieReset => 'العودة للصيغة';
+
+  @override
+  String get weeklySummaryNotifTitle => 'ملخصك الأسبوعي جاهز';
+
+  @override
+  String weeklySummaryNotifBody(int meals, int glasses) {
+    return 'هذا الأسبوع سجّلت $meals وجبة و$glasses كوب ماء.';
+  }
+
+  @override
+  String get dormantReengageTitle => 'أكمل من حيث توقفت';
+
+  @override
+  String get dormantReengageBody =>
+      'متى أردت تسجيل وجبة أو ماء اليوم، نحن هنا.';
+
+  @override
+  String weeklySummaryShareMeals(int count) {
+    return '$count وجبة';
+  }
+
+  @override
+  String get weeklySummaryShareAvgKcal => 'متوسط السعرات اليومي';
+
+  @override
+  String updateBannerTitle(String version) {
+    return 'يتوفر تحديث جديد ($version)';
+  }
+
+  @override
+  String get updateBannerBody =>
+      'حدّث التطبيق للحصول على أحدث الميزات والتحسينات.';
+
+  @override
+  String get updateBannerAction => 'تحديث';
+
+  @override
+  String get updateBannerLater => 'لاحقًا';
+
+  @override
+  String get pastScanCounterfeitTitle => 'منتج ممسوح ظهر في القائمة الرسمية';
+
+  @override
+  String pastScanCounterfeitBody(String product, String brand) {
+    return '$product ($brand) يطابق قائمة السلامة الغذائية الرسمية.';
+  }
+
+  @override
+  String get firstContributorThanks =>
+      'أنت أول من أضاف هذا المنتج! سيستفيد المستخدمون القادمون منه.';
+
+  @override
+  String firstContributorWithCredits(int credits) {
+    return 'أنت أول من أضاف هذا المنتج! سيستفيد المستخدمون القادمون منه (+$credits رصيد فحص).';
+  }
+
+  @override
+  String get customThresholdsTitle => 'حدود غذائية مخصصة (بريميوم)';
+
+  @override
+  String get customThresholdsReset => 'إعادة الافتراضي';
+
+  @override
+  String get customThresholdsSubtitle =>
+      'حدّد حدودك لكل 100 غ (تُقسم للنصف للمشروبات).';
+
+  @override
+  String get thresholdMaxSugar => 'أقصى سكر (100 غ)';
+
+  @override
+  String get thresholdMaxSalt => 'أقصى ملح (100 غ)';
+
+  @override
+  String get thresholdMaxSatFat => 'أقصى دهون مشبعة (100 غ)';
+
+  @override
+  String get thresholdMinFiber => 'أدنى ألياف (100 غ)';
+
+  @override
+  String get thresholdMinProtein => 'أدنى بروتين (100 غ)';
 }

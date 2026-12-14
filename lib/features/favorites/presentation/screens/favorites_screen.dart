@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -347,6 +348,8 @@ class _BlacklistTab extends ConsumerWidget {
 // ── Favorite Tile ─────────────────────────────────────────────────────────────
 
 class _FavoriteTile extends ConsumerWidget {
+  static final _dateFormat = DateFormat('dd MMM yyyy', 'tr');
+
   final ScanHistoryWithProduct item;
   final bool selectMode;
   final bool isSelected;
@@ -361,12 +364,12 @@ class _FavoriteTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dateFormat = DateFormat('dd MMM yyyy', 'tr');
     final isAiFood = item.barcode.startsWith('ai_');
     final displayName = item.productName ?? item.barcode;
     final subtitle = isAiFood
         ? context.l10n.aiEstimate
         : (item.brands ?? item.barcode);
+    final effectiveScore = item.effectiveHpScore;
 
     return AppTapCard(
       onLongPress: selectMode ? null : () => _showRemoveDialog(context, ref),
@@ -413,10 +416,12 @@ class _FavoriteTile extends ConsumerWidget {
                   : item.imageUrl != null
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        item.imageUrl!,
+                      child: CachedNetworkImage(
+                        imageUrl: item.imageUrl!,
                         fit: BoxFit.cover,
-                        errorBuilder: (ctx, e, s) => Icon(
+                        memCacheWidth: 160,
+                        memCacheHeight: 160,
+                        errorWidget: (ctx, e, s) => Icon(
                           Icons.favorite_rounded,
                           color: context.colors.textMuted,
                         ),
@@ -456,7 +461,7 @@ class _FavoriteTile extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    dateFormat.format(item.scannedAt),
+                    _dateFormat.format(item.scannedAt),
                     style: TextStyle(
                       fontSize: 11,
                       color: context.colors.textMuted.withValues(alpha: 0.7),
@@ -467,13 +472,11 @@ class _FavoriteTile extends ConsumerWidget {
             ),
 
             // HP Score badge
-            if (item.effectiveHpScore != null) ...[
+            if (effectiveScore != null) ...[
               const SizedBox(width: 8),
               Builder(
                 builder: (ctx) {
-                  final gauge = ScoreConstants.hpToGauge(
-                    item.effectiveHpScore!,
-                  );
+                  final gauge = ScoreConstants.hpToGauge(effectiveScore);
                   final color = ctx.colors.gaugeColor(gauge);
                   return Container(
                     padding: const EdgeInsets.symmetric(
@@ -485,7 +488,7 @@ class _FavoriteTile extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      '${ScoreConstants.displayHp(item.effectiveHpScore!)}/100',
+                      '${ScoreConstants.displayHp(effectiveScore)}/100',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -572,13 +575,14 @@ class _FavoriteTile extends ConsumerWidget {
 // ── Blacklist Tile ────────────────────────────────────────────────────────────
 
 class _BlacklistTile extends ConsumerWidget {
+  static final _dateFormat = DateFormat('dd MMM yyyy', 'tr');
+
   final ScanHistoryWithProduct item;
 
   const _BlacklistTile({required this.item});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dateFormat = DateFormat('dd MMM yyyy', 'tr');
     final displayName = item.productName ?? item.barcode;
 
     return AppTapCard(
@@ -606,10 +610,12 @@ class _BlacklistTile extends ConsumerWidget {
               child: item.imageUrl != null
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        item.imageUrl!,
+                      child: CachedNetworkImage(
+                        imageUrl: item.imageUrl!,
                         fit: BoxFit.cover,
-                        errorBuilder: (ctx, e, s) => Icon(
+                        memCacheWidth: 160,
+                        memCacheHeight: 160,
+                        errorWidget: (ctx, e, s) => Icon(
                           Icons.block,
                           color: Colors.orange.withValues(alpha: 0.7),
                         ),
@@ -651,7 +657,7 @@ class _BlacklistTile extends ConsumerWidget {
                   ],
                   const SizedBox(height: 4),
                   Text(
-                    dateFormat.format(item.scannedAt),
+                    _dateFormat.format(item.scannedAt),
                     style: TextStyle(
                       fontSize: 11,
                       color: context.colors.textMuted.withValues(alpha: 0.7),

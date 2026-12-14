@@ -149,6 +149,7 @@ final categoryRecommendationsProvider =
     ) async {
       final source = ref.watch(communityProductSourceProvider);
       final priorities = ref.watch(personalPrioritiesProvider);
+      final thresholds = ref.watch(personalThresholdsProvider);
       final filters = ref.watch(healthFiltersProvider);
 
       final candidates = await source.getTopByCategory(
@@ -162,6 +163,7 @@ final categoryRecommendationsProvider =
         activeDiets: filters.diets,
         activeOils: filters.oils,
         activeChemicals: filters.chemicals,
+        thresholds: thresholds,
         limit: 3,
       );
     });
@@ -185,6 +187,7 @@ final shoppingListSummaryProvider = FutureProvider<ShoppingListSummary>((
 
   final db = ref.watch(appDatabaseProvider);
   final priorities = ref.watch(personalPrioritiesProvider);
+  final thresholds = ref.watch(personalThresholdsProvider);
   final filters = ref.watch(healthFiltersProvider);
 
   final barcodes = items
@@ -218,6 +221,7 @@ final shoppingListSummaryProvider = FutureProvider<ShoppingListSummary>((
         activeDiets: filters.diets,
         activeOils: filters.oils,
         activeChemicals: filters.chemicals,
+        thresholds: thresholds,
       );
       fitLevel = fit.level;
     }

@@ -153,29 +153,31 @@ final scanHistoryProvider = FutureProvider<List<ScanHistoryWithProduct>>((
         .order('scanned_at', ascending: false)
         .limit(50);
 
+    final rows = response as List<dynamic>;
+    final barcodes = rows
+        .map((r) => (r as Map<String, dynamic>)['barcode'] as String)
+        .toList(growable: false);
     final productLocal = ref.watch(productLocalDataSourceProvider);
-    remoteResults = await Future.wait(
-      (response as List<dynamic>).map((row) async {
-        final map = row as Map<String, dynamic>;
-        final barcode = map['barcode'] as String;
-        // Enrich with local product cache for display info
-        final product = await productLocal.getProduct(barcode);
-        return ScanHistoryWithProduct(
-          id: map['id'] as String,
-          barcode: barcode,
-          scannedAt: DateTime.parse(map['scanned_at'] as String),
-          hpScoreAtScan: map['hp_score_at_scan'] != null
-              ? (map['hp_score_at_scan'] as num).toDouble()
-              : null,
-          productName: product?.productName,
-          brands: product?.brands,
-          imageUrl: product?.imageUrl,
-          ingredientsText: product?.ingredientsText,
-          currentHpScore: product?.calculatedHpScore,
-          hpScoreVersion: product?.hpScoreVersion,
-        );
-      }),
-    );
+    final productsByBarcode = await productLocal.getProductsByBarcodes(barcodes);
+    remoteResults = rows.map((row) {
+      final map = row as Map<String, dynamic>;
+      final barcode = map['barcode'] as String;
+      final product = productsByBarcode[barcode];
+      return ScanHistoryWithProduct(
+        id: map['id'] as String,
+        barcode: barcode,
+        scannedAt: DateTime.parse(map['scanned_at'] as String),
+        hpScoreAtScan: map['hp_score_at_scan'] != null
+            ? (map['hp_score_at_scan'] as num).toDouble()
+            : null,
+        productName: product?.productName,
+        brands: product?.brands,
+        imageUrl: product?.imageUrl,
+        ingredientsText: product?.ingredientsText,
+        currentHpScore: product?.calculatedHpScore,
+        hpScoreVersion: product?.hpScoreVersion,
+      );
+    }).toList();
   } catch (_) {
     // Supabase unreachable — show the local cache alone.
     unawaited(_enrichMissingProducts(ref, localResults));
@@ -282,25 +284,27 @@ final favoritesProvider = FutureProvider<List<ScanHistoryWithProduct>>((
         .order('added_at', ascending: false);
 
     final rows = response as List<dynamic>;
+    final barcodes = rows
+        .map((r) => (r as Map<String, dynamic>)['barcode'] as String)
+        .toList(growable: false);
     final productLocal = ref.watch(productLocalDataSourceProvider);
-    final results = await Future.wait(
-      rows.map((row) async {
-        final map = row as Map<String, dynamic>;
-        final barcode = map['barcode'] as String;
-        final product = await productLocal.getProduct(barcode);
-        return ScanHistoryWithProduct(
-          id: map['id'] as String,
-          barcode: barcode,
-          scannedAt: DateTime.parse(map['added_at'] as String),
-          hpScoreAtScan: null,
-          productName: product?.productName,
-          brands: product?.brands,
-          imageUrl: product?.imageUrl,
-          ingredientsText: product?.ingredientsText,
-          currentHpScore: product?.calculatedHpScore,
-        );
-      }),
-    );
+    final productsByBarcode = await productLocal.getProductsByBarcodes(barcodes);
+    final results = rows.map((row) {
+      final map = row as Map<String, dynamic>;
+      final barcode = map['barcode'] as String;
+      final product = productsByBarcode[barcode];
+      return ScanHistoryWithProduct(
+        id: map['id'] as String,
+        barcode: barcode,
+        scannedAt: DateTime.parse(map['added_at'] as String),
+        hpScoreAtScan: null,
+        productName: product?.productName,
+        brands: product?.brands,
+        imageUrl: product?.imageUrl,
+        ingredientsText: product?.ingredientsText,
+        currentHpScore: product?.calculatedHpScore,
+      );
+    }).toList();
     unawaited(_enrichMissingProducts(ref, results));
     return results;
   } catch (_) {
@@ -414,25 +418,27 @@ final blacklistProvider = FutureProvider<List<ScanHistoryWithProduct>>((
         .order('added_at', ascending: false);
 
     final rows = response as List<dynamic>;
+    final barcodes = rows
+        .map((r) => (r as Map<String, dynamic>)['barcode'] as String)
+        .toList(growable: false);
     final productLocal = ref.watch(productLocalDataSourceProvider);
-    final results = await Future.wait(
-      rows.map((row) async {
-        final map = row as Map<String, dynamic>;
-        final barcode = map['barcode'] as String;
-        final product = await productLocal.getProduct(barcode);
-        return ScanHistoryWithProduct(
-          id: map['id'] as String,
-          barcode: barcode,
-          scannedAt: DateTime.parse(map['added_at'] as String),
-          hpScoreAtScan: null,
-          productName: product?.productName,
-          brands: product?.brands,
-          imageUrl: product?.imageUrl,
-          ingredientsText: product?.ingredientsText,
-          currentHpScore: product?.calculatedHpScore,
-        );
-      }),
-    );
+    final productsByBarcode = await productLocal.getProductsByBarcodes(barcodes);
+    final results = rows.map((row) {
+      final map = row as Map<String, dynamic>;
+      final barcode = map['barcode'] as String;
+      final product = productsByBarcode[barcode];
+      return ScanHistoryWithProduct(
+        id: map['id'] as String,
+        barcode: barcode,
+        scannedAt: DateTime.parse(map['added_at'] as String),
+        hpScoreAtScan: null,
+        productName: product?.productName,
+        brands: product?.brands,
+        imageUrl: product?.imageUrl,
+        ingredientsText: product?.ingredientsText,
+        currentHpScore: product?.calculatedHpScore,
+      );
+    }).toList();
     unawaited(_enrichMissingProducts(ref, results));
     return results;
   } catch (_) {

@@ -4,7 +4,14 @@ import 'app_colors.dart';
 import 'app_typography.dart';
 
 abstract final class AppTheme {
+  static ThemeData? _dark;
+  static ThemeData? _light;
+
   static ThemeData get dark {
+    return _dark ??= _buildDark();
+  }
+
+  static ThemeData _buildDark() {
     final colors = AppColorsExtension.dark;
 
     final colorScheme = ColorScheme(
@@ -28,6 +35,10 @@ abstract final class AppTheme {
   }
 
   static ThemeData get light {
+    return _light ??= _buildLight();
+  }
+
+  static ThemeData _buildLight() {
     final colors = AppColorsExtension.light;
 
     final colorScheme = ColorScheme(
@@ -55,11 +66,12 @@ abstract final class AppTheme {
     ColorScheme colorScheme,
     Brightness brightness,
   ) {
+    final textTheme = AppTypography.textTheme(colors);
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      textTheme: AppTypography.textTheme(colors),
+      textTheme: textTheme,
       scaffoldBackgroundColor: colors.background,
       extensions: [colors],
       appBarTheme: AppBarTheme(
@@ -199,12 +211,10 @@ abstract final class AppTheme {
       // surface; set them here so no dialog needs its own overrides.
       dialogTheme: DialogThemeData(
         backgroundColor: colors.surfaceCard2,
-        titleTextStyle: AppTypography.textTheme(
-          colors,
-        ).titleLarge?.copyWith(color: colors.textPrimary),
-        contentTextStyle: AppTypography.textTheme(
-          colors,
-        ).bodyMedium?.copyWith(color: colors.textSecondary),
+        titleTextStyle: textTheme.titleLarge?.copyWith(color: colors.textPrimary),
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: colors.textSecondary,
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: colors.surfaceCard2,

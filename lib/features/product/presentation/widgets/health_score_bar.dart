@@ -71,11 +71,13 @@ class HealthScoreBar extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             children: [
               Positioned.fill(
-                child: CustomPaint(
-                  painter: _ArcGaugePainter(
-                    score: shown.toDouble(),
-                    activeColor: gaugeColor,
-                    trackColor: colors.border.withValues(alpha: 0.35),
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _ArcGaugePainter(
+                      score: shown.toDouble(),
+                      activeColor: gaugeColor,
+                      trackColor: colors.border.withValues(alpha: 0.35),
+                    ),
                   ),
                 ),
               ),

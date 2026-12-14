@@ -12,6 +12,9 @@ import '../models/product_dto.dart';
 
 abstract interface class ProductLocalDataSource {
   Future<ProductEntity?> getProduct(String barcode);
+  Future<Map<String, ProductEntity>> getProductsByBarcodes(
+    List<String> barcodes,
+  );
   Future<void> cacheProduct(ProductEntity product);
   Future<bool> isStale(String barcode);
 
@@ -38,27 +41,26 @@ final class ProductLocalDataSourceImpl implements ProductLocalDataSource {
       final row = await query.getSingleOrNull();
       if (row == null) return null;
 
-      return ProductDto.fromDriftRow(
-        barcode: row.barcode,
-        productName: row.productName,
-        brands: row.brands,
-        imageUrl: row.imageUrl,
-        ingredientsText: row.ingredientsText,
-        allergensTags: row.allergensTags,
-        additivesTags: row.additivesTags,
-        novaGroup: row.novaGroup,
-        nutriscoreGrade: row.nutriscoreGrade,
-        nutriments: row.nutriments,
-        categoriesTags: row.categoriesTags,
-        countriesTags: row.countriesTags,
-        hpScore: row.hpScore,
-        hpChemicalLoad: row.hpChemicalLoad,
-        hpRiskFactor: row.hpRiskFactor,
-        hpNutriFactor: row.hpNutriFactor,
-        hpScoreVersion: row.hpScoreVersion,
-      );
+      return _rowToEntity(row);
     } catch (e) {
       throw CacheException('Failed to read cached product: $e');
+    }
+  }
+
+  @override
+  Future<Map<String, ProductEntity>> getProductsByBarcodes(
+    List<String> barcodes,
+  ) async {
+    final unique = barcodes.toSet().toList(growable: false);
+    if (unique.isEmpty) return const {};
+
+    try {
+      final rows = await (_db.select(
+        _db.foodProducts,
+      )..where((t) => t.barcode.isIn(unique))).get();
+      return {for (final row in rows) row.barcode: _rowToEntity(row)};
+    } catch (e) {
+      throw CacheException('Failed to batch-read cached products: $e');
     }
   }
 
@@ -135,32 +137,32 @@ final class ProductLocalDataSourceImpl implements ProductLocalDataSource {
         ..limit(limit);
 
       final rows = await query.get();
-      return rows
-          .map(
-            (row) => ProductDto.fromDriftRow(
-              barcode: row.barcode,
-              productName: row.productName,
-              brands: row.brands,
-              imageUrl: row.imageUrl,
-              ingredientsText: row.ingredientsText,
-              allergensTags: row.allergensTags,
-              additivesTags: row.additivesTags,
-              novaGroup: row.novaGroup,
-              nutriscoreGrade: row.nutriscoreGrade,
-              nutriments: row.nutriments,
-              categoriesTags: row.categoriesTags,
-              countriesTags: row.countriesTags,
-              hpScore: row.hpScore,
-              hpChemicalLoad: row.hpChemicalLoad,
-              hpRiskFactor: row.hpRiskFactor,
-              hpNutriFactor: row.hpNutriFactor,
-              hpScoreVersion: row.hpScoreVersion,
-            ),
-          )
-          .toList();
+      return rows.map(_rowToEntity).toList();
     } catch (e) {
       return [];
     }
+  }
+
+  ProductEntity _rowToEntity(FoodProduct row) {
+    return ProductDto.fromDriftRow(
+      barcode: row.barcode,
+      productName: row.productName,
+      brands: row.brands,
+      imageUrl: row.imageUrl,
+      ingredientsText: row.ingredientsText,
+      allergensTags: row.allergensTags,
+      additivesTags: row.additivesTags,
+      novaGroup: row.novaGroup,
+      nutriscoreGrade: row.nutriscoreGrade,
+      nutriments: row.nutriments,
+      categoriesTags: row.categoriesTags,
+      countriesTags: row.countriesTags,
+      hpScore: row.hpScore,
+      hpChemicalLoad: row.hpChemicalLoad,
+      hpRiskFactor: row.hpRiskFactor,
+      hpNutriFactor: row.hpNutriFactor,
+      hpScoreVersion: row.hpScoreVersion,
+    );
   }
 
   String _listToJsonString(List<String> list) => jsonEncode(list);

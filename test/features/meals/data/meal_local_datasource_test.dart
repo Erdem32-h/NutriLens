@@ -144,4 +144,36 @@ void main() {
     expect(rows.map((m) => m.id).toSet(), {'in-1', 'in-2'});
     expect(rows.first.nutriments.proteins, 20); // tam entity döner
   });
+
+  test('totalCalories returns 0.0 when no meals exist in range', () async {
+    final total = await dataSource.totalCalories(
+      userId: 'user-1',
+      from: DateTime(2026, 4, 26),
+      to: DateTime(2026, 4, 27),
+    );
+    expect(total, 0.0);
+  });
+
+  test('countByUser returns SQL count scoped to userId', () async {
+    await dataSource.saveMeal(
+      meal(id: 'm1', capturedAt: DateTime(2026, 4, 26, 8), kcal: 300),
+    );
+    await dataSource.saveMeal(
+      meal(id: 'm2', capturedAt: DateTime(2026, 4, 26, 12), kcal: 400),
+    );
+    await dataSource.saveMeal(
+      MealEntryEntity(
+        id: 'other-user',
+        userId: 'user-2',
+        mealName: 'Akşam',
+        mealType: MealType.dinner,
+        capturedAt: DateTime(2026, 4, 26, 19),
+        calories: 500,
+      ),
+    );
+
+    expect(await dataSource.countByUser('user-1'), 2);
+    expect(await dataSource.countByUser('user-2'), 1);
+    expect(await dataSource.countByUser('nobody'), 0);
+  });
 }

@@ -228,6 +228,7 @@ final alternativesProvider =
     >((ref, args) async {
       final source = ref.watch(communityProductSourceProvider);
       final priorities = ref.watch(personalPrioritiesProvider);
+      final thresholds = ref.watch(personalThresholdsProvider);
       final filters = ref.watch(healthFiltersProvider);
 
       final candidates = await source.getAlternatives(
@@ -243,6 +244,7 @@ final alternativesProvider =
         activeDiets: filters.diets,
         activeOils: filters.oils,
         activeChemicals: filters.chemicals,
+        thresholds: thresholds,
         limit: 5,
       );
     });

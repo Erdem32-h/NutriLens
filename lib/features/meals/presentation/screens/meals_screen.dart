@@ -14,6 +14,8 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_tap_card.dart';
 import '../../../../core/widgets/cozy_header.dart';
 import '../../../../core/widgets/cozy_tile.dart';
+import '../../../../core/widgets/update_banner.dart';
+import '../../../activity/presentation/providers/activity_provider.dart';
 import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../domain/entities/calorie_chart_data.dart';
 import '../../domain/entities/meal_entry_entity.dart';
@@ -27,6 +29,7 @@ import '../widgets/macro_balance_card.dart';
 import '../widgets/meal_sync_banner.dart';
 import '../widgets/weekly_summary_card.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
+import '../../../activity/presentation/widgets/activity_card.dart';
 import '../../../nutrient_guide/presentation/widgets/nutrient_guide_entry_tile.dart';
 import '../../../ramadan/presentation/widgets/ramadan_countdown_card.dart';
 import '../../../ramadan/presentation/widgets/ramadan_offer_card.dart';
@@ -51,6 +54,7 @@ class MealsScreen extends ConsumerWidget {
           ref.invalidate(mealsProvider);
           ref.invalidate(calorieChartDataProvider);
           ref.invalidate(todayCalorieTotalProvider);
+          ref.invalidate(todayActivityProvider);
         },
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -64,6 +68,7 @@ class MealsScreen extends ConsumerWidget {
                 subtitle: context.l10n.mealsSubtitle,
               ),
             ),
+            const SliverToBoxAdapter(child: UpdateBanner()),
             // "Today" first: water sits full-width on top (highest-frequency
             // habit), followed immediately by today's meal/calorie summary.
             const SliverToBoxAdapter(child: _TodayHeading()),
@@ -96,6 +101,12 @@ class MealsScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
                 child: _CalorieInsights(),
+              ),
+            ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+                child: ActivityCard(),
               ),
             ),
             const SliverToBoxAdapter(child: WeeklySummaryCard()),
@@ -156,6 +167,8 @@ class MealsScreen extends ConsumerWidget {
 }
 
 class _MealTile extends ConsumerWidget {
+  static final _timeFormat = DateFormat('dd MMM HH:mm');
+
   final MealEntryEntity meal;
 
   const _MealTile({required this.meal});
@@ -164,7 +177,7 @@ class _MealTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final time = DateFormat('dd MMM HH:mm').format(meal.capturedAt);
+    final time = _timeFormat.format(meal.capturedAt);
     final shownHp = meal.hpScore != null
         ? ScoreConstants.displayHp(meal.hpScore!)
         : null;
@@ -191,6 +204,7 @@ class _MealTile extends ConsumerWidget {
                       ? Image.file(
                           File(meal.photoThumbnailPath!),
                           fit: BoxFit.cover,
+                          cacheWidth: 216,
                           errorBuilder: (context, error, stackTrace) =>
                               _thumbFallback(colors),
                         )

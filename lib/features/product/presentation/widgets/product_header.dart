@@ -31,6 +31,8 @@ class ProductHeader extends StatelessWidget {
                   ? CachedNetworkImage(
                       imageUrl: product.imageUrl!,
                       fit: BoxFit.cover,
+                      memCacheWidth: 300,
+                      memCacheHeight: 300,
                       placeholder: (_, _) => Center(
                         child: Icon(
                           Icons.image_outlined,

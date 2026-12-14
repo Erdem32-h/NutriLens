@@ -1245,18 +1245,19 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
       context.pushReplacement('/product/${widget.barcode}');
 
       // Show success message on the NEW screen's scaffold via root messenger
+      final snackMessage = _isNewProduct
+          ? (creditsEarned > 0
+                ? l10n.firstContributorWithCredits(creditsEarned)
+                : l10n.firstContributorThanks)
+          : l10n.savedSuccessfully;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(
-            creditsEarned > 0
-                ? l10n.contributionCreditsEarned(creditsEarned)
-                : l10n.savedSuccessfully,
-          ),
+          content: Text(snackMessage),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          duration: const Duration(seconds: 2),
+          duration: Duration(seconds: _isNewProduct ? 4 : 2),
         ),
       );
       return; // skip finally setState — screen is already disposed

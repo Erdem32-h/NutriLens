@@ -10,6 +10,7 @@ import '../../domain/weight_entry.dart';
 import '../../domain/weight_progress.dart';
 import '../providers/weight_provider.dart';
 import '../weight_actions.dart';
+import '../widgets/adaptive_calorie_card.dart';
 import '../widgets/weight_chart.dart';
 import '../widgets/weight_goal_progress.dart';
 
@@ -48,7 +49,9 @@ class WeightScreen extends ConsumerWidget {
                         entries: entries,
                         now: now,
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 16),
+                      const AdaptiveCalorieCard(),
+                      const SizedBox(height: 20),
                       _ChartSection(
                         entries: weightEntriesSince(entries, now, _chartDays),
                         targetKg: metrics.targetWeightKg,

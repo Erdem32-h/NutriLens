@@ -87,17 +87,19 @@ class _ScanningPhotoState extends State<ScanningPhoto>
         // Karartma yalnızca tarama sürerken: bittiğinde fotoğraf net kalsın.
         if (!_finished) Container(color: Colors.black.withValues(alpha: 0.18)),
         if (!_finished)
-          AnimatedBuilder(
-            key: const ValueKey('scan-line'),
-            animation: _controller,
-            builder: (context, _) {
-              return CustomPaint(
-                painter: _ScanLinePainter(
-                  progress: _controller.value,
-                  color: colors.primary,
-                ),
-              );
-            },
+          RepaintBoundary(
+            child: AnimatedBuilder(
+              key: const ValueKey('scan-line'),
+              animation: _controller,
+              builder: (context, _) {
+                return CustomPaint(
+                  painter: _ScanLinePainter(
+                    progress: _controller.value,
+                    color: colors.primary,
+                  ),
+                );
+              },
+            ),
           ),
         IgnorePointer(
           child: CustomPaint(

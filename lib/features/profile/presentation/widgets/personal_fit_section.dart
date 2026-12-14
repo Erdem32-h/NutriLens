@@ -62,6 +62,7 @@ class _PersonalFitSectionState extends ConsumerState<PersonalFitSection> {
   @override
   Widget build(BuildContext context) {
     final priorities = ref.watch(personalPrioritiesProvider);
+    final thresholds = ref.watch(personalThresholdsProvider);
     final filters = ref.watch(healthFiltersProvider);
     final hasFilters =
         filters.allergens.isNotEmpty ||
@@ -94,6 +95,7 @@ class _PersonalFitSectionState extends ConsumerState<PersonalFitSection> {
       activeDiets: filters.diets,
       activeOils: filters.oils,
       activeChemicals: filters.chemicals,
+      thresholds: thresholds,
     );
     if (fit.level == FitLevel.unknown) return const SizedBox.shrink();
     _logShownOnce(fit.level.name);
