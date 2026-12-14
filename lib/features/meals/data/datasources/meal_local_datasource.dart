@@ -124,7 +124,7 @@ final class MealLocalDataSourceImpl implements MealLocalDataSource {
               _db.mealEntries.capturedAt.isSmallerThanValue(to),
         );
       final row = await query.getSingle();
-      return row.read(sumExpr) ?? 0.0;
+      return row.read<double>(sumExpr) ?? 0.0;
     } catch (e) {
       throw CacheException('Failed to summarize meal calories: $e');
     }
