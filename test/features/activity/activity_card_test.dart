@@ -91,7 +91,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('activity-connect-btn')),
+        findsOneWidget,
+      );
 
       await tester.tap(find.byKey(const ValueKey('activity-connect-btn')));
       await tester.pumpAndSettle();

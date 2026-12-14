@@ -158,7 +158,9 @@ final scanHistoryProvider = FutureProvider<List<ScanHistoryWithProduct>>((
         .map((r) => (r as Map<String, dynamic>)['barcode'] as String)
         .toList(growable: false);
     final productLocal = ref.watch(productLocalDataSourceProvider);
-    final productsByBarcode = await productLocal.getProductsByBarcodes(barcodes);
+    final productsByBarcode = await productLocal.getProductsByBarcodes(
+      barcodes,
+    );
     remoteResults = rows.map((row) {
       final map = row as Map<String, dynamic>;
       final barcode = map['barcode'] as String;
@@ -288,7 +290,9 @@ final favoritesProvider = FutureProvider<List<ScanHistoryWithProduct>>((
         .map((r) => (r as Map<String, dynamic>)['barcode'] as String)
         .toList(growable: false);
     final productLocal = ref.watch(productLocalDataSourceProvider);
-    final productsByBarcode = await productLocal.getProductsByBarcodes(barcodes);
+    final productsByBarcode = await productLocal.getProductsByBarcodes(
+      barcodes,
+    );
     final results = rows.map((row) {
       final map = row as Map<String, dynamic>;
       final barcode = map['barcode'] as String;
@@ -422,7 +426,9 @@ final blacklistProvider = FutureProvider<List<ScanHistoryWithProduct>>((
         .map((r) => (r as Map<String, dynamic>)['barcode'] as String)
         .toList(growable: false);
     final productLocal = ref.watch(productLocalDataSourceProvider);
-    final productsByBarcode = await productLocal.getProductsByBarcodes(barcodes);
+    final productsByBarcode = await productLocal.getProductsByBarcodes(
+      barcodes,
+    );
     final results = rows.map((row) {
       final map = row as Map<String, dynamic>;
       final barcode = map['barcode'] as String;

@@ -78,8 +78,7 @@ class UpdateBanner extends ConsumerWidget {
                     visualDensity: VisualDensity.compact,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                   ),
-                  onPressed: () =>
-                      dismissSoftUpdate(ref, update.latestVersion),
+                  onPressed: () => dismissSoftUpdate(ref, update.latestVersion),
                   child: Text(l10n.updateBannerLater),
                 ),
               ],

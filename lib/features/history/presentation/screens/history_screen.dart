@@ -444,10 +444,7 @@ class _PastScanCounterfeitBanner extends ConsumerWidget {
                         productLabel,
                         match.counterfeit.brandName,
                       ),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: colors.textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 12, color: colors.textPrimary),
                     ),
                   ],
                 ),
@@ -455,7 +452,11 @@ class _PastScanCounterfeitBanner extends ConsumerWidget {
             ),
             IconButton(
               visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.close_rounded, size: 18, color: colors.textMuted),
+              icon: Icon(
+                Icons.close_rounded,
+                size: 18,
+                color: colors.textMuted,
+              ),
               onPressed: () async {
                 await ref
                     .read(pastScanCounterfeitCheckerProvider)

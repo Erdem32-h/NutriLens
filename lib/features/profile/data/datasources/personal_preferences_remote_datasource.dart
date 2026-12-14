@@ -52,9 +52,7 @@ class PersonalPreferencesRemoteDataSource {
           ? PersonalThresholds.fromJson(rawThresholds)
           : const PersonalThresholds();
 
-      final updatedAt = DateTime.tryParse(
-        prefs['updated_at'] as String? ?? '',
-      );
+      final updatedAt = DateTime.tryParse(prefs['updated_at'] as String? ?? '');
 
       return PersonalPreferencesSnapshot(
         priorities: Set.unmodifiable(priorities),

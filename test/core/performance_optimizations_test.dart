@@ -30,59 +30,62 @@ void main() {
     expect(await ds.countByUser('u3'), 0);
   });
 
-  test('AdditiveLocalDataSource.seedFromJson batch-inserts and upserts', () async {
-    final ds = AdditiveLocalDataSourceImpl(db);
-    expect(await ds.isSeedRequired(), isTrue);
+  test(
+    'AdditiveLocalDataSource.seedFromJson batch-inserts and upserts',
+    () async {
+      final ds = AdditiveLocalDataSourceImpl(db);
+      expect(await ds.isSeedRequired(), isTrue);
 
-    final jsonV1 = jsonEncode({
-      'additives': [
-        {
-          'id': 'a1',
-          'e_number': 'E322',
-          'name_en': 'Lecithins',
-          'name_tr': 'Lesitin',
-          'category': 'emulsifier',
-          'risk_level': 1,
-          'risk_label': 'safe',
-        },
-        {
-          'id': 'a2',
-          'e_number': 'E621',
-          'name_en': 'Monosodium glutamate',
-          'name_tr': 'Monosodyum glutamat',
-          'category': 'flavour_enhancer',
-          'risk_level': 4,
-          'risk_label': 'high',
-        },
-      ],
-    });
+      final jsonV1 = jsonEncode({
+        'additives': [
+          {
+            'id': 'a1',
+            'e_number': 'E322',
+            'name_en': 'Lecithins',
+            'name_tr': 'Lesitin',
+            'category': 'emulsifier',
+            'risk_level': 1,
+            'risk_label': 'safe',
+          },
+          {
+            'id': 'a2',
+            'e_number': 'E621',
+            'name_en': 'Monosodium glutamate',
+            'name_tr': 'Monosodyum glutamat',
+            'category': 'flavour_enhancer',
+            'risk_level': 4,
+            'risk_label': 'high',
+          },
+        ],
+      });
 
-    await ds.seedFromJson(jsonV1);
-    expect(await ds.isSeedRequired(), isFalse);
-    final loaded = await ds.getAdditivesByCodes(['en:e322', 'E621']);
-    expect(loaded.length, 2);
-    expect(loaded.firstWhere((a) => a.eNumber == 'E322').riskLevel, 1);
-    expect(loaded.firstWhere((a) => a.eNumber == 'E621').riskLevel, 4);
+      await ds.seedFromJson(jsonV1);
+      expect(await ds.isSeedRequired(), isFalse);
+      final loaded = await ds.getAdditivesByCodes(['en:e322', 'E621']);
+      expect(loaded.length, 2);
+      expect(loaded.firstWhere((a) => a.eNumber == 'E322').riskLevel, 1);
+      expect(loaded.firstWhere((a) => a.eNumber == 'E621').riskLevel, 4);
 
-    // Upsert updates existing row without duplicating.
-    final jsonV2 = jsonEncode({
-      'additives': [
-        {
-          'id': 'a1',
-          'e_number': 'E322',
-          'name_en': 'Lecithins',
-          'name_tr': 'Soya Lesitini',
-          'category': 'emulsifier',
-          'risk_level': 2,
-          'risk_label': 'low',
-        },
-      ],
-    });
-    await ds.seedFromJson(jsonV2);
-    final updated = await ds.getAdditiveByCode('E322');
-    expect(updated?.riskLevel, 2);
-    expect(updated?.nameTr, 'Soya Lesitini');
-  });
+      // Upsert updates existing row without duplicating.
+      final jsonV2 = jsonEncode({
+        'additives': [
+          {
+            'id': 'a1',
+            'e_number': 'E322',
+            'name_en': 'Lecithins',
+            'name_tr': 'Soya Lesitini',
+            'category': 'emulsifier',
+            'risk_level': 2,
+            'risk_label': 'low',
+          },
+        ],
+      });
+      await ds.seedFromJson(jsonV2);
+      final updated = await ds.getAdditiveByCode('E322');
+      expect(updated?.riskLevel, 2);
+      expect(updated?.nameTr, 'Soya Lesitini');
+    },
+  );
 
   test(
     'HpScoreCalculator sees additives seeded after an earlier empty-DB call and caches consistently',

@@ -149,9 +149,11 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       final notifications = ref.read(notificationServiceProvider);
       if (!await notifications.notificationsPermitted()) return;
       final now = DateTime.now();
-      final weekAgo = DateTime(now.year, now.month, now.day).subtract(
-        const Duration(days: 6),
-      );
+      final weekAgo = DateTime(
+        now.year,
+        now.month,
+        now.day,
+      ).subtract(const Duration(days: 6));
       final meals = await ref
           .read(mealLocalDataSourceProvider)
           .getMealsInRange(userId: userId, from: weekAgo, to: now);

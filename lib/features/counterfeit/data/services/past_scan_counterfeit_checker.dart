@@ -49,16 +49,13 @@ class PastScanCounterfeitChecker {
   Future<PastScanCounterfeitResult> check({required String userId}) async {
     final scans = await _history.getHistory(userId: userId, limit: 50);
     if (scans.isEmpty) {
-      return const PastScanCounterfeitResult(
-        activeMatches: [],
-        newMatches: [],
-      );
+      return const PastScanCounterfeitResult(activeMatches: [], newMatches: []);
     }
 
-    final dismissed =
-        (_prefs.getStringList(dismissedAlertsKey) ?? const []).toSet();
-    final notified =
-        (_prefs.getStringList(notifiedAlertsKey) ?? const []).toSet();
+    final dismissed = (_prefs.getStringList(dismissedAlertsKey) ?? const [])
+        .toSet();
+    final notified = (_prefs.getStringList(notifiedAlertsKey) ?? const [])
+        .toSet();
 
     final active = <PastScanCounterfeitMatch>[];
     final newlyFound = <PastScanCounterfeitMatch>[];
@@ -92,15 +89,15 @@ class PastScanCounterfeitChecker {
 
   Future<void> markNotified(List<PastScanCounterfeitMatch> matches) async {
     if (matches.isEmpty) return;
-    final current =
-        (_prefs.getStringList(notifiedAlertsKey) ?? const []).toSet();
+    final current = (_prefs.getStringList(notifiedAlertsKey) ?? const [])
+        .toSet();
     current.addAll(matches.map((m) => m.alertKey));
     await _prefs.setStringList(notifiedAlertsKey, current.toList());
   }
 
   Future<void> dismiss(String alertKey) async {
-    final current =
-        (_prefs.getStringList(dismissedAlertsKey) ?? const []).toSet();
+    final current = (_prefs.getStringList(dismissedAlertsKey) ?? const [])
+        .toSet();
     current.add(alertKey);
     await _prefs.setStringList(dismissedAlertsKey, current.toList());
   }

@@ -211,7 +211,9 @@ abstract final class AppTheme {
       // surface; set them here so no dialog needs its own overrides.
       dialogTheme: DialogThemeData(
         backgroundColor: colors.surfaceCard2,
-        titleTextStyle: textTheme.titleLarge?.copyWith(color: colors.textPrimary),
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: colors.textPrimary,
+        ),
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: colors.textSecondary,
         ),

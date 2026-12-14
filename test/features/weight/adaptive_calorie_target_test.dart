@@ -98,42 +98,48 @@ void main() {
     );
   });
 
-  test('suggests lower target (clamped to -200) when weight is flat at 2000 kcal', () {
-    final weights = const [
-      WeightEntry(day: '2026-11-22', weightKg: 80.0),
-      WeightEntry(day: '2026-11-29', weightKg: 80.0),
-      WeightEntry(day: '2026-12-06', weightKg: 80.0),
-      WeightEntry(day: '2026-12-13', weightKg: 80.0),
-    ];
-    final suggestion = computeAdaptiveCalorieSuggestion(
-      metrics: metrics(targetKg: 72),
-      currentTargetKcal: 2000,
-      weightEntries: weights,
-      recentMeals: buildMeals(12, 2000),
-      now: now,
-    );
+  test(
+    'suggests lower target (clamped to -200) when weight is flat at 2000 kcal',
+    () {
+      final weights = const [
+        WeightEntry(day: '2026-11-22', weightKg: 80.0),
+        WeightEntry(day: '2026-11-29', weightKg: 80.0),
+        WeightEntry(day: '2026-12-06', weightKg: 80.0),
+        WeightEntry(day: '2026-12-13', weightKg: 80.0),
+      ];
+      final suggestion = computeAdaptiveCalorieSuggestion(
+        metrics: metrics(targetKg: 72),
+        currentTargetKcal: 2000,
+        weightEntries: weights,
+        recentMeals: buildMeals(12, 2000),
+        now: now,
+      );
 
-    expect(suggestion, isNotNull);
-    expect(suggestion!.suggestedTargetKcal, 1800);
-    expect(suggestion.deltaKcal, -200);
-    expect(suggestion.avgIntakeKcal, 2000);
-  });
+      expect(suggestion, isNotNull);
+      expect(suggestion!.suggestedTargetKcal, 1800);
+      expect(suggestion.deltaKcal, -200);
+      expect(suggestion.avgIntakeKcal, 2000);
+    },
+  );
 
-  test('AdaptiveCalorieStore tracks apply, cooldown, dismiss, and clear', () async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
-    final store = AdaptiveCalorieStore(prefs);
+  test(
+    'AdaptiveCalorieStore tracks apply, cooldown, dismiss, and clear',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final store = AdaptiveCalorieStore(prefs);
 
-    expect(store.adaptedTargetKcal, isNull);
-    expect(store.isInCooldown(now), isFalse);
+      expect(store.adaptedTargetKcal, isNull);
+      expect(store.isInCooldown(now), isFalse);
 
-    await store.apply(1850, now);
-    expect(store.adaptedTargetKcal, 1850);
-    expect(store.isInCooldown(now.add(const Duration(days: 5))), isTrue);
-    expect(store.isInCooldown(now.add(const Duration(days: 15))), isFalse);
+      await store.apply(1850, now);
+      expect(store.adaptedTargetKcal, 1850);
+      expect(store.isInCooldown(now.add(const Duration(days: 5))), isTrue);
+      expect(store.isInCooldown(now.add(const Duration(days: 15))), isFalse);
 
-    await store.clear();
-    expect(store.adaptedTargetKcal, isNull);
-    expect(store.isInCooldown(now), isFalse);
-  });
+      await store.clear();
+      expect(store.adaptedTargetKcal, isNull);
+      expect(store.isInCooldown(now), isFalse);
+    },
+  );
 }

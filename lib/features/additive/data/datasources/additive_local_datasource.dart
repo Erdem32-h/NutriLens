@@ -72,9 +72,7 @@ class AdditiveLocalDataSourceImpl implements AdditiveLocalDataSource {
   @override
   Future<void> seedFromJson(String jsonContent) async {
     final entities = await compute(_parseAdditivesJson, jsonContent);
-    final companions = entities
-        .map(_entityToCompanion)
-        .toList(growable: false);
+    final companions = entities.map(_entityToCompanion).toList(growable: false);
 
     await _db.batch((batch) {
       batch.insertAllOnConflictUpdate(_db.additives, companions);

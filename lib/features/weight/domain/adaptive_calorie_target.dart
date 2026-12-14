@@ -79,11 +79,7 @@ AdaptiveCalorieSuggestion? computeAdaptiveCalorieSuggestion({
   );
   final dailyTotals = <String, double>{};
   for (final m in recentMeals) {
-    final d = DateTime(
-      m.capturedAt.year,
-      m.capturedAt.month,
-      m.capturedAt.day,
-    );
+    final d = DateTime(m.capturedAt.year, m.capturedAt.month, m.capturedAt.day);
     if (d.isBefore(mealCutoff) || d.isAfter(todayStart)) continue;
     final key = '${d.year}-${d.month}-${d.day}';
     dailyTotals[key] = (dailyTotals[key] ?? 0) + m.calories;

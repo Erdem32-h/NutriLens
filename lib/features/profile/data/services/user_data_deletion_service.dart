@@ -273,7 +273,9 @@ class UserDataDeletionService implements UserDataCleaner {
       try {
         await _cancelRetentionNotifications?.call();
       } catch (e) {
-        debugPrint('[UserDataDeletion] retention notification cancel failed: $e');
+        debugPrint(
+          '[UserDataDeletion] retention notification cancel failed: $e',
+        );
       }
     }
   }

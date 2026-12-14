@@ -47,27 +47,30 @@ void main() {
     expect(proteinFit.reasons.single.signal, FitSignal.amber);
   });
 
-  test('PersonalThresholdsNotifier persists updates and resets cleanly', () async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-    );
-    addTearDown(container.dispose);
+  test(
+    'PersonalThresholdsNotifier persists updates and resets cleanly',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      );
+      addTearDown(container.dispose);
 
-    expect(container.read(personalThresholdsProvider), const PersonalThresholds());
+      expect(
+        container.read(personalThresholdsProvider),
+        const PersonalThresholds(),
+      );
 
-    await container
-        .read(personalThresholdsProvider.notifier)
-        .update(const PersonalThresholds(maxSugarPer100g: 8.0));
-    expect(
-      container.read(personalThresholdsProvider).maxSugarPer100g,
-      8.0,
-    );
-    expect(prefs.getString('personal_thresholds'), isNotNull);
+      await container
+          .read(personalThresholdsProvider.notifier)
+          .update(const PersonalThresholds(maxSugarPer100g: 8.0));
+      expect(container.read(personalThresholdsProvider).maxSugarPer100g, 8.0);
+      expect(prefs.getString('personal_thresholds'), isNotNull);
 
-    await container.read(personalThresholdsProvider.notifier).reset();
-    expect(container.read(personalThresholdsProvider).isEmpty, isTrue);
-    expect(prefs.getString('personal_thresholds'), isNull);
-  });
+      await container.read(personalThresholdsProvider.notifier).reset();
+      expect(container.read(personalThresholdsProvider).isEmpty, isTrue);
+      expect(prefs.getString('personal_thresholds'), isNull);
+    },
+  );
 }

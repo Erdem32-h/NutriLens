@@ -36,9 +36,15 @@ class DeviceHealthActivityService implements HealthActivityService {
   Future<bool> requestReadAuthorization() async {
     try {
       await _ensureConfigured();
-      final has = await _health.hasPermissions(_types, permissions: _permissions);
+      final has = await _health.hasPermissions(
+        _types,
+        permissions: _permissions,
+      );
       if (has == true) return true;
-      return await _health.requestAuthorization(_types, permissions: _permissions);
+      return await _health.requestAuthorization(
+        _types,
+        permissions: _permissions,
+      );
     } catch (e) {
       debugPrint('[HealthActivity] authorization failed: $e');
       return false;
@@ -49,7 +55,10 @@ class DeviceHealthActivityService implements HealthActivityService {
   Future<DailyActivity?> readTodayActivity(DateTime now) async {
     try {
       await _ensureConfigured();
-      final has = await _health.hasPermissions(_types, permissions: _permissions);
+      final has = await _health.hasPermissions(
+        _types,
+        permissions: _permissions,
+      );
       if (has != true) return null;
 
       final midnight = DateTime(now.year, now.month, now.day);

@@ -53,8 +53,7 @@ class ActivityCard extends ConsumerWidget {
                 tooltip: l10n.activityRefresh,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.refresh_rounded, size: 20, color: tint.ink),
-                onPressed: () =>
-                    ref.read(activityControllerProvider).refresh(),
+                onPressed: () => ref.read(activityControllerProvider).refresh(),
               ),
               PopupMenuButton<String>(
                 padding: EdgeInsets.zero,
@@ -148,10 +147,7 @@ class _MetricPill extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: TextStyle(fontSize: 11, color: colors.textMuted),
-          ),
+          Text(label, style: TextStyle(fontSize: 11, color: colors.textMuted)),
           const SizedBox(height: 2),
           Text(
             value,
@@ -214,9 +210,7 @@ class _ConnectCard extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14),
             ),
             onPressed: () async {
-              final ok = await ref
-                  .read(activityControllerProvider)
-                  .connect();
+              final ok = await ref.read(activityControllerProvider).connect();
               if (!ok && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text(l10n.activityConnectFailed)),

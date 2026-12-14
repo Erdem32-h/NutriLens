@@ -403,30 +403,33 @@ void main() {
     });
   });
 
-  test('yeni aktivite, uyarlama, esik ve bildirim anahtarlarini temizler', () async {
-    var retentionCancelled = 0;
-    await prefs.setBool('activity_health_connected', true);
-    await prefs.setInt('adaptive_calorie_target_kcal', 1850);
-    await prefs.setStringList('personal_priorities', ['lowSugar']);
-    await prefs.setString('personal_thresholds', '{"max_sugar":10}');
-    await prefs.setStringList('dismissed_counterfeit_alerts', ['869::cf1']);
+  test(
+    'yeni aktivite, uyarlama, esik ve bildirim anahtarlarini temizler',
+    () async {
+      var retentionCancelled = 0;
+      await prefs.setBool('activity_health_connected', true);
+      await prefs.setInt('adaptive_calorie_target_kcal', 1850);
+      await prefs.setStringList('personal_priorities', ['lowSugar']);
+      await prefs.setString('personal_thresholds', '{"max_sugar":10}');
+      await prefs.setStringList('dismissed_counterfeit_alerts', ['869::cf1']);
 
-    final cleaner = UserDataDeletionService(
-      db: db,
-      remoteStore: remote,
-      preferences: prefs,
-      cancelRetentionNotifications: () async => retentionCancelled++,
-    );
+      final cleaner = UserDataDeletionService(
+        db: db,
+        remoteStore: remote,
+        preferences: prefs,
+        cancelRetentionNotifications: () async => retentionCancelled++,
+      );
 
-    await cleaner.deleteAllUserData('user-1');
+      await cleaner.deleteAllUserData('user-1');
 
-    expect(prefs.getBool('activity_health_connected'), isNull);
-    expect(prefs.getInt('adaptive_calorie_target_kcal'), isNull);
-    expect(prefs.getStringList('personal_priorities'), isNull);
-    expect(prefs.getString('personal_thresholds'), isNull);
-    expect(prefs.getStringList('dismissed_counterfeit_alerts'), isNull);
-    expect(retentionCancelled, 1);
-  });
+      expect(prefs.getBool('activity_health_connected'), isNull);
+      expect(prefs.getInt('adaptive_calorie_target_kcal'), isNull);
+      expect(prefs.getStringList('personal_priorities'), isNull);
+      expect(prefs.getString('personal_thresholds'), isNull);
+      expect(prefs.getStringList('dismissed_counterfeit_alerts'), isNull);
+      expect(retentionCancelled, 1);
+    },
+  );
 
   test('kilo gecmisini, ayarini ve hatirlatmalarini siler', () async {
     var cancelled = 0;

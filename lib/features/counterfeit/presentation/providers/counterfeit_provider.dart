@@ -58,19 +58,18 @@ Future<void> syncCounterfeitList(AppDatabase db) async {
   await repo.syncFromSupabase();
 }
 
-final pastScanCounterfeitCheckerProvider = Provider<PastScanCounterfeitChecker?>(
-  (ref) {
-    try {
-      return PastScanCounterfeitChecker(
-        history: ref.watch(scanHistoryLocalDataSourceProvider),
-        counterfeit: ref.watch(counterfeitLocalDsProvider),
-        prefs: ref.watch(sharedPreferencesProvider),
-      );
-    } catch (_) {
-      return null;
-    }
-  },
-);
+final pastScanCounterfeitCheckerProvider =
+    Provider<PastScanCounterfeitChecker?>((ref) {
+      try {
+        return PastScanCounterfeitChecker(
+          history: ref.watch(scanHistoryLocalDataSourceProvider),
+          counterfeit: ref.watch(counterfeitLocalDsProvider),
+          prefs: ref.watch(sharedPreferencesProvider),
+        );
+      } catch (_) {
+        return null;
+      }
+    });
 
 final pastScanCounterfeitAlertsProvider =
     FutureProvider<List<PastScanCounterfeitMatch>>((ref) async {

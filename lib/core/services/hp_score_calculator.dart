@@ -32,7 +32,9 @@ class HpScoreCalculator {
     caseSensitive: false,
   );
   static final RegExp _parenPattern = RegExp(r'\s*\([^)]*\)');
-  static final RegExp _refinedFlourUnPattern = RegExp(r'(^|[^a-z])un([^a-z]|$)');
+  static final RegExp _refinedFlourUnPattern = RegExp(
+    r'(^|[^a-z])un([^a-z]|$)',
+  );
 
   List<({String eNumber, List<String> normNames})>? _cachedNameIndex;
   Map<String, int>? _cachedRiskByCode;
@@ -263,7 +265,8 @@ class HpScoreCalculator {
 
     for (final tag in additivesTags) {
       final eCode = normalizeECode(tag);
-      final riskLevel = riskByCode?[eCode] ?? 3; // Default moderate if not found
+      final riskLevel =
+          riskByCode?[eCode] ?? 3; // Default moderate if not found
       totalPenalty += ScoreConstants.additivePenalties[riskLevel] ?? 10.0;
     }
 

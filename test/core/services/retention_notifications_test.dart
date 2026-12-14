@@ -12,10 +12,7 @@ void main() {
 
       // Sunday before 19:30 -> same Sunday 19:30
       final sunMorning = DateTime(2026, 12, 13, 12, 0);
-      expect(
-        nextWeeklySummaryTime(sunMorning),
-        DateTime(2026, 12, 13, 19, 30),
-      );
+      expect(nextWeeklySummaryTime(sunMorning), DateTime(2026, 12, 13, 19, 30));
 
       // Sunday after 19:30 -> next Sunday 19:30
       final sunNight = DateTime(2026, 12, 13, 20, 0);
