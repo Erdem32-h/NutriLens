@@ -197,48 +197,55 @@ class _ThresholdRow extends ConsumerWidget {
     final colors = context.colors;
     final active = value ?? defaultValue;
     final isCustom = value != null;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      dense: true,
-      title: Text(
-        label,
-        style: TextStyle(
-          fontSize: 13.5,
-          fontWeight: FontWeight.w600,
-          color: colors.textPrimary,
-        ),
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '${active.toStringAsFixed(1)} g',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: isCustom ? FontWeight.w700 : FontWeight.w500,
-              color: isCustom ? colors.primary : colors.textMuted,
-            ),
+    return Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        dense: true,
+        title: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+            color: colors.textPrimary,
           ),
-          const SizedBox(width: 4),
-          Icon(Icons.chevron_right_rounded, size: 18, color: colors.textMuted),
-        ],
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '${active.toStringAsFixed(1)} g',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: isCustom ? FontWeight.w700 : FontWeight.w500,
+                color: isCustom ? colors.primary : colors.textMuted,
+              ),
+            ),
+            const SizedBox(width: 4),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 18,
+              color: colors.textMuted,
+            ),
+          ],
+        ),
+        onTap: () async {
+          if (!ref.read(isPremiumProvider)) {
+            GoRouter.maybeOf(context)?.push('/paywall');
+            return;
+          }
+          final picked = await _pickThresholdValue(
+            context,
+            title: label,
+            initial: active,
+            min: min,
+            max: max,
+          );
+          if (picked != null) {
+            await onEdit(picked);
+          }
+        },
       ),
-      onTap: () async {
-        if (!ref.read(isPremiumProvider)) {
-          GoRouter.maybeOf(context)?.push('/paywall');
-          return;
-        }
-        final picked = await _pickThresholdValue(
-          context,
-          title: label,
-          initial: active,
-          min: min,
-          max: max,
-        );
-        if (picked != null) {
-          await onEdit(picked);
-        }
-      },
     );
   }
 
