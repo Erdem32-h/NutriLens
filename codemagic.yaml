@@ -114,6 +114,14 @@ workflows:
               --capability "App Groups" || true
           done
 
+          # Runner.entitlements has com.apple.developer.healthkit (activity
+          # card). The main App ID must carry HealthKit or the fresh profile
+          # below omits it and archive fails with "doesn't include the
+          # HealthKit capability". Widget does not use HealthKit.
+          echo "Ensuring HealthKit capability for main bundle: $MAIN_BID"
+          app-store-connect bundle-ids enable-capabilities "$MAIN_BID" \
+            --capability "HealthKit" || true
+
           # Delete stale profiles by exact name so duplicate widget
           # profiles do not make `profiles create` fail with 409.
           delete_profiles_by_name() {
