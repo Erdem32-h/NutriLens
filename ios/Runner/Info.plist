@@ -18,6 +18,8 @@
 	<string>NutriLens sahur ve iftar vakitlerini bulunduğunuz konuma göre hesaplamak için konum bilginizi kullanır.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>NutriLens günlük adım sayınızı ve yakılan aktif kalorinizi bilgi amaçlı göstermek için Sağlık verilerinizi salt okuma modunda kullanır.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>NutriLens Sağlık uygulamasına veri yazmaz; adım ve aktif kalori verilerinizi yalnızca bilgi amaçlı göstermek için okur.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 	  <dict>
