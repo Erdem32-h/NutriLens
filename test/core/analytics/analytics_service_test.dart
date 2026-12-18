@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/analytics/analytics_event.dart';
 import 'package:nutrilens/core/analytics/analytics_service.dart';
 import 'package:nutrilens/core/services/device_id_service.dart';
@@ -284,6 +285,36 @@ void main() {
 
       expect(service.isOptedOut, isTrue);
       expect(service.pendingCount, 0);
+    });
+  });
+
+  group('locale', () {
+    test('falls back to device default locale when not persisted', () async {
+      final uploader = _RecordingUploader();
+      final service = await _service(uploader: uploader);
+      addTearDown(service.dispose);
+
+      service.track(FunnelEvents.appOpened);
+      await service.flush();
+
+      expect(
+        uploader.batches.single.single['locale'],
+        LocaleNotifier.deviceDefaultLanguageCode(),
+      );
+    });
+
+    test('uses persisted locale when present', () async {
+      final uploader = _RecordingUploader();
+      final service = await _service(
+        prefs: {'locale': 'tr'},
+        uploader: uploader,
+      );
+      addTearDown(service.dispose);
+
+      service.track(FunnelEvents.appOpened);
+      await service.flush();
+
+      expect(uploader.batches.single.single['locale'], 'tr');
     });
   });
 

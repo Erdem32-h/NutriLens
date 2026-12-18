@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import '../providers/locale_provider.dart';
 import '../services/device_id_service.dart';
 import 'analytics_event.dart';
 
@@ -143,7 +144,10 @@ class AnalyticsService {
       final batch = _queue.take(_maxServerBatch).toList(growable: false);
       final deviceHash = await deviceId.deviceHash();
       final version = await _resolveAppVersion();
-      final locale = _prefs?.getString(_localeKey);
+      final savedLocale = _prefs?.getString(_localeKey);
+      final locale = (savedLocale != null && savedLocale.isNotEmpty)
+          ? savedLocale
+          : LocaleNotifier.deviceDefaultLanguageCode();
       final platform = Platform.operatingSystem;
 
       final screen = _screenProps();

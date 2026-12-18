@@ -104,14 +104,20 @@ class ActivityCard extends ConsumerWidget {
                   Expanded(
                     child: _MetricPill(
                       label: l10n.activityStepsLabel,
-                      value: intFmt.format(data.steps),
+                      value: switch (data.steps) {
+                        final steps? => intFmt.format(steps),
+                        null => '–',
+                      },
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: _MetricPill(
                       label: l10n.activityBurnedLabel,
-                      value: '${intFmt.format(data.activeCaloriesKcal)} kcal',
+                      value: switch (data.activeCaloriesKcal) {
+                        final kcal? => '${intFmt.format(kcal)} kcal',
+                        null => '–',
+                      },
                     ),
                   ),
                 ],

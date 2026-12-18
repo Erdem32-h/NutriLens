@@ -9,6 +9,7 @@ import '../../core/services/retention_notifications.dart';
 import '../../core/session/app_session.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/ad_banner_widget.dart';
+import '../activity/presentation/providers/activity_provider.dart';
 import '../counterfeit/presentation/providers/counterfeit_provider.dart';
 import '../fasting/presentation/fasting_actions.dart';
 import '../fasting/presentation/providers/fasting_provider.dart';
@@ -68,6 +69,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       onResume: () {
         ref.invalidate(waterTodayProvider);
         ref.invalidate(waterWeekProvider);
+        ref.invalidate(todayActivityProvider);
         _ensureWaterReminders();
         _ensureRamadanState();
         _ensureFastingState();
@@ -149,29 +151,31 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       final notifications = ref.read(notificationServiceProvider);
       if (!await notifications.notificationsPermitted()) return;
       final now = DateTime.now();
-      final weekAgo = DateTime(
-        now.year,
-        now.month,
-        now.day,
-      ).subtract(const Duration(days: 6));
+      final summaryAt = nextWeeklySummaryTime(now);
+      final weekStart = weeklySummaryWeekStart(summaryAt);
       final meals = await ref
           .read(mealLocalDataSourceProvider)
-          .getMealsInRange(userId: userId, from: weekAgo, to: now);
+          .getMealsInRange(userId: userId, from: weekStart, to: now);
       final waterDays = await ref
           .read(waterLocalDataSourceProvider)
           .getRange(
             userId: userId,
-            fromDay: waterDayKey(weekAgo),
+            fromDay: waterDayKey(weekStart),
             toDay: waterDayKey(now),
           );
       final totalGlasses = waterDays.fold<int>(0, (s, d) => s + d.glasses);
       if (!mounted) return;
       final l10n = context.l10n;
-      await notifications.scheduleWeeklySummary(
-        at: nextWeeklySummaryTime(now),
-        title: l10n.weeklySummaryNotifTitle,
-        body: l10n.weeklySummaryNotifBody(meals.length, totalGlasses),
-      );
+      if (meals.isEmpty && totalGlasses == 0) {
+        // "0 öğün, 0 bardak" özeti gönderme.
+        await notifications.cancelWeeklySummary();
+      } else {
+        await notifications.scheduleWeeklySummary(
+          at: summaryAt,
+          title: l10n.weeklySummaryNotifTitle,
+          body: l10n.weeklySummaryNotifBody(meals.length, totalGlasses),
+        );
+      }
       await notifications.scheduleDormantReengage(
         at: dormantReengageTime(now),
         title: l10n.dormantReengageTitle,
@@ -189,7 +193,13 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     try {
       final checker = ref.read(pastScanCounterfeitCheckerProvider);
       if (checker == null) return;
+      // Without this the check runs against a list that only refreshes when
+      // a product page happens to be opened.
+      await ref.read(counterfeitRepositoryProvider).syncIfStale();
+      if (!mounted) return;
       final result = await checker.check(userId: userId);
+      if (!mounted) return;
+      ref.invalidate(pastScanCounterfeitAlertsProvider);
       if (result.newMatches.isEmpty) return;
       final notifications = ref.read(notificationServiceProvider);
       if (await notifications.notificationsPermitted() && mounted) {
@@ -204,7 +214,6 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         );
       }
       await checker.markNotified(result.newMatches);
-      ref.invalidate(pastScanCounterfeitAlertsProvider);
     } catch (e) {
       debugPrint('[AppShell] past scan counterfeit check failed: $e');
     }

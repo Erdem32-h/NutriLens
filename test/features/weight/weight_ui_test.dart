@@ -224,6 +224,22 @@ void main() {
     expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
   });
 
+  testWidgets('olcu sihirbazi eski uyarlanmis kalori hedefini siler', (
+    tester,
+  ) async {
+    await seed();
+    final container = await pump(tester, const WeightCard());
+    await container
+        .read(sharedPreferencesProvider)
+        .setInt('adaptive_calorie_target_kcal', 1700);
+    container.invalidate(adaptedCalorieTargetProvider);
+    expect(container.read(adaptedCalorieTargetProvider), 1700);
+
+    await container.read(weightControllerProvider).recordMetrics();
+    await tester.pumpAndSettle();
+    expect(container.read(adaptedCalorieTargetProvider), isNull);
+  });
+
   for (final locale in ['tr', 'en', 'es', 'pt', 'ar', 'zh']) {
     testWidgets('360 dp ve 1.3x yazida tasma yok ($locale)', (tester) async {
       tester.view.physicalSize = const Size(360, 740);
@@ -239,6 +255,9 @@ void main() {
       await tester.tap(find.byType(TextButton).first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      // Unmount here so Riverpod's autoDispose timer runs inside the test.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(milliseconds: 1));
     });
   }
 }

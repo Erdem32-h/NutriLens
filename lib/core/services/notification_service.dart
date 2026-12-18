@@ -449,6 +449,8 @@ class NotificationService {
     await _plugin.cancel(id: _fastingTargetId);
   }
 
+  Future<void> cancelWeeklySummary() => _plugin.cancel(id: _weeklySummaryId);
+
   /// Pazar akşamı tek seferlik haftalık özet bildirimi (id 6000).
   Future<void> scheduleWeeklySummary({
     required DateTime at,

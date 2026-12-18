@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/services/notification_service.dart';
 import 'package:nutrilens/core/services/subscription_service.dart';
@@ -12,6 +13,8 @@ import 'package:nutrilens/features/auth/domain/entities/user_entity.dart';
 import 'package:nutrilens/features/auth/domain/repositories/auth_repository.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
+import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -97,7 +100,15 @@ void main() {
     ).thenAnswer((_) async {});
     when(() => notifications.cancelFastingTarget()).thenAnswer((_) async {});
 
+    when(
+      () => notifications.cancelRetentionNotifications(),
+    ).thenAnswer((_) async {});
+
     final session = _FakeAppSessionController();
+    SharedPreferences.setMockInitialValues({
+      'adaptive_calorie_target_kcal': 1700,
+    });
+    final prefs = await SharedPreferences.getInstance();
 
     final container = ProviderContainer(
       overrides: [
@@ -105,6 +116,7 @@ void main() {
         subscriptionServiceProvider.overrideWithValue(subscription),
         notificationServiceProvider.overrideWithValue(notifications),
         appSessionControllerProvider.overrideWithValue(session),
+        sharedPreferencesProvider.overrideWithValue(prefs),
       ],
     );
     addTearDown(container.dispose);
@@ -114,6 +126,9 @@ void main() {
     verify(() => notifications.cancelWaterReminders()).called(1);
     verify(() => notifications.cancelRamadanNotifications()).called(1);
     verify(() => notifications.cancelFastingTarget()).called(1);
+    verify(() => notifications.cancelRetentionNotifications()).called(1);
+    // The next account must not inherit this one's adapted calorie target.
+    expect(container.read(adaptedCalorieTargetProvider), isNull);
     expect(session.exitCalls, 1);
   });
 }

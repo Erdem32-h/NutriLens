@@ -122,6 +122,33 @@ void main() {
     },
   );
 
+  test('bugünün yarım günü ortalamaya katılmaz', () {
+    final meals = [
+      MealEntryEntity(
+        id: 'today',
+        userId: 'u1',
+        mealName: 'Kahvaltı',
+        mealType: MealType.breakfast,
+        capturedAt: now,
+        calories: 450,
+      ),
+      ...buildMeals(13, 2000).skip(1),
+    ];
+    final suggestion = computeAdaptiveCalorieSuggestion(
+      metrics: metrics(),
+      currentTargetKcal: 2000,
+      weightEntries: const [
+        WeightEntry(day: '2026-11-22', weightKg: 80),
+        WeightEntry(day: '2026-11-29', weightKg: 80),
+        WeightEntry(day: '2026-12-06', weightKg: 80),
+        WeightEntry(day: '2026-12-13', weightKg: 80),
+      ],
+      recentMeals: meals,
+      now: now,
+    );
+    expect(suggestion!.avgIntakeKcal, 2000);
+  });
+
   test(
     'AdaptiveCalorieStore tracks apply, cooldown, dismiss, and clear',
     () async {

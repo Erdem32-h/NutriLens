@@ -6,6 +6,7 @@ import '../../../../core/providers/monetization_provider.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../product/presentation/providers/product_provider.dart';
+import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../data/datasources/auth_remote_datasource.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/user_entity.dart';
@@ -150,6 +151,22 @@ class AuthNotifier extends AsyncNotifier<UserEntity?> {
       await ref.read(notificationServiceProvider).cancelWeightReminders();
     } catch (e) {
       debugPrint('[Auth] weight reminder cancel failed: $e');
+    }
+    // Same for the weekly summary, which carries this account's counts.
+    try {
+      await ref
+          .read(notificationServiceProvider)
+          .cancelRetentionNotifications();
+    } catch (e) {
+      debugPrint('[Auth] retention notification cancel failed: $e');
+    }
+    // The adapted calorie target is stored per device but computed from this
+    // account's weight and meals; the next account must not inherit it.
+    try {
+      await ref.read(adaptiveCalorieStoreProvider)?.clear();
+      ref.invalidate(adaptedCalorieTargetProvider);
+    } catch (e) {
+      debugPrint('[Auth] adapted calorie target reset failed: $e');
     }
     final subscriptionService = ref.read(subscriptionServiceProvider);
     await subscriptionService.logOut();

@@ -133,10 +133,7 @@ class WeightController {
       ),
     );
     await _ds.recordMetrics(userId: userId, now: _now());
-    try {
-      await _ref.read(adaptiveCalorieStoreProvider)?.clear();
-      _ref.invalidate(adaptedCalorieTargetProvider);
-    } catch (_) {}
+    await _clearAdaptedTarget();
     await _afterWrite(userId, copy);
   }
 
@@ -145,7 +142,18 @@ class WeightController {
     final userId = _userId;
     if (userId == null) return;
     await _ds.recordMetrics(userId: userId, now: _now());
-    _ref.invalidate(weightEntriesProvider);
+    await _clearAdaptedTarget();
+    _invalidate();
+  }
+
+  /// A target adapted to the old goal must not override the new one.
+  Future<void> _clearAdaptedTarget() async {
+    try {
+      await _ref.read(adaptiveCalorieStoreProvider)?.clear();
+      _ref.invalidate(adaptedCalorieTargetProvider);
+    } catch (e) {
+      debugPrint('[Weight] adapted target reset failed: $e');
+    }
   }
 
   /// After sign-in moved or dropped the guest's rows: re-reads what the
@@ -195,8 +203,10 @@ final weightControllerProvider = Provider<WeightController>(
   WeightController.new,
 );
 
+/// autoDispose: reads meals straight from Drift, so it must recompute each
+/// time the weight screen opens.
 final adaptiveCalorieSuggestionProvider =
-    FutureProvider<AdaptiveCalorieSuggestion?>((ref) async {
+    FutureProvider.autoDispose<AdaptiveCalorieSuggestion?>((ref) async {
       final metrics = ref.watch(userMetricsProvider).value;
       final userId = ref.watch(effectiveUserIdProvider);
       if (metrics == null || userId == null) return null;

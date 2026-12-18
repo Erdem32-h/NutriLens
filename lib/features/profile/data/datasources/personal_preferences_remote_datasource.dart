@@ -14,8 +14,6 @@ class PersonalPreferencesSnapshot {
     required this.thresholds,
     this.updatedAt,
   });
-
-  bool get isEmpty => priorities.isEmpty && thresholds.isEmpty;
 }
 
 /// `user_profiles.preferences` JSONB alanı üzerinden öncelikler + özel eşikler
@@ -26,43 +24,40 @@ class PersonalPreferencesRemoteDataSource {
 
   const PersonalPreferencesRemoteDataSource(this._client);
 
+  /// Null when nothing was ever synced. Throws when the read fails, so an
+  /// outage is never mistaken for an empty account.
   Future<PersonalPreferencesSnapshot?> fetch(String userId) async {
-    try {
-      final row = await _client
-          .from('user_profiles')
-          .select('preferences')
-          .eq('id', userId)
-          .maybeSingle();
-      final prefs = row?['preferences'];
-      if (prefs is! Map<String, dynamic> || prefs.isEmpty) return null;
+    final row = await _client
+        .from('user_profiles')
+        .select('preferences')
+        .eq('id', userId)
+        .maybeSingle();
+    final prefs = row?['preferences'];
+    if (prefs is! Map<String, dynamic> || prefs.isEmpty) return null;
 
-      final byName = FitCriterion.values.asNameMap();
-      final rawPriorities = prefs['priorities'];
-      final priorities = <FitCriterion>{};
-      if (rawPriorities is List) {
-        for (final item in rawPriorities) {
-          if (item is String && byName.containsKey(item)) {
-            priorities.add(byName[item]!);
-          }
+    final byName = FitCriterion.values.asNameMap();
+    final rawPriorities = prefs['priorities'];
+    final priorities = <FitCriterion>{};
+    if (rawPriorities is List) {
+      for (final item in rawPriorities) {
+        if (item is String && byName.containsKey(item)) {
+          priorities.add(byName[item]!);
         }
       }
-
-      final rawThresholds = prefs['thresholds'];
-      final thresholds = rawThresholds is Map<String, dynamic>
-          ? PersonalThresholds.fromJson(rawThresholds)
-          : const PersonalThresholds();
-
-      final updatedAt = DateTime.tryParse(prefs['updated_at'] as String? ?? '');
-
-      return PersonalPreferencesSnapshot(
-        priorities: Set.unmodifiable(priorities),
-        thresholds: thresholds,
-        updatedAt: updatedAt,
-      );
-    } catch (e) {
-      debugPrint('[PersonalPrefsRemote] fetch failed: $e');
-      return null;
     }
+
+    final rawThresholds = prefs['thresholds'];
+    final thresholds = rawThresholds is Map<String, dynamic>
+        ? PersonalThresholds.fromJson(rawThresholds)
+        : const PersonalThresholds();
+
+    final updatedAt = DateTime.tryParse(prefs['updated_at'] as String? ?? '');
+
+    return PersonalPreferencesSnapshot(
+      priorities: Set.unmodifiable(priorities),
+      thresholds: thresholds,
+      updatedAt: updatedAt,
+    );
   }
 
   Future<void> upsert({

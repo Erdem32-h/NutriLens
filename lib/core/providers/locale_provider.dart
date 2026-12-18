@@ -24,13 +24,13 @@ class LocaleNotifier extends Notifier<Locale> {
     }
     // First launch (no explicit choice yet): follow the device language.
     // Turkish phones open in Turkish; everything else falls back to English.
-    return Locale(_deviceDefaultLanguageCode());
+    return Locale(deviceDefaultLanguageCode());
   }
 
   static const _supportedLanguages = {'tr', 'en', 'pt', 'es', 'ar', 'zh'};
 
   /// Resolves the OS locale to one of the app's supported languages.
-  static String _deviceDefaultLanguageCode() {
+  static String deviceDefaultLanguageCode() {
     final deviceLocales = ui.PlatformDispatcher.instance.locales;
     final primary = deviceLocales.isNotEmpty
         ? deviceLocales.first.languageCode

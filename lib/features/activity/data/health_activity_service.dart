@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 
@@ -55,37 +57,46 @@ class DeviceHealthActivityService implements HealthActivityService {
   Future<DailyActivity?> readTodayActivity(DateTime now) async {
     try {
       await _ensureConfigured();
-      final has = await _health.hasPermissions(
-        _types,
-        permissions: _permissions,
-      );
-      if (has != true) return null;
-
       final midnight = DateTime(now.year, now.month, now.day);
-      final steps = await _health.getTotalStepsInInterval(midnight, now) ?? 0;
-
-      final energyPoints = await _health.getHealthDataFromTypes(
-        types: const [HealthDataType.ACTIVE_ENERGY_BURNED],
-        startTime: midnight,
-        endTime: now,
-      );
-      final uniquePoints = _health.removeDuplicates(energyPoints);
-      var activeKcal = 0.0;
-      for (final point in uniquePoints) {
-        final value = point.value;
-        if (value is NumericHealthValue) {
-          activeKcal += value.numericValue.toDouble();
-        }
-      }
+      // Android'de kullanıcı izinlerden yalnızca birini verebilir; her tür
+      // ayrı okunur.
+      final steps = await _canRead(HealthDataType.STEPS)
+          ? await _health.getTotalStepsInInterval(midnight, now)
+          : null;
+      final activeKcal = await _canRead(HealthDataType.ACTIVE_ENERGY_BURNED)
+          ? await _readActiveKcal(midnight, now)
+          : null;
+      if (steps == null && activeKcal == null) return null;
 
       return DailyActivity(
-        steps: steps < 0 ? 0 : steps,
-        activeCaloriesKcal: activeKcal < 0 ? 0 : activeKcal.round(),
+        steps: steps == null ? null : math.max(steps, 0),
+        activeCaloriesKcal: activeKcal == null
+            ? null
+            : math.max(activeKcal.round(), 0),
         fetchedAt: now,
       );
     } catch (e) {
       debugPrint('[HealthActivity] readTodayActivity failed: $e');
       return null;
     }
+  }
+
+  /// HealthKit okuma iznini gizlilik gereği açıklamaz ve iOS'ta burası hep
+  /// null döner; yalnızca kesin `false` ret sayılır.
+  Future<bool> _canRead(HealthDataType type) async =>
+      await _health.hasPermissions([type]) != false;
+
+  Future<double> _readActiveKcal(DateTime from, DateTime to) async {
+    final points = await _health.getHealthDataFromTypes(
+      types: const [HealthDataType.ACTIVE_ENERGY_BURNED],
+      startTime: from,
+      endTime: to,
+    );
+    var total = 0.0;
+    for (final point in _health.removeDuplicates(points)) {
+      final value = point.value;
+      if (value is NumericHealthValue) total += value.numericValue.toDouble();
+    }
+    return total;
   }
 }

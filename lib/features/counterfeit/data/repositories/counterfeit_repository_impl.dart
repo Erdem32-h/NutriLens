@@ -27,12 +27,7 @@ class CounterfeitRepositoryImpl implements CounterfeitRepository {
     String? brand,
   }) async {
     try {
-      // Auto-sync if stale
-      final lastSync = await _local.lastSyncedAt();
-      if (lastSync == null ||
-          DateTime.now().difference(lastSync) > _syncThreshold) {
-        await syncFromSupabase();
-      }
+      await syncIfStale();
 
       final result = await _local.findMatch(barcode: barcode, brand: brand);
       return Right(result);
@@ -40,6 +35,15 @@ class CounterfeitRepositoryImpl implements CounterfeitRepository {
       return Left(CacheFailure(e.message));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<void> syncIfStale() async {
+    final lastSync = await _local.lastSyncedAt();
+    if (lastSync == null ||
+        DateTime.now().difference(lastSync) > _syncThreshold) {
+      await syncFromSupabase();
     }
   }
 

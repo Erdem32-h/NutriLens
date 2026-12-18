@@ -19,6 +19,13 @@ void main() {
       expect(nextWeeklySummaryTime(sunNight), DateTime(2026, 12, 20, 19, 30));
     });
 
+    test('weeklySummaryWeekStart is the Monday of the summarised week', () {
+      expect(
+        weeklySummaryWeekStart(DateTime(2026, 12, 13, 19, 30)),
+        DateTime(2026, 12, 7),
+      );
+    });
+
     test('dormantReengageTime schedules 7 days ahead at 18:00', () {
       final now = DateTime(2026, 12, 13, 9, 15);
       expect(dormantReengageTime(now), DateTime(2026, 12, 20, 18, 0));

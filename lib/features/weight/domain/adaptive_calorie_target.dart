@@ -69,9 +69,13 @@ AdaptiveCalorieSuggestion? computeAdaptiveCalorieSuggestion({
   inWindowWeights.sort((a, b) => a.date.compareTo(b.date));
 
   if (inWindowWeights.length < _minWeightPoints) return null;
-  final spanDays = inWindowWeights.last.date
-      .difference(inWindowWeights.first.date)
-      .inDays;
+  // Saate yuvarla: yaz saati geçişinde 14 gün, 13 gün 23 saat sürer.
+  final spanDays =
+      (inWindowWeights.last.date
+                  .difference(inWindowWeights.first.date)
+                  .inHours /
+              24)
+          .round();
   if (spanDays < _minWeightSpanDays) return null;
 
   final mealCutoff = todayStart.subtract(
@@ -80,7 +84,8 @@ AdaptiveCalorieSuggestion? computeAdaptiveCalorieSuggestion({
   final dailyTotals = <String, double>{};
   for (final m in recentMeals) {
     final d = DateTime(m.capturedAt.year, m.capturedAt.month, m.capturedAt.day);
-    if (d.isBefore(mealCutoff) || d.isAfter(todayStart)) continue;
+    // Bugün henüz bitmedi; yarım gün ortalamayı (ve hedefi) aşağı çeker.
+    if (d.isBefore(mealCutoff) || !d.isBefore(todayStart)) continue;
     final key = '${d.year}-${d.month}-${d.day}';
     dailyTotals[key] = (dailyTotals[key] ?? 0) + m.calories;
   }

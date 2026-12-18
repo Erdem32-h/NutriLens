@@ -102,13 +102,10 @@ class _CustomThresholdsSection extends ConsumerWidget {
               if (!thresholds.isEmpty)
                 TextButton(
                   key: const ValueKey('thresholds-reset'),
-                  onPressed: () {
-                    if (!ref.read(isPremiumProvider)) {
-                      GoRouter.maybeOf(context)?.push('/paywall');
-                      return;
-                    }
-                    ref.read(personalThresholdsProvider.notifier).reset();
-                  },
+                  // Free on purpose: thresholds keep applying after premium
+                  // lapses, so there must be a way back to the defaults.
+                  onPressed: () =>
+                      ref.read(personalThresholdsProvider.notifier).reset(),
                   child: Text(l10n.customThresholdsReset),
                 ),
             ],
@@ -278,7 +275,8 @@ class _ThresholdRow extends ConsumerWidget {
                 value: current,
                 min: min,
                 max: max,
-                divisions: ((max - min) * 2).round(),
+                // 0.1 g steps for salt, 0.5 g for the wider ranges.
+                divisions: ((max - min) * (max <= 3 ? 10 : 2)).round(),
                 onChanged: (v) => setState(() => current = v),
               ),
             ],

@@ -20,7 +20,7 @@ abstract final class StoreLinks {
       'https://play.google.com/store/apps/details?id=com.nutrilensapp.android';
   static const _appStoreListing = String.fromEnvironment(
     'IOS_APP_STORE_URL',
-    defaultValue: 'https://apps.apple.com/app/nutrilens',
+    defaultValue: 'https://apps.apple.com/app/id6767659357',
   );
 
   static String subscriptionsFor(TargetPlatform platform) {
