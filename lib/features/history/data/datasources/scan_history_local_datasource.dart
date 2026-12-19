@@ -65,7 +65,10 @@ abstract interface class ScanHistoryLocalDataSource {
 
   Future<void> clearHistory(String userId);
 
-  Future<void> deleteScan(String id);
+  /// Deletes [userId]'s scan of [barcode]. Keyed on (user, barcode) — the
+  /// unique key local Drift and Supabase share — because the history list
+  /// shows remote ids, which never match the local row's own uuid.
+  Future<void> deleteScan({required String userId, required String barcode});
 
   Future<void> updateScan(String id, {String? productName, String? barcode});
 
@@ -187,9 +190,14 @@ final class ScanHistoryLocalDataSourceImpl
   }
 
   @override
-  Future<void> deleteScan(String id) async {
+  Future<void> deleteScan({
+    required String userId,
+    required String barcode,
+  }) async {
     try {
-      await (_db.delete(_db.scanHistory)..where((t) => t.id.equals(id))).go();
+      await (_db.delete(_db.scanHistory)
+            ..where((t) => t.userId.equals(userId) & t.barcode.equals(barcode)))
+          .go();
     } catch (e) {
       throw CacheException('Failed to delete scan: $e');
     }

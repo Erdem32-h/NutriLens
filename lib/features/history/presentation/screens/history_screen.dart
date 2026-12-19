@@ -343,7 +343,7 @@ class _HistoryTile extends ConsumerWidget {
   void _handleDelete(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
 
-    deleteScanFromHistory(ref, item.id);
+    deleteScanFromHistory(ref, item.barcode);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

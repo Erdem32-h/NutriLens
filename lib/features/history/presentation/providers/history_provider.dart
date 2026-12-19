@@ -246,24 +246,35 @@ Future<void> addScanToHistory(
 
 // --- Delete Scan ---
 
-Future<void> deleteScanFromHistory(WidgetRef ref, String id) async {
+/// Removes [barcode] from the user's history in both stores. Keyed on
+/// (user, barcode): the list merges remote and local rows by barcode and
+/// shows the remote id, so deleting by id left the local row behind and
+/// the scan reappeared on the next rebuild.
+Future<void> deleteScanFromHistory(WidgetRef ref, String barcode) async {
+  final userId = ref.read(effectiveUserIdProvider);
+  if (userId == null) return;
   final isGuest = ref.read(isGuestProvider);
 
-  // Delete from Supabase first (skip for guests — they have no remote row)
+  // Guests have no remote row.
   if (!isGuest) {
     try {
-      await Supabase.instance.client.from('scan_history').delete().eq('id', id);
-    } catch (_) {
-      // Non-critical
+      await Supabase.instance.client
+          .from('scan_history')
+          .delete()
+          .eq('user_id', userId)
+          .eq('barcode', barcode);
+    } catch (e, st) {
+      debugPrint('[deleteScanFromHistory] remote delete failed: $e');
+      unawaited(Sentry.captureException(e, stackTrace: st));
     }
   }
 
-  // Delete from local
   try {
     final ds = ref.read(scanHistoryLocalDataSourceProvider);
-    await ds.deleteScan(id);
-  } catch (_) {
-    // Non-critical
+    await ds.deleteScan(userId: userId, barcode: barcode);
+  } catch (e, st) {
+    debugPrint('[deleteScanFromHistory] local delete failed: $e');
+    unawaited(Sentry.captureException(e, stackTrace: st));
   }
 
   ref.invalidate(scanHistoryProvider);
