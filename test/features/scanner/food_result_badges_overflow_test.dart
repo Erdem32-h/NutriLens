@@ -2,6 +2,7 @@
 // Spanish, Portuguese and Arabic.
 import 'dart:typed_data';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,7 @@ import 'package:image/image.dart' as img;
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/services/anthropic_ai_service.dart';
@@ -56,6 +58,11 @@ void main() {
         overrides: [
           geminiAiServiceProvider.overrideWithValue(gemini),
           sharedPreferencesProvider.overrideWithValue(prefs),
+          appDatabaseProvider.overrideWith((ref) {
+            final db = AppDatabase.forTesting(NativeDatabase.memory());
+            ref.onDispose(db.close);
+            return db;
+          }),
           userMetricsProvider.overrideWith((ref) async => null),
           isPremiumProvider.overrideWithValue(false),
         ],

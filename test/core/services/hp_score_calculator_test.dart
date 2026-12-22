@@ -520,4 +520,57 @@ void main() {
       expect(result.chemicalLoad, greaterThan(0));
     });
   });
+
+  // ── Meals (photo analysis) ───────────────────────────────────────
+
+  group('calculateMeal', () {
+    // Portion totals for 300 g, the way the meal prompt returns them.
+    const portion = NutrimentsEntity(
+      energyKcal: 600,
+      sugars: 24,
+      salt: 2.4,
+      saturatedFat: 9,
+      fiber: 6,
+      proteins: 24,
+    );
+
+    test('scores the portion per 100 g, like a product label', () async {
+      final meal = await calculator.calculateMeal(
+        portionNutriments: portion,
+        portionGrams: 300,
+      );
+      final label = await calculator.calculateFull(
+        additivesTags: const [],
+        nutriments: const NutrimentsEntity(
+          energyKcal: 200,
+          sugars: 8,
+          salt: 0.8,
+          saturatedFat: 3,
+          fiber: 2,
+          proteins: 8,
+        ),
+      );
+      expect(meal.hpScore, closeTo(label.hpScore, 0.001));
+    });
+
+    test('a bigger plate of the same food keeps its score', () async {
+      final single = await calculator.calculateMeal(
+        portionNutriments: portion,
+        portionGrams: 300,
+      );
+      final twice = await calculator.calculateMeal(
+        portionNutriments: portion.scaled(2),
+        portionGrams: 600,
+      );
+      expect(twice.hpScore, closeTo(single.hpScore, 0.001));
+    });
+
+    test('unknown portion weight scores the values as given', () async {
+      final meal = await calculator.calculateMeal(
+        portionNutriments: portion,
+        portionGrams: 0,
+      );
+      expect(meal.hpScore, inInclusiveRange(0, 100));
+    });
+  });
 }

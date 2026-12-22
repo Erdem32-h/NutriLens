@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/analytics/analytics_event.dart';
 import 'package:nutrilens/core/analytics/analytics_provider.dart';
 import 'package:nutrilens/core/analytics/analytics_service.dart';
@@ -176,6 +178,11 @@ Widget _subject(
       analyticsServiceProvider.overrideWithValue(analytics),
       geminiAiServiceProvider.overrideWithValue(gemini),
       sharedPreferencesProvider.overrideWithValue(prefs),
+      appDatabaseProvider.overrideWith((ref) {
+        final db = AppDatabase.forTesting(NativeDatabase.memory());
+        ref.onDispose(db.close);
+        return db;
+      }),
       // The result screen's nutrient table reads the calorie target and the
       // premium gate, both of which chain through session -> auth ->
       // SupabaseClient. Cutting them here keeps the analysis-tracking

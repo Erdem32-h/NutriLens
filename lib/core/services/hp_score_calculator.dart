@@ -143,6 +143,23 @@ class HpScoreCalculator {
     );
   }
 
+  /// HP Score of a photographed meal.
+  ///
+  /// The meal model returns totals for the whole portion, while every
+  /// reference in [ScoreConstants] is per 100 g. Without the conversion the
+  /// score measured how big the plate was rather than what was on it.
+  Future<HpScoreResult> calculateMeal({
+    required NutrimentsEntity portionNutriments,
+    required int portionGrams,
+    String? ingredientsText,
+  }) => calculateFull(
+    additivesTags: const [],
+    nutriments: portionGrams > 0
+        ? portionNutriments.scaled(100 / portionGrams)
+        : portionNutriments,
+    ingredientsText: ingredientsText,
+  );
+
   /// Partial HP Score — only chemical load (OCR-only)
   Future<HpScoreResult> calculatePartial({
     required List<String> additivesTags,
