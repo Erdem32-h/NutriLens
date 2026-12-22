@@ -81,8 +81,11 @@ void main() {
     WidgetTester tester,
     Widget child, {
     String locale = 'tr',
+    Map<String, Object> prefsValues = const {
+      'health_safety_has_condition': false,
+    },
   }) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues(prefsValues);
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
       overrides: [
@@ -260,4 +263,30 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1));
     });
   }
+
+  testWidgets('hedef kilo girmeden once saglik sorusu sorulur; "evet" kalori '
+      'acigini kaldirir', (tester) async {
+    await seed();
+    final container = await pump(
+      tester,
+      const WeightScreen(),
+      prefsValues: const {},
+    );
+    final withDeficit = container.read(dailyCalorieTargetProvider);
+
+    await tester.tap(find.text('Hedefi değiştir'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bunlardan biri sende var mı?'), findsOneWidget);
+    await tester.tap(find.text('Evet, en az biri var'));
+    await tester.pumpAndSettle();
+
+    expect(
+      container.read(dailyCalorieTargetProvider),
+      greaterThan(withDeficit),
+    );
+    expect(
+      find.textContaining('kalori açığı önermiyoruz', skipOffstage: false),
+      findsOneWidget,
+    );
+  });
 }

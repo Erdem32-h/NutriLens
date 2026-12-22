@@ -10,6 +10,7 @@ import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/providers/monetization_provider.dart';
 import '../../../../core/providers/theme_provider.dart';
+import '../../../../core/services/health_safety_store.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../../core/session/guest_gate.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -461,6 +462,7 @@ class ProfileScreen extends ConsumerWidget {
       ref.invalidate(weightEntriesProvider);
       ref.invalidate(weightReminderEnabledProvider);
       ref.invalidate(adaptedCalorieTargetProvider);
+      ref.invalidate(healthSafetyProvider);
       ref.invalidate(personalPrioritiesProvider);
       ref.invalidate(personalThresholdsProvider);
       ref.invalidate(activityConnectedProvider);
@@ -538,6 +540,7 @@ class ProfileScreen extends ConsumerWidget {
       ref.invalidate(weightEntriesProvider);
       ref.invalidate(weightReminderEnabledProvider);
       ref.invalidate(adaptedCalorieTargetProvider);
+      ref.invalidate(healthSafetyProvider);
       ref.invalidate(personalPrioritiesProvider);
       ref.invalidate(personalThresholdsProvider);
       ref.invalidate(activityConnectedProvider);

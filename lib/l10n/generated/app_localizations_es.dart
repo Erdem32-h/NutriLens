@@ -2983,4 +2983,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get thresholdMinProtein => 'Mín. proteína (100 g)';
+
+  @override
+  String get healthSafetyTitle => '¿Te aplica alguno de estos casos?';
+
+  @override
+  String get healthSafetyConditions =>
+      '• Embarazo o lactancia\n• Diabetes\n• Medicación habitual\n• Un trastorno alimentario, ahora o en el pasado\n• Ser menor de 18 años';
+
+  @override
+  String get healthSafetyPrivacy =>
+      'No preguntamos cuál. Tu respuesta no se envía a nuestros servidores.';
+
+  @override
+  String get healthSafetyYes => 'Sí, al menos uno';
+
+  @override
+  String get healthSafetyNo => 'No, ninguno';
+
+  @override
+  String get healthSafetyCalorieNote =>
+      'Según lo que nos indicaste, no sugerimos un déficit calórico; tu objetivo no se redujo para perder peso. Define el objetivo adecuado con tu médico.';
+
+  @override
+  String get healthSafetyFastingNote =>
+      'Según lo que nos indicaste, no sugerimos el ayuno intermitente. Consulta a tu médico antes de ayunar.';
+
+  @override
+  String get healthSafetyChange => 'Cambiar mi respuesta';
 }

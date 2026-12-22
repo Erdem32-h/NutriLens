@@ -12,6 +12,7 @@ import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dar
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/analytics/analytics_provider.dart';
+import 'package:nutrilens/core/services/health_safety_store.dart';
 import 'package:nutrilens/core/services/notification_service.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
 import 'package:drift/native.dart';
@@ -345,6 +346,7 @@ void main() {
 
     testWidgets('Start creates an active fast', (tester) async {
       final (_, _, c) = await _pump(tester, const FastingScreen());
+      await c.read(healthSafetyProvider.notifier).answer(false);
       await tester.tap(find.text('Orucu başlat'));
       await tester.pumpAndSettle();
       expect(await c.read(activeFastProvider.future), isNotNull);
@@ -406,5 +408,77 @@ void main() {
   test('formatFastDuration is locale-neutral H:MM', () {
     expect(formatFastDuration(const Duration(hours: 14, minutes: 5)), '14:05');
     expect(formatFastDuration(Duration.zero), '0:00');
+  });
+
+  group('FastingScreen health question', () {
+    void allowStart(RamadanHarness h) {
+      when(
+        () => h.notifications.requestPermission(),
+      ).thenAnswer((_) async => true);
+      when(
+        () => h.notifications.scheduleFastingTarget(
+          at: any(named: 'at'),
+          title: any(named: 'title'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer((_) async {});
+    }
+
+    AppButton startButton(WidgetTester tester) =>
+        tester.widget<AppButton>(find.byType(AppButton));
+
+    testWidgets('"none" starts the fast', (tester) async {
+      final (h, _, c) = await _pump(tester, const FastingScreen());
+      allowStart(h);
+
+      await tester.tap(find.text('Orucu başlat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bunlardan biri sende var mı?'), findsOneWidget);
+      expect(await c.read(activeFastProvider.future), isNull);
+
+      await tester.tap(find.text('Hayır, hiçbiri yok'));
+      await tester.pumpAndSettle();
+      expect(await c.read(activeFastProvider.future), isNotNull);
+    });
+
+    testWidgets('"yes" blocks the fast, and the answer can be changed', (
+      tester,
+    ) async {
+      final (h, _, c) = await _pump(tester, const FastingScreen());
+      allowStart(h);
+
+      await tester.tap(find.text('Orucu başlat'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Evet, en az biri var'));
+      await tester.pumpAndSettle();
+
+      expect(await c.read(activeFastProvider.future), isNull);
+      expect(find.textContaining('aralıklı oruç önermiyoruz'), findsOneWidget);
+      expect(startButton(tester).onPressed, isNull);
+      // The answer is health data: no event may carry it.
+      expect(h.analytics.events, isEmpty);
+
+      await tester.tap(find.text('Cevabımı değiştir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hayır, hiçbiri yok'));
+      await tester.pumpAndSettle();
+      expect(startButton(tester).onPressed, isNotNull);
+    });
+
+    testWidgets('closing the question starts nothing and asks again', (
+      tester,
+    ) async {
+      final (_, _, c) = await _pump(tester, const FastingScreen());
+
+      await tester.tap(find.text('Orucu başlat'));
+      await tester.pumpAndSettle();
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(await c.read(activeFastProvider.future), isNull);
+
+      await tester.tap(find.text('Orucu başlat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bunlardan biri sende var mı?'), findsOneWidget);
+    });
   });
 }

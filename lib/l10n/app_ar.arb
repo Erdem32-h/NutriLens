@@ -1177,5 +1177,13 @@
   "thresholdMaxSalt": "أقصى ملح (100 غ)",
   "thresholdMaxSatFat": "أقصى دهون مشبعة (100 غ)",
   "thresholdMinFiber": "أدنى ألياف (100 غ)",
-  "thresholdMinProtein": "أدنى بروتين (100 غ)"
+  "thresholdMinProtein": "أدنى بروتين (100 غ)",
+  "healthSafetyTitle": "هل ينطبق عليك أيٌّ مما يلي؟",
+  "healthSafetyConditions": "• الحمل أو الرضاعة\n• السكري\n• تناول أدوية بانتظام\n• اضطراب في الأكل حاليًا أو سابقًا\n• العمر أقل من 18 عامًا",
+  "healthSafetyPrivacy": "لا نسألك أيّها ينطبق. لا تُرسَل إجابتك إلى خوادمنا.",
+  "healthSafetyYes": "نعم، واحد على الأقل",
+  "healthSafetyNo": "لا، لا شيء منها",
+  "healthSafetyCalorieNote": "بناءً على ما ذكرته، لا نقترح عجزًا في السعرات، ولم نخفض هدفك لإنقاص الوزن. حدّد الهدف المناسب مع طبيبك.",
+  "healthSafetyFastingNote": "بناءً على ما ذكرته، لا نقترح الصيام المتقطع. استشر طبيبك قبل الصيام.",
+  "healthSafetyChange": "تغيير إجابتي"
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/services/calorie_target_calculator.dart';
+import '../../../../core/services/health_safety_store.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../product/presentation/providers/product_provider.dart';
 import '../../data/adaptive_calorie_store.dart';
@@ -45,6 +46,16 @@ final userMetricsProvider = FutureProvider<UserMetricsEntity?>((ref) async {
   return ref.watch(userMetricsLocalDataSourceProvider).get(userId);
 });
 
+/// Kalori açığı ve aralıklı oruç önerilmemesi gereken kullanıcı mı?
+/// Hedefi hesaplayan ve orucu başlatan her yol bunu okur.
+final healthRestrictedProvider = Provider<bool>((ref) {
+  final metrics = ref.watch(userMetricsProvider).value;
+  return isHealthRestricted(
+    hasCondition: ref.watch(healthSafetyProvider),
+    age: metrics?.ageAt(DateTime.now()),
+  );
+});
+
 /// Günlük kalori hedefi. Metrics girilmemişse besin etiketlerinin klasik
 /// 2000 kcal varsayımına düşer — hiçbir ekran metrics'in varlığına bağımlı
 /// olmamalı. Uyarlanmış hedef kayıtlıysa ve güvenli tabanın (max(BMR, 1200))
@@ -52,9 +63,12 @@ final userMetricsProvider = FutureProvider<UserMetricsEntity?>((ref) async {
 final dailyCalorieTargetProvider = Provider<int>((ref) {
   final metrics = ref.watch(userMetricsProvider).value;
   if (metrics == null) return kDefaultDailyCalories;
+  final restricted = ref.watch(healthRestrictedProvider);
   final calc = calculateCalorieTarget(
-    metrics.toCalculatorInput(DateTime.now()),
+    metrics.toCalculatorInput(DateTime.now(), deficitAllowed: !restricted),
   );
+  // Uyarlanmış hedef, cevaptan önce bir açıkla hesaplanmış olabilir.
+  if (restricted) return calc.target;
   final adapted = ref.watch(adaptedCalorieTargetProvider);
   final safeFloor = math.max(calc.bmr, 1200);
   if (adapted != null && adapted >= safeFloor) {

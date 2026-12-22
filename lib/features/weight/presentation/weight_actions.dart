@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../profile/presentation/widgets/health_safety_dialog.dart';
 import '../domain/weight_entry.dart';
 import 'providers/weight_provider.dart';
 import 'widgets/weight_dialog.dart';
@@ -114,6 +115,9 @@ Future<void> editWeightTarget(
   WidgetRef ref, {
   required double? targetKg,
 }) async {
+  if (!await ensureHealthSafetyAnswered(context, ref) || !context.mounted) {
+    return;
+  }
   final l10n = context.l10n;
   final controller = ref.read(weightControllerProvider);
   final result = await showWeightDialog(

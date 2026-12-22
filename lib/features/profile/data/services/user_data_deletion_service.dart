@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../config/drift/app_database.dart';
+import '../../../../core/services/health_safety_store.dart';
 import '../../../activity/data/activity_settings_store.dart';
 import '../../../counterfeit/data/services/past_scan_counterfeit_checker.dart';
 import '../../../fasting/data/fasting_settings_store.dart';
@@ -289,6 +290,7 @@ class UserDataDeletionService implements UserDataCleaner {
       ...WeightSettingsStore.keys,
       ...ActivitySettingsStore.keys,
       ...AdaptiveCalorieStore.keys,
+      ...HealthSafetyStore.keys,
       ...personalPreferenceKeys,
       ...PastScanCounterfeitChecker.keys,
     ]) {

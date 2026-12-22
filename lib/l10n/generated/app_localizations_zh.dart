@@ -2831,4 +2831,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get thresholdMinProtein => '最低蛋白质 (100 g)';
+
+  @override
+  String get healthSafetyTitle => '以下情况中有适用于您的吗？';
+
+  @override
+  String get healthSafetyConditions =>
+      '• 怀孕或哺乳期\n• 糖尿病\n• 长期服药\n• 现在或曾经有进食障碍\n• 未满 18 岁';
+
+  @override
+  String get healthSafetyPrivacy => '我们不会询问具体是哪一项。您的回答不会发送到我们的服务器。';
+
+  @override
+  String get healthSafetyYes => '有，至少一项';
+
+  @override
+  String get healthSafetyNo => '没有，都不适用';
+
+  @override
+  String get healthSafetyCalorieNote =>
+      '根据您提供的信息，我们不建议热量缺口，也没有为减重降低您的目标。请与医生一起确定合适的目标。';
+
+  @override
+  String get healthSafetyFastingNote => '根据您提供的信息，我们不建议间歇性禁食。禁食前请先咨询医生。';
+
+  @override
+  String get healthSafetyChange => '更改我的回答';
 }

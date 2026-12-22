@@ -28,13 +28,17 @@ class UserMetricsEntity extends Equatable {
   /// yeterli — kalori hesabında bir yıllık sapmanın etkisi 5 kcal.
   int ageAt(DateTime now) => now.year - birthYear;
 
-  CalorieTargetInput toCalculatorInput(DateTime now) => CalorieTargetInput(
+  CalorieTargetInput toCalculatorInput(
+    DateTime now, {
+    bool deficitAllowed = true,
+  }) => CalorieTargetInput(
     sex: sex,
     age: ageAt(now),
     heightCm: heightCm,
     weightKg: weightKg,
     targetWeightKg: targetWeightKg,
     activity: activity,
+    deficitAllowed: deficitAllowed,
   );
 
   UserMetricsEntity copyWith({

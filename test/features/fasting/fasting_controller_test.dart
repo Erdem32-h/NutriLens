@@ -6,12 +6,16 @@ import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/analytics/analytics_event.dart';
 import 'package:nutrilens/core/analytics/analytics_provider.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
+import 'package:nutrilens/core/services/calorie_target_calculator.dart';
+import 'package:nutrilens/core/services/health_safety_store.dart';
 import 'package:nutrilens/core/services/notification_service.dart';
 import 'package:nutrilens/core/session/app_session.dart';
 import 'package:nutrilens/features/fasting/domain/fasting_protocol.dart';
 import 'package:nutrilens/features/fasting/presentation/fasting_actions.dart';
 import 'package:nutrilens/features/fasting/presentation/providers/fasting_provider.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
+import 'package:nutrilens/features/profile/domain/entities/user_metrics_entity.dart';
+import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
 import 'package:nutrilens/features/ramadan/presentation/providers/ramadan_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -275,6 +279,36 @@ void main() {
 
       expect(await c.read(activeFastProvider.future), isNull);
       expect(await c.read(fastingHistoryProvider.future), isEmpty);
+    },
+  );
+
+  test('start: a restricted user cannot start a fast', () async {
+    final c = await makeContainer();
+    await c.read(healthSafetyProvider.notifier).answer(true);
+
+    expect(await c.read(fastingControllerProvider).start(_copy), isFalse);
+    expect(await c.read(activeFastProvider.future), isNull);
+  });
+
+  test(
+    'start: a minor cannot start a fast even before metrics loaded',
+    () async {
+      final c = await makeContainer();
+      await c
+          .read(userMetricsLocalDataSourceProvider)
+          .save(
+            UserMetricsEntity(
+              userId: 'user-1',
+              sex: BiologicalSex.female,
+              birthYear: DateTime.now().year - 16,
+              heightCm: 165,
+              weightKg: 60,
+              activity: ActivityLevel.light,
+              updatedAt: now,
+            ),
+          );
+
+      expect(await c.read(fastingControllerProvider).start(_copy), isFalse);
     },
   );
 }

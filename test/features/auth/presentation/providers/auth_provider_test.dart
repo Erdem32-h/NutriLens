@@ -6,6 +6,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
+import 'package:nutrilens/core/services/health_safety_store.dart';
 import 'package:nutrilens/core/services/notification_service.dart';
 import 'package:nutrilens/core/services/subscription_service.dart';
 import 'package:nutrilens/core/session/app_session.dart';
@@ -107,6 +108,7 @@ void main() {
     final session = _FakeAppSessionController();
     SharedPreferences.setMockInitialValues({
       'adaptive_calorie_target_kcal': 1700,
+      'health_safety_has_condition': false,
     });
     final prefs = await SharedPreferences.getInstance();
 
@@ -129,6 +131,9 @@ void main() {
     verify(() => notifications.cancelRetentionNotifications()).called(1);
     // The next account must not inherit this one's adapted calorie target.
     expect(container.read(adaptedCalorieTargetProvider), isNull);
+    // Nor this one's health answer: the next person is asked again.
+    expect(container.read(healthSafetyProvider), isNull);
+    expect(prefs.getBool('health_safety_has_condition'), isNull);
     expect(session.exitCalls, 1);
   });
 }

@@ -7,6 +7,7 @@ import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../product/presentation/providers/product_provider.dart';
+import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../../ramadan/domain/ramadan_calendar.dart';
 import '../../../ramadan/presentation/providers/ramadan_provider.dart';
 import '../../data/fasting_sessions_local_datasource.dart';
@@ -92,7 +93,7 @@ class FastingController {
   DateTime _now() => _ref.read(fastingClockProvider)();
 
   /// Starts a new fast at the currently selected protocol. Returns `false`
-  /// when blocked by Ramadan, when there is no user to own the row, or when
+  /// when blocked by Ramadan or by the health answer/age, when there is no user to own the row, or when
   /// the user already has an active fast (the datasource's atomic guard).
   Future<bool> start(FastingCopy copy) async {
     // Computed fresh rather than via `fastingBlockedByRamadanProvider`: that
@@ -103,6 +104,14 @@ class FastingController {
     if (ramadan.enabled && currentRamadan(_now()) != null) return false;
     final userId = _ref.read(effectiveUserIdProvider);
     if (userId == null) return false;
+
+    // Awaited: the age check needs the metrics even if nothing loaded them yet.
+    try {
+      await _ref.read(userMetricsProvider.future);
+    } catch (e) {
+      debugPrint('[Fasting] metrics read failed: $e');
+    }
+    if (_ref.read(healthRestrictedProvider)) return false;
 
     // Ask for notification permission (mirrors RamadanController.enable)
     // but start regardless of the answer.

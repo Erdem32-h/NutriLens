@@ -58,6 +58,10 @@ class CalorieTargetInput {
   final double? targetWeightKg;
   final ActivityLevel activity;
 
+  /// false → hedef kilo düşük olsa bile açık uygulanmaz (bkz.
+  /// `isHealthRestricted`). Kilo alma fazlası etkilenmez.
+  final bool deficitAllowed;
+
   const CalorieTargetInput({
     required this.sex,
     required this.age,
@@ -65,6 +69,7 @@ class CalorieTargetInput {
     required this.weightKg,
     this.targetWeightKg,
     required this.activity,
+    this.deficitAllowed = true,
   });
 }
 
@@ -109,7 +114,8 @@ CalorieTargetResult calculateCalorieTarget(CalorieTargetInput input) {
   if (target != null) {
     final clampedTarget = target.clamp(_minWeightKg, _maxWeightKg);
     if (clampedTarget < weightKg - 1) {
-      if (!isBelowHealthyRange(heightCm: heightCm, weightKg: clampedTarget)) {
+      if (input.deficitAllowed &&
+          !isBelowHealthyRange(heightCm: heightCm, weightKg: clampedTarget)) {
         adjusted = tdeeRounded * 0.85;
       }
     } else if (clampedTarget > weightKg + 1) {

@@ -7,6 +7,7 @@ import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/services/calorie_target_calculator.dart';
+import '../../../../core/services/health_safety_store.dart';
 import '../../../../core/services/metrics_prompt_store.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -17,8 +18,8 @@ import '../../domain/entities/user_metrics_entity.dart';
 import '../providers/user_metrics_provider.dart';
 import '../widgets/metrics_step_scaffold.dart';
 
-/// 5-step measurement wizard: sex, body stats, target weight, activity,
-/// result. Opened after the user has already seen value from the app (first
+/// 6-step measurement wizard: sex, body stats, health question, target
+/// weight, activity, result. Opened after the user has already seen value from the app (first
 /// meal saved) — never from onboarding, where a 0→1 page already loses 32%
 /// of visitors and a measurement form would only make that worse.
 ///
@@ -43,7 +44,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
   /// Step names in page order, used both for the progress dots (the result
   /// page renders none — it's the destination, not a step toward one) and
   /// for the `step` prop on every analytics event.
-  static const _stepNames = ['sex', 'body', 'target', 'activity'];
+  static const _stepNames = ['sex', 'body', 'safety', 'target', 'activity'];
 
   final _pageController = PageController();
   final _bodyFormKey = GlobalKey<FormState>();
@@ -58,6 +59,9 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
   BiologicalSex? _sex;
   ActivityLevel? _activity;
   bool _maintainWeight = false;
+
+  /// Answer to the health question; kept on the device only.
+  bool? _hasCondition;
   bool _saving = false;
 
   /// Guards against re-seeding the form every time [userMetricsProvider]
@@ -75,6 +79,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
   @override
   void initState() {
     super.initState();
+    _hasCondition = ref.read(healthSafetyProvider);
     // Existing metrics (edit-in-place case): seed the form once, the first
     // time a value is available.
     //
@@ -179,16 +184,28 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
     _goToPage(2);
   }
 
+  Future<void> _handleSafetyNext() async {
+    final answer = _hasCondition;
+    if (answer == null) return;
+    // Saved here, not on finish: it also guards fasting and an existing
+    // goal, so it has to count even if the wizard is closed after this step.
+    await ref.read(healthSafetyProvider.notifier).answer(answer);
+    if (!mounted) return;
+    // Only the step name is tracked, never the answer.
+    _trackStepCompleted('safety');
+    _goToPage(3);
+  }
+
   void _handleTargetNext() {
     if (!_targetFormKey.currentState!.validate()) return;
     _trackStepCompleted('target');
-    _goToPage(3);
+    _goToPage(4);
   }
 
   void _handleActivityNext() {
     if (_activity == null) return;
     _trackStepCompleted('activity');
-    _goToPage(4);
+    _goToPage(5);
   }
 
   Future<void> _handleFinish() async {
@@ -252,7 +269,13 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
     }
 
     final result = calculateCalorieTarget(
-      entity.toCalculatorInput(DateTime.now()),
+      entity.toCalculatorInput(
+        DateTime.now(),
+        deficitAllowed: !isHealthRestricted(
+          hasCondition: _hasCondition,
+          age: age,
+        ),
+      ),
     );
     ref
         .read(analyticsServiceProvider)
@@ -330,10 +353,30 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
                   ),
                 ),
                 MetricsStepScaffold(
+                  icon: Icons.health_and_safety_outlined,
+                  title: l10n.healthSafetyTitle,
+                  subtitle: l10n.healthSafetyConditions,
+                  stepIndex: 2,
+                  stepCount: _stepNames.length,
+                  onBack: _handleBack,
+                  onClose: _handleDismiss,
+                  closeTooltip: l10n.metricsCloseTooltip,
+                  backTooltip: l10n.metricsBackTooltip,
+                  primaryLabel: l10n.continueText,
+                  primaryKey: const Key('metricsSafetyNext'),
+                  onPrimaryPressed: _hasCondition == null
+                      ? null
+                      : _handleSafetyNext,
+                  child: _SafetyStep(
+                    value: _hasCondition,
+                    onChanged: (v) => setState(() => _hasCondition = v),
+                  ),
+                ),
+                MetricsStepScaffold(
                   icon: Icons.flag_outlined,
                   title: l10n.metricsTargetStepTitle,
                   subtitle: l10n.metricsTargetStepSubtitle,
-                  stepIndex: 2,
+                  stepIndex: 3,
                   stepCount: _stepNames.length,
                   onBack: _handleBack,
                   onClose: _handleDismiss,
@@ -354,7 +397,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
                   icon: Icons.directions_run_rounded,
                   title: l10n.metricsActivityStepTitle,
                   subtitle: l10n.metricsActivityStepSubtitle,
-                  stepIndex: 3,
+                  stepIndex: 4,
                   stepCount: _stepNames.length,
                   onBack: _handleBack,
                   onClose: _handleDismiss,
@@ -377,7 +420,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
                             icon: Icons.local_fire_department_rounded,
                             title: l10n.metricsResultStepTitle,
                             subtitle: l10n.metricsMedicalDisclaimer,
-                            stepIndex: 4,
+                            stepIndex: 5,
                             stepCount: 0,
                             onBack: _handleBack,
                             onClose: _handleDismiss,
@@ -396,6 +439,7 @@ class _MetricsWizardScreenState extends ConsumerState<MetricsWizardScreen> {
                       ? null
                       : double.tryParse(_targetWeightController.text.trim()),
                   activity: _activity,
+                  hasCondition: _hasCondition,
                   onFinish: _saving ? null : _handleFinish,
                 ),
               ],
@@ -489,6 +533,41 @@ class _BodyStep extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SafetyStep extends StatelessWidget {
+  final bool? value;
+  final ValueChanged<bool> onChanged;
+
+  const _SafetyStep({required this.value, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _ChoiceCard(
+          label: l10n.healthSafetyNo,
+          icon: Icons.check_rounded,
+          isSelected: value == false,
+          onTap: () => onChanged(false),
+        ),
+        const SizedBox(height: 12),
+        _ChoiceCard(
+          label: l10n.healthSafetyYes,
+          icon: Icons.medical_services_outlined,
+          isSelected: value == true,
+          onTap: () => onChanged(true),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          l10n.healthSafetyPrivacy,
+          style: TextStyle(fontSize: 12, color: context.colors.textMuted),
+        ),
+      ],
     );
   }
 }
@@ -603,6 +682,7 @@ class _ResultStep extends StatelessWidget {
   final double? weightKg;
   final double? targetWeightKg;
   final ActivityLevel? activity;
+  final bool? hasCondition;
   final VoidCallback? onFinish;
 
   const _ResultStep({
@@ -613,6 +693,7 @@ class _ResultStep extends StatelessWidget {
     required this.weightKg,
     required this.targetWeightKg,
     required this.activity,
+    required this.hasCondition,
     required this.onFinish,
   });
 
@@ -628,6 +709,7 @@ class _ResultStep extends StatelessWidget {
         weightKg != null &&
         activity != null;
 
+    final restricted = isHealthRestricted(hasCondition: hasCondition, age: age);
     final target = complete
         ? calculateCalorieTarget(
             CalorieTargetInput(
@@ -637,6 +719,7 @@ class _ResultStep extends StatelessWidget {
               weightKg: weightKg!,
               targetWeightKg: targetWeightKg,
               activity: activity!,
+              deficitAllowed: !restricted,
             ),
           ).target
         : null;
@@ -661,7 +744,14 @@ class _ResultStep extends StatelessWidget {
               l10n.metricsResultKcalPerDay,
               style: TextStyle(fontSize: 14, color: colors.textMuted),
             ),
-            if (complete &&
+            if (complete && restricted) ...[
+              const SizedBox(height: 16),
+              Text(
+                l10n.healthSafetyCalorieNote,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: colors.textSecondary),
+              ),
+            ] else if (complete &&
                 targetWeightKg != null &&
                 targetWeightKg! < weightKg! &&
                 isBelowHealthyRange(

@@ -1177,5 +1177,13 @@
   "thresholdMaxSalt": "Max salt (100 g)",
   "thresholdMaxSatFat": "Max saturated fat (100 g)",
   "thresholdMinFiber": "Min fiber (100 g)",
-  "thresholdMinProtein": "Min protein (100 g)"
+  "thresholdMinProtein": "Min protein (100 g)",
+  "healthSafetyTitle": "Does any of these apply to you?",
+  "healthSafetyConditions": "• Pregnant or breastfeeding\n• Diabetes\n• Taking regular medication\n• An eating disorder, now or in the past\n• Under 18",
+  "healthSafetyPrivacy": "We don't ask which one. Your answer is not sent to our servers.",
+  "healthSafetyYes": "Yes, at least one",
+  "healthSafetyNo": "No, none of these",
+  "healthSafetyCalorieNote": "Based on what you told us, we don't suggest a calorie deficit; your goal was not lowered for weight loss. Set the right goal with your doctor.",
+  "healthSafetyFastingNote": "Based on what you told us, we don't suggest intermittent fasting. Talk to your doctor before fasting.",
+  "healthSafetyChange": "Change my answer"
 }

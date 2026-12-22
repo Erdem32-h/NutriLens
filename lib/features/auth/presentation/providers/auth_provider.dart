@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/providers/monetization_provider.dart';
+import '../../../../core/services/health_safety_store.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../product/presentation/providers/product_provider.dart';
@@ -167,6 +168,12 @@ class AuthNotifier extends AsyncNotifier<UserEntity?> {
       ref.invalidate(adaptedCalorieTargetProvider);
     } catch (e) {
       debugPrint('[Auth] adapted calorie target reset failed: $e');
+    }
+    // The health answer is stored per device too, but belongs to a person.
+    try {
+      await ref.read(healthSafetyProvider.notifier).clear();
+    } catch (e) {
+      debugPrint('[Auth] health answer reset failed: $e');
     }
     final subscriptionService = ref.read(subscriptionServiceProvider);
     await subscriptionService.logOut();

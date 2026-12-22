@@ -10,11 +10,14 @@ import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/providers/monetization_provider.dart';
+import '../../../../core/services/health_safety_store.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/cozy_tokens.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/cozy_header.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../profile/presentation/providers/user_metrics_provider.dart';
+import '../../../profile/presentation/widgets/health_safety_dialog.dart';
 import '../../domain/fasting_protocol.dart';
 import '../../domain/fasting_session.dart';
 import '../../domain/fasting_stats.dart';
@@ -59,6 +62,8 @@ class _FastingScreenState extends ConsumerState<FastingScreen> {
     final active = ref.watch(activeFastProvider).value;
     final protocol = ref.watch(fastingProtocolProvider);
     final blocked = ref.watch(fastingBlockedByRamadanProvider);
+    final restricted = ref.watch(healthRestrictedProvider);
+    final hasCondition = ref.watch(healthSafetyProvider) ?? false;
     final history = ref.watch(fastingHistoryProvider).value ?? const [];
     final isPremium = ref.watch(isPremiumProvider);
 
@@ -107,12 +112,25 @@ class _FastingScreenState extends ConsumerState<FastingScreen> {
               style: TextStyle(fontSize: 13, color: colors.textMuted),
             ),
             const SizedBox(height: 12),
+          ] else if (restricted && active == null) ...[
+            Text(
+              l10n.healthSafetyFastingNote,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: colors.textSecondary),
+            ),
+            // A minor is restricted by age, so a new answer changes nothing.
+            if (hasCondition)
+              TextButton(
+                onPressed: () => askHealthSafety(context, ref),
+                child: Text(l10n.healthSafetyChange),
+              ),
+            const SizedBox(height: 12),
           ],
           AppButton(
             label: active != null ? l10n.fastingEnd : l10n.fastingStart,
             onPressed: active != null
                 ? () => _handleEnd(active, now)
-                : (blocked ? null : _handleStart),
+                : (blocked || restricted ? null : _handleStart),
           ),
           if (history.isNotEmpty) ...[
             const SizedBox(height: 20),
@@ -140,9 +158,10 @@ class _FastingScreenState extends ConsumerState<FastingScreen> {
 
   Future<void> _handleStart() async {
     final copy = fastingCopy(context.l10n);
+    if (!await ensureHealthSafetyAnswered(context, ref) || !mounted) return;
     await ref.read(fastingControllerProvider).start(copy);
-    // Blocked/duplicate-active both return `false`; nothing extra to show —
-    // the blocked state is already visible via `fastingBlockedByRamadan`.
+    // Blocked/restricted/duplicate-active all return `false`; nothing extra
+    // to show — the reason is already visible above the button.
   }
 
   Future<void> _handleEnd(FastingSession active, DateTime now) async {
