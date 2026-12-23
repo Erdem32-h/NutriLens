@@ -13,7 +13,6 @@ import '../../../../core/analytics/analytics_event.dart';
 import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/analytics/failure_reason.dart';
 import '../../../../core/constants/app_links.dart';
-import '../../../../core/constants/score_constants.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/providers/monetization_provider.dart';
@@ -71,6 +70,10 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
   late final TextEditingController _portionNoteController;
 
   MealAnalysisResult? _result;
+
+  /// Score of [_result], set together with it. Shown and saved as is, so the
+  /// diary can never disagree with this screen.
+  double? _hpScore;
   bool _loading = true;
   String? _error;
   bool _serviceUnavailable = false;
@@ -176,8 +179,17 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
         },
       );
       if (!mounted) return;
+      final score = await ref
+          .read(hpScoreCalculatorProvider)
+          .calculateMeal(
+            portionNutriments: result.nutriments,
+            portionGrams: result.portionGrams,
+            ingredientsText: result.ingredientsText,
+          );
+      if (!mounted) return;
       setState(() {
         _result = result;
+        _hpScore = score.hpScore;
         _ingredientsController.text = result.ingredientsText ?? '';
         _loading = false;
       });
@@ -317,20 +329,31 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
       );
       if (!mounted) return;
       if (recalc != null) {
+        final previous = _result!;
+        final updated = MealAnalysisResult(
+          foodName: previous.foodName,
+          // Prefer the model's new portion estimate; fall back to old.
+          portionGrams: recalc.portionGrams > 0
+              ? recalc.portionGrams
+              : previous.portionGrams,
+          ingredientsText: text.isEmpty ? previous.ingredientsText : text,
+          nutriments: recalc.nutriments,
+          confidence: previous.confidence,
+          description: previous.description,
+          rawJson: previous.rawJson,
+          foodSource: previous.foodSource,
+        );
+        final score = await ref
+            .read(hpScoreCalculatorProvider)
+            .calculateMeal(
+              portionNutriments: updated.nutriments,
+              portionGrams: updated.portionGrams,
+              ingredientsText: updated.ingredientsText,
+            );
+        if (!mounted) return;
         setState(() {
-          _result = MealAnalysisResult(
-            foodName: _result!.foodName,
-            // Prefer the model's new portion estimate; fall back to old.
-            portionGrams: recalc.portionGrams > 0
-                ? recalc.portionGrams
-                : _result!.portionGrams,
-            ingredientsText: text.isEmpty ? _result!.ingredientsText : text,
-            nutriments: recalc.nutriments,
-            confidence: _result!.confidence,
-            description: _result!.description,
-            rawJson: _result!.rawJson,
-            foodSource: _result!.foodSource,
-          );
+          _result = updated;
+          _hpScore = score.hpScore;
           // Fresh estimate → discard any portion adjustment the user
           // had applied to the previous values. The new portion_note
           // they may have just typed is already baked into the
@@ -428,17 +451,9 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
       );
 
       // Apply the user-chosen portion multiplier (½× / 1× / 1½× / 2×)
-      // to both the macros and the kcal total before persistence. HP
-      // Score is calculated on the original per-portion nutrition (it
-      // measures food quality, not quantity), so scaling there would
-      // distort the result — we score before scaling.
+      // to both the macros and the kcal total before persistence. The HP
+      // Score is per 100 g, so the multiplier does not touch it.
       final scaledNutriments = _result!.nutriments.scaled(_portionMultiplier);
-      final calculator = ref.read(hpScoreCalculatorProvider);
-      final hpResult = await calculator.calculateFull(
-        additivesTags: const [],
-        nutriments: _result!.nutriments,
-        ingredientsText: _result!.ingredientsText,
-      );
 
       final meal = MealEntryEntity(
         id: mealId,
@@ -457,7 +472,7 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
             : _result!.ingredientsText,
         nutriments: scaledNutriments,
         calories: scaledNutriments.energyKcal ?? 0,
-        hpScore: hpResult.hpScore,
+        hpScore: _hpScore,
         confidence: _result!.confidence,
         portionGrams: (_result!.portionGrams * _portionMultiplier).round(),
         aiRawJson: _result!.rawJson,
@@ -865,12 +880,10 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
   Widget _buildResult(AppLocalizations l10n, AppColorsExtension colors) {
     final result = _result!;
     final confidencePercent = (result.confidence * 100).toInt();
-    // All UI below renders the SCALED nutrients so the BentoGrid,
-    // EditorialTable and HP-Score bar update live as the user picks a
-    // portion-multiplier chip. Save path applies the same factor (see
-    // _saveMeal).
+    // All UI below renders the SCALED nutrients so the BentoGrid and
+    // EditorialTable update live as the user picks a portion-multiplier
+    // chip. Save path applies the same factor (see _saveMeal).
     final nutriments = result.nutriments.scaled(_portionMultiplier);
-    final hpScore = _estimateHpScore(result.nutriments);
     final scaledPortion = (result.portionGrams * _portionMultiplier).round();
 
     return SingleChildScrollView(
@@ -1012,7 +1025,7 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
             ),
           ],
           const SizedBox(height: 16),
-          HealthScoreBar(hpScore: hpScore),
+          HealthScoreBar(hpScore: _hpScore),
           const SizedBox(height: 8),
           // Rated per 100 g of the AI's own (unscaled) portion; additives are
           // left out because a photo estimate never reports E-codes.
@@ -1194,39 +1207,6 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
         ),
       ),
     );
-  }
-
-  double _estimateHpScore(NutrimentsEntity n) {
-    final sugarRisk =
-        ((n.sugars ?? 0) / ScoreConstants.sugarMaxRef).clamp(0.0, 1.0) * 100;
-    final saltRisk =
-        ((n.salt ?? 0) / ScoreConstants.saltMaxRef).clamp(0.0, 1.0) * 100;
-    final satFatRisk =
-        ((n.saturatedFat ?? 0) / ScoreConstants.saturatedFatMaxRef).clamp(
-          0.0,
-          1.0,
-        ) *
-        100;
-    final riskFactor =
-        sugarRisk * ScoreConstants.sugarWeight +
-        saltRisk * ScoreConstants.saltWeight +
-        satFatRisk * ScoreConstants.saturatedFatWeight;
-
-    final fiberBonus =
-        ((n.fiber ?? 0) / ScoreConstants.fiberExcellent).clamp(0.0, 1.0) * 100;
-    final proteinBonus =
-        ((n.proteins ?? 0) / ScoreConstants.proteinExcellent).clamp(0.0, 1.0) *
-        100;
-    const naturalnessBonus = ScoreConstants.novaUnknownNaturalness;
-    final nutriFactor =
-        fiberBonus * ScoreConstants.fiberWeight +
-        proteinBonus * ScoreConstants.proteinWeight +
-        naturalnessBonus * ScoreConstants.naturalnessWeight;
-
-    return (100 -
-            riskFactor * ScoreConstants.riskWeight +
-            nutriFactor * ScoreConstants.nutriWeight)
-        .clamp(0.0, 100.0);
   }
 }
 

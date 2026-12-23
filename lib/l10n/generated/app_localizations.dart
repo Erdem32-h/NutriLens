@@ -5395,6 +5395,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Min. protein (100 g)'**
   String get thresholdMinProtein;
+
+  /// No description provided for @healthSafetyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunlardan biri sende var mı?'**
+  String get healthSafetyTitle;
+
+  /// No description provided for @healthSafetyConditions.
+  ///
+  /// In tr, this message translates to:
+  /// **'• Hamilelik veya emzirme\n• Diyabet\n• Düzenli ilaç kullanımı\n• Geçmişte veya şu an yeme bozukluğu\n• 18 yaşından küçük olmak'**
+  String get healthSafetyConditions;
+
+  /// No description provided for @healthSafetyPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisi olduğunu sormuyoruz. Cevabın sunucularımıza gönderilmez.'**
+  String get healthSafetyPrivacy;
+
+  /// No description provided for @healthSafetyYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet, en az biri var'**
+  String get healthSafetyYes;
+
+  /// No description provided for @healthSafetyNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayır, hiçbiri yok'**
+  String get healthSafetyNo;
+
+  /// No description provided for @healthSafetyCalorieNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verdiğin bilgilere göre kalori açığı önermiyoruz; hedefin kilo vermek için düşürülmedi. Sana uygun hedefi hekiminle belirle.'**
+  String get healthSafetyCalorieNote;
+
+  /// No description provided for @healthSafetyFastingNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verdiğin bilgilere göre aralıklı oruç önermiyoruz. Oruç tutmadan önce hekimine danış.'**
+  String get healthSafetyFastingNote;
+
+  /// No description provided for @healthSafetyChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabımı değiştir'**
+  String get healthSafetyChange;
 }
 
 class _AppLocalizationsDelegate

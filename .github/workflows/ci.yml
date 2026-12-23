@@ -143,6 +143,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      # On pull requests gitleaks-action lists the PR's commits via the API.
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -154,5 +156,10 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITLEAKS_CONFIG: ${{ github.workspace }}/.gitleaks.toml
+          # Required on pull requests; also avoids the anonymous API rate limit
+          # that makes the action demand a license.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Commenting would need write access; findings still fail the job.
+          GITLEAKS_ENABLE_COMMENTS: 'false'
           # Skip the GITLEAKS_LICENSE check for open-source repos:
           GITLEAKS_NOTIFY_USER_LIST: ''

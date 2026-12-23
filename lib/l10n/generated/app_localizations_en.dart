@@ -2960,4 +2960,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thresholdMinProtein => 'Min protein (100 g)';
+
+  @override
+  String get healthSafetyTitle => 'Does any of these apply to you?';
+
+  @override
+  String get healthSafetyConditions =>
+      '• Pregnant or breastfeeding\n• Diabetes\n• Taking regular medication\n• An eating disorder, now or in the past\n• Under 18';
+
+  @override
+  String get healthSafetyPrivacy =>
+      'We don\'t ask which one. Your answer is not sent to our servers.';
+
+  @override
+  String get healthSafetyYes => 'Yes, at least one';
+
+  @override
+  String get healthSafetyNo => 'No, none of these';
+
+  @override
+  String get healthSafetyCalorieNote =>
+      'Based on what you told us, we don\'t suggest a calorie deficit; your goal was not lowered for weight loss. Set the right goal with your doctor.';
+
+  @override
+  String get healthSafetyFastingNote =>
+      'Based on what you told us, we don\'t suggest intermittent fasting. Talk to your doctor before fasting.';
+
+  @override
+  String get healthSafetyChange => 'Change my answer';
 }

@@ -114,6 +114,18 @@ void main() {
         recentMeals: buildMeals(12, 2000),
         now: now,
       );
+      expect(
+        computeAdaptiveCalorieSuggestion(
+          metrics: metrics(targetKg: 72),
+          currentTargetKcal: 2000,
+          weightEntries: weights,
+          recentMeals: buildMeals(12, 2000),
+          now: now,
+          healthRestricted: true,
+        ),
+        isNull,
+        reason: 'never adapts calories for a restricted user',
+      );
 
       expect(suggestion, isNotNull);
       expect(suggestion!.suggestedTargetKcal, 1800);

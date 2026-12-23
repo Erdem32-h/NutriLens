@@ -43,7 +43,9 @@ AdaptiveCalorieSuggestion? computeAdaptiveCalorieSuggestion({
   required List<WeightEntry> weightEntries,
   required List<MealEntryEntity> recentMeals,
   required DateTime now,
+  bool healthRestricted = false,
 }) {
+  if (healthRestricted) return null;
   final targetKg = metrics.targetWeightKg;
   if (targetKg == null) return null;
 

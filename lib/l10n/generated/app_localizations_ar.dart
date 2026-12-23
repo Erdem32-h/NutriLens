@@ -2941,4 +2941,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get thresholdMinProtein => 'أدنى بروتين (100 غ)';
+
+  @override
+  String get healthSafetyTitle => 'هل ينطبق عليك أيٌّ مما يلي؟';
+
+  @override
+  String get healthSafetyConditions =>
+      '• الحمل أو الرضاعة\n• السكري\n• تناول أدوية بانتظام\n• اضطراب في الأكل حاليًا أو سابقًا\n• العمر أقل من 18 عامًا';
+
+  @override
+  String get healthSafetyPrivacy =>
+      'لا نسألك أيّها ينطبق. لا تُرسَل إجابتك إلى خوادمنا.';
+
+  @override
+  String get healthSafetyYes => 'نعم، واحد على الأقل';
+
+  @override
+  String get healthSafetyNo => 'لا، لا شيء منها';
+
+  @override
+  String get healthSafetyCalorieNote =>
+      'بناءً على ما ذكرته، لا نقترح عجزًا في السعرات، ولم نخفض هدفك لإنقاص الوزن. حدّد الهدف المناسب مع طبيبك.';
+
+  @override
+  String get healthSafetyFastingNote =>
+      'بناءً على ما ذكرته، لا نقترح الصيام المتقطع. استشر طبيبك قبل الصيام.';
+
+  @override
+  String get healthSafetyChange => 'تغيير إجابتي';
 }

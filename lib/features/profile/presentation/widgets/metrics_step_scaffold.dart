@@ -9,7 +9,7 @@ import '../../../../core/widgets/app_button.dart';
 /// pair, and a primary CTA pinned to the bottom.
 ///
 /// Deliberately just the page *content* — the wizard screen owns the single
-/// outer `Scaffold`, background gradient and `PopScope` so a 5-page
+/// outer `Scaffold`, background gradient and `PopScope` so a 6-page
 /// `PageView` isn't nesting five separate Scaffolds inside itself.
 ///
 /// Mirrors the profile screen's card language (rounded surfaces, circular
@@ -23,7 +23,7 @@ class MetricsStepScaffold extends StatelessWidget {
   final String primaryLabel;
   final VoidCallback? onPrimaryPressed;
 
-  /// Distinguishes this step's primary button from the other four, all of
+  /// Distinguishes this step's primary button from the other five, all of
   /// which share the same "Devam" label — a plain (non-lazy) `PageView`
   /// keeps every page's widgets in the tree at once, so tests must be able
   /// to target one button unambiguously by key rather than by text.

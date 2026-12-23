@@ -2980,4 +2980,32 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get thresholdMinProtein => 'Mín. proteína (100 g)';
+
+  @override
+  String get healthSafetyTitle => 'Algum destes casos se aplica a você?';
+
+  @override
+  String get healthSafetyConditions =>
+      '• Gravidez ou amamentação\n• Diabetes\n• Uso regular de medicamentos\n• Transtorno alimentar, agora ou no passado\n• Ter menos de 18 anos';
+
+  @override
+  String get healthSafetyPrivacy =>
+      'Não perguntamos qual. Sua resposta não é enviada aos nossos servidores.';
+
+  @override
+  String get healthSafetyYes => 'Sim, pelo menos um';
+
+  @override
+  String get healthSafetyNo => 'Não, nenhum';
+
+  @override
+  String get healthSafetyCalorieNote =>
+      'Com base no que você informou, não sugerimos déficit calórico; sua meta não foi reduzida para perda de peso. Defina a meta certa com seu médico.';
+
+  @override
+  String get healthSafetyFastingNote =>
+      'Com base no que você informou, não sugerimos o jejum intermitente. Fale com seu médico antes de jejuar.';
+
+  @override
+  String get healthSafetyChange => 'Alterar minha resposta';
 }

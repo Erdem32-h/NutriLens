@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/services/calorie_target_calculator.dart';
 import 'package:nutrilens/features/profile/domain/entities/user_metrics_entity.dart';
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   UserMetricsEntity metrics({String userId = 'user-1'}) => UserMetricsEntity(
@@ -165,6 +167,72 @@ void main() {
 
       expect(container.read(personalDailyCaloriesProvider), expected);
       expect(container.read(personalDailyCaloriesProvider), isNotNull);
+    });
+  });
+
+  group('health restricted users', () {
+    Future<ProviderContainer> containerFor({
+      required Map<String, Object> prefs,
+      int birthYear = 1990,
+    }) async {
+      SharedPreferences.setMockInitialValues(prefs);
+      final instance = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(instance),
+          userMetricsProvider.overrideWith(
+            (ref) async => UserMetricsEntity(
+              userId: 'user-1',
+              sex: BiologicalSex.male,
+              birthYear: birthYear,
+              heightCm: 180,
+              weightKg: 90,
+              targetWeightKg: 75,
+              activity: ActivityLevel.light,
+              updatedAt: DateTime(2026, 8, 14),
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      await container.read(userMetricsProvider.future);
+      return container;
+    }
+
+    int maintenance(ProviderContainer c) => calculateCalorieTarget(
+      c.read(userMetricsProvider).value!.toCalculatorInput(DateTime.now()),
+    ).tdee;
+
+    test('a listed condition removes the deficit', () async {
+      final c = await containerFor(
+        prefs: {'health_safety_has_condition': true},
+      );
+      expect(c.read(dailyCalorieTargetProvider), maintenance(c));
+    });
+
+    test('an earlier adapted target cannot bring the deficit back', () async {
+      final c = await containerFor(
+        prefs: {
+          'health_safety_has_condition': true,
+          'adaptive_calorie_target_kcal': 2000,
+        },
+      );
+      expect(c.read(dailyCalorieTargetProvider), maintenance(c));
+    });
+
+    test('a minor gets no deficit even after answering "none"', () async {
+      final c = await containerFor(
+        prefs: {'health_safety_has_condition': false},
+        birthYear: DateTime.now().year - 17,
+      );
+      expect(c.read(dailyCalorieTargetProvider), maintenance(c));
+    });
+
+    test('answering "none" as an adult keeps the deficit', () async {
+      final c = await containerFor(
+        prefs: {'health_safety_has_condition': false},
+      );
+      expect(c.read(dailyCalorieTargetProvider), lessThan(maintenance(c)));
     });
   });
 }

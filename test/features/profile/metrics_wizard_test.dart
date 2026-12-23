@@ -212,6 +212,17 @@ Future<_FakeUserMetricsLocalDataSource> _pumpWizard(
   return fakeDataSource;
 }
 
+/// Saglik sorusu adimi: verilen cevabi secip ilerler.
+Future<void> _answerSafety(
+  WidgetTester tester, {
+  String answer = 'Hayır, hiçbiri yok',
+}) async {
+  await tester.tap(find.text(answer));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('metricsSafetyNext')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('5 adim bastan sona tamamlaninca girilen degerler kaydedilir', (
     tester,
@@ -230,6 +241,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('metricsWeightField')), '70');
     await tester.tap(find.byKey(const Key('metricsBodyNext')));
     await tester.pumpAndSettle();
+    await _answerSafety(tester);
 
     // 3) Hedef kilo
     await tester.enterText(
@@ -311,6 +323,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('metricsWeightField')), '85');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
+      await _answerSafety(tester);
 
       // Hedef kilo alanini bos birak, korumayi sec: alan formdan cikar,
       // bu yuzden validate() bu adimda hicbir sey dogrulamadan gecer.
@@ -359,6 +372,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('metricsBodyNext')));
     await tester.pumpAndSettle();
+    await _answerSafety(tester);
 
     expect(_fieldText(tester, 'metricsTargetWeightField'), '75');
 
@@ -391,6 +405,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('metricsWeightField')), '60');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
+      await _answerSafety(tester);
 
       await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
       await tester.pumpAndSettle();
@@ -440,6 +455,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('metricsWeightField')), '62');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
+      await _answerSafety(tester);
 
       await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
       await tester.pumpAndSettle();
@@ -483,6 +499,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('metricsWeightField')), '80');
     await tester.tap(find.byKey(const Key('metricsBodyNext')));
     await tester.pumpAndSettle();
+    await _answerSafety(tester);
 
     await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
     await tester.pumpAndSettle();
@@ -522,6 +539,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('metricsWeightField')), '58');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
+      await _answerSafety(tester);
 
       await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
       await tester.pumpAndSettle();
@@ -565,6 +583,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('metricsWeightField')), '58');
       await tester.tap(find.byKey(const Key('metricsBodyNext')));
       await tester.pumpAndSettle();
+      await _answerSafety(tester);
 
       await tester.tap(find.text('Şu anki kilomu korumak istiyorum'));
       await tester.pumpAndSettle();
@@ -605,4 +624,50 @@ void main() {
       );
     },
   );
+
+  for (final (name, age, answer) in [
+    ('listeden bir durum', '30', 'Evet, en az biri var'),
+    ('18 yas alti', '17', 'Hayır, hiçbiri yok'),
+  ]) {
+    testWidgets('$name varsa sonuc kalori acigi icermez ve not gorunur', (
+      tester,
+    ) async {
+      await _pumpWizard(tester);
+      await tester.tap(find.text('Kadın'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('metricsSexNext')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('metricsAgeField')), age);
+      await tester.enterText(
+        find.byKey(const Key('metricsHeightField')),
+        '165',
+      );
+      await tester.enterText(find.byKey(const Key('metricsWeightField')), '80');
+      await tester.tap(find.byKey(const Key('metricsBodyNext')));
+      await tester.pumpAndSettle();
+      await _answerSafety(tester, answer: answer);
+      await tester.enterText(
+        find.byKey(const Key('metricsTargetWeightField')),
+        '65',
+      );
+      await tester.tap(find.byKey(const Key('metricsTargetNext')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Orta hareketli'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('metricsActivityNext')));
+      await tester.pumpAndSettle();
+
+      final maintenance = calculateCalorieTarget(
+        CalorieTargetInput(
+          sex: BiologicalSex.female,
+          age: int.parse(age),
+          heightCm: 165,
+          weightKg: 80,
+          activity: ActivityLevel.moderate,
+        ),
+      ).target;
+      expect(find.text('$maintenance'), findsOneWidget);
+      expect(find.textContaining('kalori açığı önermiyoruz'), findsOneWidget);
+    });
+  }
 }

@@ -183,6 +183,13 @@ class _Summary extends ConsumerWidget {
         ),
         if (target != null &&
             target < weightKg &&
+            ref.watch(healthRestrictedProvider))
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(l10n.healthSafetyCalorieNote, style: muted),
+          )
+        else if (target != null &&
+            target < weightKg &&
             isBelowHealthyRange(heightCm: heightCm, weightKg: target))
           Padding(
             padding: const EdgeInsets.only(top: 4),

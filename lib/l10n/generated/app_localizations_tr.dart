@@ -2962,4 +2962,32 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get thresholdMinProtein => 'Min. protein (100 g)';
+
+  @override
+  String get healthSafetyTitle => 'Bunlardan biri sende var mı?';
+
+  @override
+  String get healthSafetyConditions =>
+      '• Hamilelik veya emzirme\n• Diyabet\n• Düzenli ilaç kullanımı\n• Geçmişte veya şu an yeme bozukluğu\n• 18 yaşından küçük olmak';
+
+  @override
+  String get healthSafetyPrivacy =>
+      'Hangisi olduğunu sormuyoruz. Cevabın sunucularımıza gönderilmez.';
+
+  @override
+  String get healthSafetyYes => 'Evet, en az biri var';
+
+  @override
+  String get healthSafetyNo => 'Hayır, hiçbiri yok';
+
+  @override
+  String get healthSafetyCalorieNote =>
+      'Verdiğin bilgilere göre kalori açığı önermiyoruz; hedefin kilo vermek için düşürülmedi. Sana uygun hedefi hekiminle belirle.';
+
+  @override
+  String get healthSafetyFastingNote =>
+      'Verdiğin bilgilere göre aralıklı oruç önermiyoruz. Oruç tutmadan önce hekimine danış.';
+
+  @override
+  String get healthSafetyChange => 'Cevabımı değiştir';
 }

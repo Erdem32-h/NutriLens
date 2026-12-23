@@ -1177,5 +1177,13 @@
   "thresholdMaxSalt": "Máx. sal (100 g)",
   "thresholdMaxSatFat": "Máx. gordura saturada (100 g)",
   "thresholdMinFiber": "Mín. fibra (100 g)",
-  "thresholdMinProtein": "Mín. proteína (100 g)"
+  "thresholdMinProtein": "Mín. proteína (100 g)",
+  "healthSafetyTitle": "Algum destes casos se aplica a você?",
+  "healthSafetyConditions": "• Gravidez ou amamentação\n• Diabetes\n• Uso regular de medicamentos\n• Transtorno alimentar, agora ou no passado\n• Ter menos de 18 anos",
+  "healthSafetyPrivacy": "Não perguntamos qual. Sua resposta não é enviada aos nossos servidores.",
+  "healthSafetyYes": "Sim, pelo menos um",
+  "healthSafetyNo": "Não, nenhum",
+  "healthSafetyCalorieNote": "Com base no que você informou, não sugerimos déficit calórico; sua meta não foi reduzida para perda de peso. Defina a meta certa com seu médico.",
+  "healthSafetyFastingNote": "Com base no que você informou, não sugerimos o jejum intermitente. Fale com seu médico antes de jejuar.",
+  "healthSafetyChange": "Alterar minha resposta"
 }

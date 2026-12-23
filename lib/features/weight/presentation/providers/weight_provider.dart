@@ -234,5 +234,6 @@ final adaptiveCalorieSuggestionProvider =
         weightEntries: entries,
         recentMeals: meals,
         now: now,
+        healthRestricted: ref.watch(healthRestrictedProvider),
       );
     });

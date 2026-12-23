@@ -409,6 +409,7 @@ void main() {
       var retentionCancelled = 0;
       await prefs.setBool('activity_health_connected', true);
       await prefs.setInt('adaptive_calorie_target_kcal', 1850);
+      await prefs.setBool('health_safety_has_condition', true);
       await prefs.setStringList('personal_priorities', ['lowSugar']);
       await prefs.setString('personal_thresholds', '{"max_sugar":10}');
       await prefs.setStringList('dismissed_counterfeit_alerts', ['869::cf1']);
@@ -424,6 +425,7 @@ void main() {
 
       expect(prefs.getBool('activity_health_connected'), isNull);
       expect(prefs.getInt('adaptive_calorie_target_kcal'), isNull);
+      expect(prefs.getBool('health_safety_has_condition'), isNull);
       expect(prefs.getStringList('personal_priorities'), isNull);
       expect(prefs.getString('personal_thresholds'), isNull);
       expect(prefs.getStringList('dismissed_counterfeit_alerts'), isNull);
