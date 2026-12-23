@@ -174,8 +174,6 @@ class MealsScreen extends ConsumerWidget {
 }
 
 class _MealTile extends ConsumerWidget {
-  static final _timeFormat = DateFormat('dd MMM HH:mm');
-
   final MealEntryEntity meal;
 
   const _MealTile({required this.meal});
@@ -184,7 +182,10 @@ class _MealTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final time = _timeFormat.format(meal.capturedAt);
+    final time = DateFormat(
+      'dd MMM HH:mm',
+      Localizations.localeOf(context).toString(),
+    ).format(meal.capturedAt);
     final shownHp = meal.hpScore != null
         ? ScoreConstants.displayHp(meal.hpScore!)
         : null;

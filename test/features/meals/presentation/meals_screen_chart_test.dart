@@ -135,6 +135,21 @@ void main() {
       expect(find.byKey(const ValueKey('today-add-meal')), findsNothing);
     });
 
+    testWidgets('öğün tarihi uygulamanın dilinde yazılır', (tester) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final year = DateTime.now().year - 1;
+      await MealLocalDataSourceImpl(
+        db,
+      ).saveMeal(meal('a', DateTime(year, 12, 23, 11, 28)));
+
+      await _useTallSurface(tester);
+      await tester.pumpWidget(wrap(db));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('23 Ara 11:28'), findsOneWidget);
+    });
+
     testWidgets('dün kayıt var, bugün yoksa "Yemek Tara" butonu çıkar', (
       tester,
     ) async {

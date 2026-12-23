@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -119,5 +120,22 @@ void main() {
     final meals = await h.meals();
     expect(meals, hasLength(1));
     expect(meals.single.id, isNot('old'));
+  });
+
+  testWidgets('a long name does not hide the calories', (tester) async {
+    await pumpQuickAdd(
+      tester,
+      const QuickAddMealCard(),
+      meals: [
+        savedMeal(name: 'Zeytinyağlı taze fasulye ve bulgur pilavı', kcal: 350),
+      ],
+    );
+
+    final text = tester.renderObject<RenderParagraph>(find.text(' · 350 kcal'));
+    expect(text.didExceedMaxLines, isFalse);
+    expect(
+      tester.getRect(find.text(' · 350 kcal')).right,
+      lessThanOrEqualTo(tester.getRect(find.byType(ActionChip)).right),
+    );
   });
 }

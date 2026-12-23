@@ -104,11 +104,16 @@ class _RecentMealChip extends StatelessWidget {
       avatar: const Icon(Icons.add_rounded, size: 18),
       tooltip: l10n.mealRepeatNamed(label),
       label: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 200),
-        child: Text(
-          '$label · ${meal.calories.round()} kcal',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+        constraints: const BoxConstraints(maxWidth: 220),
+        // The calories stay readable however long the name is.
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+            Text(' · ${meal.calories.round()} kcal'),
+          ],
         ),
       ),
       onPressed: onTap,

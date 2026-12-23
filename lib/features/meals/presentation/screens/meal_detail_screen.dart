@@ -60,7 +60,10 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final time = DateFormat('dd MMMM yyyy, HH:mm').format(meal.capturedAt);
+    final time = DateFormat(
+      'dd MMMM yyyy, HH:mm',
+      Localizations.localeOf(context).toString(),
+    ).format(meal.capturedAt);
     final mealName = displayMealName(l10n, meal);
     final mealBrand = displayMealBrand(l10n, meal.brand);
 
