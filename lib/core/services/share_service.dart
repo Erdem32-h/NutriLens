@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -8,8 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'pdf_image_document.dart';
+
+/// 216 dpi. A whole number, so no page edge falls between two pixels.
+const double _pdfPixelRatio = 3;
+
 /// Renders a widget off-screen, captures it to a PNG, and opens the OS share
-/// sheet. Reusable for any fixed-size card.
+/// sheet. Reusable for any fixed-size card or PDF page.
 class ShareService {
   const ShareService();
 
@@ -25,6 +31,63 @@ class ShareService {
     required String fileName,
     required String caption,
   }) async {
+    final image = await _capture(context, card, logicalSize, pixelRatio);
+    final png = await _bytes(image, ui.ImageByteFormat.png);
+
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/$fileName');
+    await file.writeAsBytes(png, flush: true);
+
+    await SharePlus.instance.share(
+      ShareParams(files: [XFile(file.path)], text: caption),
+    );
+  }
+
+  /// Draws [page] (laid out at one pixel per PDF point) for [sharePdf].
+  Future<PdfPageImage> capturePdfPage(BuildContext context, Widget page) async {
+    final image = await _capture(
+      context,
+      page,
+      Size(kPdfPageWidth.toDouble(), kPdfPageHeight.toDouble()),
+      _pdfPixelRatio,
+    );
+    final (width, height) = (image.width, image.height);
+    final rgba = await _bytes(image, ui.ImageByteFormat.rawRgba);
+    return Isolate.run(
+      () => PdfPageImage.fromRgba(width: width, height: height, rgba: rgba),
+    );
+  }
+
+  /// Opens the share sheet with a PDF; false when the user closed it. [origin]
+  /// is the tapped button: an iPad needs to know where to put the sheet.
+  Future<bool> sharePdf({
+    required List<PdfPageImage> pages,
+    required String fileName,
+    Rect? origin,
+  }) async {
+    final temp = await getTemporaryDirectory();
+    final dir = Directory('${temp.path}/pdf_share');
+    // Reports hold health data: keep the last one only.
+    if (await dir.exists()) await dir.delete(recursive: true);
+    await dir.create();
+    final file = File('${dir.path}/$fileName');
+    await file.writeAsBytes(buildImagePdf(pages), flush: true);
+
+    final result = await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path, mimeType: 'application/pdf')],
+        sharePositionOrigin: origin,
+      ),
+    );
+    return result.status != ShareResultStatus.dismissed;
+  }
+
+  Future<ui.Image> _capture(
+    BuildContext context,
+    Widget child,
+    Size logicalSize,
+    double pixelRatio,
+  ) async {
     final boundaryKey = GlobalKey();
     final overlay = Overlay.of(context, rootOverlay: true);
     final entry = OverlayEntry(
@@ -39,7 +102,7 @@ class ShareService {
             child: SizedBox(
               width: logicalSize.width,
               height: logicalSize.height,
-              child: card,
+              child: child,
             ),
           ),
         ),
@@ -58,32 +121,23 @@ class ShareService {
       // that becomes a catchable error instead of a null-deref crash.
       final renderObject = boundaryKey.currentContext?.findRenderObject();
       if (renderObject is! RenderRepaintBoundary) {
-        throw StateError(
-          'share: capture target disposed before paint ($fileName)',
-        );
+        throw StateError('share: capture target disposed before paint');
       }
 
-      final image = await renderObject.toImage(pixelRatio: pixelRatio);
-      ByteData? byteData;
-      // Ensure the native image handle is freed even if PNG encoding throws.
-      try {
-        byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-      } finally {
-        image.dispose();
-      }
-      if (byteData == null) {
-        throw StateError('share: capture produced no bytes ($fileName)');
-      }
-
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/$fileName');
-      await file.writeAsBytes(byteData.buffer.asUint8List(), flush: true);
-
-      await SharePlus.instance.share(
-        ShareParams(files: [XFile(file.path)], text: caption),
-      );
+      return await renderObject.toImage(pixelRatio: pixelRatio);
     } finally {
       entry.remove();
+    }
+  }
+
+  /// Frees [image] even if encoding throws.
+  Future<Uint8List> _bytes(ui.Image image, ui.ImageByteFormat format) async {
+    try {
+      final data = await image.toByteData(format: format);
+      if (data == null) throw StateError('share: capture produced no bytes');
+      return data.buffer.asUint8List();
+    } finally {
+      image.dispose();
     }
   }
 }

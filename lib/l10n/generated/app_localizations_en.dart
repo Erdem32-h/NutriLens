@@ -3054,4 +3054,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nutrientTargetsInfo =>
       'General daily advice: 0.83 g of protein per kg of body weight (50 g if you haven\'t entered your weight) and at least 25 g of fiber. Not medical advice.';
+
+  @override
+  String get dietReportTitle => 'Dietitian report';
+
+  @override
+  String get dietReportSubtitle => 'Share your meals as a PDF';
+
+  @override
+  String get dietReportHeading => 'Nutrition report';
+
+  @override
+  String dietReportPeriod(int days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String dietReportLogged(int logged, int days, int meals) {
+    return 'Days logged: $logged / $days · Meals: $meals';
+  }
+
+  @override
+  String get dietReportAverage => 'Average of logged days';
+
+  @override
+  String get dietReportDaily => 'Totals by day';
+
+  @override
+  String get dietReportMeals => 'Foods eaten';
+
+  @override
+  String get dietReportDay => 'Day';
+
+  @override
+  String get dietReportMeal => 'Meal';
+
+  @override
+  String get dietReportTime => 'Time';
+
+  @override
+  String get dietReportFood => 'Food';
+
+  @override
+  String get dietReportAmount => 'Amount';
+
+  @override
+  String get dietReportWeightChange => 'Change in this period (kg)';
+
+  @override
+  String get dietReportPartial =>
+      '* Some meals are missing this value, so the real amount may be higher.';
+
+  @override
+  String get dietReportNote =>
+      'Values are estimates from photos, text and product labels. Not a medical document.';
+
+  @override
+  String get dietReportIncludeBody => 'Add my age, height and weight';
+
+  @override
+  String get dietReportPrivacy =>
+      'The report is made on your phone and only goes to the person you choose.';
+
+  @override
+  String get dietReportShare => 'Share as PDF';
 }

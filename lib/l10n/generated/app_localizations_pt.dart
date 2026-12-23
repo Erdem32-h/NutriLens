@@ -3075,4 +3075,68 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get nutrientTargetsInfo =>
       'Recomendação diária geral: 0,83 g de proteína por kg de peso (50 g se você não informou o peso) e pelo menos 25 g de fibra. Não é orientação médica.';
+
+  @override
+  String get dietReportTitle => 'Relatório para nutricionista';
+
+  @override
+  String get dietReportSubtitle => 'Compartilhe suas refeições em PDF';
+
+  @override
+  String get dietReportHeading => 'Relatório nutricional';
+
+  @override
+  String dietReportPeriod(int days) {
+    return 'Últimos $days dias';
+  }
+
+  @override
+  String dietReportLogged(int logged, int days, int meals) {
+    return 'Dias registrados: $logged / $days · Refeições: $meals';
+  }
+
+  @override
+  String get dietReportAverage => 'Média dos dias registrados';
+
+  @override
+  String get dietReportDaily => 'Totais por dia';
+
+  @override
+  String get dietReportMeals => 'Alimentos consumidos';
+
+  @override
+  String get dietReportDay => 'Dia';
+
+  @override
+  String get dietReportMeal => 'Refeição';
+
+  @override
+  String get dietReportTime => 'Hora';
+
+  @override
+  String get dietReportFood => 'Alimento';
+
+  @override
+  String get dietReportAmount => 'Quantidade';
+
+  @override
+  String get dietReportWeightChange => 'Variação no período (kg)';
+
+  @override
+  String get dietReportPartial =>
+      '* Falta este dado em algumas refeições; o valor real pode ser maior.';
+
+  @override
+  String get dietReportNote =>
+      'Os valores são estimativas de fotos, texto e rótulos. Não é um documento médico.';
+
+  @override
+  String get dietReportIncludeBody => 'Incluir minha idade, altura e peso';
+
+  @override
+  String get dietReportPrivacy =>
+      'O relatório é criado no seu telefone e só é enviado a quem você escolher.';
+
+  @override
+  String get dietReportShare => 'Compartilhar como PDF';
 }

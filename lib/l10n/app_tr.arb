@@ -1409,5 +1409,44 @@
   "productAmountField": "Miktar (g veya ml)",
   "productAmountInvalid": "1 ile 2000 arasında bir miktar yaz.",
   "nutrientDataMissing": "Bazı öğünlerin protein veya lif bilgisi eksik; gerçek değer daha yüksek olabilir.",
-  "nutrientTargetsInfo": "Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir."
+  "nutrientTargetsInfo": "Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir.",
+  "dietReportTitle": "Diyetisyen raporu",
+  "dietReportSubtitle": "Öğünlerini PDF olarak paylaş",
+  "dietReportHeading": "Beslenme raporu",
+  "dietReportPeriod": "Son {days} gün",
+  "@dietReportPeriod": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dietReportLogged": "Kayıtlı gün: {logged} / {days} · Öğün: {meals}",
+  "@dietReportLogged": {
+    "placeholders": {
+      "logged": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "meals": {
+        "type": "int"
+      }
+    }
+  },
+  "dietReportAverage": "Kayıtlı günlerin ortalaması",
+  "dietReportDaily": "Gün gün toplam",
+  "dietReportMeals": "Yenilenler",
+  "dietReportDay": "Gün",
+  "dietReportMeal": "Öğün",
+  "dietReportTime": "Saat",
+  "dietReportFood": "Yiyecek",
+  "dietReportAmount": "Miktar",
+  "dietReportWeightChange": "Dönemdeki değişim (kg)",
+  "dietReportPartial": "* Bazı öğünlerde bu bilgi eksik; gerçek değer daha yüksek olabilir.",
+  "dietReportNote": "Değerler fotoğraftan, yazıdan ve ürün etiketinden alınan tahminlerdir. Tıbbi belge değildir.",
+  "dietReportIncludeBody": "Yaş, boy ve kilomu ekle",
+  "dietReportPrivacy": "Rapor telefonunda hazırlanır, yalnızca senin seçtiğin kişiye gönderilir.",
+  "dietReportShare": "PDF olarak paylaş"
 }
