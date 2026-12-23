@@ -1384,5 +1384,30 @@
   "healthSafetyNo": "Hayır, hiçbiri yok",
   "healthSafetyCalorieNote": "Verdiğin bilgilere göre kalori açığı önermiyoruz; hedefin kilo vermek için düşürülmedi. Sana uygun hedefi hekiminle belirle.",
   "healthSafetyFastingNote": "Verdiğin bilgilere göre aralıklı oruç önermiyoruz. Oruç tutmadan önce hekimine danış.",
-  "healthSafetyChange": "Cevabımı değiştir"
+  "healthSafetyChange": "Cevabımı değiştir",
+  "quickAddTitle": "Fotoğrafsız ekle",
+  "quickAddTextAction": "Ne yedin? Yaz, hesaplayalım",
+  "quickAddRecentTitle": "Aynısından mı yedin? Dokun, eklensin",
+  "mealRepeatAction": "Tekrar ekle",
+  "mealRepeatNamed": "Tekrar ekle: {name}",
+  "@mealRepeatNamed": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "mealAddedToday": "Bugüne eklendi: {name}",
+  "@mealAddedToday": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "undo": "Geri al",
+  "mealTextTitle": "Yazarak ekle",
+  "mealTextHint": "Örn: 2 yumurta, 1 dilim ekmek, 5 zeytin",
+  "mealTextHelp": "Miktarı da yazarsan sonuç daha doğru olur.",
+  "mealTextCalculate": "Hesapla",
+  "mealTextEmptyResult": "Bu yazıdan besin değeri çıkaramadık. Yiyecekleri ve miktarlarını yazıp tekrar dene.",
+  "mealTextEstimateNote": "Bunlar yaklaşık değerler. Kaydettikten sonra düzenleyebilirsin.",
+  "mealTypeQuestion": "Hangi öğün?",
+  "productAddToDiary": "Günlüğe ekle",
+  "productAmountField": "Miktar (g veya ml)",
+  "productAmountInvalid": "1 ile 2000 arasında bir miktar yaz.",
+  "nutrientDataMissing": "Bazı öğünlerin protein veya lif bilgisi eksik; gerçek değer daha yüksek olabilir.",
+  "nutrientTargetsInfo": "Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir."
 }

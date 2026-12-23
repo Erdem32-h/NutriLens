@@ -35,6 +35,14 @@ const Set<String> kDefaultMealNames = {
   'Kahvaltı', 'Öğlen Yemeği', 'Akşam Yemeği', 'Ara Öğün',
   // en
   'Breakfast', 'Lunch', 'Dinner', 'Snack',
+  // es
+  'Desayuno', 'Almuerzo', 'Cena', 'Merienda',
+  // pt
+  'Café da Manhã', 'Almoço', 'Jantar', 'Lanche',
+  // ar
+  'الفطور', 'الغداء', 'العشاء', 'وجبة خفيفة',
+  // zh
+  '早餐', '午餐', '晚餐', '零食 / 加餐',
 };
 
 /// App-generated "homemade" source labels across locales.

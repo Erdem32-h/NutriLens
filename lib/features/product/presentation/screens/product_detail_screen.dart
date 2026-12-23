@@ -13,6 +13,7 @@ import '../../../../core/session/guest_gate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../counterfeit/presentation/widgets/counterfeit_warning_banner.dart';
 import '../../../history/presentation/providers/history_provider.dart';
+import '../../../meals/presentation/widgets/add_product_to_diary_button.dart';
 import '../../../comparison/presentation/widgets/product_picker_sheet.dart';
 import '../../../profile/presentation/providers/user_metrics_provider.dart';
 import '../../domain/entities/product_entity.dart';
@@ -472,6 +473,13 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             if (widget.digitalLink != null)
               DigitalLinkCard(link: widget.digitalLink!),
             _buildBlacklistedBanner(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+              child: SizedBox(
+                width: double.infinity,
+                child: AddProductToDiaryButton(product: product),
+              ),
+            ),
             PillTabBar(
               selectedIndex: _selectedTab,
               onTabChanged: (i) => setState(() => _selectedTab = i),

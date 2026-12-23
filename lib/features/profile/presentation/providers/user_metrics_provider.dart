@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/services/calorie_target_calculator.dart';
 import '../../../../core/services/health_safety_store.dart';
+import '../../../../core/services/nutrient_targets.dart';
 import '../../../../core/session/app_session.dart';
 import '../../../product/presentation/providers/product_provider.dart';
 import '../../data/adaptive_calorie_store.dart';
@@ -75,6 +76,14 @@ final dailyCalorieTargetProvider = Provider<int>((ref) {
     return adapted;
   }
   return calc.target;
+});
+
+/// Günlük protein hedefi (g); sağlık kısıtı varsa null.
+final dailyProteinTargetProvider = Provider<int?>((ref) {
+  return proteinTargetGrams(
+    weightKg: ref.watch(userMetricsProvider).value?.weightKg,
+    restricted: ref.watch(healthRestrictedProvider),
+  );
 });
 
 /// Kişisel hedef VARSA değeri, yoksa null. Dipnotun/yüzdeliklerin hangi metni

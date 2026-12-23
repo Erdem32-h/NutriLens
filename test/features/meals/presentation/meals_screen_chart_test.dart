@@ -57,6 +57,14 @@ Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
   ),
 );
 
+/// The chart sits below several cards, so on the default 800×600 surface the
+/// lazy list never builds it. These tests are about order and content, not
+/// about what fits on one screen.
+Future<void> _useTallSurface(WidgetTester tester) async {
+  await tester.binding.setSurfaceSize(const Size(800, 1800));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+}
+
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -67,6 +75,7 @@ void main() {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
 
+    await _useTallSurface(tester);
     await tester.pumpWidget(wrap(db));
     await tester.pumpAndSettle();
 
@@ -96,6 +105,7 @@ void main() {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -116,12 +126,49 @@ void main() {
       await ds.saveMeal(meal('a', DateTime.now()));
       await ds.saveMeal(meal('b', DateTime.now()));
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
       expect(find.text('2 öğün'), findsOneWidget);
       expect(find.text('800 / 2000 kcal'), findsOneWidget);
       expect(find.byKey(const ValueKey('today-add-meal')), findsNothing);
+    });
+
+    testWidgets('bugünkü protein ve lif, hedefin yanında görünür', (
+      tester,
+    ) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final ds = MealLocalDataSourceImpl(db);
+      final now = DateTime.now();
+      await ds.saveMeal(meal('a', now));
+      await ds.saveMeal(meal('b', now));
+      await ds.saveMeal(
+        meal('dun', DateTime(now.year, now.month, now.day - 1)),
+      );
+
+      await _useTallSurface(tester);
+      await tester.pumpWidget(wrap(db));
+      await tester.pumpAndSettle();
+
+      expect(find.text('40 / 50 g'), findsOneWidget);
+      expect(find.text('0 / 25 g'), findsOneWidget);
+    });
+
+    testWidgets('öğün tarihi uygulamanın dilinde yazılır', (tester) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final year = DateTime.now().year - 1;
+      await MealLocalDataSourceImpl(
+        db,
+      ).saveMeal(meal('a', DateTime(year, 12, 23, 11, 28)));
+
+      await _useTallSurface(tester);
+      await tester.pumpWidget(wrap(db));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('23 Ara 11:28'), findsOneWidget);
     });
 
     testWidgets('dün kayıt var, bugün yoksa "Yemek Tara" butonu çıkar', (
@@ -133,6 +180,7 @@ void main() {
         db,
       ).saveMeal(meal('y', DateTime.now().subtract(const Duration(days: 1))));
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -146,6 +194,7 @@ void main() {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -157,6 +206,7 @@ void main() {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
 
+    await _useTallSurface(tester);
     await tester.pumpWidget(wrap(db));
     await tester.pumpAndSettle();
 
@@ -186,6 +236,7 @@ void main() {
         ),
       );
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
       expect(find.byType(CalorieStackedBarChart), findsOneWidget);
@@ -236,6 +287,7 @@ void main() {
         ),
       );
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -267,6 +319,7 @@ void main() {
       ),
     );
 
+    await _useTallSurface(tester);
     await tester.pumpWidget(
       wrap(
         db,

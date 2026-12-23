@@ -22,6 +22,21 @@ String displayMealName(AppLocalizations l10n, MealEntryEntity meal) {
   return meal.mealName;
 }
 
+/// What tells one past meal from another in a short list. Most photographed
+/// meals keep the default name, so "Breakfast" alone would make them all look
+/// the same: those are described by their first ingredients instead.
+String quickMealLabel(AppLocalizations l10n, MealEntryEntity meal) {
+  final name = displayMealName(l10n, meal);
+  if (name == meal.mealName && !isDefaultMealName(name)) return name;
+  final ingredients = (meal.ingredientsText ?? '')
+      .split(RegExp(r'[,،、\n]'))
+      .map((item) => item.trim())
+      .where((item) => item.isNotEmpty)
+      .take(3)
+      .join(', ');
+  return ingredients.isEmpty ? name : ingredients;
+}
+
 /// Display brand/source: app-generated defaults ("Ev yapımı"/"Homemade" and
 /// "Hazır Gıda"/"Ready-made") are re-localized to the active language; custom
 /// user-typed sources are shown as-is.

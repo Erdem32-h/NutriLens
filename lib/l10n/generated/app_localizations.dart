@@ -5443,6 +5443,120 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cevabımı değiştir'**
   String get healthSafetyChange;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafsız ekle'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddTextAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne yedin? Yaz, hesaplayalım'**
+  String get quickAddTextAction;
+
+  /// No description provided for @quickAddRecentTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynısından mı yedin? Dokun, eklensin'**
+  String get quickAddRecentTitle;
+
+  /// No description provided for @mealRepeatAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar ekle'**
+  String get mealRepeatAction;
+
+  /// No description provided for @mealRepeatNamed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar ekle: {name}'**
+  String mealRepeatNamed(String name);
+
+  /// No description provided for @mealAddedToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugüne eklendi: {name}'**
+  String mealAddedToday(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get undo;
+
+  /// No description provided for @mealTextTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazarak ekle'**
+  String get mealTextTitle;
+
+  /// No description provided for @mealTextHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn: 2 yumurta, 1 dilim ekmek, 5 zeytin'**
+  String get mealTextHint;
+
+  /// No description provided for @mealTextHelp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Miktarı da yazarsan sonuç daha doğru olur.'**
+  String get mealTextHelp;
+
+  /// No description provided for @mealTextCalculate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesapla'**
+  String get mealTextCalculate;
+
+  /// No description provided for @mealTextEmptyResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yazıdan besin değeri çıkaramadık. Yiyecekleri ve miktarlarını yazıp tekrar dene.'**
+  String get mealTextEmptyResult;
+
+  /// No description provided for @mealTextEstimateNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunlar yaklaşık değerler. Kaydettikten sonra düzenleyebilirsin.'**
+  String get mealTextEstimateNote;
+
+  /// No description provided for @mealTypeQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi öğün?'**
+  String get mealTypeQuestion;
+
+  /// No description provided for @productAddToDiary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlüğe ekle'**
+  String get productAddToDiary;
+
+  /// No description provided for @productAmountField.
+  ///
+  /// In tr, this message translates to:
+  /// **'Miktar (g veya ml)'**
+  String get productAmountField;
+
+  /// No description provided for @productAmountInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 ile 2000 arasında bir miktar yaz.'**
+  String get productAmountInvalid;
+
+  /// No description provided for @nutrientDataMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı öğünlerin protein veya lif bilgisi eksik; gerçek değer daha yüksek olabilir.'**
+  String get nutrientDataMissing;
+
+  /// No description provided for @nutrientTargetsInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir.'**
+  String get nutrientTargetsInfo;
 }
 
 class _AppLocalizationsDelegate

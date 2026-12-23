@@ -3011,4 +3011,70 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'Cambiar mi respuesta';
+
+  @override
+  String get quickAddTitle => 'Añadir sin foto';
+
+  @override
+  String get quickAddTextAction => '¿Qué has comido? Escríbelo y lo calculamos';
+
+  @override
+  String get quickAddRecentTitle => '¿Has repetido? Toca para añadirlo';
+
+  @override
+  String get mealRepeatAction => 'Añadir de nuevo';
+
+  @override
+  String mealRepeatNamed(String name) {
+    return 'Añadir de nuevo: $name';
+  }
+
+  @override
+  String mealAddedToday(String name) {
+    return 'Añadido a hoy: $name';
+  }
+
+  @override
+  String get undo => 'Deshacer';
+
+  @override
+  String get mealTextTitle => 'Añadir escribiendo';
+
+  @override
+  String get mealTextHint => 'Ej.: 2 huevos, 1 rebanada de pan, 5 aceitunas';
+
+  @override
+  String get mealTextHelp =>
+      'Si indicas las cantidades, el resultado será más preciso.';
+
+  @override
+  String get mealTextCalculate => 'Calcular';
+
+  @override
+  String get mealTextEmptyResult =>
+      'No pudimos calcular los valores con este texto. Escribe los alimentos y sus cantidades e inténtalo de nuevo.';
+
+  @override
+  String get mealTextEstimateNote =>
+      'Son valores aproximados. Puedes editarlos después de guardar.';
+
+  @override
+  String get mealTypeQuestion => '¿Qué comida?';
+
+  @override
+  String get productAddToDiary => 'Añadir al diario';
+
+  @override
+  String get productAmountField => 'Cantidad (g o ml)';
+
+  @override
+  String get productAmountInvalid => 'Escribe una cantidad entre 1 y 2000.';
+
+  @override
+  String get nutrientDataMissing =>
+      'Faltan datos de proteína o fibra en algunas comidas; la cantidad real puede ser mayor.';
+
+  @override
+  String get nutrientTargetsInfo =>
+      'Recomendación diaria general: 0,83 g de proteína por kg de peso (50 g si no has indicado tu peso) y al menos 25 g de fibra. No es consejo médico.';
 }

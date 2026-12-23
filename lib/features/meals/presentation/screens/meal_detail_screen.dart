@@ -28,6 +28,8 @@ class MealDetailScreen extends ConsumerStatefulWidget {
 class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
   late MealEntryEntity meal;
 
+  final _addAgainGuard = AddAgainGuard();
+
   @override
   void initState() {
     super.initState();
@@ -40,6 +42,10 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
     );
     if (updated != null && mounted) setState(() => meal = updated);
   }
+
+  Future<void> _addAgain() => _addAgainGuard.run(
+    () => logMealAgain(context: context, ref: ref, meal: meal),
+  );
 
   Future<void> _delete() async {
     final deleted = await confirmAndDeleteMeal(
@@ -54,7 +60,10 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
-    final time = DateFormat('dd MMMM yyyy, HH:mm').format(meal.capturedAt);
+    final time = DateFormat(
+      'dd MMMM yyyy, HH:mm',
+      Localizations.localeOf(context).toString(),
+    ).format(meal.capturedAt);
     final mealName = displayMealName(l10n, meal);
     final mealBrand = displayMealBrand(l10n, meal.brand);
 
@@ -64,6 +73,11 @@ class _MealDetailScreenState extends ConsumerState<MealDetailScreen> {
         title: Text(mealName),
         backgroundColor: Colors.transparent,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.playlist_add_rounded),
+            tooltip: l10n.mealRepeatAction,
+            onPressed: _addAgain,
+          ),
           IconButton(
             icon: const Icon(Icons.edit_outlined),
             tooltip: l10n.edit,

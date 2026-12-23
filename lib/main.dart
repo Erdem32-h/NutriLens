@@ -160,6 +160,12 @@ void _bootApp() {
       // Sadece debug modda aktif olması güvenli bir yaklaşımdır
       if (kDebugMode) FlutterSkillBinding.ensureInitialized();
 
+      // SharedPreferences below needs the binding, and it starts before
+      // bootstrap() creates one. Sentry creates it earlier, but only in builds
+      // with a DSN: without this line every other build opened on an error
+      // screen.
+      WidgetsFlutterBinding.ensureInitialized();
+
       // Wrap bootstrap so a hung or failing init step can never starve
       // runApp(). The total timeout is intentionally larger than the
       // sum of internal step timeouts as a safety net. Load SharedPreferences
