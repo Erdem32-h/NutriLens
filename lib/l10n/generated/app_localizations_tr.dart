@@ -3055,4 +3055,68 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get nutrientTargetsInfo =>
       'Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir.';
+
+  @override
+  String get dietReportTitle => 'Diyetisyen raporu';
+
+  @override
+  String get dietReportSubtitle => 'Öğünlerini PDF olarak paylaş';
+
+  @override
+  String get dietReportHeading => 'Beslenme raporu';
+
+  @override
+  String dietReportPeriod(int days) {
+    return 'Son $days gün';
+  }
+
+  @override
+  String dietReportLogged(int logged, int days, int meals) {
+    return 'Kayıtlı gün: $logged / $days · Öğün: $meals';
+  }
+
+  @override
+  String get dietReportAverage => 'Kayıtlı günlerin ortalaması';
+
+  @override
+  String get dietReportDaily => 'Gün gün toplam';
+
+  @override
+  String get dietReportMeals => 'Yenilenler';
+
+  @override
+  String get dietReportDay => 'Gün';
+
+  @override
+  String get dietReportMeal => 'Öğün';
+
+  @override
+  String get dietReportTime => 'Saat';
+
+  @override
+  String get dietReportFood => 'Yiyecek';
+
+  @override
+  String get dietReportAmount => 'Miktar';
+
+  @override
+  String get dietReportWeightChange => 'Dönemdeki değişim (kg)';
+
+  @override
+  String get dietReportPartial =>
+      '* Bazı öğünlerde bu bilgi eksik; gerçek değer daha yüksek olabilir.';
+
+  @override
+  String get dietReportNote =>
+      'Değerler fotoğraftan, yazıdan ve ürün etiketinden alınan tahminlerdir. Tıbbi belge değildir.';
+
+  @override
+  String get dietReportIncludeBody => 'Yaş, boy ve kilomu ekle';
+
+  @override
+  String get dietReportPrivacy =>
+      'Rapor telefonunda hazırlanır, yalnızca senin seçtiğin kişiye gönderilir.';
+
+  @override
+  String get dietReportShare => 'PDF olarak paylaş';
 }

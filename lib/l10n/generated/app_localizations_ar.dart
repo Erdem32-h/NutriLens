@@ -3034,4 +3034,68 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get nutrientTargetsInfo =>
       'توصية يومية عامة: 0.83 غ من البروتين لكل كغ من وزنك (50 غ إن لم تُدخل وزنك) و25 غ على الأقل من الألياف. ليست نصيحة طبية.';
+
+  @override
+  String get dietReportTitle => 'تقرير لأخصائي التغذية';
+
+  @override
+  String get dietReportSubtitle => 'شارك وجباتك بصيغة PDF';
+
+  @override
+  String get dietReportHeading => 'تقرير التغذية';
+
+  @override
+  String dietReportPeriod(int days) {
+    return 'آخر $days يومًا';
+  }
+
+  @override
+  String dietReportLogged(int logged, int days, int meals) {
+    return 'الأيام المسجلة: $logged / $days · الوجبات: $meals';
+  }
+
+  @override
+  String get dietReportAverage => 'متوسط الأيام المسجلة';
+
+  @override
+  String get dietReportDaily => 'المجموع لكل يوم';
+
+  @override
+  String get dietReportMeals => 'الأطعمة المتناولة';
+
+  @override
+  String get dietReportDay => 'اليوم';
+
+  @override
+  String get dietReportMeal => 'الوجبة';
+
+  @override
+  String get dietReportTime => 'الوقت';
+
+  @override
+  String get dietReportFood => 'الطعام';
+
+  @override
+  String get dietReportAmount => 'الكمية';
+
+  @override
+  String get dietReportWeightChange => 'التغير خلال الفترة (كجم)';
+
+  @override
+  String get dietReportPartial =>
+      '* هذه القيمة غير متوفرة لبعض الوجبات، وقد تكون الكمية الفعلية أعلى.';
+
+  @override
+  String get dietReportNote =>
+      'القيم تقديرية من الصور والنصوص وملصقات المنتجات. هذا ليس مستندًا طبيًا.';
+
+  @override
+  String get dietReportIncludeBody => 'إضافة عمري وطولي ووزني';
+
+  @override
+  String get dietReportPrivacy =>
+      'يُعدّ التقرير على هاتفك ولا يُرسل إلا إلى من تختاره.';
+
+  @override
+  String get dietReportShare => 'مشاركة بصيغة PDF';
 }

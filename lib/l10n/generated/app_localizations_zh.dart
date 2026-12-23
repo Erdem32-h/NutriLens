@@ -2919,4 +2919,65 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get nutrientTargetsInfo =>
       '一般每日建议：每公斤体重 0.83 克蛋白质（未填写体重时按 50 克），膳食纤维至少 25 克。不构成医疗建议。';
+
+  @override
+  String get dietReportTitle => '营养师报告';
+
+  @override
+  String get dietReportSubtitle => '将您的饮食记录以 PDF 分享';
+
+  @override
+  String get dietReportHeading => '营养报告';
+
+  @override
+  String dietReportPeriod(int days) {
+    return '最近 $days 天';
+  }
+
+  @override
+  String dietReportLogged(int logged, int days, int meals) {
+    return '已记录天数：$logged / $days · 餐数：$meals';
+  }
+
+  @override
+  String get dietReportAverage => '已记录日的平均值';
+
+  @override
+  String get dietReportDaily => '每日合计';
+
+  @override
+  String get dietReportMeals => '饮食明细';
+
+  @override
+  String get dietReportDay => '日期';
+
+  @override
+  String get dietReportMeal => '餐次';
+
+  @override
+  String get dietReportTime => '时间';
+
+  @override
+  String get dietReportFood => '食物';
+
+  @override
+  String get dietReportAmount => '份量';
+
+  @override
+  String get dietReportWeightChange => '期间变化（公斤）';
+
+  @override
+  String get dietReportPartial => '* 部分餐食缺少该数据，实际数值可能更高。';
+
+  @override
+  String get dietReportNote => '数值根据照片、文字和产品标签估算，不是医疗文件。';
+
+  @override
+  String get dietReportIncludeBody => '添加我的年龄、身高和体重';
+
+  @override
+  String get dietReportPrivacy => '报告在您的手机上生成，只会发送给您选择的人。';
+
+  @override
+  String get dietReportShare => '以 PDF 分享';
 }

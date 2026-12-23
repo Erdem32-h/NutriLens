@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
@@ -82,6 +83,7 @@ Future<QuickAddHarness> pumpQuickAdd(
   FastingSession? activeFast,
   Locale locale = const Locale('tr'),
   Size size = const Size(430, 900),
+  List<Override> overrides = const [],
 }) async {
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -112,6 +114,7 @@ Future<QuickAddHarness> pumpQuickAdd(
       if (gemini != null) geminiAiServiceProvider.overrideWithValue(gemini),
       if (activeFast != null)
         activeFastProvider.overrideWith((ref) async => activeFast),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

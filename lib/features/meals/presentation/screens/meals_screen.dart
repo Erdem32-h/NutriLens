@@ -148,6 +148,18 @@ class MealsScreen extends ConsumerWidget {
                 // device — an empty list has nothing to sell sync on.
                 return SliverMainAxisGroup(
                   slivers: [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 12, bottom: 12),
+                        child: CozyTile(
+                          tint: colors.cozy.lilac,
+                          icon: Icons.picture_as_pdf_rounded,
+                          title: context.l10n.dietReportTitle,
+                          subtitle: context.l10n.dietReportSubtitle,
+                          onTap: () => context.pushNamed(RouteNames.dietReport),
+                        ),
+                      ),
+                    ),
                     const SliverToBoxAdapter(child: MealSyncBanner()),
                     SliverList.separated(
                       itemCount: meals.length,

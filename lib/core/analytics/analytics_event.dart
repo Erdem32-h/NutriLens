@@ -266,6 +266,10 @@ abstract final class FunnelEvents {
   static const mealEdited = 'meal_edited';
   static const productShared = 'product_shared';
   static const mealShared = 'meal_shared';
+
+  /// The dietitian PDF left the app. props: `days` (period), `logged_days`,
+  /// `body` (bool — age, height and weight included)
+  static const dietReportShared = 'diet_report_shared';
   static const comparisonShared = 'comparison_shared';
   static const counterfeitShared = 'counterfeit_shared';
 

@@ -5557,6 +5557,120 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir.'**
   String get nutrientTargetsInfo;
+
+  /// No description provided for @dietReportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diyetisyen raporu'**
+  String get dietReportTitle;
+
+  /// No description provided for @dietReportSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğünlerini PDF olarak paylaş'**
+  String get dietReportSubtitle;
+
+  /// No description provided for @dietReportHeading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beslenme raporu'**
+  String get dietReportHeading;
+
+  /// No description provided for @dietReportPeriod.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son {days} gün'**
+  String dietReportPeriod(int days);
+
+  /// No description provided for @dietReportLogged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı gün: {logged} / {days} · Öğün: {meals}'**
+  String dietReportLogged(int logged, int days, int meals);
+
+  /// No description provided for @dietReportAverage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı günlerin ortalaması'**
+  String get dietReportAverage;
+
+  /// No description provided for @dietReportDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün gün toplam'**
+  String get dietReportDaily;
+
+  /// No description provided for @dietReportMeals.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenilenler'**
+  String get dietReportMeals;
+
+  /// No description provided for @dietReportDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün'**
+  String get dietReportDay;
+
+  /// No description provided for @dietReportMeal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğün'**
+  String get dietReportMeal;
+
+  /// No description provided for @dietReportTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat'**
+  String get dietReportTime;
+
+  /// No description provided for @dietReportFood.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yiyecek'**
+  String get dietReportFood;
+
+  /// No description provided for @dietReportAmount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Miktar'**
+  String get dietReportAmount;
+
+  /// No description provided for @dietReportWeightChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönemdeki değişim (kg)'**
+  String get dietReportWeightChange;
+
+  /// No description provided for @dietReportPartial.
+  ///
+  /// In tr, this message translates to:
+  /// **'* Bazı öğünlerde bu bilgi eksik; gerçek değer daha yüksek olabilir.'**
+  String get dietReportPartial;
+
+  /// No description provided for @dietReportNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerler fotoğraftan, yazıdan ve ürün etiketinden alınan tahminlerdir. Tıbbi belge değildir.'**
+  String get dietReportNote;
+
+  /// No description provided for @dietReportIncludeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş, boy ve kilomu ekle'**
+  String get dietReportIncludeBody;
+
+  /// No description provided for @dietReportPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rapor telefonunda hazırlanır, yalnızca senin seçtiğin kişiye gönderilir.'**
+  String get dietReportPrivacy;
+
+  /// No description provided for @dietReportShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'PDF olarak paylaş'**
+  String get dietReportShare;
 }
 
 class _AppLocalizationsDelegate
