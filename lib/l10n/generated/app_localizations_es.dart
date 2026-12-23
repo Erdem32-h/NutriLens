@@ -1120,6 +1120,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureFavorites => 'Favoritos';
 
   @override
+  String get featureProductInfo => 'Añadir información';
+
+  @override
   String get featureBlacklist => 'Lista negra';
 
   @override
@@ -3141,4 +3144,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dietReportShare => 'Compartir como PDF';
+
+  @override
+  String productMissingTitle(String fields) {
+    return 'Falta información: $fields';
+  }
+
+  @override
+  String get productMissingScoreNote =>
+      'No se pudo calcular la puntuación de salud.';
+
+  @override
+  String get productMissingIngredientsNote =>
+      'No se pudieron comprobar los alérgenos ni los aditivos. Lee la lista del envase.';
+
+  @override
+  String get productMissingEnergyNote =>
+      'No se puede añadir al diario porque no se conocen sus calorías.';
+
+  @override
+  String get productCompleteInfo => 'Completar la información';
+
+  @override
+  String get productAdditivesUnknown =>
+      'No se conocen los ingredientes, así que tampoco los aditivos.';
 }

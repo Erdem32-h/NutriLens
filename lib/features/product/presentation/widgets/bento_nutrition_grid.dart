@@ -68,10 +68,10 @@ class BentoNutritionGrid extends StatelessWidget {
       );
     }
 
-    final kcal = nutriments.energyKcal ?? 0;
-    final kcalPercent = (kcal / dailyCalories.toDouble() * 100)
-        .clamp(0, 100)
-        .toDouble();
+    final kcal = nutriments.energyKcal;
+    final kcalPercent = kcal == null
+        ? null
+        : (kcal / dailyCalories.toDouble() * 100).clamp(0, 100).toDouble();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -170,8 +170,9 @@ class BentoNutritionGrid extends StatelessWidget {
 }
 
 class _CalorieCard extends StatelessWidget {
-  final double kcal;
-  final double percent;
+  /// Null when the calories are not known.
+  final double? kcal;
+  final double? percent;
 
   const _CalorieCard({required this.kcal, required this.percent});
 
@@ -207,7 +208,7 @@ class _CalorieCard extends StatelessWidget {
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     Text(
-                      kcal.toStringAsFixed(0),
+                      kcal?.toStringAsFixed(0) ?? '—',
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w800,
@@ -235,13 +236,13 @@ class _CalorieCard extends StatelessWidget {
             height: 60,
             child: CustomPaint(
               painter: _CircularProgressPainter(
-                progress: percent / 100,
+                progress: (percent ?? 0) / 100,
                 trackColor: colors.surfaceCard2,
                 progressColor: colors.primary,
               ),
               child: Center(
                 child: Text(
-                  '${percent.toStringAsFixed(0)}%',
+                  percent == null ? '—' : '${percent!.toStringAsFixed(0)}%',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -327,11 +328,14 @@ class _MacroCard extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
 
+    final known = value != null;
     final amount = value ?? 0.0;
     final percent = (amount / dailyRef * 100).clamp(0, 999).toDouble();
     final level = BentoNutritionGrid._riskLevel(percent);
     final risk = moreIsBetter ? math.min(level, 3) : level;
-    final riskColor = !moreIsBetter
+    final riskColor = !known
+        ? colors.border
+        : !moreIsBetter
         ? colors.gaugeColor(risk)
         : risk == 3
         ? colors.gaugeColor(1)
@@ -370,7 +374,7 @@ class _MacroCard extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                amount.toStringAsFixed(1),
+                known ? amount.toStringAsFixed(1) : '—',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -407,7 +411,7 @@ class _MacroCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                riskLabel,
+                known ? riskLabel : '',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -416,7 +420,7 @@ class _MacroCard extends StatelessWidget {
                 ),
               ),
               Text(
-                '${percent.toStringAsFixed(0)}%',
+                known ? '${percent.toStringAsFixed(0)}%' : '',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,

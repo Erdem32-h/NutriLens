@@ -385,6 +385,7 @@
   "guestValueCtaMessage": "مع حساب مجاني يرافقك سجل عمليات المسح على جميع أجهزتك، ويمكنك استخدام المفضلة والقائمة السوداء. النسخ الاحتياطي للوجبات متاح مع Premium.",
   "guestValueCtaAction": "أنشئ حسابًا مجانيًا",
   "featureFavorites": "المفضلة",
+  "featureProductInfo": "إضافة المعلومات",
   "featureBlacklist": "القائمة السوداء",
   "featurePremium": "ميزة Premium",
   "migrationTitle": "لديك بيانات زائر",
@@ -1223,5 +1224,11 @@
   "dietReportNote": "القيم تقديرية من الصور والنصوص وملصقات المنتجات. هذا ليس مستندًا طبيًا.",
   "dietReportIncludeBody": "إضافة عمري وطولي ووزني",
   "dietReportPrivacy": "يُعدّ التقرير على هاتفك ولا يُرسل إلا إلى من تختاره.",
-  "dietReportShare": "مشاركة بصيغة PDF"
+  "dietReportShare": "مشاركة بصيغة PDF",
+  "productMissingTitle": "معلومات ناقصة: {fields}",
+  "productMissingScoreNote": "تعذّر حساب درجة الصحة.",
+  "productMissingIngredientsNote": "تعذّر التحقق من مسببات الحساسية والمواد المضافة. اقرأ القائمة على العبوة.",
+  "productMissingEnergyNote": "لا يمكن إضافته إلى اليوميات لأن سعراته غير معروفة.",
+  "productCompleteInfo": "إكمال المعلومات",
+  "productAdditivesUnknown": "المكونات غير معروفة، لذلك المواد المضافة غير معروفة أيضًا."
 }

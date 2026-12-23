@@ -31,6 +31,7 @@ import '../providers/product_snapshot_provider.dart';
 import '../../../profile/presentation/widgets/family_fit_banner.dart';
 import '../../../profile/presentation/widgets/personal_fit_section.dart';
 import '../widgets/ingredient_change_banner.dart';
+import '../widgets/missing_info_card.dart';
 import '../widgets/alternative_placeholder.dart';
 import '../widgets/bento_nutrition_grid.dart';
 import '../widgets/compare_hint_strip.dart';
@@ -71,8 +72,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
   bool _historyAdded = false;
 
   /// [reason] separates the three ways a scan fails to become a product
-  /// page: the lookup chain threw, it found nothing, or it found a record too
-  /// thin to render. All three dump the user into a data-entry form instead
+  /// page: the lookup chain threw, it found nothing, or it found a record with
+  /// nothing in it to show. All three dump the user into a data-entry form instead
   /// of the result they scanned for, and all three are invisible in
   /// `scan_history` — which only ever gets a row on the success path.
   void _redirectToEdit({required String reason}) {
@@ -85,6 +86,19 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       if (!mounted) return;
       context.pushReplacement('/product/${widget.barcode}/edit');
     });
+  }
+
+  /// Only an account can save the form, so guests hear that before they fill
+  /// it in.
+  Future<void> _completeInfo() async {
+    if (!await ref.requireAuthOr(
+      context,
+      feature: context.l10n.featureProductInfo,
+    )) {
+      return;
+    }
+    if (!mounted) return;
+    context.push('/product/${widget.barcode}/edit');
   }
 
   /// Pick a second product (favorites + history) and open the side-by-side
@@ -114,7 +128,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       final n = product.nutriments;
       final chips = <String>[
         if (n.sugars != null) '${l10n.sugarLabel}: ${n.sugars!.round()}g',
-        '${l10n.additives}: ${product.additivesTags.length}',
+        if (product.additivesKnown)
+          '${l10n.additives}: ${product.additivesTags.length}',
         if (product.novaGroup != null) 'NOVA ${product.novaGroup}',
       ];
       final name = product.productName ?? product.barcode;
@@ -396,16 +411,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             'hasEssentialData=${product.hasEssentialData}',
           );
 
-          // Product missing essential data -> redirect to edit to fill gaps
-          if (!product.hasEssentialData) {
+          // Nothing to show at all -> redirect to edit. A record with gaps is
+          // shown as it is, with a note about what is missing.
+          if (!product.hasDisplayableData) {
             debugPrint(
-              '[ProductDetail] → missing essential data, redirect to edit',
+              '[ProductDetail] → nothing to display, redirect to edit',
             );
             _redirectToEdit(reason: 'incomplete_data');
             return _buildShimmer(context);
           }
 
-          // Product found with complete data -> add to history and show
+          // Product found -> add to history and show
           if (!_historyAdded) {
             _historyAdded = true;
             WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -425,6 +441,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     props: {
                       'has_score': product.calculatedHpScore != null,
                       'has_image': product.imageUrl != null,
+                      'is_complete': product.hasEssentialData,
                     },
                   );
             });
@@ -473,13 +490,16 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             if (widget.digitalLink != null)
               DigitalLinkCard(link: widget.digitalLink!),
             _buildBlacklistedBanner(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
-              child: SizedBox(
-                width: double.infinity,
-                child: AddProductToDiaryButton(product: product),
+            MissingInfoCard(product: product, onComplete: _completeInfo),
+            // Unknown calories would enter the diary as 0 kcal.
+            if (product.nutriments.energyKcal != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: AddProductToDiaryButton(product: product),
+                ),
               ),
-            ),
             PillTabBar(
               selectedIndex: _selectedTab,
               onTabChanged: (i) => setState(() => _selectedTab = i),
@@ -539,22 +559,28 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
 
   List<Widget> _buildHealthTab(ProductEntity product) {
     return [
-      PersonalFitSection(
-        surface: PersonalFitSurface.product,
-        per100g: product.nutriments,
-        ingredientsText: product.ingredientsText,
-        additivesTags: product.additivesTags,
-        isBeverage: ProductCategories.beverages.contains(product.category),
-      ),
-      FamilyFitBanner(product: product),
+      // Both say "suitable" when they find no conflict, which means nothing
+      // without an ingredient list to look for allergens in.
+      if (product.hasIngredients) ...[
+        PersonalFitSection(
+          surface: PersonalFitSurface.product,
+          per100g: product.nutriments,
+          ingredientsText: product.ingredientsText,
+          additivesTags: product.additivesTags,
+          isBeverage: ProductCategories.beverages.contains(product.category),
+        ),
+        FamilyFitBanner(product: product),
+      ],
       IngredientChangeBanner(product: product),
       const SizedBox(height: 8),
       ProductBentoSummary(product: product),
       const SizedBox(height: 12),
       ScoreBreakdownCard(product: product),
       const SizedBox(height: 8),
-      DietarySuitabilitySection(product: product),
-      const SizedBox(height: 8),
+      if (product.hasIngredients) ...[
+        DietarySuitabilitySection(product: product),
+        const SizedBox(height: 8),
+      ],
       ContentAnalysisSection(product: product),
       const SizedBox(height: 16),
       Padding(
@@ -620,14 +646,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
   }
 
   List<Widget> _buildAlternativeTab(ProductEntity product) {
-    final hpScore = product.calculatedHpScore ?? 0.0;
-    final altAsync = ref.watch(
-      alternativesProvider((
-        barcode: product.barcode,
-        hpScore: hpScore,
-        category: product.category,
-      )),
-    );
+    // Without a score nothing can be called healthier than this product.
+    final hpScore = product.calculatedHpScore;
+    final altAsync = hpScore == null
+        ? null
+        : ref.watch(
+            alternativesProvider((
+              barcode: product.barcode,
+              hpScore: hpScore,
+              category: product.category,
+            )),
+          );
 
     return [
       Padding(
@@ -689,7 +718,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       // "Did you know?" tip card — always visible
       const AlternativePlaceholder(),
       // Actual alternatives from local cache
-      altAsync.when(
+      ?altAsync?.when(
         loading: () => const Padding(
           padding: EdgeInsets.all(24),
           child: Center(child: CircularProgressIndicator()),

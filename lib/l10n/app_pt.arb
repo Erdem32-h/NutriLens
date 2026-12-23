@@ -385,6 +385,7 @@
   "guestValueCtaMessage": "Com uma conta gratuita, seu histórico de escaneamentos acompanha você em todos os dispositivos e você pode usar favoritos e sua lista negra. O backup de refeições faz parte do Premium.",
   "guestValueCtaAction": "Criar conta grátis",
   "featureFavorites": "Favoritos",
+  "featureProductInfo": "Adicionar informações",
   "featureBlacklist": "Lista negra",
   "featurePremium": "Recurso Premium",
   "migrationTitle": "Você tem dados de convidado",
@@ -1223,5 +1224,11 @@
   "dietReportNote": "Os valores são estimativas de fotos, texto e rótulos. Não é um documento médico.",
   "dietReportIncludeBody": "Incluir minha idade, altura e peso",
   "dietReportPrivacy": "O relatório é criado no seu telefone e só é enviado a quem você escolher.",
-  "dietReportShare": "Compartilhar como PDF"
+  "dietReportShare": "Compartilhar como PDF",
+  "productMissingTitle": "Faltam informações: {fields}",
+  "productMissingScoreNote": "Não foi possível calcular a pontuação de saúde.",
+  "productMissingIngredientsNote": "Não foi possível verificar alergênicos e aditivos. Leia a lista na embalagem.",
+  "productMissingEnergyNote": "Não pode ser adicionado ao diário porque as calorias são desconhecidas.",
+  "productCompleteInfo": "Completar as informações",
+  "productAdditivesUnknown": "Os ingredientes são desconhecidos, portanto os aditivos também."
 }

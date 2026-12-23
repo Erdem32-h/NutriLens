@@ -211,7 +211,8 @@ abstract final class FunnelEvents {
   /// the underlying cause on `limit_network`).
   static const scanLookupFailed = 'scan_lookup_failed';
 
-  /// props: `has_score` (bool)
+  /// props: `has_score` (bool), `has_image` (bool), `is_complete` (bool —
+  /// false when the page was shown with a note about missing facts)
   static const productViewed = 'product_viewed';
 
   // --- AI meal analysis (the food branch, default mode) ---------------

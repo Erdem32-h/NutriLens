@@ -16,6 +16,9 @@ class ProductSnapshotLocalDatasource {
     ProductEntity product, {
     String source = 'Open Food Facts',
   }) async {
+    // Without an ingredient list there is no baseline: once somebody filled
+    // it in, every ingredient would be reported as a recipe change.
+    if (!product.hasIngredients) return;
     await _db
         .into(_db.productSnapshots)
         .insertOnConflictUpdate(

@@ -1108,6 +1108,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get featureFavorites => 'Favoriler';
 
   @override
+  String get featureProductInfo => 'Bilgi ekleme';
+
+  @override
   String get featureBlacklist => 'Kara liste';
 
   @override
@@ -3119,4 +3122,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dietReportShare => 'PDF olarak paylaş';
+
+  @override
+  String productMissingTitle(String fields) {
+    return 'Eksik bilgi: $fields';
+  }
+
+  @override
+  String get productMissingScoreNote => 'Sağlık puanı hesaplanamadı.';
+
+  @override
+  String get productMissingIngredientsNote =>
+      'Alerjen ve katkı kontrolü yapılamadı. Ambalajdaki listeye bak.';
+
+  @override
+  String get productMissingEnergyNote =>
+      'Kalori bilinmediği için günlüğe eklenemiyor.';
+
+  @override
+  String get productCompleteInfo => 'Bilgileri tamamla';
+
+  @override
+  String get productAdditivesUnknown =>
+      'İçindekiler bilinmediği için katkı maddeleri de bilinmiyor.';
 }

@@ -385,6 +385,7 @@
   "guestValueCtaMessage": "Con una cuenta gratuita, tu historial de escaneos te acompaña en todos tus dispositivos y puedes usar favoritos y tu lista negra. La copia de seguridad de comidas es parte de Premium.",
   "guestValueCtaAction": "Crear cuenta gratis",
   "featureFavorites": "Favoritos",
+  "featureProductInfo": "Añadir información",
   "featureBlacklist": "Lista negra",
   "featurePremium": "Función Premium",
   "migrationTitle": "Tienes datos de invitado",
@@ -1223,5 +1224,11 @@
   "dietReportNote": "Los valores son estimaciones a partir de fotos, texto y etiquetas. No es un documento médico.",
   "dietReportIncludeBody": "Añadir mi edad, altura y peso",
   "dietReportPrivacy": "El informe se crea en tu teléfono y solo se envía a quien tú elijas.",
-  "dietReportShare": "Compartir como PDF"
+  "dietReportShare": "Compartir como PDF",
+  "productMissingTitle": "Falta información: {fields}",
+  "productMissingScoreNote": "No se pudo calcular la puntuación de salud.",
+  "productMissingIngredientsNote": "No se pudieron comprobar los alérgenos ni los aditivos. Lee la lista del envase.",
+  "productMissingEnergyNote": "No se puede añadir al diario porque no se conocen sus calorías.",
+  "productCompleteInfo": "Completar la información",
+  "productAdditivesUnknown": "No se conocen los ingredientes, así que tampoco los aditivos."
 }

@@ -46,4 +46,32 @@ void main() {
       expect(enriched.hpScoreVersion, ScoreConstants.hpScoreAlgorithmVersion);
     },
   );
+
+  test('a missing brand does not cost the product its score', () async {
+    const product = ProductEntity(
+      barcode: '8690000000002',
+      ingredientsText: 'yulaf',
+      nutriments: NutrimentsEntity(energyKcal: 380),
+    );
+    expect((await enricher.ensureFreshScore(product)).hpScore, isNotNull);
+  });
+
+  // 57 of the 603 community rows (2026-12-23) have no ingredient list but do
+  // carry a stored score, which was therefore blind to every additive.
+  test('drops a stored score that never saw an ingredient list', () async {
+    for (final ingredients in [null, '  ']) {
+      final product = ProductEntity(
+        barcode: '8690000000003',
+        productName: 'Gofret',
+        brands: 'Marka',
+        ingredientsText: ingredients,
+        nutriments: const NutrimentsEntity(energyKcal: 520),
+        hpScore: 88,
+      );
+      final enriched = await enricher.ensureFreshScore(product);
+      expect(enriched.calculatedHpScore, isNull);
+      expect(enriched.productName, 'Gofret');
+      expect(enriched.nutriments, product.nutriments);
+    }
+  });
 }
