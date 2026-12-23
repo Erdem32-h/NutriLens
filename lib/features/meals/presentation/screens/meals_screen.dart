@@ -27,6 +27,7 @@ import '../widgets/calorie_period_selector.dart';
 import '../widgets/calorie_stacked_bar_chart.dart';
 import '../widgets/macro_balance_card.dart';
 import '../widgets/meal_sync_banner.dart';
+import '../widgets/quick_add_meal_card.dart';
 import '../widgets/weekly_summary_card.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
 import '../../../activity/presentation/widgets/activity_card.dart';
@@ -82,6 +83,12 @@ class MealsScreen extends ConsumerWidget {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
                 child: _DailyTargetSummary(),
+              ),
+            ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: QuickAddMealCard(),
               ),
             ),
             const SliverToBoxAdapter(

@@ -30,16 +30,14 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/ocr_image_prep.dart';
 import '../../../../core/widgets/premium_blur_gate.dart';
 import '../../../../core/widgets/scanning_photo.dart';
-import '../../../fasting/presentation/fasting_actions.dart';
-import '../../../fasting/presentation/providers/fasting_provider.dart';
 import '../providers/scanner_mode_provider.dart';
 import '../../../auth/presentation/widgets/guest_register_sheet.dart';
 import '../../../meals/data/services/meal_thumbnail_service.dart';
 import '../../../meals/domain/entities/meal_entry_entity.dart';
 import '../../../meals/domain/services/meal_defaults.dart';
+import '../../../meals/presentation/meal_actions.dart';
 import '../../../meals/presentation/meal_display.dart';
-import '../../../meals/presentation/providers/meal_chart_provider.dart';
-import '../../../meals/presentation/providers/meal_provider.dart';
+import '../../../meals/presentation/providers/meal_logger.dart';
 import '../../../profile/presentation/widgets/personal_fit_section.dart';
 import '../../../../core/services/personal_fit_calculator.dart';
 import '../../../product/domain/entities/nutriments_entity.dart';
@@ -418,17 +416,7 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
     setState(() => _saving = true);
 
     try {
-      // Saving a meal breaks a running fast: read it fresh (not a watched
-      // value) and let the user back out before anything is written.
-      final activeFast = await ref.read(activeFastProvider.future);
-      if (activeFast != null) {
-        if (!mounted) return;
-        final elapsed = activeFast.elapsed(ref.read(fastingClockProvider)());
-        if (!await confirmMealDuringFast(context, elapsed)) return;
-        if (!mounted) return;
-        await ref.read(fastingControllerProvider).end(source: 'meal_save');
-        if (!mounted) return;
-      }
+      if (!await confirmMealBreaksFast(context, ref)) return;
 
       // Guests get the kGuestUserId sentinel so meals land in local
       // Drift the same as authenticated users — no auth check needed.
@@ -442,6 +430,8 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
         return;
       }
 
+      // Read before the thumbnail is written: the screen may be gone after.
+      final mealLogger = ref.read(mealLoggerProvider);
       const uuid = Uuid();
       final mealId = uuid.v4();
       final defaults = mealDefaultsFor(_capturedAt);
@@ -478,28 +468,8 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
         aiRawJson: _result!.rawJson,
       );
 
-      await ref.read(mealLocalDataSourceProvider).saveMeal(meal);
+      await mealLogger.save(meal, source: auto ? 'auto_back' : 'food_scan');
       _saved = true;
-      // Tracked after the local write, which is the authoritative one — the
-      // premium cloud push below is best-effort and must not decide whether
-      // this counts as activation.
-      ref
-          .read(analyticsServiceProvider)
-          .track(
-            FunnelEvents.mealAdded,
-            props: {'source': auto ? 'auto_back' : 'food_scan'},
-          );
-      // Premium users get a cloud backup; free users stay local-only.
-      // Best-effort, fire-and-forget — the local save above is authoritative.
-      if (ref.read(isPremiumProvider)) {
-        unawaited(ref.read(mealSyncServiceProvider).pushMeal(meal));
-      }
-      ref.invalidate(mealsProvider);
-      ref.invalidate(calorieChartDataProvider);
-      ref.invalidate(todayCalorieTotalProvider);
-      // Home-screen widget reflects today's kcal — refresh on save so the
-      // user sees the new total without waiting for the OS scheduler.
-      unawaited(ref.read(homeWidgetServiceProvider).refresh(userId: userId));
 
       if (!mounted) return;
 

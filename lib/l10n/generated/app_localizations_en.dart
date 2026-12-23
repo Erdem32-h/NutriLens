@@ -2988,4 +2988,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'Change my answer';
+
+  @override
+  String get quickAddTitle => 'Add without a photo';
+
+  @override
+  String get quickAddTextAction =>
+      'What did you eat? Type it, we\'ll work it out';
+
+  @override
+  String get quickAddRecentTitle => 'Had the same again? Tap to add';
+
+  @override
+  String get mealRepeatAction => 'Add again';
+
+  @override
+  String mealRepeatNamed(String name) {
+    return 'Add again: $name';
+  }
+
+  @override
+  String mealAddedToday(String name) {
+    return 'Added to today: $name';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get mealTextTitle => 'Add by typing';
+
+  @override
+  String get mealTextHint => 'E.g. 2 eggs, 1 slice of bread, 5 olives';
+
+  @override
+  String get mealTextHelp => 'Include amounts for a more accurate result.';
+
+  @override
+  String get mealTextCalculate => 'Calculate';
+
+  @override
+  String get mealTextEmptyResult =>
+      'We couldn\'t work out nutrition from this. Write the foods and their amounts, then try again.';
+
+  @override
+  String get mealTextEstimateNote =>
+      'These are approximate values. You can edit them after saving.';
+
+  @override
+  String get mealTypeQuestion => 'Which meal?';
+
+  @override
+  String get productAddToDiary => 'Add to diary';
+
+  @override
+  String get productAmountField => 'Amount (g or ml)';
+
+  @override
+  String get productAmountInvalid => 'Enter an amount between 1 and 2000.';
 }

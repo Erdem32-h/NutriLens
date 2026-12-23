@@ -1185,5 +1185,22 @@
   "healthSafetyNo": "Não, nenhum",
   "healthSafetyCalorieNote": "Com base no que você informou, não sugerimos déficit calórico; sua meta não foi reduzida para perda de peso. Defina a meta certa com seu médico.",
   "healthSafetyFastingNote": "Com base no que você informou, não sugerimos o jejum intermitente. Fale com seu médico antes de jejuar.",
-  "healthSafetyChange": "Alterar minha resposta"
+  "healthSafetyChange": "Alterar minha resposta",
+  "quickAddTitle": "Adicionar sem foto",
+  "quickAddTextAction": "O que você comeu? Escreva e nós calculamos",
+  "quickAddRecentTitle": "Comeu o mesmo de novo? Toque para adicionar",
+  "mealRepeatAction": "Adicionar de novo",
+  "mealRepeatNamed": "Adicionar de novo: {name}",
+  "mealAddedToday": "Adicionado a hoje: {name}",
+  "undo": "Desfazer",
+  "mealTextTitle": "Adicionar escrevendo",
+  "mealTextHint": "Ex.: 2 ovos, 1 fatia de pão, 5 azeitonas",
+  "mealTextHelp": "Informe as quantidades para um resultado mais preciso.",
+  "mealTextCalculate": "Calcular",
+  "mealTextEmptyResult": "Não conseguimos calcular os valores com este texto. Escreva os alimentos e as quantidades e tente de novo.",
+  "mealTextEstimateNote": "São valores aproximados. Você pode editá-los depois de salvar.",
+  "mealTypeQuestion": "Qual refeição?",
+  "productAddToDiary": "Adicionar ao diário",
+  "productAmountField": "Quantidade (g ou ml)",
+  "productAmountInvalid": "Digite uma quantidade entre 1 e 2000."
 }

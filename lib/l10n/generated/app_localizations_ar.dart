@@ -2969,4 +2969,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'تغيير إجابتي';
+
+  @override
+  String get quickAddTitle => 'إضافة بدون صورة';
+
+  @override
+  String get quickAddTextAction => 'ماذا أكلت؟ اكتبه وسنحسبه';
+
+  @override
+  String get quickAddRecentTitle => 'أكلت الشيء نفسه؟ اضغط لإضافته';
+
+  @override
+  String get mealRepeatAction => 'إضافة مرة أخرى';
+
+  @override
+  String mealRepeatNamed(String name) {
+    return 'إضافة مرة أخرى: $name';
+  }
+
+  @override
+  String mealAddedToday(String name) {
+    return 'أُضيف إلى اليوم: $name';
+  }
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get mealTextTitle => 'إضافة بالكتابة';
+
+  @override
+  String get mealTextHint => 'مثال: بيضتان، شريحة خبز، 5 حبات زيتون';
+
+  @override
+  String get mealTextHelp => 'اكتب الكميات أيضًا لتكون النتيجة أدق.';
+
+  @override
+  String get mealTextCalculate => 'احسب';
+
+  @override
+  String get mealTextEmptyResult =>
+      'لم نتمكن من حساب القيم الغذائية من هذا النص. اكتب الأطعمة وكمياتها ثم حاول مرة أخرى.';
+
+  @override
+  String get mealTextEstimateNote =>
+      'هذه قيم تقريبية. يمكنك تعديلها بعد الحفظ.';
+
+  @override
+  String get mealTypeQuestion => 'أي وجبة؟';
+
+  @override
+  String get productAddToDiary => 'إضافة إلى اليوميات';
+
+  @override
+  String get productAmountField => 'الكمية (غ أو مل)';
+
+  @override
+  String get productAmountInvalid => 'اكتب كمية بين 1 و2000.';
 }

@@ -1185,5 +1185,22 @@
   "healthSafetyNo": "没有，都不适用",
   "healthSafetyCalorieNote": "根据您提供的信息，我们不建议热量缺口，也没有为减重降低您的目标。请与医生一起确定合适的目标。",
   "healthSafetyFastingNote": "根据您提供的信息，我们不建议间歇性禁食。禁食前请先咨询医生。",
-  "healthSafetyChange": "更改我的回答"
+  "healthSafetyChange": "更改我的回答",
+  "quickAddTitle": "不拍照添加",
+  "quickAddTextAction": "吃了什么？写下来，我们来计算",
+  "quickAddRecentTitle": "又吃了一样的？点一下即可添加",
+  "mealRepeatAction": "再次添加",
+  "mealRepeatNamed": "再次添加：{name}",
+  "mealAddedToday": "已添加到今天：{name}",
+  "undo": "撤销",
+  "mealTextTitle": "文字添加",
+  "mealTextHint": "例如：2个鸡蛋、1片面包、5颗橄榄",
+  "mealTextHelp": "写上分量，结果会更准确。",
+  "mealTextCalculate": "计算",
+  "mealTextEmptyResult": "无法根据这段文字计算营养成分。请写明食物和分量后重试。",
+  "mealTextEstimateNote": "以上为估算值，保存后可以修改。",
+  "mealTypeQuestion": "哪一餐？",
+  "productAddToDiary": "添加到日记",
+  "productAmountField": "分量（克或毫升）",
+  "productAmountInvalid": "请输入 1 到 2000 之间的分量。"
 }

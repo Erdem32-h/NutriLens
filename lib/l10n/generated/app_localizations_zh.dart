@@ -2857,4 +2857,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get healthSafetyChange => '更改我的回答';
+
+  @override
+  String get quickAddTitle => '不拍照添加';
+
+  @override
+  String get quickAddTextAction => '吃了什么？写下来，我们来计算';
+
+  @override
+  String get quickAddRecentTitle => '又吃了一样的？点一下即可添加';
+
+  @override
+  String get mealRepeatAction => '再次添加';
+
+  @override
+  String mealRepeatNamed(String name) {
+    return '再次添加：$name';
+  }
+
+  @override
+  String mealAddedToday(String name) {
+    return '已添加到今天：$name';
+  }
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get mealTextTitle => '文字添加';
+
+  @override
+  String get mealTextHint => '例如：2个鸡蛋、1片面包、5颗橄榄';
+
+  @override
+  String get mealTextHelp => '写上分量，结果会更准确。';
+
+  @override
+  String get mealTextCalculate => '计算';
+
+  @override
+  String get mealTextEmptyResult => '无法根据这段文字计算营养成分。请写明食物和分量后重试。';
+
+  @override
+  String get mealTextEstimateNote => '以上为估算值，保存后可以修改。';
+
+  @override
+  String get mealTypeQuestion => '哪一餐？';
+
+  @override
+  String get productAddToDiary => '添加到日记';
+
+  @override
+  String get productAmountField => '分量（克或毫升）';
+
+  @override
+  String get productAmountInvalid => '请输入 1 到 2000 之间的分量。';
 }

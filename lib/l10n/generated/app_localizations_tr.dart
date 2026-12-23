@@ -2990,4 +2990,61 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'Cevabımı değiştir';
+
+  @override
+  String get quickAddTitle => 'Fotoğrafsız ekle';
+
+  @override
+  String get quickAddTextAction => 'Ne yedin? Yaz, hesaplayalım';
+
+  @override
+  String get quickAddRecentTitle => 'Aynısından mı yedin? Dokun, eklensin';
+
+  @override
+  String get mealRepeatAction => 'Tekrar ekle';
+
+  @override
+  String mealRepeatNamed(String name) {
+    return 'Tekrar ekle: $name';
+  }
+
+  @override
+  String mealAddedToday(String name) {
+    return 'Bugüne eklendi: $name';
+  }
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get mealTextTitle => 'Yazarak ekle';
+
+  @override
+  String get mealTextHint => 'Örn: 2 yumurta, 1 dilim ekmek, 5 zeytin';
+
+  @override
+  String get mealTextHelp => 'Miktarı da yazarsan sonuç daha doğru olur.';
+
+  @override
+  String get mealTextCalculate => 'Hesapla';
+
+  @override
+  String get mealTextEmptyResult =>
+      'Bu yazıdan besin değeri çıkaramadık. Yiyecekleri ve miktarlarını yazıp tekrar dene.';
+
+  @override
+  String get mealTextEstimateNote =>
+      'Bunlar yaklaşık değerler. Kaydettikten sonra düzenleyebilirsin.';
+
+  @override
+  String get mealTypeQuestion => 'Hangi öğün?';
+
+  @override
+  String get productAddToDiary => 'Günlüğe ekle';
+
+  @override
+  String get productAmountField => 'Miktar (g veya ml)';
+
+  @override
+  String get productAmountInvalid => '1 ile 2000 arasında bir miktar yaz.';
 }

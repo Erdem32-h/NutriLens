@@ -57,6 +57,14 @@ Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
   ),
 );
 
+/// The chart sits below several cards, so on the default 800×600 surface the
+/// lazy list never builds it. These tests are about order and content, not
+/// about what fits on one screen.
+Future<void> _useTallSurface(WidgetTester tester) async {
+  await tester.binding.setSurfaceSize(const Size(800, 1800));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+}
+
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -67,6 +75,7 @@ void main() {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
 
+    await _useTallSurface(tester);
     await tester.pumpWidget(wrap(db));
     await tester.pumpAndSettle();
 
@@ -96,6 +105,7 @@ void main() {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -116,6 +126,7 @@ void main() {
       await ds.saveMeal(meal('a', DateTime.now()));
       await ds.saveMeal(meal('b', DateTime.now()));
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -133,6 +144,7 @@ void main() {
         db,
       ).saveMeal(meal('y', DateTime.now().subtract(const Duration(days: 1))));
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -146,6 +158,7 @@ void main() {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -157,6 +170,7 @@ void main() {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
 
+    await _useTallSurface(tester);
     await tester.pumpWidget(wrap(db));
     await tester.pumpAndSettle();
 
@@ -186,6 +200,7 @@ void main() {
         ),
       );
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
       expect(find.byType(CalorieStackedBarChart), findsOneWidget);
@@ -236,6 +251,7 @@ void main() {
         ),
       );
 
+      await _useTallSurface(tester);
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
@@ -267,6 +283,7 @@ void main() {
       ),
     );
 
+    await _useTallSurface(tester);
     await tester.pumpWidget(
       wrap(
         db,

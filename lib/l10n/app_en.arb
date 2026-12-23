@@ -1185,5 +1185,22 @@
   "healthSafetyNo": "No, none of these",
   "healthSafetyCalorieNote": "Based on what you told us, we don't suggest a calorie deficit; your goal was not lowered for weight loss. Set the right goal with your doctor.",
   "healthSafetyFastingNote": "Based on what you told us, we don't suggest intermittent fasting. Talk to your doctor before fasting.",
-  "healthSafetyChange": "Change my answer"
+  "healthSafetyChange": "Change my answer",
+  "quickAddTitle": "Add without a photo",
+  "quickAddTextAction": "What did you eat? Type it, we'll work it out",
+  "quickAddRecentTitle": "Had the same again? Tap to add",
+  "mealRepeatAction": "Add again",
+  "mealRepeatNamed": "Add again: {name}",
+  "mealAddedToday": "Added to today: {name}",
+  "undo": "Undo",
+  "mealTextTitle": "Add by typing",
+  "mealTextHint": "E.g. 2 eggs, 1 slice of bread, 5 olives",
+  "mealTextHelp": "Include amounts for a more accurate result.",
+  "mealTextCalculate": "Calculate",
+  "mealTextEmptyResult": "We couldn't work out nutrition from this. Write the foods and their amounts, then try again.",
+  "mealTextEstimateNote": "These are approximate values. You can edit them after saving.",
+  "mealTypeQuestion": "Which meal?",
+  "productAddToDiary": "Add to diary",
+  "productAmountField": "Amount (g or ml)",
+  "productAmountInvalid": "Enter an amount between 1 and 2000."
 }
