@@ -66,67 +66,71 @@ class ScoreBreakdownCard extends StatelessWidget {
         child: Theme(
           // Strip the default ExpansionTile dividers for a cleaner card.
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(horizontal: 20),
-            childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-            leading: Icon(Icons.insights_rounded, color: gaugeColor),
-            title: Text(
-              '${l10n.scoreBreakdownWhy} ${_scoreText(score)}?',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-                color: colors.textPrimary,
+          // The ink of the tile would be hidden under the card's own colour.
+          child: Material(
+            type: MaterialType.transparency,
+            child: ExpansionTile(
+              tilePadding: const EdgeInsets.symmetric(horizontal: 20),
+              childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              leading: Icon(Icons.insights_rounded, color: gaugeColor),
+              title: Text(
+                '${l10n.scoreBreakdownWhy} ${_scoreText(score)}?',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: colors.textPrimary,
+                ),
               ),
-            ),
-            subtitle: Text(
-              l10n.scoreBreakdownSubtitle,
-              style: TextStyle(fontSize: 12, color: colors.textMuted),
-            ),
-            children: [
-              if (isCritical) _criticalCallout(colors, l10n),
-              _row(
-                colors: colors,
-                label: l10n.scoreBreakdownBase,
-                points: 100,
-                maxMagnitude: 100,
-                isBase: true,
+              subtitle: Text(
+                l10n.scoreBreakdownSubtitle,
+                style: TextStyle(fontSize: 12, color: colors.textMuted),
               ),
-              _row(
-                colors: colors,
-                label: l10n.scoreBreakdownChemical,
-                sub: product.additivesTags.isEmpty
-                    ? null
-                    : '${product.additivesTags.length} ${l10n.scoreBreakdownAdditives}',
-                points: chemPts,
-                maxMagnitude: 45,
-              ),
-              _row(
-                colors: colors,
-                label: l10n.scoreBreakdownRisk,
-                sub: l10n.scoreBreakdownRiskSub,
-                points: riskPts,
-                maxMagnitude: 40,
-              ),
-              _row(
-                colors: colors,
-                label: l10n.scoreBreakdownNutri,
-                sub: _novaSubLabel(l10n),
-                points: nutriPts,
-                maxMagnitude: 15,
-              ),
-              if (penalty > 0)
+              children: [
+                if (isCritical) _criticalCallout(colors, l10n),
                 _row(
                   colors: colors,
-                  label: l10n.scoreBreakdownPenalty,
-                  sub: l10n.scoreBreakdownPenaltySub,
-                  points: penaltyPts,
-                  maxMagnitude: ScoreConstants.ingredientQualityPenaltyCap,
+                  label: l10n.scoreBreakdownBase,
+                  points: 100,
+                  maxMagnitude: 100,
+                  isBase: true,
                 ),
-              const SizedBox(height: 8),
-              Divider(color: colors.border, height: 1),
-              const SizedBox(height: 8),
-              _resultRow(colors, l10n, gaugeColor, score),
-            ],
+                _row(
+                  colors: colors,
+                  label: l10n.scoreBreakdownChemical,
+                  sub: product.additivesTags.isEmpty
+                      ? null
+                      : '${product.additivesTags.length} ${l10n.scoreBreakdownAdditives}',
+                  points: chemPts,
+                  maxMagnitude: 45,
+                ),
+                _row(
+                  colors: colors,
+                  label: l10n.scoreBreakdownRisk,
+                  sub: l10n.scoreBreakdownRiskSub,
+                  points: riskPts,
+                  maxMagnitude: 40,
+                ),
+                _row(
+                  colors: colors,
+                  label: l10n.scoreBreakdownNutri,
+                  sub: _novaSubLabel(l10n),
+                  points: nutriPts,
+                  maxMagnitude: 15,
+                ),
+                if (penalty > 0)
+                  _row(
+                    colors: colors,
+                    label: l10n.scoreBreakdownPenalty,
+                    sub: l10n.scoreBreakdownPenaltySub,
+                    points: penaltyPts,
+                    maxMagnitude: ScoreConstants.ingredientQualityPenaltyCap,
+                  ),
+                const SizedBox(height: 8),
+                Divider(color: colors.border, height: 1),
+                const SizedBox(height: 8),
+                _resultRow(colors, l10n, gaugeColor, score),
+              ],
+            ),
           ),
         ),
       ),

@@ -90,16 +90,45 @@ class ProductEntity extends Equatable {
     );
   }
 
-  /// Returns true if the product has enough data to display a meaningful detail page.
+  /// The same product without its health score and score components.
+  ProductEntity withoutScore() => ProductEntity(
+    barcode: barcode,
+    productName: productName,
+    brands: brands,
+    imageUrl: imageUrl,
+    ingredientsText: ingredientsText,
+    allergensTags: allergensTags,
+    additivesTags: additivesTags,
+    novaGroup: novaGroup,
+    nutriscoreGrade: nutriscoreGrade,
+    nutriments: nutriments,
+    categoriesTags: categoriesTags,
+    countriesTags: countriesTags,
+    category: category,
+    isCommunity: isCommunity,
+  );
+
+  static bool _filled(String? text) => text != null && text.trim().isNotEmpty;
+
+  bool get hasName => _filled(productName);
+  bool get hasBrand => _filled(brands);
+  bool get hasIngredients => _filled(ingredientsText);
+
+  /// Whether the additives are known, including known to be none. Without an
+  /// ingredient list an empty [additivesTags] only means nobody looked.
+  bool get additivesKnown => hasIngredients || additivesTags.isNotEmpty;
+
+  /// The health score weighs the ingredients and the nutrition facts; with
+  /// either one missing it would only reward what is not known.
+  bool get canBeScored => hasIngredients && nutriments.energyKcal != null;
+
+  /// Whether there is anything to tell about the product at all.
+  bool get hasDisplayableData =>
+      hasName || hasIngredients || nutriments.energyKcal != null;
+
+  /// Returns true if nothing important is missing from the product record.
   /// Required: productName, brands, ingredientsText, and energyKcal.
-  bool get hasEssentialData =>
-      productName != null &&
-      productName!.isNotEmpty &&
-      brands != null &&
-      brands!.isNotEmpty &&
-      ingredientsText != null &&
-      ingredientsText!.isNotEmpty &&
-      nutriments.energyKcal != null;
+  bool get hasEssentialData => hasName && hasBrand && canBeScored;
 
   // Returns the cached hpScore, overriding it dynamically if the item contains critical ingredients
   double? get calculatedHpScore {

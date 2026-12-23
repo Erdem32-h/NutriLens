@@ -104,8 +104,8 @@ List<ComparisonRow> comparisonMetrics(ProductEntity a, ProductEntity b) {
     ),
     _numRow(
       ComparisonMetric.additives,
-      a.additivesTags.length.toDouble(),
-      b.additivesTags.length.toDouble(),
+      _additiveCount(a),
+      _additiveCount(b),
       higherBetter: false,
       format: _fmtInt,
     ),
@@ -148,6 +148,9 @@ BetterSide _better(double? a, double? b, {required bool higherBetter}) {
   final aWins = higherBetter ? a > b : a < b;
   return aWins ? BetterSide.a : BetterSide.b;
 }
+
+double? _additiveCount(ProductEntity p) =>
+    p.additivesKnown ? p.additivesTags.length.toDouble() : null;
 
 String _fmtInt(double? v) => v == null ? '—' : v.round().toString();
 
@@ -277,7 +280,7 @@ List<MultiComparisonRow> multiComparisonMetrics(List<ProductEntity> products) {
     ),
     _multiNumRow(
       ComparisonMetric.additives,
-      products.map((p) => p.additivesTags.length.toDouble()).toList(),
+      products.map(_additiveCount).toList(),
       higherBetter: false,
       format: _fmtInt,
     ),

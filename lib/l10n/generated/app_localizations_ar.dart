@@ -1106,6 +1106,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get featureFavorites => 'المفضلة';
 
   @override
+  String get featureProductInfo => 'إضافة المعلومات';
+
+  @override
   String get featureBlacklist => 'القائمة السوداء';
 
   @override
@@ -3098,4 +3101,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dietReportShare => 'مشاركة بصيغة PDF';
+
+  @override
+  String productMissingTitle(String fields) {
+    return 'معلومات ناقصة: $fields';
+  }
+
+  @override
+  String get productMissingScoreNote => 'تعذّر حساب درجة الصحة.';
+
+  @override
+  String get productMissingIngredientsNote =>
+      'تعذّر التحقق من مسببات الحساسية والمواد المضافة. اقرأ القائمة على العبوة.';
+
+  @override
+  String get productMissingEnergyNote =>
+      'لا يمكن إضافته إلى اليوميات لأن سعراته غير معروفة.';
+
+  @override
+  String get productCompleteInfo => 'إكمال المعلومات';
+
+  @override
+  String get productAdditivesUnknown =>
+      'المكونات غير معروفة، لذلك المواد المضافة غير معروفة أيضًا.';
 }

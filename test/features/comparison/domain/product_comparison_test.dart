@@ -107,6 +107,16 @@ void main() {
       expect(s.betterSide, BetterSide.none);
     });
 
+    test('unknown additives do not win against a known count', () {
+      final rows = comparisonMetrics(
+        _p(barcode: 'a'),
+        _p(barcode: 'b', additives: const ['en:e322']),
+      );
+      final row = _row(rows, ComparisonMetric.additives);
+      expect(row.displayA, '—');
+      expect(row.betterSide, BetterSide.none);
+    });
+
     test('equal values: no highlight', () {
       final rows = comparisonMetrics(
         _p(barcode: 'a', nutriments: const NutrimentsEntity(salt: 1)),

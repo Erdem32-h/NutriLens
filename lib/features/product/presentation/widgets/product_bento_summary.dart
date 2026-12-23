@@ -19,7 +19,9 @@ class ProductBentoSummary extends StatelessWidget {
     final n = product.nutriments;
 
     final additiveCount = product.additivesTags.length;
-    final additiveValue = additiveCount == 0
+    final additiveValue = !product.additivesKnown
+        ? '—'
+        : additiveCount == 0
         ? '0 · ${l10n.risk1}'
         : '$additiveCount ${l10n.scoreBreakdownAdditives}';
 
@@ -47,7 +49,9 @@ class ProductBentoSummary extends StatelessWidget {
             children: [
               Expanded(
                 child: _BentoMetricCard(
-                  tint: additiveCount == 0
+                  tint: !product.additivesKnown
+                      ? colors.cozy.sky
+                      : additiveCount == 0
                       ? colors.cozy.mint
                       : colors.cozy.rose,
                   icon: Icons.science_outlined,

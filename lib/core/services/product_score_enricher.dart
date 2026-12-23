@@ -8,13 +8,15 @@ class ProductScoreEnricher {
   const ProductScoreEnricher(this._calculator);
 
   Future<ProductEntity> ensureFreshScore(ProductEntity product) async {
+    // Some community rows carry a score although they have no ingredient
+    // list, i.e. one that never saw an additive.
+    if (!product.canBeScored) return product.withoutScore();
+
     final hasFreshScore =
         product.hpScore != null &&
         product.hpScoreVersion >= ScoreConstants.hpScoreAlgorithmVersion;
 
-    if (hasFreshScore || !product.hasEssentialData) {
-      return product;
-    }
+    if (hasFreshScore) return product;
 
     final result = await _calculator.calculateFull(
       additivesTags: product.additivesTags,

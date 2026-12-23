@@ -385,6 +385,7 @@
   "guestValueCtaMessage": "创建免费账户后，你的扫描记录会在所有设备上同步，还可以使用收藏夹和黑名单。餐食备份属于 Premium 功能。",
   "guestValueCtaAction": "创建免费账户",
   "featureFavorites": "收藏夹",
+  "featureProductInfo": "补充产品信息",
   "featureBlacklist": "黑名单",
   "featurePremium": "Premium 特权",
   "migrationTitle": "发现游客数据",
@@ -1223,5 +1224,11 @@
   "dietReportNote": "数值根据照片、文字和产品标签估算，不是医疗文件。",
   "dietReportIncludeBody": "添加我的年龄、身高和体重",
   "dietReportPrivacy": "报告在您的手机上生成，只会发送给您选择的人。",
-  "dietReportShare": "以 PDF 分享"
+  "dietReportShare": "以 PDF 分享",
+  "productMissingTitle": "缺少信息：{fields}",
+  "productMissingScoreNote": "无法计算健康评分。",
+  "productMissingIngredientsNote": "无法检查过敏原和添加剂。请查看包装上的配料表。",
+  "productMissingEnergyNote": "热量未知，因此无法添加到日记。",
+  "productCompleteInfo": "补全信息",
+  "productAdditivesUnknown": "配料未知，因此添加剂也未知。"
 }

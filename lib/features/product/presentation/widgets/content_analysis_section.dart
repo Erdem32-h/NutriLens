@@ -56,68 +56,71 @@ class ContentAnalysisSection extends ConsumerWidget {
           // E-Code Analysis section
           _SectionTitle(title: l10n.eCodeAnalysis),
           const SizedBox(height: 8),
-          additivesAsync.when(
-            loading: () => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Center(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: colors.primary,
+          if (!product.additivesKnown)
+            _AdditivesUnknown()
+          else
+            additivesAsync.when(
+              loading: () => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Center(
+                  child: SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: colors.primary,
+                    ),
                   ),
                 ),
               ),
-            ),
-            error: (_, _) => _EmptyAdditives(),
-            data: (additives) {
-              if (product.additivesTags.isEmpty) return _EmptyAdditives();
+              error: (_, _) => _EmptyAdditives(),
+              data: (additives) {
+                if (product.additivesTags.isEmpty) return _EmptyAdditives();
 
-              // Index DB matches by normalised E-code so we can attach a name
-              // and a precise risk level; codes not in the DB fall back to a
-              // moderate risk with no name (still shown).
-              final byCode = {
-                for (final a in additives)
-                  HpScoreCalculator.normalizeECode(a.eNumber): a,
-              };
+                // Index DB matches by normalised E-code so we can attach a name
+                // and a precise risk level; codes not in the DB fall back to a
+                // moderate risk with no name (still shown).
+                final byCode = {
+                  for (final a in additives)
+                    HpScoreCalculator.normalizeECode(a.eNumber): a,
+                };
 
-              final cards = <_AdditiveCardData>[];
-              final seen = <String>{};
-              for (final raw in product.additivesTags) {
-                final code = HpScoreCalculator.normalizeECode(raw);
-                if (!seen.add(code)) continue;
-                final entity = byCode[code];
-                cards.add(
-                  _AdditiveCardData(
-                    eCode: code,
-                    name: entity == null
-                        ? null
-                        : (isTr
-                              ? (entity.nameTr ?? entity.nameEn)
-                              : entity.nameEn),
-                    riskLevel: entity?.riskLevel ?? 3,
-                  ),
-                );
-              }
-
-              if (cards.isEmpty) return _EmptyAdditives();
-              cards.sort((a, b) => b.riskLevel.compareTo(a.riskLevel));
-
-              return Column(
-                children: cards.map((c) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _AdditiveCard(
-                      eCode: c.eCode,
-                      name: c.name,
-                      riskLevel: c.riskLevel,
+                final cards = <_AdditiveCardData>[];
+                final seen = <String>{};
+                for (final raw in product.additivesTags) {
+                  final code = HpScoreCalculator.normalizeECode(raw);
+                  if (!seen.add(code)) continue;
+                  final entity = byCode[code];
+                  cards.add(
+                    _AdditiveCardData(
+                      eCode: code,
+                      name: entity == null
+                          ? null
+                          : (isTr
+                                ? (entity.nameTr ?? entity.nameEn)
+                                : entity.nameEn),
+                      riskLevel: entity?.riskLevel ?? 3,
                     ),
                   );
-                }).toList(),
-              );
-            },
-          ),
+                }
+
+                if (cards.isEmpty) return _EmptyAdditives();
+                cards.sort((a, b) => b.riskLevel.compareTo(a.riskLevel));
+
+                return Column(
+                  children: cards.map((c) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _AdditiveCard(
+                        eCode: c.eCode,
+                        name: c.name,
+                        riskLevel: c.riskLevel,
+                      ),
+                    );
+                  }).toList(),
+                );
+              },
+            ),
         ],
       ),
     );
@@ -376,6 +379,36 @@ class _Badge extends StatelessWidget {
           color: color,
           letterSpacing: 0.5,
         ),
+      ),
+    );
+  }
+}
+
+class _AdditivesUnknown extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: colors.surfaceCard,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.help_outline_rounded, size: 20, color: colors.textMuted),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              context.l10n.productAdditivesUnknown,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: colors.textMuted,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

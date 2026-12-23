@@ -1105,6 +1105,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureFavorites => 'Favorites';
 
   @override
+  String get featureProductInfo => 'Adding product info';
+
+  @override
   String get featureBlacklist => 'Blocklist';
 
   @override
@@ -3118,4 +3121,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dietReportShare => 'Share as PDF';
+
+  @override
+  String productMissingTitle(String fields) {
+    return 'Missing info: $fields';
+  }
+
+  @override
+  String get productMissingScoreNote =>
+      'The health score could not be calculated.';
+
+  @override
+  String get productMissingIngredientsNote =>
+      'Allergens and additives could not be checked. Read the list on the package.';
+
+  @override
+  String get productMissingEnergyNote =>
+      'It can\'t be added to your diary because its calories are unknown.';
+
+  @override
+  String get productCompleteInfo => 'Complete the info';
+
+  @override
+  String get productAdditivesUnknown =>
+      'The ingredients are unknown, so the additives are unknown too.';
 }

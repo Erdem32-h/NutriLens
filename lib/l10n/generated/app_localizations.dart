@@ -2188,6 +2188,12 @@ abstract class AppLocalizations {
   /// **'Favoriler'**
   String get featureFavorites;
 
+  /// No description provided for @featureProductInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgi ekleme'**
+  String get featureProductInfo;
+
   /// No description provided for @featureBlacklist.
   ///
   /// In tr, this message translates to:
@@ -5671,6 +5677,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'PDF olarak paylaş'**
   String get dietReportShare;
+
+  /// No description provided for @productMissingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eksik bilgi: {fields}'**
+  String productMissingTitle(String fields);
+
+  /// No description provided for @productMissingScoreNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağlık puanı hesaplanamadı.'**
+  String get productMissingScoreNote;
+
+  /// No description provided for @productMissingIngredientsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alerjen ve katkı kontrolü yapılamadı. Ambalajdaki listeye bak.'**
+  String get productMissingIngredientsNote;
+
+  /// No description provided for @productMissingEnergyNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalori bilinmediği için günlüğe eklenemiyor.'**
+  String get productMissingEnergyNote;
+
+  /// No description provided for @productCompleteInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgileri tamamla'**
+  String get productCompleteInfo;
+
+  /// No description provided for @productAdditivesUnknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçindekiler bilinmediği için katkı maddeleri de bilinmiyor.'**
+  String get productAdditivesUnknown;
 }
 
 class _AppLocalizationsDelegate

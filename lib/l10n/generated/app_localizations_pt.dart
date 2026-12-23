@@ -1116,6 +1116,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get featureFavorites => 'Favoritos';
 
   @override
+  String get featureProductInfo => 'Adicionar informações';
+
+  @override
   String get featureBlacklist => 'Lista negra';
 
   @override
@@ -3139,4 +3142,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dietReportShare => 'Compartilhar como PDF';
+
+  @override
+  String productMissingTitle(String fields) {
+    return 'Faltam informações: $fields';
+  }
+
+  @override
+  String get productMissingScoreNote =>
+      'Não foi possível calcular a pontuação de saúde.';
+
+  @override
+  String get productMissingIngredientsNote =>
+      'Não foi possível verificar alergênicos e aditivos. Leia a lista na embalagem.';
+
+  @override
+  String get productMissingEnergyNote =>
+      'Não pode ser adicionado ao diário porque as calorias são desconhecidas.';
+
+  @override
+  String get productCompleteInfo => 'Completar as informações';
+
+  @override
+  String get productAdditivesUnknown =>
+      'Os ingredientes são desconhecidos, portanto os aditivos também.';
 }

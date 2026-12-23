@@ -1066,6 +1066,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get featureFavorites => '收藏夹';
 
   @override
+  String get featureProductInfo => '补充产品信息';
+
+  @override
   String get featureBlacklist => '黑名单';
 
   @override
@@ -2980,4 +2983,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dietReportShare => '以 PDF 分享';
+
+  @override
+  String productMissingTitle(String fields) {
+    return '缺少信息：$fields';
+  }
+
+  @override
+  String get productMissingScoreNote => '无法计算健康评分。';
+
+  @override
+  String get productMissingIngredientsNote => '无法检查过敏原和添加剂。请查看包装上的配料表。';
+
+  @override
+  String get productMissingEnergyNote => '热量未知，因此无法添加到日记。';
+
+  @override
+  String get productCompleteInfo => '补全信息';
+
+  @override
+  String get productAdditivesUnknown => '配料未知，因此添加剂也未知。';
 }

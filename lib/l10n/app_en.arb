@@ -385,6 +385,7 @@
   "guestValueCtaMessage": "With a free account your scan history follows you to every device, and you can use favorites and your blacklist. Meal backup comes with Premium.",
   "guestValueCtaAction": "Create free account",
   "featureFavorites": "Favorites",
+  "featureProductInfo": "Adding product info",
   "featureBlacklist": "Blocklist",
   "featurePremium": "Premium",
   "migrationTitle": "You have guest data",
@@ -1223,5 +1224,11 @@
   "dietReportNote": "Values are estimates from photos, text and product labels. Not a medical document.",
   "dietReportIncludeBody": "Add my age, height and weight",
   "dietReportPrivacy": "The report is made on your phone and only goes to the person you choose.",
-  "dietReportShare": "Share as PDF"
+  "dietReportShare": "Share as PDF",
+  "productMissingTitle": "Missing info: {fields}",
+  "productMissingScoreNote": "The health score could not be calculated.",
+  "productMissingIngredientsNote": "Allergens and additives could not be checked. Read the list on the package.",
+  "productMissingEnergyNote": "It can't be added to your diary because its calories are unknown.",
+  "productCompleteInfo": "Complete the info",
+  "productAdditivesUnknown": "The ingredients are unknown, so the additives are unknown too."
 }
