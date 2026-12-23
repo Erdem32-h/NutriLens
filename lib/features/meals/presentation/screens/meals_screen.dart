@@ -27,6 +27,7 @@ import '../widgets/calorie_period_selector.dart';
 import '../widgets/calorie_stacked_bar_chart.dart';
 import '../widgets/macro_balance_card.dart';
 import '../widgets/meal_sync_banner.dart';
+import '../widgets/daily_nutrient_progress.dart';
 import '../widgets/quick_add_meal_card.dart';
 import '../widgets/weekly_summary_card.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
@@ -483,9 +484,10 @@ class _DailyTargetSummary extends ConsumerWidget {
     final meals = ref.watch(mealsProvider).value ?? const <MealEntryEntity>[];
     final now = DateTime.now();
     final startOfDay = DateTime(now.year, now.month, now.day);
-    final mealsToday = meals
+    final todaysMeals = meals
         .where((m) => !m.capturedAt.isBefore(startOfDay))
-        .length;
+        .toList();
+    final mealsToday = todaysMeals.length;
     final hasEarlierMeals = meals.length > mealsToday;
 
     return totalAsync.when(
@@ -501,119 +503,130 @@ class _DailyTargetSummary extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: cozyCardDecoration(context),
-              child: Row(
+              child: Column(
                 children: [
-                  SizedBox(
-                    width: 72,
-                    height: 72,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        SizedBox.expand(
-                          child: CustomPaint(
-                            painter: _CalorieRingPainter(
-                              progress: progress,
-                              activeColor: ringColor,
-                              trackColor: colors.border.withValues(alpha: 0.35),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              '$consumed',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: colors.textPrimary,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 72,
+                        height: 72,
+                        child: Stack(
+                          alignment: Alignment.center,
                           children: [
-                            Expanded(
-                              child: Text(
-                                l10n.todayMealCount(mealsToday),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: colors.textPrimary,
+                            SizedBox.expand(
+                              child: CustomPaint(
+                                painter: _CalorieRingPainter(
+                                  progress: progress,
+                                  activeColor: ringColor,
+                                  trackColor: colors.border.withValues(
+                                    alpha: 0.35,
+                                  ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Container(
+                            Padding(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
+                                horizontal: 6,
                               ),
-                              decoration: BoxDecoration(
-                                color: ringColor.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                l10n.dailyCalorieSummary(consumed, target),
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: ringColor,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '$consumed',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: colors.textPrimary,
+                                  ),
                                 ),
                               ),
                             ),
                           ],
                         ),
-                        if (over > 0) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            l10n.dailyCalorieOver(over),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: colors.error,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    l10n.todayMealCount(mealsToday),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      color: colors.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: ringColor.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Text(
+                                    l10n.dailyCalorieSummary(consumed, target),
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: ringColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                        if (mealsToday == 0 && hasEarlierMeals) ...[
-                          const SizedBox(height: 8),
-                          FilledButton.tonalIcon(
-                            key: const ValueKey('today-add-meal'),
-                            style: FilledButton.styleFrom(
-                              visualDensity: VisualDensity.compact,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
+                            if (over > 0) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                l10n.dailyCalorieOver(over),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.error,
+                                ),
                               ),
-                            ),
-                            onPressed: () {
-                              ref
-                                      .read(pendingScannerModeProvider.notifier)
-                                      .state =
-                                  1;
-                              context.goNamed(RouteNames.scanner);
-                            },
-                            icon: const Icon(
-                              Icons.center_focus_strong_rounded,
-                              size: 16,
-                            ),
-                            label: Text(l10n.scanFood),
-                          ),
-                        ],
-                      ],
-                    ),
+                            ],
+                            if (mealsToday == 0 && hasEarlierMeals) ...[
+                              const SizedBox(height: 8),
+                              FilledButton.tonalIcon(
+                                key: const ValueKey('today-add-meal'),
+                                style: FilledButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                ),
+                                onPressed: () {
+                                  ref
+                                          .read(
+                                            pendingScannerModeProvider.notifier,
+                                          )
+                                          .state =
+                                      1;
+                                  context.goNamed(RouteNames.scanner);
+                                },
+                                icon: const Icon(
+                                  Icons.center_focus_strong_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(l10n.scanFood),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
+                  DailyNutrientProgress(meals: todaysMeals),
                 ],
               ),
             ),

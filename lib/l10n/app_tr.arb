@@ -1407,5 +1407,7 @@
   "mealTypeQuestion": "Hangi öğün?",
   "productAddToDiary": "Günlüğe ekle",
   "productAmountField": "Miktar (g veya ml)",
-  "productAmountInvalid": "1 ile 2000 arasında bir miktar yaz."
+  "productAmountInvalid": "1 ile 2000 arasında bir miktar yaz.",
+  "nutrientDataMissing": "Bazı öğünlerin protein veya lif bilgisi eksik; gerçek değer daha yüksek olabilir.",
+  "nutrientTargetsInfo": "Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir."
 }

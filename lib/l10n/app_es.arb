@@ -1202,5 +1202,7 @@
   "mealTypeQuestion": "¿Qué comida?",
   "productAddToDiary": "Añadir al diario",
   "productAmountField": "Cantidad (g o ml)",
-  "productAmountInvalid": "Escribe una cantidad entre 1 y 2000."
+  "productAmountInvalid": "Escribe una cantidad entre 1 y 2000.",
+  "nutrientDataMissing": "Faltan datos de proteína o fibra en algunas comidas; la cantidad real puede ser mayor.",
+  "nutrientTargetsInfo": "Recomendación diaria general: 0,83 g de proteína por kg de peso (50 g si no has indicado tu peso) y al menos 25 g de fibra. No es consejo médico."
 }

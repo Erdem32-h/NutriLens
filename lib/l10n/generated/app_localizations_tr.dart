@@ -3047,4 +3047,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get productAmountInvalid => '1 ile 2000 arasında bir miktar yaz.';
+
+  @override
+  String get nutrientDataMissing =>
+      'Bazı öğünlerin protein veya lif bilgisi eksik; gerçek değer daha yüksek olabilir.';
+
+  @override
+  String get nutrientTargetsInfo =>
+      'Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir.';
 }

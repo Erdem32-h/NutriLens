@@ -135,6 +135,27 @@ void main() {
       expect(find.byKey(const ValueKey('today-add-meal')), findsNothing);
     });
 
+    testWidgets('bugünkü protein ve lif, hedefin yanında görünür', (
+      tester,
+    ) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final ds = MealLocalDataSourceImpl(db);
+      final now = DateTime.now();
+      await ds.saveMeal(meal('a', now));
+      await ds.saveMeal(meal('b', now));
+      await ds.saveMeal(
+        meal('dun', DateTime(now.year, now.month, now.day - 1)),
+      );
+
+      await _useTallSurface(tester);
+      await tester.pumpWidget(wrap(db));
+      await tester.pumpAndSettle();
+
+      expect(find.text('40 / 50 g'), findsOneWidget);
+      expect(find.text('0 / 25 g'), findsOneWidget);
+    });
+
     testWidgets('öğün tarihi uygulamanın dilinde yazılır', (tester) async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);

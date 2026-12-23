@@ -2912,4 +2912,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get productAmountInvalid => '请输入 1 到 2000 之间的分量。';
+
+  @override
+  String get nutrientDataMissing => '部分餐食缺少蛋白质或膳食纤维数据，实际摄入量可能更高。';
+
+  @override
+  String get nutrientTargetsInfo =>
+      '一般每日建议：每公斤体重 0.83 克蛋白质（未填写体重时按 50 克），膳食纤维至少 25 克。不构成医疗建议。';
 }

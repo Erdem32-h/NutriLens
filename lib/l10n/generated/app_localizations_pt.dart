@@ -3067,4 +3067,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get productAmountInvalid => 'Digite uma quantidade entre 1 e 2000.';
+
+  @override
+  String get nutrientDataMissing =>
+      'Faltam dados de proteína ou fibra em algumas refeições; o valor real pode ser maior.';
+
+  @override
+  String get nutrientTargetsInfo =>
+      'Recomendação diária geral: 0,83 g de proteína por kg de peso (50 g se você não informou o peso) e pelo menos 25 g de fibra. Não é orientação médica.';
 }

@@ -5545,6 +5545,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'1 ile 2000 arasında bir miktar yaz.'**
   String get productAmountInvalid;
+
+  /// No description provided for @nutrientDataMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bazı öğünlerin protein veya lif bilgisi eksik; gerçek değer daha yüksek olabilir.'**
+  String get nutrientDataMissing;
+
+  /// No description provided for @nutrientTargetsInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel günlük öneri: protein için kilo başına 0,83 g (kilonu girmediysen 50 g), lif için en az 25 g. Tıbbi tavsiye değildir.'**
+  String get nutrientTargetsInfo;
 }
 
 class _AppLocalizationsDelegate

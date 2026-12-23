@@ -3046,4 +3046,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productAmountInvalid => 'Enter an amount between 1 and 2000.';
+
+  @override
+  String get nutrientDataMissing =>
+      'Some meals have no protein or fiber data, so the real amount may be higher.';
+
+  @override
+  String get nutrientTargetsInfo =>
+      'General daily advice: 0.83 g of protein per kg of body weight (50 g if you haven\'t entered your weight) and at least 25 g of fiber. Not medical advice.';
 }

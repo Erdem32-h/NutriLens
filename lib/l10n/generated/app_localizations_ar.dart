@@ -3026,4 +3026,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get productAmountInvalid => 'اكتب كمية بين 1 و2000.';
+
+  @override
+  String get nutrientDataMissing =>
+      'بعض الوجبات تنقصها بيانات البروتين أو الألياف، وقد تكون الكمية الفعلية أعلى.';
+
+  @override
+  String get nutrientTargetsInfo =>
+      'توصية يومية عامة: 0.83 غ من البروتين لكل كغ من وزنك (50 غ إن لم تُدخل وزنك) و25 غ على الأقل من الألياف. ليست نصيحة طبية.';
 }
