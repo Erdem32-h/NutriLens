@@ -166,14 +166,14 @@ final class RevenueCatSubscriptionService implements SubscriptionService {
       final params = isPlanChange
           ? PurchaseParams.package(
               package,
-              googleProductChangeInfo: GoogleProductChangeInfo(
+              productChangeInfo: StoreProductChangeInfo(
                 replacingProductId,
                 // Credit the unused remainder of the old plan against the new
                 // one. The SDK's default here is `immediateWithoutProration`,
                 // which would charge for a year while the month the user has
                 // already paid for is still running — an upgrade that reads
                 // as a double charge, and a refund request.
-                prorationMode: GoogleProrationMode.immediateWithTimeProration,
+                replacementMode: StoreReplacementMode.withTimeProration,
               ),
             )
           : PurchaseParams.package(package);
