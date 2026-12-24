@@ -1,0 +1,72 @@
+name: iOS Launch Check
+
+# Manual only. Builds a simulator app with Xcode 27.2 and checks that it stays
+# open on iPhone and iPad (UIScene crash guard). No signing, no upload.
+# Costs about 10 macOS minutes; run it once before the first Xcode 27 release.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      RC_API_KEY_IOS: ${{ secrets.RC_API_KEY_IOS }}
+      RC_API_KEY_ANDROID: ${{ secrets.RC_API_KEY_ANDROID }}
+      ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+      ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
+      ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
+      PRIVACY_POLICY_URL: ${{ secrets.PRIVACY_POLICY_URL }}
+      TERMS_OF_USE_URL: ${{ secrets.TERMS_OF_USE_URL }}
+      USDA_FDC_API_KEY: ${{ secrets.USDA_FDC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: sudo xcode-select -s /Applications/Xcode_27.2.app && xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+
+      - name: Create .env
+        run: |
+          {
+            echo "SUPABASE_URL=$SUPABASE_URL"
+            echo "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+            echo "RC_API_KEY_IOS=$RC_API_KEY_IOS"
+            echo "RC_API_KEY_ANDROID=$RC_API_KEY_ANDROID"
+            echo "ADMOB_APP_ID=$ADMOB_APP_ID_IOS"
+            echo "ADMOB_BANNER_IOS=$ADMOB_BANNER_IOS"
+            echo "ADMOB_REWARDED_IOS=$ADMOB_REWARDED_IOS"
+            echo "PRIVACY_POLICY_URL=$PRIVACY_POLICY_URL"
+            echo "TERMS_OF_USE_URL=$TERMS_OF_USE_URL"
+            echo "USDA_FDC_API_KEY=$USDA_FDC_API_KEY"
+          } > .env
+
+      - name: Disable Swift Package Manager
+        run: flutter config --no-enable-swift-package-manager
+
+      - name: Flutter pub get + codegen
+        run: |
+          flutter pub get
+          dart run build_runner build --delete-conflicting-outputs
+
+      - run: flutter build ios --simulator --debug
+
+      - name: Launch on iPhone and iPad simulators
+        run: bash tool/ios_launch_smoke.sh build/ios/iphonesimulator/Runner.app 27.2 "iPhone 17" "iPad (A16)"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-launch
+          path: /tmp/ios-launch
+          if-no-files-found: ignore

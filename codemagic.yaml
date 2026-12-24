@@ -17,9 +17,9 @@ workflows:
         # step below, using the cert that this integration provisioned.
         bundle_identifier: app.nutrilens.ios
       flutter: 3.47.9  # local + GitHub CI ile ayni; surum degisince pubspec.lock da guncellenir
-      # Pinned: `latest` would jump to Xcode 27 (iOS 27 SDK needs UIScene),
-      # matching .github/workflows/ios-release.yml.
-      xcode: 26.6
+      # Pinned, matching .github/workflows/ios-release.yml. The iOS 27 SDK
+      # requires UIApplicationSceneManifest in ios/Runner/Info.plist.
+      xcode: 27.2
       cocoapods: default
       vars:
         BUNDLE_ID: app.nutrilens.ios
