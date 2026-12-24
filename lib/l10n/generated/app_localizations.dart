@@ -3076,6 +3076,18 @@ abstract class AppLocalizations {
   /// **'Barkodu El ile Girin'**
   String get enterBarcodeManually;
 
+  /// No description provided for @noBarcodeInPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu fotoğrafta barkod bulunamadı. Barkodun net göründüğü bir fotoğraf seçin.'**
+  String get noBarcodeInPhoto;
+
+  /// No description provided for @galleryPhotoError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf açılamadı. Lütfen başka bir fotoğraf deneyin.'**
+  String get galleryPhotoError;
+
   /// No description provided for @barcodeInputHint.
   ///
   /// In tr, this message translates to:

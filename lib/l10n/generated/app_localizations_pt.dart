@@ -1613,6 +1613,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get enterBarcodeManually => 'Digitar o código manualmente';
 
   @override
+  String get noBarcodeInPhoto =>
+      'Nenhum código de barras encontrado nesta foto. Escolha uma em que ele esteja bem visível.';
+
+  @override
+  String get galleryPhotoError => 'Não foi possível abrir a foto. Tente outra.';
+
+  @override
   String get barcodeInputHint => 'Digite um código de 8 ou 13 dígitos';
 
   @override

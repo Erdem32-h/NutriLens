@@ -180,15 +180,17 @@ abstract final class FunnelEvents {
   /// `primed` to see whether explaining first actually moves that.
   static const scanCameraFailed = 'scan_camera_failed';
 
-  /// props: `mode` (barcode|food) — no barcode value, that would turn the
-  /// table into a per-device consumption profile.
+  /// props: `mode` (barcode|food), `input` (camera|gallery|manual) — no
+  /// barcode value, that would turn the table into a per-device consumption
+  /// profile.
   static const scanBarcodeDetected = 'scan_barcode_detected';
 
-  /// The AI (food) shutter fired and produced a frame. Sits between
+  /// The AI (food) shutter fired and produced a frame, or the user picked a
+  /// meal photo from the gallery. Sits between
   /// [scanCameraReady] and the meal-analysis events: without it, a device
   /// that got the camera up but never tapped is indistinguishable from one
   /// that tapped and had analysis fail — both stall at `camera_ready`.
-  /// props: `mode` (food)
+  /// props: `mode` (food), `source` (camera|gallery)
   static const scanPhotoCaptured = 'scan_photo_captured';
 
   /// props: `source` (local|off|api|community|ocr) — which link of the
@@ -205,7 +207,9 @@ abstract final class FunnelEvents {
   /// proportion to installs means someone is running the loop anyway.
   static const guestGoodwillScan = 'guest_goodwill_scan';
 
-  /// props: `reason` (not_found|network|limit|error|limit_network — the
+  /// props: `reason` (gallery_no_barcode|gallery_error — the picked photo had
+  /// no readable barcode / could not be opened;
+  /// not_found|network|limit|error|limit_network — the
   /// server-side scan-limit check itself failed, which blocks the scan and
   /// shows a "check your connection" snackbar), `detail` (machine code for
   /// the underlying cause on `limit_network`).

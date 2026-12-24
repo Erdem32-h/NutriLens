@@ -1538,6 +1538,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get enterBarcodeManually => '手动输入条形码';
 
   @override
+  String get noBarcodeInPhoto => '这张照片中未找到条形码。请选择条形码清晰可见的照片。';
+
+  @override
+  String get galleryPhotoError => '无法打开照片。请换一张试试。';
+
+  @override
   String get barcodeInputHint => '请输入 8 位或 13 位条形码';
 
   @override

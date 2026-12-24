@@ -597,6 +597,8 @@
   "scanLimitWatchAd": "Watch Ad → +1 Scan",
   "scanLimitClose": "Close",
   "enterBarcodeManually": "Enter Barcode Manually",
+  "noBarcodeInPhoto": "No barcode found in this photo. Choose one where the barcode is clearly visible.",
+  "galleryPhotoError": "Couldn't open the photo. Please try another one.",
   "barcodeInputHint": "Enter 8 or 13 digit barcode",
   "barcodeInputLabel": "Barcode",
   "search": "Search",

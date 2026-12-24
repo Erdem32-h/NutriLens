@@ -1601,6 +1601,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterBarcodeManually => 'Enter Barcode Manually';
 
   @override
+  String get noBarcodeInPhoto =>
+      'No barcode found in this photo. Choose one where the barcode is clearly visible.';
+
+  @override
+  String get galleryPhotoError =>
+      'Couldn\'t open the photo. Please try another one.';
+
+  @override
   String get barcodeInputHint => 'Enter 8 or 13 digit barcode';
 
   @override

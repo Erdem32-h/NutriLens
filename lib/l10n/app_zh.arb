@@ -597,6 +597,8 @@
   "scanLimitWatchAd": "观看广告 → +1 次扫描",
   "scanLimitClose": "关闭",
   "enterBarcodeManually": "手动输入条形码",
+  "noBarcodeInPhoto": "这张照片中未找到条形码。请选择条形码清晰可见的照片。",
+  "galleryPhotoError": "无法打开照片。请换一张试试。",
   "barcodeInputHint": "请输入 8 位或 13 位条形码",
   "barcodeInputLabel": "条形码",
   "search": "搜索",

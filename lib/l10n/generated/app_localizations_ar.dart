@@ -1593,6 +1593,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterBarcodeManually => 'إدخال الباركود يدويًا';
 
   @override
+  String get noBarcodeInPhoto =>
+      'لم يتم العثور على باركود في هذه الصورة. اختر صورة يظهر فيها الباركود بوضوح.';
+
+  @override
+  String get galleryPhotoError => 'تعذّر فتح الصورة. يرجى تجربة صورة أخرى.';
+
+  @override
   String get barcodeInputHint => 'أدخل باركود من 8 أو 13 رقمًا';
 
   @override

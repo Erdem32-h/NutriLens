@@ -597,6 +597,8 @@
   "scanLimitWatchAd": "Ver anuncio → +1 escaneo",
   "scanLimitClose": "Cerrar",
   "enterBarcodeManually": "Introducir el código manualmente",
+  "noBarcodeInPhoto": "No se encontró ningún código de barras en esta foto. Elige una en la que se vea con claridad.",
+  "galleryPhotoError": "No se pudo abrir la foto. Prueba con otra.",
   "barcodeInputHint": "Introduce un código de 8 o 13 dígitos",
   "barcodeInputLabel": "Código de barras",
   "search": "Buscar",

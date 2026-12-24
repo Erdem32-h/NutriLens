@@ -622,6 +622,8 @@
   "scanLimitWatchAd": "Reklam İzle → +1 Tarama",
   "scanLimitClose": "Kapat",
   "enterBarcodeManually": "Barkodu El ile Girin",
+  "noBarcodeInPhoto": "Bu fotoğrafta barkod bulunamadı. Barkodun net göründüğü bir fotoğraf seçin.",
+  "galleryPhotoError": "Fotoğraf açılamadı. Lütfen başka bir fotoğraf deneyin.",
   "barcodeInputHint": "8 veya 13 haneli barkod girin",
   "barcodeInputLabel": "Barkod",
   "search": "Ara",

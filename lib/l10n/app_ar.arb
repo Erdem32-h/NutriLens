@@ -597,6 +597,8 @@
   "scanLimitWatchAd": "شاهد إعلانًا ← +1 مسح",
   "scanLimitClose": "إغلاق",
   "enterBarcodeManually": "إدخال الباركود يدويًا",
+  "noBarcodeInPhoto": "لم يتم العثور على باركود في هذه الصورة. اختر صورة يظهر فيها الباركود بوضوح.",
+  "galleryPhotoError": "تعذّر فتح الصورة. يرجى تجربة صورة أخرى.",
   "barcodeInputHint": "أدخل باركود من 8 أو 13 رقمًا",
   "barcodeInputLabel": "الباركود",
   "search": "بحث",

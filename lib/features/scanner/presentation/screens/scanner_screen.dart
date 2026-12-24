@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/analytics/analytics_event.dart';
@@ -12,6 +13,7 @@ import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/utils/barcode_validator.dart';
 import '../../../../core/utils/gs1_digital_link.dart';
+import '../../../../core/utils/product_barcode_picker.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/providers/monetization_provider.dart';
 import '../../../../core/services/camera_priming_store.dart';
@@ -25,6 +27,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../providers/scanner_mode_provider.dart';
 import '../providers/barcode_camera_lifecycle.dart';
 import '../widgets/camera_rationale_sheet.dart';
+import '../widgets/scanner_action_button.dart';
 import '../widgets/scanner_overlay.dart';
 import '../../../auth/presentation/widgets/guest_register_sheet.dart';
 import '../../../premium/presentation/widgets/scan_limit_sheet.dart';
@@ -64,16 +67,20 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
         autoStart: false,
         detectionSpeed: DetectionSpeed.noDuplicates,
         facing: CameraFacing.back,
-        formats: const [
-          BarcodeFormat.ean13,
-          BarcodeFormat.ean8,
-          BarcodeFormat.upcA,
-          BarcodeFormat.upcE,
-          BarcodeFormat.code128,
-          BarcodeFormat.code39,
-          BarcodeFormat.qrCode,
-        ],
+        formats: _barcodeFormats,
       );
+
+  static const _barcodeFormats = [
+    BarcodeFormat.ean13,
+    BarcodeFormat.ean8,
+    BarcodeFormat.upcA,
+    BarcodeFormat.upcE,
+    BarcodeFormat.code128,
+    BarcodeFormat.code39,
+    BarcodeFormat.qrCode,
+  ];
+
+  final _imagePicker = ImagePicker();
 
   StreamSubscription<BarcodeCapture>? _subscription;
 
@@ -857,11 +864,12 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
             // Background did a full stop(); rebuild a fresh controller
             // rather than restart this one (same unreliable round-trip).
             unawaited(_restartBarcodeScanner());
-          } else if (_aiCameraDenied && cameBackFromBackground) {
+          } else if (_aiCameraDenied && cameBackFromBackground && !_capturing) {
             // Only a genuine background trip clears a denial — the user may
             // have just granted the permission in Settings. Plain `inactive`
             // churn must not, or we are back to hammering the OS for an
-            // answer it already gave.
+            // answer it already gave. Same for a trip to the photo picker
+            // (`_capturing`): that is not a visit to Settings.
             _retryAiCamera();
           } else {
             _initAiCamera();
@@ -885,7 +893,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     }
   }
 
-  Future<void> _processBarcode(String scanned) async {
+  /// [input] is how the code reached us (`camera`, `gallery` or `manual`).
+  Future<void> _processBarcode(
+    String scanned, {
+    String input = 'camera',
+  }) async {
     if (_isNavigating) return;
 
     // A GS1 Digital Link QR carries the GTIN inside a URL; route by the GTIN
@@ -925,6 +937,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
       props: {
         'mode': 'barcode',
         'guest': ref.read(isGuestProvider),
+        'input': input,
         if (link != null) 'source': 'digital_link',
       },
     );
@@ -1031,31 +1044,146 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     );
 
     if (barcode != null && barcode.isNotEmpty && mounted) {
-      await _processBarcode(barcode);
+      await _processBarcode(barcode, input: 'manual');
     }
   }
 
+  /// Opens the system photo picker. Null when the user backed out.
+  ///
+  /// `requestFullMetadata: false` keeps iOS from asking for photo-library
+  /// permission: the system picker needs none, only the metadata lookup does.
+  Future<XFile?> _pickFromGallery({int? imageQuality}) =>
+      _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: imageQuality,
+        requestFullMetadata: false,
+      );
+
+  /// Barcode mode: read the barcode out of an existing photo.
+  Future<void> _scanBarcodeFromGallery() async {
+    if (_isNavigating) return;
+    // Held until the photo has been read. On iOS the picker is a sheet inside
+    // the app, so a live camera behind it could still decode something and
+    // navigate; on Android the return fires `resumed`, which would restart the
+    // scanner while the photo is still being analysed.
+    _isNavigating = true;
+    var picked = false;
+    var failed = false;
+    String? barcode;
+    try {
+      await _stopScanning();
+      final photo = await _pickFromGallery();
+      if (photo != null) {
+        picked = true;
+        final capture = await _controller.analyzeImage(
+          photo.path,
+          formats: _barcodeFormats,
+        );
+        barcode = pickProductBarcode(
+          capture?.barcodes.map((b) => b.rawValue) ?? const [],
+        );
+      }
+    } catch (e) {
+      debugPrint('[Scanner] gallery barcode failed: $e');
+      failed = true;
+    } finally {
+      _isNavigating = false;
+    }
+    if (!mounted) return;
+
+    if (barcode != null) {
+      await _processBarcode(barcode, input: 'gallery');
+    } else if (failed || picked) {
+      _showGalleryBarcodeFailure(failed: failed);
+    }
+
+    // Covers every outcome that did not go through the product page (which
+    // restarts the camera itself). If the app has not resumed yet this is a
+    // no-op and `resumed` does the restart. Skipped after a refusal: starting
+    // again would raise the OS permission prompt on top of the user's answer.
+    if (!mounted || _isNavigating) return;
+    final camera = _controller.value;
+    final denied =
+        camera.error?.errorCode == MobileScannerErrorCode.permissionDenied;
+    if (!camera.isRunning && !denied) await _restartBarcodeScanner();
+  }
+
+  void _showGalleryBarcodeFailure({required bool failed}) {
+    final l10n = context.l10n;
+    ref
+        .read(analyticsServiceProvider)
+        .track(
+          FunnelEvents.scanLookupFailed,
+          props: {'reason': failed ? 'gallery_error' : 'gallery_no_barcode'},
+        );
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(failed ? l10n.galleryPhotoError : l10n.noBarcodeInPhoto),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 4),
+      ),
+    );
+  }
+
+  /// One-tap shutter: grab the current frame directly from the live
+  /// viewfinder. No second camera UI, no confirmation screen.
   Future<void> _captureForAi() async {
-    if (_capturing) return;
     final camera = _aiCamera;
     if (camera == null || !camera.value.isInitialized) return;
+    await _analyzeMealPhoto('camera', () async {
+      final photo = await camera.takePicture();
+      HapticFeedback.lightImpact();
+      return photo;
+    });
+  }
+
+  /// AI mode: analyse an existing meal photo.
+  ///
+  /// A quality value forces a re-encode to JPEG, which the analysis pipeline
+  /// needs — it cannot decode the HEIC files phones store by default. Size is
+  /// left alone: `prepareMealAnalysisImage` downscales after fixing rotation.
+  Future<void> _pickMealFromGallery() =>
+      _analyzeMealPhoto('gallery', () => _pickFromGallery(imageQuality: 95));
+
+  /// Shared path for a meal photo from either [source]: read, check the scan
+  /// budget, open the result. A null photo means the user backed out.
+  Future<void> _analyzeMealPhoto(
+    String source,
+    Future<XFile?> Function() obtainPhoto,
+  ) async {
+    if (_capturing) return;
     setState(() => _capturing = true);
     try {
-      // One-tap shutter: grab the current frame directly from the
-      // live viewfinder. No second camera UI, no confirmation screen.
-      final xFile = await camera.takePicture();
-      if (!mounted) return;
-      HapticFeedback.lightImpact();
-      final Uint8List imageBytes = await xFile.readAsBytes();
+      final Uint8List imageBytes;
+      try {
+        final photo = await obtainPhoto();
+        if (photo == null || !mounted) return;
+        imageBytes = await photo.readAsBytes();
+      } catch (e) {
+        // A failed shutter leaves the live preview up to try again; a failed
+        // gallery pick would otherwise look like nothing happened at all.
+        if (source == 'gallery' && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.l10n.galleryPhotoError),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        }
+        rethrow;
+      }
 
       if (!mounted) return;
 
-      // The shutter produced a frame. Fire before the scan-limit gate so a
-      // device that tapped-but-was-blocked is separable from one that never
-      // tapped — both otherwise stall at `scan_camera_ready`.
+      // We have a photo. Fire before the scan-limit gate so a device that
+      // tapped-but-was-blocked is separable from one that never tapped — both
+      // otherwise stall at `scan_camera_ready`.
       ref
           .read(analyticsServiceProvider)
-          .track(FunnelEvents.scanPhotoCaptured, props: {'mode': 'food'});
+          .track(
+            FunnelEvents.scanPhotoCaptured,
+            props: {'mode': 'food', 'source': source},
+          );
 
       // Guest mode: same server-authoritative gate as the barcode path, but
       // no offline courtesy — meal analysis is a proxy call, so a courtesy
@@ -1089,7 +1217,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
         if (pendingMode != _scanMode) await _setScanMode(pendingMode);
       }
     } catch (e) {
-      debugPrint('[Scanner] AI capture error: $e');
+      debugPrint('[Scanner] meal photo error: $e');
     } finally {
       if (mounted) setState(() => _capturing = false);
     }
@@ -1161,31 +1289,56 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
             const ScannerOverlay(),
             const ScannerOverlayBorder(),
             Positioned(
-              bottom: 130,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.55),
-                    borderRadius: BorderRadius.circular(50),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.15),
+              bottom: 24,
+              left: 16,
+              right: 16,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(50),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.15),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.alignBarcodeInFrame,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                  child: Text(
-                    l10n.alignBarcodeInFrame,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  const SizedBox(height: 12),
+                  // Neither needs the camera, so both stay usable when it is
+                  // denied or broken.
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ScannerActionButton(
+                          icon: Icons.photo_library_outlined,
+                          label: l10n.chooseFromGallery,
+                          onTap: () => unawaited(_scanBarcodeFromGallery()),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ScannerActionButton(
+                          icon: Icons.keyboard_rounded,
+                          label: l10n.enterBarcodeManually,
+                          onTap: () => unawaited(_showManualBarcodeDialog()),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+                ],
               ),
             ),
           ],
@@ -1256,6 +1409,21 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                 ),
               ),
             ),
+            Positioned(
+              bottom: 24,
+              left: 16,
+              right: 16,
+              child: Center(
+                child: SizedBox(
+                  width: 200,
+                  child: ScannerActionButton(
+                    icon: Icons.photo_library_outlined,
+                    label: l10n.chooseFromGallery,
+                    onTap: () => unawaited(_pickMealFromGallery()),
+                  ),
+                ),
+              ),
+            ),
           ],
 
           // Top bar with logo + flash + mode tabs
@@ -1311,36 +1479,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                         ),
                       ),
 
-                      // Flash & Manual entry buttons — barcode mode only.
+                      // Flash button — barcode mode only.
                       if (_scanMode == 0)
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            GestureDetector(
-                              onTap: _showManualBarcodeDialog,
-                              child: Container(
-                                // 14 vertical (not 8) so the pill clears
-                                // the 48dp minimum touch target with a
-                                // 20dp icon; at 8 it was only 36dp tall.
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 14,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.5),
-                                  borderRadius: BorderRadius.circular(50),
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.15),
-                                  ),
-                                ),
-                                child: const Icon(
-                                  Icons.keyboard_rounded,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
                             ValueListenableBuilder<MobileScannerState>(
                               valueListenable: _controller,
                               builder: (context, state, child) {
@@ -1354,6 +1497,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                                       ? () => _controller.toggleTorch()
                                       : null,
                                   child: Container(
+                                    // 14 vertical (not 8) so the pill clears
+                                    // the 48dp minimum touch target with a
+                                    // 20dp icon; at 8 it was only 36dp tall.
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 14,
                                       vertical: 14,
@@ -1601,11 +1747,20 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                 style: TextStyle(fontSize: 14, color: context.colors.textMuted),
                 textAlign: TextAlign.center,
               ),
+            ],
+            // Without these the error screen is a dead end: it asks the user
+            // to go change a system setting and offers nothing to tap.
+            // Neither needs the camera, so the whole app stays usable either
+            // way. Barcode mode keeps both at the bottom of the screen.
+            if (_scanMode == 1) ...[
               const SizedBox(height: 24),
-              // Without this the denial screen is a dead end: it asks
-              // the user to go change a system setting and offers
-              // nothing to tap. Typing the barcode needs no camera at
-              // all, so the whole app stays usable either way.
+              AppButton(
+                label: l10n.chooseFromGallery,
+                icon: Icons.photo_library_outlined,
+                expand: false,
+                onPressed: () => unawaited(_pickMealFromGallery()),
+              ),
+              const SizedBox(height: 12),
               AppButton(
                 label: l10n.enterBarcodeManually,
                 icon: Icons.keyboard_alt_outlined,
@@ -1681,6 +1836,7 @@ class _ManualBarcodeDialogState extends State<_ManualBarcodeDialog> {
         key: _formKey,
         child: TextFormField(
           controller: _controller,
+          autofocus: true,
           keyboardType: TextInputType.number,
           textInputAction: TextInputAction.search,
           onFieldSubmitted: (_) => _submit(),

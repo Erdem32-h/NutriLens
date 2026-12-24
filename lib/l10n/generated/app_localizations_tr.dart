@@ -1606,6 +1606,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get enterBarcodeManually => 'Barkodu El ile Girin';
 
   @override
+  String get noBarcodeInPhoto =>
+      'Bu fotoğrafta barkod bulunamadı. Barkodun net göründüğü bir fotoğraf seçin.';
+
+  @override
+  String get galleryPhotoError =>
+      'Fotoğraf açılamadı. Lütfen başka bir fotoğraf deneyin.';
+
+  @override
   String get barcodeInputHint => '8 veya 13 haneli barkod girin';
 
   @override
