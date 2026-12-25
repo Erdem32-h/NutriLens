@@ -1,0 +1,7 @@
+name: google_mlkit_text_recognition
+description: No-op stand-in for ML Kit, used only by the iOS Launch Check workflow.
+version: 0.14.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0

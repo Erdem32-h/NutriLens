@@ -54,6 +54,17 @@ jobs:
       - name: Disable Swift Package Manager
         run: flutter config --no-enable-swift-package-manager
 
+      # ML Kit's iOS pods exclude arm64 simulators, which iOS 26+ requires, so
+      # the link fails with "Framework 'Pods_Runner' not found". Label OCR is not
+      # part of the launch path; swap it for a no-op here only.
+      - name: Swap ML Kit for a stub
+        run: |
+          {
+            echo "dependency_overrides:"
+            echo "  google_mlkit_text_recognition:"
+            echo "    path: tool/mlkit_stub"
+          } > pubspec_overrides.yaml
+
       - name: Flutter pub get + codegen
         run: |
           flutter pub get
