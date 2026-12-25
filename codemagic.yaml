@@ -276,8 +276,8 @@ workflows:
     publishing:
       google_play:
         credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
-        track: production
-        submit_as_draft: false
+        track: internal
+        submit_as_draft: true
 
   android-maestro:
     name: Android Maestro E2E
