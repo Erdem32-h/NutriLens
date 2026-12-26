@@ -1,0 +1,5 @@
+# False positives, one finding per line (commit:file:rule:line).
+# SharedPreferences key name, not a credential.
+b1226fae589f1273c770a30ab6013e1f3b149368:lib/core/services/ai_consent.dart:generic-api-key:19
+# PEM header around a key the test generates at run time.
+b1226fae589f1273c770a30ab6013e1f3b149368:supabase/functions/_shared/apple-signin_test.ts:private-key:35
