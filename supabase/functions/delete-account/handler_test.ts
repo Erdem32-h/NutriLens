@@ -27,12 +27,20 @@ function fixture() {
       calls.push("delete");
       return Promise.resolve();
     },
+    appleToken: (_, code) => {
+      calls.push(`exchange:${code}`);
+      return Promise.resolve("rt");
+    },
+    revokeApple: (token) => {
+      calls.push(`revoke:${token}`);
+      return Promise.resolve();
+    },
   };
-  const request = (id = uid, token = "Bearer valid") =>
+  const request = (id = uid, token = "Bearer valid", extra = {}) =>
     new Request("http://local/delete-account", {
       method: "POST",
       headers: { Authorization: token },
-      body: JSON.stringify({ user_id: id }),
+      body: JSON.stringify({ user_id: id, ...extra }),
     });
   return { calls, deps, request };
 }
@@ -153,4 +161,34 @@ Deno.test("receipt-only request can never start deletion", async () => {
   );
   equal(await response.json(), { status: "unconfirmed" });
   equal(f.calls, []);
+});
+Deno.test("Apple code is used first, the link ends after deletion", async () => {
+  const f = fixture();
+  f.deps.listPhotos = () => Promise.resolve([]);
+  const result = await createDeletionHandler(f.deps)(
+    f.request(uid, "Bearer valid", { apple_code: "c" }),
+  );
+  equal(result.status, 200);
+  equal(f.calls, ["exchange:c", "prepare", "delete", "revoke:rt"]);
+});
+Deno.test("an Apple failure never blocks the deletion", async () => {
+  for (const step of ["appleToken", "revokeApple"] as const) {
+    const f = fixture();
+    f.deps[step] = (): Promise<never> =>
+      Promise.reject(new Error("invalid_grant"));
+    const result = await createDeletionHandler(f.deps)(
+      f.request(uid, "Bearer valid", { apple_code: "c" }),
+    );
+    equal(result.status, 200);
+    equal(f.calls.includes("delete"), true);
+  }
+});
+Deno.test("Apple link stays when the deletion itself fails", async () => {
+  const f = fixture();
+  f.deps.deleteUser = () => Promise.reject(new Error("down"));
+  const result = await createDeletionHandler(f.deps)(
+    f.request(uid, "Bearer valid", { apple_code: "c" }),
+  );
+  equal(result.status, 503);
+  equal(f.calls.includes("revoke:rt"), false);
 });

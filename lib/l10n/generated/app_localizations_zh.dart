@@ -907,6 +907,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiNetworkError => '无法连接服务器。请检查网络连接后重试。';
 
   @override
+  String get aiConsentTitle => '允许 AI 分析吗？';
+
+  @override
+  String get aiConsentBody =>
+      '使用 AI 功能时，你拍摄或选择的照片、输入的餐食和产品文字，以及你向每日营养教练提出的问题（使用教练时还包括最近 7 天的餐食摘要和你的营养重点）会通过 OpenRouter 发送给 Google 的 Gemini AI 模型。不会发送你的姓名和邮箱。\n\n如果不允许，条码扫描和手动添加仍可使用。你可以在“个人中心 > 隐私”中撤回授权。';
+
+  @override
+  String get aiConsentAllow => '允许';
+
+  @override
+  String get aiConsentDecline => '暂不';
+
+  @override
+  String get aiConsentRequired => '你尚未允许 AI 分析，因此未发送任何数据。';
+
+  @override
+  String get aiConsentSetting => 'AI 分析';
+
+  @override
+  String get aiConsentSettingDescription =>
+      '你的照片、输入的文字和向教练提出的问题会通过 OpenRouter 发送给 Google Gemini。关闭后将不再发送。';
+
+  @override
+  String get deleteAccountAppleTitle => 'Apple 未确认';
+
+  @override
+  String get deleteAccountAppleMessage =>
+      '你仍可注销账号，但你的 Apple 账户中会保留与 NutriLens 的关联。你可以在 iPhone 的“设置 > 你的姓名 > 通过 Apple 登录”中移除。';
+
+  @override
   String get aiServiceDownTitle => 'AI 服务不可用';
 
   @override

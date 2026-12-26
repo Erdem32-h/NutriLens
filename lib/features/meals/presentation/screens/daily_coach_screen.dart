@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/services/gemini_ai_service.dart'
+    show AiConsentDeclinedException;
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/providers/monetization_provider.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -116,11 +118,16 @@ class _DailyCoachScreenState extends ConsumerState<DailyCoachScreen> {
           ),
         );
       });
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
       setState(() {
         _messages.add(
-          _CoachMessage(fromUser: false, text: context.l10n.dailyCoachError),
+          _CoachMessage(
+            fromUser: false,
+            text: e is AiConsentDeclinedException
+                ? context.l10n.aiConsentRequired
+                : context.l10n.dailyCoachError,
+          ),
         );
       });
     } finally {

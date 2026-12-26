@@ -935,6 +935,37 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر الوصول إلى الخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.';
 
   @override
+  String get aiConsentTitle => 'هل تسمح بالتحليل بالذكاء الاصطناعي؟';
+
+  @override
+  String get aiConsentBody =>
+      'عند استخدام ميزات الذكاء الاصطناعي، تُرسَل الصورة التي تلتقطها أو تختارها ونصوص الوجبات والمنتجات التي تكتبها والأسئلة التي تطرحها على مدرب التغذية اليومي (وللمدرب أيضًا ملخص وجباتك في آخر 7 أيام وأولوياتك الغذائية) عبر OpenRouter إلى نموذج Gemini للذكاء الاصطناعي من Google. لا يُرسَل اسمك ولا بريدك الإلكتروني.\n\nإذا لم تسمح بذلك، يستمر مسح الباركود والإضافة اليدوية في العمل. يمكنك سحب الإذن من الملف الشخصي > الخصوصية.';
+
+  @override
+  String get aiConsentAllow => 'السماح';
+
+  @override
+  String get aiConsentDecline => 'ليس الآن';
+
+  @override
+  String get aiConsentRequired =>
+      'لم تسمح بالتحليل بالذكاء الاصطناعي، لذلك لم يُرسَل أي شيء.';
+
+  @override
+  String get aiConsentSetting => 'التحليل بالذكاء الاصطناعي';
+
+  @override
+  String get aiConsentSettingDescription =>
+      'تُرسَل صورك والنصوص التي تكتبها وأسئلتك للمدرب عبر OpenRouter إلى Google Gemini. أوقف هذا الخيار لإيقاف إرسالها.';
+
+  @override
+  String get deleteAccountAppleTitle => 'لم تؤكد Apple الطلب';
+
+  @override
+  String get deleteAccountAppleMessage =>
+      'لا يزال بإمكانك حذف حسابك، لكن ارتباط NutriLens سيبقى في حساب Apple. يمكنك إزالته على iPhone من الإعدادات > اسمك > تسجيل الدخول باستخدام Apple.';
+
+  @override
   String get aiServiceDownTitle => 'خدمة الذكاء الاصطناعي غير متاحة';
 
   @override

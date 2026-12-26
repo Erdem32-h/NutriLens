@@ -1876,6 +1876,60 @@ abstract class AppLocalizations {
   /// **'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.'**
   String get aiNetworkError;
 
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ analizine izin veriyor musun?'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ özelliklerini kullandığında çektiğin ya da seçtiğin fotoğraf, yazdığın öğün ve ürün metinleri ve Günlük Beslenme Koçu\'na sorduğun sorular; koç için ayrıca son 7 günün öğün özeti ve beslenme önceliklerin, OpenRouter üzerinden Google\'ın Gemini yapay zekâ modeline gönderilir. Adın ve e-postan gönderilmez.\n\nİzin vermezsen barkod okutma ve elle ekleme çalışmaya devam eder. İznini Profil > Gizlilik bölümünden geri alabilirsin.'**
+  String get aiConsentBody;
+
+  /// No description provided for @aiConsentAllow.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin ver'**
+  String get aiConsentAllow;
+
+  /// No description provided for @aiConsentDecline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi değil'**
+  String get aiConsentDecline;
+
+  /// No description provided for @aiConsentRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ analizi için izin vermedin; hiçbir veri gönderilmedi.'**
+  String get aiConsentRequired;
+
+  /// No description provided for @aiConsentSetting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ analizi'**
+  String get aiConsentSetting;
+
+  /// No description provided for @aiConsentSettingDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafların, yazdığın metinler ve koç soruların OpenRouter üzerinden Google Gemini\'ye gönderilir. Kapatırsan gönderilmez.'**
+  String get aiConsentSettingDescription;
+
+  /// No description provided for @deleteAccountAppleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Apple onayı alınamadı'**
+  String get deleteAccountAppleTitle;
+
+  /// No description provided for @deleteAccountAppleMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabını yine de silebilirsin, ama Apple hesabındaki NutriLens bağlantısı kalır. Onu iPhone\'da Ayarlar > adın > Apple ile Giriş Yap bölümünden kaldırabilirsin.'**
+  String get deleteAccountAppleMessage;
+
   /// No description provided for @aiServiceDownTitle.
   ///
   /// In tr, this message translates to:
@@ -2953,7 +3007,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumTrustSecurePayment.
   ///
   /// In tr, this message translates to:
-  /// **'Google Play güvencesi'**
+  /// **'Güvenli ödeme'**
   String get premiumTrustSecurePayment;
 
   /// No description provided for @premiumTrustInstantAccess.
@@ -3025,7 +3079,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumErrorStoreProblem.
   ///
   /// In tr, this message translates to:
-  /// **'Play Store geçici bir sorun yaşıyor. Lütfen tekrar deneyin.'**
+  /// **'Mağaza geçici bir sorun yaşıyor. Lütfen tekrar deneyin.'**
   String get premiumErrorStoreProblem;
 
   /// No description provided for @premiumPrivacyPolicy.

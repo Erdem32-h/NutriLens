@@ -17,6 +17,13 @@ void main() {
       expect(AiFailureKind.of(ex(null)), AiFailureKind.network);
     });
 
+    test('a declined permission is not a network failure', () {
+      expect(
+        AiFailureKind.of(const AiConsentDeclinedException()),
+        AiFailureKind.consent,
+      );
+    });
+
     for (final status in [401, 408, 422, 500, 502, 503]) {
       test('$status is service', () {
         expect(AiFailureKind.of(ex(status)), AiFailureKind.service);

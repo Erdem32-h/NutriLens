@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../config/drift/app_database.dart';
 import '../../../../core/network/connectivity_provider.dart';
 import '../../../../core/services/alternative_ranker.dart';
+import '../../../../core/services/ai_consent.dart';
 import '../../../../core/services/gemini_ai_service.dart';
 import '../../../../core/services/hp_score_calculator.dart';
 import '../../../../core/services/product_score_enricher.dart';
@@ -125,7 +126,10 @@ final productScoreEnricherProvider = Provider<ProductScoreEnricher>((ref) {
 // --- AI Service ---
 
 final geminiAiServiceProvider = Provider<GeminiAiService>((ref) {
-  return GeminiAiService(ref.watch(supabaseClientProvider));
+  return GeminiAiService(
+    ref.watch(supabaseClientProvider),
+    ensureConsent: () => ref.read(aiConsentProvider.notifier).ensure(),
+  );
 });
 
 // No direct-Anthropic provider: every AI call goes through the Supabase edge

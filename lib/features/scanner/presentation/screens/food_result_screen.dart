@@ -77,6 +77,7 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
   bool _serviceUnavailable = false;
   bool _quotaExhausted = false;
   bool _connectionLost = false;
+  bool _consentDeclined = false;
   bool _saving = false;
   bool _saved = false;
   bool _discarded = false;
@@ -131,6 +132,7 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
       _serviceUnavailable = false;
       _quotaExhausted = false;
       _connectionLost = false;
+      _consentDeclined = false;
     });
 
     final analytics = ref.read(analyticsServiceProvider);
@@ -207,11 +209,13 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
       }
     } on GeminiServiceException catch (e, st) {
       debugPrint('[FoodResult] proxy meal analysis failed: $e');
-      unawaited(Sentry.captureException(e, stackTrace: st));
       // `network` = no status survived the transport retries, i.e. no HTTP
       // reply ever came back: the request never reached the proxy, so the
       // service is not what failed.
       final kind = AiFailureKind.of(e);
+      if (kind != AiFailureKind.consent) {
+        unawaited(Sentry.captureException(e, stackTrace: st));
+      }
       // Tracked BEFORE the mounted guard. The guard used to sit above this
       // call, so a user who backed out of a slow analysis took the failure
       // event with them — which is why meal_analysis_failed had never once
@@ -228,7 +232,9 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
       );
       if (!mounted) return;
       setState(() {
-        _serviceUnavailable = kind != AiFailureKind.network;
+        _consentDeclined = kind == AiFailureKind.consent;
+        _serviceUnavailable =
+            kind == AiFailureKind.service || kind == AiFailureKind.quota;
         _connectionLost = kind == AiFailureKind.network;
         // Proxy maps OpenRouter out-of-credit/rate-limit to HTTP 429.
         _quotaExhausted = kind == AiFailureKind.quota;
@@ -752,15 +758,19 @@ class _FoodResultScreenState extends ConsumerState<FoodResultScreen> {
 
   Widget _buildError(AppLocalizations l10n, AppColorsExtension colors) {
     final isServiceDown = _serviceUnavailable;
-    final iconColor = isServiceDown || _connectionLost
+    final iconColor = isServiceDown || _connectionLost || _consentDeclined
         ? colors.warning
         : colors.error;
-    final icon = _connectionLost
+    final icon = _consentDeclined
+        ? Icons.privacy_tip_outlined
+        : _connectionLost
         ? Icons.wifi_off_rounded
         : isServiceDown
         ? Icons.cloud_off_rounded
         : Icons.error_outline_rounded;
-    final message = _quotaExhausted
+    final message = _consentDeclined
+        ? l10n.aiConsentRequired
+        : _quotaExhausted
         ? l10n.aiQuotaExhausted
         : _connectionLost
         ? l10n.aiNetworkError

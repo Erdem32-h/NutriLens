@@ -6,6 +6,20 @@ export interface DeletionDependencies {
   removePhotos(paths: string[]): Promise<void>;
   prepareDeletion(userId: string): Promise<void>;
   deleteUser(userId: string): Promise<void>;
+  /** Refresh token for Apple's one-time code; null without an Apple login. */
+  appleToken(userId: string, code: string): Promise<string | null>;
+  revokeApple(refreshToken: string): Promise<void>;
+}
+
+/** Ending the Apple link (App Store 5.1.1(v)) is best effort: a failure is
+ * logged and never keeps someone's account alive. */
+async function appleStep<T>(name: string, run: () => Promise<T>) {
+  try {
+    return await run();
+  } catch (e) {
+    console.error(`apple ${name} failed:`, e instanceof Error ? e.message : e);
+    return null;
+  }
 }
 
 const json = (body: Record<string, unknown>, status: number) =>
@@ -73,12 +87,21 @@ export function createDeletionHandler(deps: DeletionDependencies) {
         return json({ error: "Cannot delete another user" }, 403);
       }
       if (hash) await deps.beginReceipt(userId, hash);
+      const code = "apple_code" in body ? body.apple_code : undefined;
+      // The code is single-use and lives five minutes, so use it first; the
+      // link itself is ended only once the account is gone.
+      const appleToken = typeof code === "string" && code.length <= 2048
+        ? await appleStep("exchange", () => deps.appleToken(userId, code))
+        : null;
       // Read page zero after each removal, including nested/orphan photos.
       for (let page = 0; page < 100; page++) {
         const paths = await deps.listPhotos(userId);
         if (paths.length === 0) {
           await deps.prepareDeletion(userId);
           await deps.deleteUser(userId);
+          if (appleToken) {
+            await appleStep("revoke", () => deps.revokeApple(appleToken));
+          }
           return json({ status: "ok" }, 200);
         }
         await deps.removePhotos(paths);

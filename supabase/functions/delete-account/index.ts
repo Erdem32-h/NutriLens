@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createDeletionHandler } from "./handler.ts";
+import { exchangeCode, revokeToken } from "../_shared/apple-signin.ts";
 import { adminKey } from "../_shared/keys.ts";
 
 const admin = createClient(
@@ -49,4 +50,12 @@ Deno.serve(createDeletionHandler({
     const { error } = await admin.auth.admin.deleteUser(userId);
     if (error) throw error;
   },
+  async appleToken(userId, code) {
+    const { data, error } = await admin.auth.admin.getUserById(userId);
+    if (error) throw error;
+    const appleId = data.user?.identities
+      ?.find((i) => i.provider === "apple")?.identity_data?.sub;
+    return appleId ? await exchangeCode(code, appleId) : null;
+  },
+  revokeApple: revokeToken,
 }));

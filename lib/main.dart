@@ -77,21 +77,8 @@ Future<void> main() async {
     options.sendDefaultPii = false;
     options.attachStacktrace = true;
 
-    // Session Replay — records every tap/scroll/screen change so we
-    // can play back exactly what a user did before a crash or stuck
-    // state. The app is past beta (~450 aktif cihaz/hafta): at 1.0
-    // the healthy-session recordings would burn the replay quota in
-    // days and crowd out the recordings that matter. The on-error
-    // rate stays at 1.0 because those are the most valuable ones.
-    options.replay.sessionSampleRate = 0.1;
-    options.replay.onErrorSampleRate = 1.0;
-    // Default-on aggressive privacy: every text field and image is
-    // masked in the replay (these are default-true in 9.20+, set
-    // explicitly so future SDK changes can't silently flip them).
-    // Profile email, allergens, scan history would otherwise be
-    // visible to Sentry viewers.
-    options.privacy.maskAllText = true;
-    options.privacy.maskAllImages = true;
+    // No Session Replay: recording the screen needs explicit consent and a
+    // visible indicator (App Store 2.5.14). Both sample rates stay unset.
 
     // Drop known-benign noise so real bugs don't get buried.
     options.beforeSend = (event, hint) {
@@ -205,10 +192,8 @@ void _bootApp() {
 
       // ignore: avoid_print
       print('[boot 100] runApp()');
-      // SentryWidget is the host that Session Replay attaches its
-      // capture overlay to. Wrapping at the ProviderScope's child
-      // keeps Riverpod working unchanged while making the entire app
-      // recordable. It's a no-op when Sentry isn't initialised.
+      // SentryWidget adds tap breadcrumbs to crash reports. It's a no-op
+      // when Sentry isn't initialised.
       runApp(
         ProviderScope(
           overrides: [

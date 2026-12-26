@@ -25,11 +25,15 @@ import '../../../ramadan/domain/ramadan_calendar.dart';
 import '../../../ramadan/presentation/providers/ramadan_provider.dart';
 import '../../../water/presentation/providers/water_provider.dart';
 import '../../../weight/presentation/providers/weight_provider.dart';
+import '../../../product/presentation/providers/product_provider.dart'
+    show supabaseClientProvider;
+import '../../data/services/apple_deletion_code.dart';
 import '../providers/health_filters_provider.dart';
 import '../providers/personal_priorities_provider.dart';
 import '../providers/user_data_deletion_provider.dart';
 import '../providers/user_metrics_provider.dart';
 import '../screens/metrics_wizard_screen.dart';
+import '../widgets/ai_consent_tile.dart';
 import '../widgets/analytics_opt_out_tile.dart';
 import '../../../../core/theme/cozy_tokens.dart';
 import '../../../../core/widgets/cozy_header.dart';
@@ -367,6 +371,11 @@ class ProfileScreen extends ConsumerWidget {
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: AnalyticsOptOutTile(),
           ),
+          const SizedBox(height: 12),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: AiConsentTile(),
+          ),
 
           // Data management — only meaningful for authenticated users.
           // Guests have no Supabase rows to delete and no account to
@@ -525,9 +534,21 @@ class ProfileScreen extends ConsumerWidget {
 
     if (confirmed != true || !context.mounted) return;
 
+    String? appleCode;
+    if (canEndAppleLink(ref.read(supabaseClientProvider).auth.currentUser)) {
+      appleCode = await requestAppleDeletionCode();
+      if (!context.mounted) return;
+      if (appleCode == null && await _confirmWithoutApple(context) != true) {
+        return;
+      }
+      if (!context.mounted) return;
+    }
+
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await ref.read(accountDeletionServiceProvider).deleteAccount(userId);
+      await ref
+          .read(accountDeletionServiceProvider)
+          .deleteAccount(userId, appleCode: appleCode);
       ref.invalidate(scanHistoryProvider);
       ref.invalidate(favoritesProvider);
       ref.invalidate(blacklistProvider);
@@ -563,6 +584,36 @@ class ProfileScreen extends ConsumerWidget {
         SnackBar(content: Text(l10n.deleteAccountFailed(e.toString()))),
       );
     }
+  }
+
+  /// Apple's sheet was closed or failed. The deletion itself must stay
+  /// possible, so say what remains and let the user decide.
+  Future<bool?> _confirmWithoutApple(BuildContext context) {
+    final l10n = context.l10n;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: context.colors.surfaceCard2,
+        title: Text(
+          l10n.deleteAccountAppleTitle,
+          style: TextStyle(color: context.colors.textPrimary),
+        ),
+        content: Text(
+          l10n.deleteAccountAppleMessage,
+          style: TextStyle(color: context.colors.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.keepData),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.deleteAccountButton),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showThemeDialog(

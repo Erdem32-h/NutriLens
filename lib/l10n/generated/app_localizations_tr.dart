@@ -939,6 +939,37 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.';
 
   @override
+  String get aiConsentTitle => 'Yapay zekâ analizine izin veriyor musun?';
+
+  @override
+  String get aiConsentBody =>
+      'Yapay zekâ özelliklerini kullandığında çektiğin ya da seçtiğin fotoğraf, yazdığın öğün ve ürün metinleri ve Günlük Beslenme Koçu\'na sorduğun sorular; koç için ayrıca son 7 günün öğün özeti ve beslenme önceliklerin, OpenRouter üzerinden Google\'ın Gemini yapay zekâ modeline gönderilir. Adın ve e-postan gönderilmez.\n\nİzin vermezsen barkod okutma ve elle ekleme çalışmaya devam eder. İznini Profil > Gizlilik bölümünden geri alabilirsin.';
+
+  @override
+  String get aiConsentAllow => 'İzin ver';
+
+  @override
+  String get aiConsentDecline => 'Şimdi değil';
+
+  @override
+  String get aiConsentRequired =>
+      'Yapay zekâ analizi için izin vermedin; hiçbir veri gönderilmedi.';
+
+  @override
+  String get aiConsentSetting => 'Yapay zekâ analizi';
+
+  @override
+  String get aiConsentSettingDescription =>
+      'Fotoğrafların, yazdığın metinler ve koç soruların OpenRouter üzerinden Google Gemini\'ye gönderilir. Kapatırsan gönderilmez.';
+
+  @override
+  String get deleteAccountAppleTitle => 'Apple onayı alınamadı';
+
+  @override
+  String get deleteAccountAppleMessage =>
+      'Hesabını yine de silebilirsin, ama Apple hesabındaki NutriLens bağlantısı kalır. Onu iPhone\'da Ayarlar > adın > Apple ile Giriş Yap bölümünden kaldırabilirsin.';
+
+  @override
   String get aiServiceDownTitle => 'AI Servisi Çalışmıyor';
 
   @override
@@ -1535,7 +1566,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumTrustCancelAnytime => 'İstediğin an iptal';
 
   @override
-  String get premiumTrustSecurePayment => 'Google Play güvencesi';
+  String get premiumTrustSecurePayment => 'Güvenli ödeme';
 
   @override
   String get premiumTrustInstantAccess => 'Anında erişim';
@@ -1578,7 +1609,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumErrorStoreProblem =>
-      'Play Store geçici bir sorun yaşıyor. Lütfen tekrar deneyin.';
+      'Mağaza geçici bir sorun yaşıyor. Lütfen tekrar deneyin.';
 
   @override
   String get premiumPrivacyPolicy => 'Gizlilik Politikası';

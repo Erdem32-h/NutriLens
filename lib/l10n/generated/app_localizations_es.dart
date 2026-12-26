@@ -945,6 +945,37 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.';
 
   @override
+  String get aiConsentTitle => '¿Permitir el análisis con IA?';
+
+  @override
+  String get aiConsentBody =>
+      'Cuando usas las funciones de IA, la foto que tomas o eliges, los textos de comidas y productos que escribes y las preguntas que haces al Coach nutricional diario (para el coach, también un resumen de tus comidas de los últimos 7 días y tus prioridades nutricionales) se envían a través de OpenRouter al modelo de IA Gemini de Google. No se envían tu nombre ni tu correo.\n\nSi no lo permites, el escaneo de códigos de barras y el registro manual siguen funcionando. Puedes retirar el permiso en Perfil > Privacidad.';
+
+  @override
+  String get aiConsentAllow => 'Permitir';
+
+  @override
+  String get aiConsentDecline => 'Ahora no';
+
+  @override
+  String get aiConsentRequired =>
+      'No has permitido el análisis con IA, así que no se envió nada.';
+
+  @override
+  String get aiConsentSetting => 'Análisis con IA';
+
+  @override
+  String get aiConsentSettingDescription =>
+      'Tus fotos, los textos que escribes y tus preguntas al coach se envían a través de OpenRouter a Google Gemini. Desactívalo para dejar de enviarlos.';
+
+  @override
+  String get deleteAccountAppleTitle => 'Apple no lo confirmó';
+
+  @override
+  String get deleteAccountAppleMessage =>
+      'Puedes eliminar tu cuenta igualmente, pero el vínculo de NutriLens seguirá en tu cuenta de Apple. Puedes quitarlo en el iPhone en Ajustes > tu nombre > Iniciar sesión con Apple.';
+
+  @override
   String get aiServiceDownTitle => 'Servicio de IA no disponible';
 
   @override

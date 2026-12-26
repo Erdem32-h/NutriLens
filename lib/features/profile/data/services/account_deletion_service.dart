@@ -8,7 +8,8 @@ abstract interface class UserDataCleaner {
 }
 
 abstract interface class RemoteAccountDeletionStore {
-  Future<void> deleteAccount(String userId);
+  /// [appleCode] lets the server end the Sign in with Apple link too.
+  Future<void> deleteAccount(String userId, {String? appleCode});
   Future<bool> isDeletionCompleted(String userId);
 }
 
@@ -52,7 +53,7 @@ class SupabaseRemoteAccountDeletionStore implements RemoteAccountDeletionStore {
   }
 
   @override
-  Future<void> deleteAccount(String userId) async {
+  Future<void> deleteAccount(String userId, {String? appleCode}) async {
     final token = _client.auth.currentSession?.accessToken;
     final receiptKey = 'account_deletion.request.$userId';
     var requestToken = _preferences.getString(receiptKey);
@@ -74,7 +75,11 @@ class SupabaseRemoteAccountDeletionStore implements RemoteAccountDeletionStore {
         // Without a session FunctionsClient uses the anon bearer. Only a
         // matching completed receipt can succeed without Auth.getUser.
         headers: token == null ? null : {'Authorization': 'Bearer $token'},
-        body: {'user_id': userId, 'request_token': requestToken},
+        body: {
+          'user_id': userId,
+          'request_token': requestToken,
+          'apple_code': ?appleCode,
+        },
       );
       if (response.status != 200 ||
           response.data is! Map ||
@@ -128,11 +133,11 @@ class AccountDeletionService {
        _authSession = authSession,
        _preferences = preferences;
 
-  Future<void> deleteAccount(String userId) async {
+  Future<void> deleteAccount(String userId, {String? appleCode}) async {
     // The server owns remote cleanup. A missing/unavailable endpoint must
     // never erase local data or partially wipe remote tables in the client.
     if (_preferences.getString(_pendingLocalCleanup) != userId) {
-      await _accountStore.deleteAccount(userId);
+      await _accountStore.deleteAccount(userId, appleCode: appleCode);
       await _preferences.setString(_pendingLocalCleanup, userId);
     }
     await _userDataCleaner.deleteLocalUserData(userId);

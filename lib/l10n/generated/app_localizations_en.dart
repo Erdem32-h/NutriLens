@@ -935,6 +935,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t reach the server. Check your internet connection and try again.';
 
   @override
+  String get aiConsentTitle => 'Allow AI analysis?';
+
+  @override
+  String get aiConsentBody =>
+      'When you use AI features, the photo you take or choose, the meal and product text you enter and the questions you ask the Daily Nutrition Coach (for the coach, also a summary of your last 7 days of meals and your nutrition priorities) are sent through OpenRouter to Google\'s Gemini AI model. Your name and email are not sent.\n\nIf you don\'t allow this, barcode scanning and manual entry keep working. You can withdraw your permission in Profile > Privacy.';
+
+  @override
+  String get aiConsentAllow => 'Allow';
+
+  @override
+  String get aiConsentDecline => 'Not now';
+
+  @override
+  String get aiConsentRequired =>
+      'You haven\'t allowed AI analysis, so nothing was sent.';
+
+  @override
+  String get aiConsentSetting => 'AI analysis';
+
+  @override
+  String get aiConsentSettingDescription =>
+      'Your photos, the text you enter and your coach questions are sent through OpenRouter to Google Gemini. Turn this off to stop sending them.';
+
+  @override
+  String get deleteAccountAppleTitle => 'Apple didn\'t confirm';
+
+  @override
+  String get deleteAccountAppleMessage =>
+      'You can still delete your account, but the NutriLens link in your Apple account will remain. You can remove it on your iPhone in Settings > your name > Sign in with Apple.';
+
+  @override
   String get aiServiceDownTitle => 'AI Service Unavailable';
 
   @override
@@ -1531,7 +1562,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumTrustCancelAnytime => 'Cancel anytime';
 
   @override
-  String get premiumTrustSecurePayment => 'Secured by Google Play';
+  String get premiumTrustSecurePayment => 'Secure payment';
 
   @override
   String get premiumTrustInstantAccess => 'Instant access';
@@ -1574,7 +1605,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumErrorStoreProblem =>
-      'The Play Store is having a temporary issue. Please try again.';
+      'The store is having a temporary issue. Please try again.';
 
   @override
   String get premiumPrivacyPolicy => 'Privacy Policy';

@@ -42,9 +42,10 @@ import '../../features/water/presentation/screens/water_screen.dart';
 import '../../features/weight/presentation/screens/weight_screen.dart';
 import '../../features/fasting/presentation/screens/fasting_screen.dart';
 import '../../features/ramadan/presentation/screens/ramadan_screen.dart';
+import 'root_navigator_key.dart';
 import 'route_names.dart';
 
-final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _rootNavigatorKey = rootNavigatorKey;
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 GoRouter createRouter(WidgetRef ref) {

@@ -139,11 +139,27 @@ class GeminiServiceException implements Exception {
   String toString() => 'GeminiServiceException(status=$statusCode): $message';
 }
 
+/// The user did not allow their data to go to the third-party AI, so nothing
+/// was sent.
+class AiConsentDeclinedException extends GeminiServiceException {
+  const AiConsentDeclinedException() : super('AI consent declined');
+}
+
 /// Service for AI-powered food analysis via Supabase Edge Function.
 class GeminiAiService {
   final SupabaseClient _client;
 
-  const GeminiAiService(this._client);
+  /// Asked before every request; see `AiConsentNotifier.ensure`.
+  final Future<bool> Function() _ensureConsent;
+
+  /// Without [ensureConsent] nothing is ever sent: forgetting to wire it must
+  /// not leak a photo.
+  const GeminiAiService(
+    this._client, {
+    Future<bool> Function() ensureConsent = _noConsent,
+  }) : _ensureConsent = ensureConsent;
+
+  static Future<bool> _noConsent() async => false;
 
   /// The transport succeeded but the model's answer was empty or unparseable.
   ///
@@ -419,6 +435,7 @@ class GeminiAiService {
     if (requireAuth && _client.auth.currentSession == null) {
       throw const GeminiServiceException('Not signed in', statusCode: 401);
     }
+    if (!await _ensureConsent()) throw const AiConsentDeclinedException();
 
     try {
       return await _invokeOnce(action, payload, timeout);

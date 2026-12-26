@@ -54,7 +54,9 @@ void main() {
       final saved = prefs.getString('account_deletion.request.user-1');
       expect(saved, isNotNull);
       when(() => auth.currentSession).thenReturn(null);
-      await store.deleteAccount('user-1');
+      await store.deleteAccount('user-1', appleCode: 'one-time');
+      expect(sent[0].containsKey('apple_code'), isFalse);
+      expect(sent[1]['apple_code'], 'one-time');
       expect(sent[0]['request_token'], saved);
       expect(sent[1]['request_token'], saved);
       expect(sent.every((body) => body['user_id'] == 'user-1'), isTrue);
@@ -251,7 +253,7 @@ class _RecordingRemoteAccountStore implements RemoteAccountDeletionStore {
   Future<bool> isDeletionCompleted(String userId) async => true;
 
   @override
-  Future<void> deleteAccount(String userId) async {
+  Future<void> deleteAccount(String userId, {String? appleCode}) async {
     events.add('delete-account:$userId');
   }
 }
@@ -265,7 +267,7 @@ class _FailingRemoteAccountStore implements RemoteAccountDeletionStore {
   Future<bool> isDeletionCompleted(String userId) async => false;
 
   @override
-  Future<void> deleteAccount(String userId) async {
+  Future<void> deleteAccount(String userId, {String? appleCode}) async {
     events.add('delete-account:$userId');
     throw const AccountDeletionException('failed');
   }

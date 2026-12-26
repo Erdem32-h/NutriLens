@@ -38,7 +38,20 @@ void main() {
     when(() => client.auth).thenReturn(auth);
     when(() => auth.currentSession).thenReturn(null);
     when(() => client.functions).thenReturn(functions);
-    service = GeminiAiService(client);
+    service = GeminiAiService(client, ensureConsent: () async => true);
+  });
+
+  test('nothing is sent without the AI permission', () async {
+    for (final blocked in [
+      GeminiAiService(client),
+      GeminiAiService(client, ensureConsent: () async => false),
+    ]) {
+      await expectLater(
+        blocked.analyzeMeal('ZmFrZQ==', deviceHash: 'device-1'),
+        throwsA(isA<AiConsentDeclinedException>()),
+      );
+    }
+    verifyNever(() => functions.invoke(any(), body: any(named: 'body')));
   });
 
   Future<MealAnalysisResult> analyze() =>
