@@ -2,6 +2,10 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nutrilens/config/router/route_names.dart';
+import 'package:nutrilens/features/meals/presentation/widgets/quick_add_meal_card.dart';
+import 'package:nutrilens/features/scanner/presentation/providers/scanner_mode_provider.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
@@ -25,31 +29,38 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 late SharedPreferences _prefs;
 
-Widget wrap(AppDatabase db, {Locale locale = const Locale('tr')}) =>
-    ProviderScope(
-      overrides: [
-        appDatabaseProvider.overrideWithValue(db),
-        effectiveUserIdProvider.overrideWithValue('user-1'),
-        // MealsScreen, mealCloudSyncProvider'ı da watch ediyor; o da
-        // currentUserProvider + isPremiumProvider'ı koşulsuz watch eder
-        // (meal_provider.dart — `if` kontrolünden ÖNCE ikisi de okunur).
-        // Bu ikisi olmadan zincir Supabase/RevenueCat'e uzanır ve testte
-        // patlar — bu yüzden burada da kısa devre ediyoruz.
-        currentUserProvider.overrideWithValue(null),
-        isPremiumProvider.overrideWithValue(false),
-        sharedPreferencesProvider.overrideWithValue(_prefs),
-      ].cast(),
-      child: MaterialApp(
-        // context.colors, AppColorsExtension olmayan bir temada debug
-        // assert fırlatır (app_colors.dart:311-320) — Task 9'da aynı
-        // sebeple eklenmişti, burada da gerekli.
-        theme: AppTheme.light,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: locale,
-        home: const FeedScreen(),
-      ),
-    );
+Widget wrap(
+  AppDatabase db, {
+  Locale locale = const Locale('tr'),
+  GoRouter? router,
+}) => ProviderScope(
+  overrides: [
+    appDatabaseProvider.overrideWithValue(db),
+    effectiveUserIdProvider.overrideWithValue('user-1'),
+    // MealsScreen, mealCloudSyncProvider'ı da watch ediyor; o da
+    // currentUserProvider + isPremiumProvider'ı koşulsuz watch eder
+    // (meal_provider.dart — `if` kontrolünden ÖNCE ikisi de okunur).
+    // Bu ikisi olmadan zincir Supabase/RevenueCat'e uzanır ve testte
+    // patlar — bu yüzden burada da kısa devre ediyoruz.
+    currentUserProvider.overrideWithValue(null),
+    isPremiumProvider.overrideWithValue(false),
+    sharedPreferencesProvider.overrideWithValue(_prefs),
+  ].cast(),
+  child: MaterialApp.router(
+    // context.colors, AppColorsExtension olmayan bir temada debug
+    // assert fırlatır (app_colors.dart:311-320) — Task 9'da aynı
+    // sebeple eklenmişti, burada da gerekli.
+    theme: AppTheme.light,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    locale: locale,
+    routerConfig:
+        router ??
+        GoRouter(
+          routes: [GoRoute(path: '/', builder: (_, _) => const FeedScreen())],
+        ),
+  ),
+);
 
 MealEntryEntity meal(String id, DateTime at) => MealEntryEntity(
   id: id,
@@ -191,6 +202,73 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Geçen'), findsNothing);
+  });
+
+  testWidgets('gizli kartlar boşluk bırakmaz', (tester) async {
+    final now = DateTime.now();
+    await MealLocalDataSourceImpl(
+      db,
+    ).saveMeal(meal('a', DateTime(now.year, now.month, now.day - 1, 12)));
+
+    await pumpFeed(tester, db);
+
+    expect(
+      tester.getTopLeft(find.text('Dün')).dy -
+          tester.getBottomLeft(find.byType(QuickAddMealCard)).dy,
+      lessThan(30),
+    );
+  });
+
+  testWidgets('günlük kutusu tüm öğünleri anlatır', (tester) async {
+    await pumpFeed(tester, db);
+
+    expect(find.text('Tüm öğünlerin, hedefin ve grafiklerin'), findsOneWidget);
+  });
+
+  testWidgets('Arapçada kalori birimi Arapça', (tester) async {
+    await pumpFeed(tester, db, locale: const Locale('ar'));
+
+    expect(find.text('0 سعرة'), findsOneWidget);
+  });
+
+  testWidgets('kaydırınca durum çubuğunun arkası kapanır', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 120);
+    addTearDown(tester.view.resetPadding);
+    await pumpFeed(tester, db, size: const Size(800, 500));
+    double opacity() => tester
+        .widget<Opacity>(find.byKey(const ValueKey('status-bar-scrim')))
+        .opacity;
+
+    expect(opacity(), 0);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(opacity(), 1);
+  });
+
+  testWidgets('boş akıştaki buton taramayı AI modunda açar', (tester) async {
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const FeedScreen()),
+        GoRoute(
+          path: '/scanner',
+          name: RouteNames.scanner,
+          builder: (_, _) => const Text('tarayici'),
+        ),
+      ],
+    );
+    await tester.binding.setSurfaceSize(const Size(800, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(wrap(db, router: router));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(FeedScreen)),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('feed-scan-food')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('tarayici'), findsOneWidget);
+    expect(container.read(pendingScannerModeProvider), 1);
   });
 
   testWidgets('veri yokken boş durum', (tester) async {

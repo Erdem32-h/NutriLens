@@ -1252,6 +1252,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing yet today. Add your first meal or a glass of water.';
 
   @override
+  String get mealLogSubtitle => 'All your meals, target and charts';
+
+  @override
+  String feedKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
   String get mealsLoadError => 'Meals could not be loaded.';
 
   @override

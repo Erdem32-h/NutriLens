@@ -1255,6 +1255,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.';
 
   @override
+  String get mealLogSubtitle => 'Tüm öğünlerin, hedefin ve grafiklerin';
+
+  @override
+  String feedKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
   String get mealsLoadError => 'Öğünler yüklenemedi.';
 
   @override

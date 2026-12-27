@@ -2446,6 +2446,18 @@ abstract class AppLocalizations {
   /// **'Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.'**
   String get feedEmpty;
 
+  /// No description provided for @mealLogSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm öğünlerin, hedefin ve grafiklerin'**
+  String get mealLogSubtitle;
+
+  /// No description provided for @feedKcal.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} kcal'**
+  String feedKcal(String value);
+
   /// No description provided for @mealsLoadError.
   ///
   /// In tr, this message translates to:

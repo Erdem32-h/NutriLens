@@ -1251,6 +1251,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedEmpty => 'لا شيء اليوم بعد. أضف أول وجبة أو كوب ماء.';
 
   @override
+  String get mealLogSubtitle => 'كل وجباتك وهدفك ورسومك البيانية';
+
+  @override
+  String feedKcal(String value) {
+    return '$value سعرة';
+  }
+
+  @override
   String get mealsLoadError => 'تعذر تحميل الوجبات.';
 
   @override

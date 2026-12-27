@@ -1263,6 +1263,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nada por hoje ainda. Adicione a primeira refeição ou um copo de água.';
 
   @override
+  String get mealLogSubtitle => 'Todas as refeições, sua meta e gráficos';
+
+  @override
+  String feedKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
   String get mealsLoadError => 'Não foi possível carregar as refeições.';
 
   @override

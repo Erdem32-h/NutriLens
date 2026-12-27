@@ -23,7 +23,7 @@ class FeedSummaryStrip extends ConsumerWidget {
       Localizations.localeOf(context).toLanguageTag(),
     );
     String kcal(num? value) =>
-        value == null ? '–' : '${number.format(value.round())} kcal';
+        value == null ? '–' : l10n.feedKcal(number.format(value.round()));
 
     final eaten = ref.watch(todayCalorieTotalProvider).value;
     final connected = ref.watch(activityConnectedProvider);

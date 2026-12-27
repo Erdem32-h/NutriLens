@@ -27,6 +27,7 @@ const _sameInSpanishAndPortuguese = {
   'weightValue',
   'weightGoalProgress',
   'personalFitReasonGrams',
+  'feedKcal',
 };
 
 const _sameAsEnglish = {

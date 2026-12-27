@@ -1208,6 +1208,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedEmpty => '今天还没有记录。添加第一餐或一杯水吧。';
 
   @override
+  String get mealLogSubtitle => '所有餐食、目标和图表';
+
+  @override
+  String feedKcal(String value) {
+    return '$value 千卡';
+  }
+
+  @override
   String get mealsLoadError => '无法加载饮食记录。';
 
   @override
