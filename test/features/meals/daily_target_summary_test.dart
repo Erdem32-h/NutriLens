@@ -10,7 +10,7 @@ import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
-import 'package:nutrilens/features/meals/presentation/screens/meals_screen.dart';
+import 'package:nutrilens/features/meals/presentation/screens/meal_log_screen.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
@@ -46,7 +46,7 @@ MealEntryEntity _todayMeal({required double calories}) => MealEntryEntity(
 // etmek yerine, hedef tip zaten `ProviderScope.overrides` parametresinden
 // (List<Override>) cikarilabildigi icin asagida `.cast()` tip argumanini
 // belirtmeden kullaniliyor.
-// Task 9: MealsScreen artik WaterCard iceriyor, o da
+// Task 9: MealLogScreen artik WaterCard iceriyor, o da
 // waterSettingsStoreProvider uzerinden sharedPreferencesProvider'i okuyor —
 // bu olmadan provider kasitli olarak fırlatir (bkz. app_session.dart). Her
 // testten once `setUp` ile taze bir mock instance kuruluyor.
@@ -69,7 +69,7 @@ Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     locale: const Locale('tr'),
-    home: const MealsScreen(),
+    home: const MealLogScreen(),
   ),
 );
 

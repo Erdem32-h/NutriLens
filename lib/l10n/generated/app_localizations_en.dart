@@ -1233,6 +1233,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myMeals => 'My Meals';
 
   @override
+  String get mealLogTitle => 'Meal log';
+
+  @override
   String get mealsLoadError => 'Meals could not be loaded.';
 
   @override

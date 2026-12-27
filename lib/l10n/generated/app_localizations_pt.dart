@@ -1244,6 +1244,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get myMeals => 'Minhas Refeições';
 
   @override
+  String get mealLogTitle => 'Diário de refeições';
+
+  @override
   String get mealsLoadError => 'Não foi possível carregar as refeições.';
 
   @override

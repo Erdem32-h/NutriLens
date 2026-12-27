@@ -457,6 +457,7 @@
   "appVersion": "Version",
   "testCrashReporting": "Test crash reporting",
   "myMeals": "My Meals",
+  "mealLogTitle": "Meal log",
   "mealsLoadError": "Meals could not be loaded.",
   "scoreLabel": "Score",
   "deleteMealTitle": "Delete meal",

@@ -2410,6 +2410,12 @@ abstract class AppLocalizations {
   /// **'Öğünlerim'**
   String get myMeals;
 
+  /// No description provided for @mealLogTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğün günlüğü'**
+  String get mealLogTitle;
+
   /// No description provided for @mealsLoadError.
   ///
   /// In tr, this message translates to:

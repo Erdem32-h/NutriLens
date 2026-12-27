@@ -1233,6 +1233,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get myMeals => 'وجباتي';
 
   @override
+  String get mealLogTitle => 'سجل الوجبات';
+
+  @override
   String get mealsLoadError => 'تعذر تحميل الوجبات.';
 
   @override

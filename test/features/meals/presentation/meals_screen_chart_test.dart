@@ -10,12 +10,13 @@ import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
-import 'package:nutrilens/features/meals/presentation/screens/meals_screen.dart';
+import 'package:nutrilens/features/meals/presentation/screens/meal_log_screen.dart';
 import 'package:nutrilens/features/meals/presentation/widgets/calorie_stacked_bar_chart.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
-import 'package:nutrilens/features/water/presentation/widgets/water_card.dart';
+import 'package:nutrilens/features/meals/presentation/widgets/meal_tile.dart';
+import 'package:nutrilens/features/weight/presentation/widgets/weight_card.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,7 +54,7 @@ Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     locale: const Locale('tr'),
-    home: const MealsScreen(),
+    home: const MealLogScreen(),
   ),
 );
 
@@ -71,18 +72,30 @@ void main() {
     _prefs = await SharedPreferences.getInstance();
   });
 
-  testWidgets('su kartı kalori grafiğinin üstünde', (tester) async {
+  testWidgets('günlükte kilo kartı ve öğün listesi var', (tester) async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
+    await MealLocalDataSourceImpl(db).saveMeal(
+      MealEntryEntity(
+        id: 'a',
+        userId: 'user-1',
+        mealName: 'Kahvaltı',
+        brand: 'Ev yapımı',
+        mealType: MealType.breakfast,
+        capturedAt: DateTime.now(),
+        ingredientsText: 'Yumurta',
+        nutriments: const NutrimentsEntity(energyKcal: 400),
+        calories: 400,
+        aiRawJson: '{}',
+      ),
+    );
 
     await _useTallSurface(tester);
     await tester.pumpWidget(wrap(db));
     await tester.pumpAndSettle();
 
-    expect(
-      tester.getTopLeft(find.byType(WaterCard)).dy,
-      lessThan(tester.getTopLeft(find.text('Hafta')).dy),
-    );
+    expect(find.byType(WeightCard), findsOneWidget);
+    expect(find.byType(MealTile), findsOneWidget);
   });
 
   group('Bugün bölümü', () {
@@ -101,7 +114,7 @@ void main() {
       aiRawJson: '{}',
     );
 
-    testWidgets('başlık, su ve kalori özeti grafiğin üstünde', (tester) async {
+    testWidgets('kalori özeti grafiğin üstünde', (tester) async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
@@ -109,13 +122,9 @@ void main() {
       await tester.pumpWidget(wrap(db));
       await tester.pumpAndSettle();
 
-      final chartTop = tester.getTopLeft(find.text('Hafta')).dy;
-      final heading = find.text('Bugün');
-      expect(heading, findsOneWidget);
-      expect(tester.getTopLeft(heading).dy, lessThan(chartTop));
       expect(
         tester.getTopLeft(find.textContaining('/ 2000 kcal')).dy,
-        lessThan(chartTop),
+        lessThan(tester.getTopLeft(find.text('Hafta')).dy),
       );
     });
 

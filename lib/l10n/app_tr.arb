@@ -457,6 +457,7 @@
   "appVersion": "Sürüm",
   "testCrashReporting": "Crash raporlamayı test et",
   "myMeals": "Öğünlerim",
+  "mealLogTitle": "Öğün günlüğü",
   "mealsLoadError": "Öğünler yüklenemedi.",
   "scoreLabel": "Skor",
   "deleteMealTitle": "Öğünü sil",

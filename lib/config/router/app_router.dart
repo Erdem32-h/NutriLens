@@ -20,6 +20,7 @@ import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/product/presentation/screens/product_detail_screen.dart';
 import '../../features/product/presentation/screens/edit_product_screen.dart';
 import '../../features/scanner/presentation/screens/food_result_screen.dart';
+import '../../features/meals/presentation/screens/meal_log_screen.dart';
 import '../../features/meals/presentation/screens/meals_screen.dart';
 import '../../features/meals/presentation/screens/meal_detail_screen.dart';
 import '../../features/meals/presentation/screens/daily_coach_screen.dart';
@@ -202,6 +203,12 @@ GoRouter createRouter(WidgetRef ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/meals/log',
+        name: RouteNames.mealLog,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const MealLogScreen(),
       ),
       GoRoute(
         path: '/product/:barcode',

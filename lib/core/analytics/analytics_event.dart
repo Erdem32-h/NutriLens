@@ -283,6 +283,9 @@ abstract final class FunnelEvents {
   static const waterGlassAdded = 'water_glass_added';
   static const waterReminderEnabled = 'water_reminder_enabled';
 
+  /// Meal log opened from the daily feed.
+  static const mealLogOpened = 'meal_log_opened';
+
   /// Weight tracking. Never carries the weight itself — health data stays out
   /// of analytics. props: `source` (card|screen)
   static const weightLogged = 'weight_logged';

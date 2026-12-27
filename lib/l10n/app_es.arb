@@ -457,6 +457,7 @@
   "appVersion": "Versión de la App",
   "testCrashReporting": "Probar informe de fallos",
   "myMeals": "Mis Comidas",
+  "mealLogTitle": "Diario de comidas",
   "mealsLoadError": "No se pudieron cargar las comidas.",
   "scoreLabel": "Puntaje",
   "deleteMealTitle": "Eliminar comida",

@@ -457,6 +457,7 @@
   "appVersion": "إصدار التطبيق",
   "testCrashReporting": "اختبار تقارير الأعطال",
   "myMeals": "وجباتي",
+  "mealLogTitle": "سجل الوجبات",
   "mealsLoadError": "تعذر تحميل الوجبات.",
   "scoreLabel": "التقييم",
   "deleteMealTitle": "حذف الوجبة",

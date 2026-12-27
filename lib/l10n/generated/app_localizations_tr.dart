@@ -1236,6 +1236,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get myMeals => 'Öğünlerim';
 
   @override
+  String get mealLogTitle => 'Öğün günlüğü';
+
+  @override
   String get mealsLoadError => 'Öğünler yüklenemedi.';
 
   @override
