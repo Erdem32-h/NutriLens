@@ -55,8 +55,6 @@ class WaterCard extends ConsumerWidget {
                       : null,
                   icon: const Icon(Icons.remove_rounded),
                 ),
-                // The glass row also adds on tap, but nothing says so; this is
-                // the obvious one-tap control a first-time user looks for.
                 FilledButton.tonal(
                   onPressed: () =>
                       addWaterGlass(context, ref, source: 'card_button'),
@@ -68,8 +66,8 @@ class WaterCard extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 4),
-            WaterGlasses(glasses: glasses, goal: goal),
+            const SizedBox(height: 8),
+            WaterGlassRow(glasses: glasses, goal: goal),
             if (met) ...[
               const SizedBox(height: 6),
               Text(
