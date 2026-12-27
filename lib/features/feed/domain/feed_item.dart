@@ -1,0 +1,69 @@
+import '../../fasting/domain/fasting_session.dart';
+import '../../meals/domain/entities/meal_entry_entity.dart';
+import '../../water/domain/water_day.dart';
+
+/// Days shown in the feed, today included. Older records live in the meal log.
+const feedDayCount = 30;
+
+/// One thing the user did, placed on the feed at [at].
+sealed class FeedItem {
+  DateTime get at;
+}
+
+final class MealFeedItem extends FeedItem {
+  final MealEntryEntity meal;
+  MealFeedItem(this.meal);
+
+  @override
+  DateTime get at => meal.capturedAt;
+}
+
+/// A whole day of water: the log keeps one row per day, not one per glass.
+final class WaterFeedItem extends FeedItem {
+  final WaterDay water;
+  WaterFeedItem(this.water);
+
+  @override
+  DateTime get at => water.lastGlassAt!;
+}
+
+final class FastingFeedItem extends FeedItem {
+  final FastingSession session;
+
+  @override
+  final DateTime at;
+
+  FastingFeedItem(this.session, this.at);
+}
+
+typedef FeedDay = ({DateTime date, List<FeedItem> items});
+
+/// Newest day and newest item first. Days with nothing are left out.
+List<FeedDay> buildFeed({
+  required DateTime now,
+  required List<MealEntryEntity> meals,
+  List<WaterDay> waterDays = const [],
+  FastingSession? activeFast,
+  List<FastingSession> fastHistory = const [],
+}) {
+  // Calendar arithmetic, not Duration: a DST day is not 24 hours long.
+  final first = DateTime(now.year, now.month, now.day - (feedDayCount - 1));
+  final items = <FeedItem>[
+    for (final meal in meals) MealFeedItem(meal),
+    for (final water in waterDays)
+      if (water.glasses > 0 && water.lastGlassAt != null) WaterFeedItem(water),
+    // A running fast belongs to today however long ago it started.
+    if (activeFast != null) FastingFeedItem(activeFast, now),
+    for (final fast in fastHistory)
+      if (fast.endedAt case final end? when fast.id != activeFast?.id)
+        FastingFeedItem(fast, end),
+  ]..removeWhere((item) => item.at.isBefore(first));
+  items.sort((a, b) => b.at.compareTo(a.at));
+
+  final byDay = <DateTime, List<FeedItem>>{};
+  for (final item in items) {
+    final local = item.at.toLocal();
+    (byDay[DateTime(local.year, local.month, local.day)] ??= []).add(item);
+  }
+  return [for (final e in byDay.entries) (date: e.key, items: e.value)];
+}
