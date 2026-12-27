@@ -3069,9 +3069,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthSafetyChange => 'Change my answer';
 
   @override
-  String get quickAddTitle => 'Add without a photo';
-
-  @override
   String get quickAddTextAction =>
       'What did you eat? Type it, we\'ll work it out';
 

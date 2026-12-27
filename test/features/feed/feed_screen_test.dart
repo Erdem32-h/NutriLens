@@ -245,31 +245,33 @@ void main() {
     expect(opacity(), 1);
   });
 
-  testWidgets('boş akıştaki buton taramayı AI modunda açar', (tester) async {
-    final router = GoRouter(
-      routes: [
-        GoRoute(path: '/', builder: (_, _) => const FeedScreen()),
-        GoRoute(
-          path: '/scanner',
-          name: RouteNames.scanner,
-          builder: (_, _) => const Text('tarayici'),
-        ),
-      ],
-    );
-    await tester.binding.setSurfaceSize(const Size(800, 1800));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(wrap(db, router: router));
-    await tester.pumpAndSettle();
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(FeedScreen)),
-    );
+  for (final key in ['feed-scan-food', 'quick-add-camera']) {
+    testWidgets('$key taramayı AI modunda açar', (tester) async {
+      final router = GoRouter(
+        routes: [
+          GoRoute(path: '/', builder: (_, _) => const FeedScreen()),
+          GoRoute(
+            path: '/scanner',
+            name: RouteNames.scanner,
+            builder: (_, _) => const Text('tarayici'),
+          ),
+        ],
+      );
+      await tester.binding.setSurfaceSize(const Size(800, 1800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(wrap(db, router: router));
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(FeedScreen)),
+      );
 
-    await tester.tap(find.byKey(const ValueKey('feed-scan-food')));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.pumpAndSettle();
 
-    expect(find.text('tarayici'), findsOneWidget);
-    expect(container.read(pendingScannerModeProvider), 1);
-  });
+      expect(find.text('tarayici'), findsOneWidget);
+      expect(container.read(pendingScannerModeProvider), 1);
+    });
+  }
 
   testWidgets('veri yokken boş durum', (tester) async {
     await pumpFeed(tester, db);

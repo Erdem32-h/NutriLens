@@ -3088,9 +3088,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get healthSafetyChange => 'Alterar minha resposta';
 
   @override
-  String get quickAddTitle => 'Adicionar sem foto';
-
-  @override
   String get quickAddTextAction => 'O que você comeu? Escreva e nós calculamos';
 
   @override

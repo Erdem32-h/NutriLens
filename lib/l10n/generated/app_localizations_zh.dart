@@ -2934,9 +2934,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthSafetyChange => '更改我的回答';
 
   @override
-  String get quickAddTitle => '不拍照添加';
-
-  @override
   String get quickAddTextAction => '吃了什么？写下来，我们来计算';
 
   @override

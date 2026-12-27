@@ -5576,12 +5576,6 @@ abstract class AppLocalizations {
   /// **'Cevabımı değiştir'**
   String get healthSafetyChange;
 
-  /// No description provided for @quickAddTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Fotoğrafsız ekle'**
-  String get quickAddTitle;
-
   /// No description provided for @quickAddTextAction.
   ///
   /// In tr, this message translates to:

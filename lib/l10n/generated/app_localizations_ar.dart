@@ -3048,9 +3048,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get healthSafetyChange => 'تغيير إجابتي';
 
   @override
-  String get quickAddTitle => 'إضافة بدون صورة';
-
-  @override
   String get quickAddTextAction => 'ماذا أكلت؟ اكتبه وسنحسبه';
 
   @override

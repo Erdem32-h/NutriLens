@@ -3071,9 +3071,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get healthSafetyChange => 'Cevabımı değiştir';
 
   @override
-  String get quickAddTitle => 'Fotoğrafsız ekle';
-
-  @override
   String get quickAddTextAction => 'Ne yedin? Yaz, hesaplayalım';
 
   @override
