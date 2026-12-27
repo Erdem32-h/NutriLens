@@ -101,6 +101,18 @@ void main() {
     expect(feed.first.items.single.at, DateTime(2026, 12, 27, 14, 20));
   });
 
+  // Widget taps are queued and written later, with the flush time.
+  test('su kaydın kendi gününe düşer, yazıldığı güne değil', () {
+    final feed = buildFeed(
+      now: now,
+      meals: [meal(DateTime(2026, 12, 26, 9))],
+      waterDays: [water(26, last: DateTime(2026, 12, 27, 8))],
+    );
+    expect(feed.single.date, DateTime(2026, 12, 26));
+    final row = feed.single.items.last as WaterFeedItem;
+    expect(row.hasTime, isFalse);
+  });
+
   test('aktif oruç bugünde, tekrarlanmaz', () {
     final active = fast('a', DateTime(2026, 12, 26, 20));
     final feed = buildFeed(

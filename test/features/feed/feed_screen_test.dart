@@ -8,6 +8,9 @@ import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/session/app_session.dart';
 import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
+import 'package:nutrilens/features/fasting/domain/fasting_session.dart';
+import 'package:nutrilens/features/feed/domain/feed_item.dart';
+import 'package:nutrilens/features/feed/presentation/providers/feed_provider.dart';
 import 'package:nutrilens/features/feed/presentation/screens/feed_screen.dart';
 import 'package:nutrilens/features/feed/presentation/widgets/feed_summary_strip.dart';
 import 'package:nutrilens/features/feed/presentation/widgets/feed_tile.dart';
@@ -118,6 +121,76 @@ void main() {
     await pumpFeed(tester, db);
 
     expect(find.byType(FeedTile), findsOneWidget);
+  });
+
+  testWidgets('30 günde 100 öğünden fazlası da akışta', (tester) async {
+    final now = DateTime.now();
+    final meals = MealLocalDataSourceImpl(db);
+    for (var i = 0; i < 100; i++) {
+      await meals.saveMeal(meal('n$i', now));
+    }
+    await meals.saveMeal(
+      meal('old', DateTime(now.year, now.month, now.day - 20, 12)),
+    );
+
+    await pumpFeed(tester, db);
+
+    final feed = await ProviderScope.containerOf(
+      tester.element(find.byType(FeedScreen)),
+    ).read(feedProvider.future);
+    expect(feed, hasLength(2));
+  });
+
+  testWidgets('aşağı çekince su kartı yeniden okur', (tester) async {
+    await pumpFeed(tester, db);
+    // Written behind the providers' back, like midnight passing.
+    await WaterLocalDataSourceImpl(
+      db,
+    ).addGlass(userId: 'user-1', now: DateTime.now(), goal: 8);
+
+    await tester.fling(
+      find.byType(CustomScrollView),
+      const Offset(0, 600),
+      1000,
+    );
+    await tester.pumpAndSettle();
+
+    // The card itself, not the feed row below it.
+    expect(
+      find.descendant(
+        of: find.byType(WaterCard),
+        matching: find.textContaining('1 / '),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  // The fasting card counts live; a frozen copy under it would disagree.
+  testWidgets('aktif oruç satırında donmuş süre yok', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('tr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: FeedTile(
+            item: FastingFeedItem(
+              FastingSession(
+                id: 'a',
+                userId: 'user-1',
+                startedAt: DateTime.now().subtract(const Duration(hours: 2)),
+                targetMinutes: 960,
+              ),
+              DateTime.now(),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Geçen'), findsNothing);
   });
 
   testWidgets('veri yokken boş durum', (tester) async {

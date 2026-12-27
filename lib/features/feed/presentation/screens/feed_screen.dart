@@ -15,6 +15,7 @@ import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../meals/presentation/widgets/quick_add_meal_card.dart';
 import '../../../ramadan/presentation/widgets/ramadan_countdown_card.dart';
 import '../../../ramadan/presentation/widgets/ramadan_offer_card.dart';
+import '../../../water/presentation/providers/water_provider.dart';
 import '../../../water/presentation/widgets/water_card.dart';
 import '../../domain/feed_item.dart';
 import '../providers/feed_provider.dart';
@@ -40,6 +41,7 @@ class FeedScreen extends ConsumerWidget {
           ref.invalidate(mealsProvider);
           ref.invalidate(todayCalorieTotalProvider);
           ref.invalidate(todayActivityProvider);
+          ref.invalidate(waterTodayProvider);
           ref.invalidate(feedProvider);
         },
         child: CustomScrollView(

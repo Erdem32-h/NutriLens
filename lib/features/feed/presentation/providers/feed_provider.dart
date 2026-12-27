@@ -13,24 +13,30 @@ final feedProvider = FutureProvider<List<FeedDay>>((ref) async {
   final userId = ref.watch(effectiveUserIdProvider);
   if (userId == null) return const [];
   final waterStore = ref.watch(waterLocalDataSourceProvider);
-  final mealsFuture = ref.watch(mealsProvider.future);
+  // Watched only to rebuild on meal changes: the list stops at 100 rows.
+  final mealsChanged = ref.watch(mealsProvider.future);
+  final mealStore = ref.watch(mealLocalDataSourceProvider);
   final waterToday = ref.watch(waterTodayProvider.future);
   final activeFast = ref.watch(activeFastProvider.future);
   final fastHistory = ref.watch(fastingHistoryProvider.future);
 
   final now = DateTime.now();
+  final first = DateTime(now.year, now.month, now.day - (feedDayCount - 1));
   await waterToday;
+  await mealsChanged;
   final waterDays = await waterStore.getRange(
     userId: userId,
-    fromDay: waterDayKey(
-      DateTime(now.year, now.month, now.day - (feedDayCount - 1)),
-    ),
+    fromDay: waterDayKey(first),
     toDay: waterDayKey(now),
   );
 
   return buildFeed(
     now: now,
-    meals: await mealsFuture,
+    meals: await mealStore.getMealsInRange(
+      userId: userId,
+      from: first,
+      to: DateTime(now.year, now.month, now.day + 1),
+    ),
     waterDays: waterDays,
     activeFast: await activeFast,
     fastHistory: await fastHistory,

@@ -25,14 +25,17 @@ class FeedTile extends StatelessWidget {
         icon: Icons.water_drop_rounded,
         title: l10n.waterTitle,
         detail: l10n.waterGlassesProgress(water.glasses, water.goalGlasses),
-        at: item.at,
+        at: (item as WaterFeedItem).hasTime ? item.at : null,
         route: RouteNames.water,
       ),
       FastingFeedItem(:final session, :final at) => _EventRow(
         icon: Icons.timer_outlined,
         title: l10n.fastingTitle,
-        detail: l10n.fastingElapsed(_hoursMinutes(session.elapsed(at))),
-        at: at,
+        // A running fast shows its start: the card above counts it live.
+        detail: session.endedAt == null
+            ? null
+            : l10n.fastingElapsed(_hoursMinutes(session.elapsed(at))),
+        at: session.endedAt ?? session.startedAt,
         route: RouteNames.fasting,
       ),
     };
@@ -45,8 +48,8 @@ class FeedTile extends StatelessWidget {
 class _EventRow extends StatelessWidget {
   final IconData icon;
   final String title;
-  final String detail;
-  final DateTime at;
+  final String? detail;
+  final DateTime? at;
   final String route;
 
   const _EventRow({
@@ -60,9 +63,11 @@ class _EventRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final time = DateFormat.Hm(
-      Localizations.localeOf(context).toString(),
-    ).format(at.toLocal());
+    final time = at == null
+        ? null
+        : DateFormat.Hm(
+            Localizations.localeOf(context).toString(),
+          ).format(at!.toLocal());
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -89,14 +94,16 @@ class _EventRow extends StatelessWidget {
                         fontSize: 15,
                       ),
                     ),
-                    Text(
-                      detail,
-                      style: TextStyle(color: colors.textMuted, fontSize: 12),
-                    ),
+                    if (detail case final text?)
+                      Text(
+                        text,
+                        style: TextStyle(color: colors.textMuted, fontSize: 12),
+                      ),
                   ],
                 ),
               ),
-              Text(time, style: TextStyle(color: colors.textMuted)),
+              if (time != null)
+                Text(time, style: TextStyle(color: colors.textMuted)),
             ],
           ),
         ),

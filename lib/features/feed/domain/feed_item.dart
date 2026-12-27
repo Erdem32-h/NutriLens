@@ -23,8 +23,13 @@ final class WaterFeedItem extends FeedItem {
   final WaterDay water;
   WaterFeedItem(this.water);
 
+  /// False when the glasses were written later than their day (queued widget
+  /// taps): the stored time then says nothing about when they were drunk.
+  bool get hasTime => waterDayKey(water.lastGlassAt!) == water.day;
+
+  /// The row's own day decides where it goes, never the write time.
   @override
-  DateTime get at => water.lastGlassAt!;
+  DateTime get at => hasTime ? water.lastGlassAt! : DateTime.parse(water.day);
 }
 
 final class FastingFeedItem extends FeedItem {
