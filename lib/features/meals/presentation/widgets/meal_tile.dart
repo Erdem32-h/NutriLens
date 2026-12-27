@@ -15,6 +15,7 @@ import '../../domain/entities/meal_entry_entity.dart';
 import '../meal_actions.dart';
 import '../meal_display.dart';
 
+/// One meal in the full list. The day is in the header above it.
 class MealTile extends ConsumerWidget {
   final MealEntryEntity meal;
 
@@ -25,7 +26,7 @@ class MealTile extends ConsumerWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     final time = DateFormat(
-      'dd MMM HH:mm',
+      'HH:mm',
       Localizations.localeOf(context).toString(),
     ).format(meal.capturedAt);
     final shownHp = meal.hpScore != null

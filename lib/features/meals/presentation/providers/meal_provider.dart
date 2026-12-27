@@ -69,7 +69,7 @@ final mealsProvider = FutureProvider<List<MealEntryEntity>>((ref) async {
 /// caloriePeriodProvider/calorieOffsetProvider) bilerek bağımsızdır:
 /// kullanıcı grafikte Ay/Yıl sekmesine geçse bile bu satır her zaman
 /// BUGÜNÜ gösterir. Diğer meal-mutasyon noktalarıyla aynı elle-invalidate
-/// deseni izlenir (bkz. bu dosyadaki + meal_log_screen.dart + profile_screen.dart
+/// deseni izlenir (bkz. bu dosyadaki + all_meals_screen.dart + profile_screen.dart
 /// içindeki mealsProvider/calorieChartDataProvider invalidate çağrıları) —
 /// provider zincirini watch üzerinden kurmak yerine.
 final todayCalorieTotalProvider = FutureProvider<double>((ref) async {

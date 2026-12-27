@@ -12,6 +12,7 @@ import '../../../../core/widgets/cozy_tile.dart';
 import '../../../../core/widgets/update_banner.dart';
 import '../../../activity/presentation/providers/activity_provider.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
+import '../../../meals/presentation/meal_display.dart';
 import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../meals/presentation/widgets/quick_add_meal_card.dart';
 import '../../../ramadan/presentation/widgets/ramadan_countdown_card.dart';
@@ -89,7 +90,7 @@ class FeedScreen extends ConsumerWidget {
                   child: CozyTile(
                     tint: context.colors.cozy.lilac,
                     icon: Icons.menu_book_rounded,
-                    title: l10n.mealLogTitle,
+                    title: l10n.allMeals,
                     subtitle: l10n.mealLogSubtitle,
                     onTap: () => context.pushNamed(RouteNames.mealLog),
                   ),
@@ -120,23 +121,13 @@ class _DaySliver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final now = DateTime.now();
-    final label = day.date == DateTime(now.year, now.month, now.day)
-        ? l10n.todayTitle
-        : day.date == DateTime(now.year, now.month, now.day - 1)
-        ? l10n.feedYesterday
-        : DateFormat.MMMMEEEEd(
-            Localizations.localeOf(context).toLanguageTag(),
-          ).format(day.date);
-
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 10, 20, 8),
             child: Text(
-              label,
+              dayLabel(context, day.date),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,

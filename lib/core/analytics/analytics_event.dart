@@ -283,7 +283,7 @@ abstract final class FunnelEvents {
   static const waterGlassAdded = 'water_glass_added';
   static const waterReminderEnabled = 'water_reminder_enabled';
 
-  /// Meal log opened from the daily feed.
+  /// The full meal list opened. Before the trends tab this was the diary page.
   static const mealLogOpened = 'meal_log_opened';
 
   /// Trends tab opened.

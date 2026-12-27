@@ -1,5 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 
+import '../../../core/extensions/l10n_extension.dart';
 import '../domain/entities/meal_entry_entity.dart';
 import '../domain/services/meal_defaults.dart';
 
@@ -47,4 +50,19 @@ String displayMealBrand(AppLocalizations l10n, String brand) {
     return l10n.mealBrandHomemade;
   }
   return brand;
+}
+
+/// "Today", "Yesterday", or the weekday and date of [day]; the year only when
+/// it is not this one.
+String dayLabel(BuildContext context, DateTime day, {DateTime? now}) {
+  final today = now ?? DateTime.now();
+  final l10n = context.l10n;
+  if (DateUtils.isSameDay(day, today)) return l10n.todayTitle;
+  final yesterday = DateTime(today.year, today.month, today.day - 1);
+  if (DateUtils.isSameDay(day, yesterday)) return l10n.feedYesterday;
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  final format = day.year == today.year
+      ? DateFormat.MMMMEEEEd(locale)
+      : DateFormat.yMMMMEEEEd(locale);
+  return format.format(day);
 }

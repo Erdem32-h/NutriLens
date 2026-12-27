@@ -1244,9 +1244,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get myMeals => 'Minhas Refeições';
 
   @override
-  String get mealLogTitle => 'Diário de refeições';
-
-  @override
   String get productsTitle => 'Produtos';
 
   @override
