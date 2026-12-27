@@ -224,12 +224,12 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     }
   }
 
-  // Tab order: 0 feed · 1 products · 2 scanner (center) · 3 favorites · 4 profile
+  // Tab order: 0 feed · 1 products · 2 scanner (center) · 3 trends · 4 profile
   static const _paths = [
     '/meals',
     '/products',
     '/scanner',
-    '/favorites',
+    '/trends',
     '/profile',
   ];
 
@@ -264,7 +264,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         mealsLabel: l10n.feedTitle,
         productsLabel: l10n.productsTitle,
         scannerLabel: l10n.scanner,
-        favoritesLabel: l10n.favorites,
+        trendsLabel: l10n.trendsTitle,
         profileLabel: l10n.profile,
       ),
     );

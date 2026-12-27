@@ -85,7 +85,7 @@ class WeightController {
     }
   }
 
-  /// [source]: `card` | `screen`.
+  /// [source]: `screen`.
   Future<void> log(
     double weightKg,
     WeightReminderCopy copy, {

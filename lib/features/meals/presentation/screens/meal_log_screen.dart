@@ -8,22 +8,15 @@ import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/cozy_tile.dart';
 import '../../../activity/presentation/providers/activity_provider.dart';
 import '../../../activity/presentation/widgets/activity_card.dart';
-import '../../../nutrient_guide/presentation/widgets/nutrient_guide_entry_tile.dart';
 import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
-import '../../../weight/presentation/widgets/weight_card.dart';
-import '../providers/meal_chart_provider.dart';
 import '../providers/meal_provider.dart';
-import '../widgets/calorie_insights.dart';
 import '../widgets/daily_target_summary.dart';
 import '../widgets/meal_sync_banner.dart';
 import '../widgets/meal_tile.dart';
-import '../widgets/weekly_summary_card.dart';
 
-/// Everything about meals that the daily feed leaves out: targets, charts,
-/// the full list and the PDF report.
+/// Today's target and activity, then every logged meal.
 class MealLogScreen extends ConsumerStatefulWidget {
   const MealLogScreen({super.key});
 
@@ -51,7 +44,6 @@ class _MealLogScreenState extends ConsumerState<MealLogScreen> {
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(mealsProvider);
-          ref.invalidate(calorieChartDataProvider);
           ref.invalidate(todayCalorieTotalProvider);
           ref.invalidate(todayActivityProvider);
         },
@@ -67,29 +59,9 @@ class _MealLogScreenState extends ConsumerState<MealLogScreen> {
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: WeightCard(),
-              ),
-            ),
-            // CozyTile carries its own 20px side margin.
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.only(bottom: 12),
-                child: NutrientGuideEntryTile(),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-                child: CalorieInsights(),
-              ),
-            ),
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
                 child: ActivityCard(),
               ),
             ),
-            const SliverToBoxAdapter(child: WeeklySummaryCard()),
             mealsAsync.when(
               data: (meals) {
                 if (meals.isEmpty) {
@@ -102,18 +74,6 @@ class _MealLogScreenState extends ConsumerState<MealLogScreen> {
                 // device — an empty list has nothing to sell sync on.
                 return SliverMainAxisGroup(
                   slivers: [
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 12, bottom: 12),
-                        child: CozyTile(
-                          tint: colors.cozy.lilac,
-                          icon: Icons.picture_as_pdf_rounded,
-                          title: context.l10n.dietReportTitle,
-                          subtitle: context.l10n.dietReportSubtitle,
-                          onTap: () => context.pushNamed(RouteNames.dietReport),
-                        ),
-                      ),
-                    ),
                     const SliverToBoxAdapter(child: MealSyncBanner()),
                     SliverList.separated(
                       itemCount: meals.length,

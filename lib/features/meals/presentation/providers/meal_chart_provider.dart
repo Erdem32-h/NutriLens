@@ -8,7 +8,7 @@ import '../../domain/entities/calorie_chart_data.dart';
 import '../../domain/services/calorie_chart_aggregator.dart';
 import 'meal_provider.dart';
 
-/// Seçili zaman dilimi sekmesi (Gün/Hafta/Ay/Yıl).
+/// Seçili zaman dilimi sekmesi (Hafta/Ay/Yıl).
 final caloriePeriodProvider = StateProvider<CaloriePeriod>(
   (ref) => CaloriePeriod.week,
 );

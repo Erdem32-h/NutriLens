@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/constants/macro_reference_constants.dart';
 
-enum CaloriePeriod { day, week, month, year }
+enum CaloriePeriod { week, month, year }
 
 class CalorieBucket extends Equatable {
   final double kcal;

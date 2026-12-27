@@ -20,7 +20,6 @@ class CaloriePeriodSelector extends ConsumerWidget {
     final offset = ref.watch(calorieOffsetProvider);
 
     String labelFor(CaloriePeriod p) => switch (p) {
-      CaloriePeriod.day => l10n.caloriePeriodDay,
       CaloriePeriod.week => l10n.caloriePeriodWeek,
       CaloriePeriod.month => l10n.caloriePeriodMonth,
       CaloriePeriod.year => l10n.caloriePeriodYear,
@@ -78,16 +77,19 @@ class CaloriePeriodSelector extends ConsumerWidget {
               onPressed: () =>
                   ref.read(calorieOffsetProvider.notifier).state = offset + 1,
             ),
-            GestureDetector(
-              onTap: offset == 0
-                  ? null
-                  : () => ref.read(calorieOffsetProvider.notifier).state = 0,
-              child: Text(
-                _rangeLabel(context, period, offset),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: offset == 0 ? colors.textPrimary : colors.primary,
+            Flexible(
+              child: GestureDetector(
+                onTap: offset == 0
+                    ? null
+                    : () => ref.read(calorieOffsetProvider.notifier).state = 0,
+                child: Text(
+                  _rangeLabel(context, period, offset),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: offset == 0 ? colors.textPrimary : colors.primary,
+                  ),
                 ),
               ),
             ),
@@ -119,8 +121,6 @@ class CaloriePeriodSelector extends ConsumerWidget {
       DateTime.now(),
     );
     switch (period) {
-      case CaloriePeriod.day:
-        return DateFormat('d MMMM', locale).format(range.start);
       case CaloriePeriod.week:
         final end = range.end.subtract(const Duration(days: 1));
         final fmt = DateFormat('d MMM', locale);

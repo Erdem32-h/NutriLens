@@ -286,8 +286,11 @@ abstract final class FunnelEvents {
   /// Meal log opened from the daily feed.
   static const mealLogOpened = 'meal_log_opened';
 
+  /// Trends tab opened.
+  static const trendsOpened = 'trends_opened';
+
   /// Weight tracking. Never carries the weight itself — health data stays out
-  /// of analytics. props: `source` (card|screen)
+  /// of analytics. props: `source` (screen)
   static const weightLogged = 'weight_logged';
   static const weightReminderEnabled = 'weight_reminder_enabled';
 

@@ -1242,6 +1242,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get productsTitle => 'Ürünler';
 
   @override
+  String get trendsTitle => 'Trendler';
+
+  @override
+  String get allMeals => 'Tüm öğünler';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value bardak';
+  }
+
+  @override
+  String get trendsNoRecord => 'Bu dönemde kayıt yok';
+
+  @override
+  String trendsWeightChange(String change) {
+    return 'Bu dönemde $change kg';
+  }
+
+  @override
   String get feedTitle => 'Akışım';
 
   @override
@@ -1393,9 +1412,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mealTypeSnack => 'Ara Öğün';
 
   @override
-  String get caloriePeriodDay => 'Gün';
-
-  @override
   String get caloriePeriodWeek => 'Hafta';
 
   @override
@@ -1427,9 +1443,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => 'Günlük ortalama';
-
-  @override
-  String get calorieCardTotal => 'Toplam';
 
   @override
   String get mealBrandHomemade => 'Ev yapımı';

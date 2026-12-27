@@ -38,6 +38,7 @@ import '../../features/nutrient_guide/presentation/screens/nutrient_detail_scree
 import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen.dart';
 import '../../features/comparison/presentation/screens/comparison_screen.dart';
 import '../../features/shopping/presentation/screens/shopping_list_screen.dart';
+import '../../features/trends/presentation/screens/trends_screen.dart';
 import '../../features/water/presentation/screens/water_screen.dart';
 import '../../features/weight/presentation/screens/weight_screen.dart';
 import '../../features/fasting/presentation/screens/fasting_screen.dart';
@@ -173,6 +174,11 @@ GoRouter createRouter(WidgetRef ref) {
             path: '/meals',
             name: RouteNames.meals,
             builder: (context, state) => const FeedScreen(),
+          ),
+          GoRoute(
+            path: '/trends',
+            name: RouteNames.trends,
+            builder: (context, state) => const TrendsScreen(),
           ),
           GoRoute(
             path: '/profile',

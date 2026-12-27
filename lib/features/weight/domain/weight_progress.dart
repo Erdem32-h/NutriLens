@@ -68,6 +68,32 @@ double? weightChange(List<WeightEntry> entries, DateTime now, {int days = 30}) {
   return recent.last.weightKg - recent.first.weightKg;
 }
 
+/// Change between the first and last entry from [from] up to, not including,
+/// [to]; null with fewer than two entries there.
+double? weightChangeBetween(
+  List<WeightEntry> entries,
+  DateTime from,
+  DateTime to,
+) {
+  final inRange = weightEntriesBetween(entries, from, to);
+  if (inRange.length < 2) return null;
+  return inRange.last.weightKg - inRange.first.weightKg;
+}
+
+/// Entries from [from] up to, not including, [to].
+List<WeightEntry> weightEntriesBetween(
+  List<WeightEntry> entries,
+  DateTime from,
+  DateTime to,
+) {
+  final first = waterDayKey(from);
+  final end = waterDayKey(to);
+  return [
+    for (final e in entries)
+      if (e.day.compareTo(first) >= 0 && e.day.compareTo(end) < 0) e,
+  ];
+}
+
 List<WeightEntry> weightEntriesSince(
   List<WeightEntry> entries,
   DateTime now,

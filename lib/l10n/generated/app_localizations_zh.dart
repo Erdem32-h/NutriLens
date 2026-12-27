@@ -1196,6 +1196,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get productsTitle => '产品';
 
   @override
+  String get trendsTitle => '趋势';
+
+  @override
+  String get allMeals => '全部餐食';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value 杯';
+  }
+
+  @override
+  String get trendsNoRecord => '该时段暂无记录';
+
+  @override
+  String trendsWeightChange(String change) {
+    return '该时段 $change 公斤';
+  }
+
+  @override
   String get feedTitle => '我的动态';
 
   @override
@@ -1342,9 +1361,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealTypeSnack => '零食 / 加餐';
 
   @override
-  String get caloriePeriodDay => '日';
-
-  @override
   String get caloriePeriodWeek => '周';
 
   @override
@@ -1376,9 +1392,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => '每日平均';
-
-  @override
-  String get calorieCardTotal => '总计';
 
   @override
   String get mealBrandHomemade => '自制';

@@ -11,12 +11,9 @@ import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dar
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
 import 'package:nutrilens/features/meals/presentation/screens/meal_log_screen.dart';
-import 'package:nutrilens/features/meals/presentation/widgets/calorie_stacked_bar_chart.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
-import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
 import 'package:nutrilens/features/meals/presentation/widgets/meal_tile.dart';
-import 'package:nutrilens/features/weight/presentation/widgets/weight_card.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -58,8 +55,8 @@ Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
   ),
 );
 
-/// The chart sits below several cards, so on the default 800×600 surface the
-/// lazy list never builds it. These tests are about order and content, not
+/// The list sits below several cards, so on the default 800×600 surface it is
+/// never built. These tests are about order and content, not
 /// about what fits on one screen.
 Future<void> _useTallSurface(WidgetTester tester) async {
   await tester.binding.setSurfaceSize(const Size(800, 1800));
@@ -72,7 +69,7 @@ void main() {
     _prefs = await SharedPreferences.getInstance();
   });
 
-  testWidgets('günlükte kilo kartı ve öğün listesi var', (tester) async {
+  testWidgets('günlükte öğün listesi var', (tester) async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
     await MealLocalDataSourceImpl(db).saveMeal(
@@ -94,7 +91,6 @@ void main() {
     await tester.pumpWidget(wrap(db));
     await tester.pumpAndSettle();
 
-    expect(find.byType(WeightCard), findsOneWidget);
     expect(find.byType(MealTile), findsOneWidget);
   });
 
@@ -113,20 +109,6 @@ void main() {
       confidence: 0.8,
       aiRawJson: '{}',
     );
-
-    testWidgets('kalori özeti grafiğin üstünde', (tester) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-
-      expect(
-        tester.getTopLeft(find.textContaining('/ 2000 kcal')).dy,
-        lessThan(tester.getTopLeft(find.text('Hafta')).dy),
-      );
-    });
 
     testWidgets('bugünkü öğün sayısı ve kalori görünür', (tester) async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -209,154 +191,5 @@ void main() {
 
       expect(find.byKey(const ValueKey('today-add-meal')), findsNothing);
     });
-  });
-
-  testWidgets('boş veri: dönem seçici + boş mesaj görünür', (tester) async {
-    final db = AppDatabase.forTesting(NativeDatabase.memory());
-    addTearDown(db.close);
-
-    await _useTallSurface(tester);
-    await tester.pumpWidget(wrap(db));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Hafta'), findsOneWidget); // varsayılan sekme
-    expect(find.text('Bu dönemde kayıtlı öğün yok'), findsOneWidget);
-  });
-
-  testWidgets(
-    'dönem sekmesi değişirken grafik spinner\'a çökmez (layout zıplaması)',
-    (tester) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      await MealLocalDataSourceImpl(db).saveMeal(
-        MealEntryEntity(
-          id: 'today',
-          userId: 'user-1',
-          mealName: 'Kahvaltı',
-          brand: 'Ev yapımı',
-          mealType: MealType.breakfast,
-          capturedAt: DateTime.now(),
-          ingredientsText: 'Yumurta, peynir',
-          nutriments: const NutrimentsEntity(energyKcal: 400, proteins: 20),
-          calories: 400,
-          hpScore: 82,
-          confidence: 0.8,
-          aiRawJson: '{"food_name":"omelet"}',
-        ),
-      );
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-      expect(find.byType(CalorieStackedBarChart), findsOneWidget);
-
-      // Sekme değişimi calorieChartDataProvider'ı yeniden yükletir. Yeni veri
-      // gelene kadarki ara karede grafik yerine spinner gelirse tüm bölüm
-      // ~40px'e çöker ve alttaki öğün listesi yukarı zıplar — kullanıcı bug'ı.
-      // Ara kareyi görmek için pumpAndSettle DEĞİL tek pump kullanılır.
-      await tester.ensureVisible(find.text('Gün'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Gün'));
-      await tester.pump();
-
-      expect(
-        find.byType(CircularProgressIndicator),
-        findsNothing,
-        reason: 'geçiş sırasında grafik spinner\'a çöküp listeyi zıplatmamalı',
-      );
-      expect(find.byType(CalorieStackedBarChart), findsOneWidget);
-
-      // Yeni dönemin verisi gelince de grafik yerinde kalmalı (bugünün öğünü
-      // Gün görünümünde de var).
-      await tester.pumpAndSettle();
-      expect(find.byType(CalorieStackedBarChart), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'metrics yokken (personalDailyCaloriesProvider null) grafiğe hedef '
-    'geçirilmez — ~607 canlı kullanıcının varsayılan görünümü budur',
-    (tester) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      await MealLocalDataSourceImpl(db).saveMeal(
-        MealEntryEntity(
-          id: 'today',
-          userId: 'user-1',
-          mealName: 'Kahvaltı',
-          brand: 'Ev yapımı',
-          mealType: MealType.breakfast,
-          capturedAt: DateTime.now(),
-          ingredientsText: 'Yumurta, peynir',
-          nutriments: const NutrimentsEntity(energyKcal: 400, proteins: 20),
-          calories: 400,
-          hpScore: 82,
-          confidence: 0.8,
-          aiRawJson: '{"food_name":"omelet"}',
-        ),
-      );
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-
-      final chart = tester.widget<CalorieStackedBarChart>(
-        find.byType(CalorieStackedBarChart),
-      );
-      expect(chart.targetKcal, isNull);
-    },
-  );
-
-  testWidgets('metrics varken Hafta/Ay sekmesinde grafiğe hedef geçirilir, Gün '
-      'sekmesinde geçirilmez (kova birimi günlük değil)', (tester) async {
-    final db = AppDatabase.forTesting(NativeDatabase.memory());
-    addTearDown(db.close);
-    await MealLocalDataSourceImpl(db).saveMeal(
-      MealEntryEntity(
-        id: 'today',
-        userId: 'user-1',
-        mealName: 'Kahvaltı',
-        brand: 'Ev yapımı',
-        mealType: MealType.breakfast,
-        capturedAt: DateTime.now(),
-        ingredientsText: 'Yumurta, peynir',
-        nutriments: const NutrimentsEntity(energyKcal: 400, proteins: 20),
-        calories: 400,
-        hpScore: 82,
-        confidence: 0.8,
-        aiRawJson: '{"food_name":"omelet"}',
-      ),
-    );
-
-    await _useTallSurface(tester);
-    await tester.pumpWidget(
-      wrap(
-        db,
-        extraOverrides: [personalDailyCaloriesProvider.overrideWithValue(1800)],
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    // Hafta = varsayılan sekme.
-    var chart = tester.widget<CalorieStackedBarChart>(
-      find.byType(CalorieStackedBarChart),
-    );
-    expect(chart.targetKcal, 1800);
-
-    await tester.ensureVisible(find.text('Gün'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Gün'));
-    await tester.pumpAndSettle();
-
-    chart = tester.widget<CalorieStackedBarChart>(
-      find.byType(CalorieStackedBarChart),
-    );
-    expect(
-      chart.targetKcal,
-      isNull,
-      reason:
-          'Gün periyodu öğün tipine göre kovalanır — günlük hedef çizgisi '
-          'anlamsızdır',
-    );
   });
 }

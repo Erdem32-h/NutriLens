@@ -10,6 +10,7 @@ abstract final class RouteNames {
   static const String scanner = 'scanner';
   static const String products = 'products';
   static const String meals = 'meals';
+  static const String trends = 'trends';
   static const String profile = 'profile';
 
   // Product

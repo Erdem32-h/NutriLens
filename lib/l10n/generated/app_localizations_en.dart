@@ -1239,6 +1239,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productsTitle => 'Products';
 
   @override
+  String get trendsTitle => 'Trends';
+
+  @override
+  String get allMeals => 'All meals';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value glasses';
+  }
+
+  @override
+  String get trendsNoRecord => 'No records in this period';
+
+  @override
+  String trendsWeightChange(String change) {
+    return '$change kg this period';
+  }
+
+  @override
   String get feedTitle => 'My feed';
 
   @override
@@ -1390,9 +1409,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealTypeSnack => 'Snack';
 
   @override
-  String get caloriePeriodDay => 'Day';
-
-  @override
   String get caloriePeriodWeek => 'Week';
 
   @override
@@ -1424,9 +1440,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => 'Daily average';
-
-  @override
-  String get calorieCardTotal => 'Total';
 
   @override
   String get mealBrandHomemade => 'Homemade';

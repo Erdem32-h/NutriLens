@@ -1250,6 +1250,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get productsTitle => 'Produtos';
 
   @override
+  String get trendsTitle => 'Tendências';
+
+  @override
+  String get allMeals => 'Todas as refeições';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value copos';
+  }
+
+  @override
+  String get trendsNoRecord => 'Sem registros neste período';
+
+  @override
+  String trendsWeightChange(String change) {
+    return '$change kg neste período';
+  }
+
+  @override
   String get feedTitle => 'Meu dia';
 
   @override
@@ -1402,9 +1421,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mealTypeSnack => 'Lanche';
 
   @override
-  String get caloriePeriodDay => 'Dia';
-
-  @override
   String get caloriePeriodWeek => 'Semana';
 
   @override
@@ -1437,9 +1453,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => 'Média diária';
-
-  @override
-  String get calorieCardTotal => 'Total';
 
   @override
   String get mealBrandHomemade => 'Caseiro';
