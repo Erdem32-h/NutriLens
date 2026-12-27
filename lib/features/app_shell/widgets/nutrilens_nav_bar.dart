@@ -74,8 +74,8 @@ class NutriLensNavBar extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _SideTab(
-                          icon: Icons.restaurant_menu_outlined,
-                          selectedIcon: Icons.restaurant_menu,
+                          icon: Icons.view_agenda_outlined,
+                          selectedIcon: Icons.view_agenda,
                           label: mealsLabel,
                           selected: currentIndex == 0,
                           onTap: () => onTap(0),

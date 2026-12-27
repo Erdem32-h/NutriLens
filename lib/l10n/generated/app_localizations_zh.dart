@@ -1193,6 +1193,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealLogTitle => '饮食日记';
 
   @override
+  String get feedTitle => '我的动态';
+
+  @override
+  String get feedYesterday => '昨天';
+
+  @override
+  String get feedEaten => '摄入';
+
+  @override
+  String get feedBurned => '消耗';
+
+  @override
+  String get feedEmpty => '今天还没有记录。添加第一餐或一杯水吧。';
+
+  @override
   String get mealsLoadError => '无法加载饮食记录。';
 
   @override

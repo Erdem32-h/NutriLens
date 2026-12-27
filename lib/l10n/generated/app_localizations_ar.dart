@@ -1236,6 +1236,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealLogTitle => 'سجل الوجبات';
 
   @override
+  String get feedTitle => 'يومياتي';
+
+  @override
+  String get feedYesterday => 'أمس';
+
+  @override
+  String get feedEaten => 'المتناول';
+
+  @override
+  String get feedBurned => 'المحروق';
+
+  @override
+  String get feedEmpty => 'لا شيء اليوم بعد. أضف أول وجبة أو كوب ماء.';
+
+  @override
   String get mealsLoadError => 'تعذر تحميل الوجبات.';
 
   @override

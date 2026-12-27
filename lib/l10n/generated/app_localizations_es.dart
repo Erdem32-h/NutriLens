@@ -1251,6 +1251,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealLogTitle => 'Diario de comidas';
 
   @override
+  String get feedTitle => 'Mi día';
+
+  @override
+  String get feedYesterday => 'Ayer';
+
+  @override
+  String get feedEaten => 'Consumido';
+
+  @override
+  String get feedBurned => 'Quemado';
+
+  @override
+  String get feedEmpty =>
+      'Aún no hay nada hoy. Añade tu primera comida o un vaso de agua.';
+
+  @override
   String get mealsLoadError => 'No se pudieron cargar las comidas.';
 
   @override

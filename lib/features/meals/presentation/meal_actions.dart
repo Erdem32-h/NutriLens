@@ -137,7 +137,7 @@ Future<bool> logMealAgain({
 /// Shows the delete-confirmation dialog and, if confirmed, deletes [meal]
 /// locally (+ best-effort cloud, for premium) and invalidates every
 /// provider the meal list/detail/chart screens depend on. Shared by
-/// [MealsScreen]'s long-press and [MealDetailScreen]'s app bar action so
+/// [MealLogScreen]'s long-press and [MealDetailScreen]'s app bar action so
 /// the cloud-sync-aware delete path lives in exactly one place.
 ///
 /// Returns whether the meal was actually deleted (false on cancel).

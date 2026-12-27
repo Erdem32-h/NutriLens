@@ -1236,6 +1236,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealLogTitle => 'Meal log';
 
   @override
+  String get feedTitle => 'My feed';
+
+  @override
+  String get feedYesterday => 'Yesterday';
+
+  @override
+  String get feedEaten => 'Eaten';
+
+  @override
+  String get feedBurned => 'Burned';
+
+  @override
+  String get feedEmpty =>
+      'Nothing yet today. Add your first meal or a glass of water.';
+
+  @override
   String get mealsLoadError => 'Meals could not be loaded.';
 
   @override

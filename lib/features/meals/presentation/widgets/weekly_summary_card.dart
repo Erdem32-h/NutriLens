@@ -15,7 +15,7 @@ import '../../../share/presentation/widgets/weekly_summary_share_card.dart';
 import '../../domain/weekly_nutrition_summary.dart';
 import '../providers/meal_provider.dart';
 
-/// Deterministic 7-day nutrition summary card on [MealsScreen].
+/// Deterministic 7-day nutrition summary card on [MealLogScreen].
 /// Hidden when no meals were recorded in the last 7 days.
 class WeeklySummaryCard extends ConsumerWidget {
   const WeeklySummaryCard({super.key});

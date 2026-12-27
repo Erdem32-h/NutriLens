@@ -2416,6 +2416,36 @@ abstract class AppLocalizations {
   /// **'Öğün günlüğü'**
   String get mealLogTitle;
 
+  /// No description provided for @feedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akışım'**
+  String get feedTitle;
+
+  /// No description provided for @feedYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get feedYesterday;
+
+  /// No description provided for @feedEaten.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenen'**
+  String get feedEaten;
+
+  /// No description provided for @feedBurned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakılan'**
+  String get feedBurned;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.'**
+  String get feedEmpty;
+
   /// No description provided for @mealsLoadError.
   ///
   /// In tr, this message translates to:
