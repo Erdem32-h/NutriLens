@@ -1236,6 +1236,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealLogTitle => 'Meal log';
 
   @override
+  String get productsTitle => 'Products';
+
+  @override
   String get feedTitle => 'My feed';
 
   @override

@@ -2416,6 +2416,12 @@ abstract class AppLocalizations {
   /// **'Öğün günlüğü'**
   String get mealLogTitle;
 
+  /// No description provided for @productsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ürünler'**
+  String get productsTitle;
+
   /// No description provided for @feedTitle.
   ///
   /// In tr, this message translates to:

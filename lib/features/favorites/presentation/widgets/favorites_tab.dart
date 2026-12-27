@@ -11,204 +11,17 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../history/data/datasources/scan_history_local_datasource.dart';
 import '../../../history/presentation/providers/history_provider.dart';
 import '../../../../core/widgets/app_tap_card.dart';
-import '../../../../core/widgets/cozy_header.dart';
 import '../../../../core/widgets/cozy_tile.dart';
-
-class FavoritesScreen extends ConsumerStatefulWidget {
-  const FavoritesScreen({super.key});
-
-  @override
-  ConsumerState<FavoritesScreen> createState() => _FavoritesScreenState();
-}
-
-class _FavoritesScreenState extends ConsumerState<FavoritesScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
-
-  bool _selectMode = false;
-  final Set<String> _selected = {};
-
-  void _toggleSelectMode() {
-    setState(() {
-      _selectMode = !_selectMode;
-      if (!_selectMode) _selected.clear();
-    });
-  }
-
-  void _onToggleSelection(String barcode) {
-    setState(() {
-      if (_selected.contains(barcode)) {
-        _selected.remove(barcode);
-      } else if (_selected.length < 2) {
-        _selected.add(barcode);
-      } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(context.l10n.compareMaxTwo)));
-      }
-    });
-  }
-
-  void _goCompare() {
-    if (_selected.length != 2) return;
-    final list = _selected.toList();
-    final a = list[0];
-    final b = list[1];
-    setState(() {
-      _selectMode = false;
-      _selected.clear();
-    });
-    context.push('/compare', extra: {'a': a, 'b': b});
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-
-    return Scaffold(
-      backgroundColor: colors.background,
-      body: Column(
-        children: [
-          CozyHeader(
-            title: l10n.favorites,
-            subtitle: l10n.favoritesSubtitle,
-            action: CozyHeaderAction(
-              icon: _selectMode ? Icons.close : Icons.compare_arrows_rounded,
-              tooltip: l10n.compare,
-              onPressed: _toggleSelectMode,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Material(
-              color: colors.surfaceCard,
-              borderRadius: BorderRadius.circular(18),
-              child: InkWell(
-                key: const Key('favorites_shopping_list_entry'),
-                borderRadius: BorderRadius.circular(18),
-                onTap: () => context.pushNamed(RouteNames.shoppingList),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: colors.primary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          Icons.shopping_basket_rounded,
-                          size: 20,
-                          color: colors.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.shoppingList,
-                              style: TextStyle(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w700,
-                                color: colors.textPrimary,
-                              ),
-                            ),
-                            Text(
-                              l10n.shoppingListSubtitle,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: colors.textMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        color: colors.textMuted,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          TabBar(
-            controller: _tabController,
-            labelColor: colors.primary,
-            unselectedLabelColor: colors.textMuted,
-            indicatorColor: colors.primary,
-            // The default 1px full-width divider under a TabBar is the one
-            // hard rule left on the screen; the tab labels already separate
-            // themselves from the list below by spacing alone.
-            dividerColor: Colors.transparent,
-            tabs: [
-              Tab(text: l10n.favorites),
-              Tab(text: l10n.blacklist),
-            ],
-          ),
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                _FavoritesTab(
-                  selectMode: _selectMode,
-                  selected: _selected,
-                  onToggle: _onToggleSelection,
-                ),
-                _BlacklistTab(),
-              ],
-            ),
-          ),
-          if (_selectMode)
-            SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    icon: const Icon(Icons.compare_arrows_rounded),
-                    label: Text('${l10n.compare} (${_selected.length}/2)'),
-                    onPressed: _selected.length == 2 ? _goCompare : null,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
 
 // ── Favorites Tab ─────────────────────────────────────────────────────────────
 
-class _FavoritesTab extends ConsumerWidget {
+class FavoritesTab extends ConsumerWidget {
   final bool selectMode;
   final Set<String> selected;
   final void Function(String barcode) onToggle;
 
-  const _FavoritesTab({
+  const FavoritesTab({
+    super.key,
     required this.selectMode,
     required this.selected,
     required this.onToggle,
@@ -219,7 +32,7 @@ class _FavoritesTab extends ConsumerWidget {
     final l10n = context.l10n;
     final favoritesAsync = ref.watch(favoritesProvider);
 
-    return favoritesAsync.when(
+    final list = favoritesAsync.when(
       loading: () => Center(
         child: CircularProgressIndicator(color: context.colors.primary),
       ),
@@ -233,6 +46,13 @@ class _FavoritesTab extends ConsumerWidget {
         if (favorites.isEmpty) return _buildEmpty(context, l10n);
         return _buildList(context, favorites);
       },
+    );
+
+    return Column(
+      children: [
+        const _ShoppingListEntry(),
+        Expanded(child: list),
+      ],
     );
   }
 
@@ -291,7 +111,9 @@ class _FavoritesTab extends ConsumerWidget {
 
 // ── Blacklist Tab ─────────────────────────────────────────────────────────────
 
-class _BlacklistTab extends ConsumerWidget {
+class BlacklistTab extends ConsumerWidget {
+  const BlacklistTab({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -732,6 +554,69 @@ class _BlacklistTile extends ConsumerWidget {
                 },
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShoppingListEntry extends StatelessWidget {
+  const _ShoppingListEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+      child: Material(
+        color: colors.surfaceCard,
+        borderRadius: BorderRadius.circular(18),
+        child: InkWell(
+          key: const Key('favorites_shopping_list_entry'),
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => context.pushNamed(RouteNames.shoppingList),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: colors.primary.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.shopping_basket_rounded,
+                    size: 20,
+                    color: colors.primary,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.shoppingList,
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w700,
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        l10n.shoppingListSubtitle,
+                        style: TextStyle(fontSize: 12, color: colors.textMuted),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded, color: colors.textMuted),
+              ],
+            ),
           ),
         ),
       ),

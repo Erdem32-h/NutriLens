@@ -15,12 +15,12 @@ import '../providers/history_provider.dart';
 import '../../../../core/widgets/app_tap_card.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/cozy_header.dart';
 import '../../../../core/widgets/cozy_tile.dart';
 import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
 
-class HistoryScreen extends ConsumerWidget {
-  const HistoryScreen({super.key});
+/// Scanned products, newest first. Lives inside [ProductsScreen].
+class HistoryTab extends ConsumerWidget {
+  const HistoryTab({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,37 +29,27 @@ class HistoryScreen extends ConsumerWidget {
     final counterfeitAlerts =
         ref.watch(pastScanCounterfeitAlertsProvider).asData?.value ?? const [];
 
-    return Scaffold(
-      backgroundColor: context.colors.background,
-      // The header is part of the page rather than an AppBar so it can carry
-      // a subtitle and the colour wash; it sits above the async switch so
-      // the screen keeps its identity while the list is still loading.
-      body: Column(
-        children: [
-          CozyHeader(title: l10n.scanHistory, subtitle: l10n.historySubtitle),
-          if (counterfeitAlerts.isNotEmpty)
-            _PastScanCounterfeitBanner(match: counterfeitAlerts.first),
-          Expanded(
-            child: historyAsync.when(
-              loading: () => Center(
-                child: CircularProgressIndicator(color: context.colors.primary),
-              ),
-              error: (error, _) => Center(
-                child: Text(
-                  l10n.historyLoadError,
-                  style: TextStyle(color: context.colors.textMuted),
-                ),
-              ),
-              data: (history) {
-                if (history.isEmpty) {
-                  return _buildEmpty(context, ref, l10n);
-                }
-                return _buildList(context, history);
-              },
+    return Column(
+      children: [
+        if (counterfeitAlerts.isNotEmpty)
+          _PastScanCounterfeitBanner(match: counterfeitAlerts.first),
+        Expanded(
+          child: historyAsync.when(
+            loading: () => Center(
+              child: CircularProgressIndicator(color: context.colors.primary),
             ),
+            error: (error, _) => Center(
+              child: Text(
+                l10n.historyLoadError,
+                style: TextStyle(color: context.colors.textMuted),
+              ),
+            ),
+            data: (history) => history.isEmpty
+                ? _buildEmpty(context, ref, l10n)
+                : _buildList(context, history),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -116,7 +106,7 @@ class HistoryScreen extends ConsumerWidget {
     List<ScanHistoryWithProduct> history,
   ) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
       itemCount: history.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) {

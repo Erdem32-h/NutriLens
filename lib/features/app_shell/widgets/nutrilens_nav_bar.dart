@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 
 /// Custom bottom navigation:
-///   [meals] [history] [SCANNER (big, center)] [favorites] [profile]
+///   [feed] [products] [SCANNER (big, center)] [favorites] [profile]
 ///
 /// The scanner button is intentionally larger than the other tabs and lifts
 /// above the bar so the primary action of the app stays unmistakable. When
@@ -15,7 +15,7 @@ class NutriLensNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
   final String mealsLabel;
-  final String historyLabel;
+  final String productsLabel;
   final String scannerLabel;
   final String favoritesLabel;
   final String profileLabel;
@@ -25,7 +25,7 @@ class NutriLensNavBar extends StatelessWidget {
     required this.currentIndex,
     required this.onTap,
     required this.mealsLabel,
-    required this.historyLabel,
+    required this.productsLabel,
     required this.scannerLabel,
     required this.favoritesLabel,
     required this.profileLabel,
@@ -83,9 +83,9 @@ class NutriLensNavBar extends StatelessWidget {
                       ),
                       Expanded(
                         child: _SideTab(
-                          icon: Icons.history_outlined,
-                          selectedIcon: Icons.history,
-                          label: historyLabel,
+                          icon: Icons.inventory_2_outlined,
+                          selectedIcon: Icons.inventory_2,
+                          label: productsLabel,
                           selected: currentIndex == 1,
                           onTap: () => onTap(1),
                         ),

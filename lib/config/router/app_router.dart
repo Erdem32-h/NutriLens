@@ -14,8 +14,7 @@ import '../../features/auth/presentation/screens/onboarding_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/scanner/presentation/screens/scanner_screen.dart';
-import '../../features/history/presentation/screens/history_screen.dart';
-import '../../features/favorites/presentation/screens/favorites_screen.dart';
+import '../../features/products/presentation/screens/products_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/product/presentation/screens/product_detail_screen.dart';
 import '../../features/product/presentation/screens/edit_product_screen.dart';
@@ -67,6 +66,9 @@ GoRouter createRouter(WidgetRef ref) {
 
       // Root path has no route — send to meals (initial landing).
       if (path == '/' || path.isEmpty) return '/meals';
+
+      final products = legacyProductsRedirect(path);
+      if (products != null) return products;
 
       // The /reset-password route is allowed regardless of auth state:
       // the deep-link from the password reset email puts Supabase into
@@ -156,19 +158,21 @@ GoRouter createRouter(WidgetRef ref) {
             builder: (context, state) => const ScannerScreen(),
           ),
           GoRoute(
-            path: '/history',
-            name: RouteNames.history,
-            builder: (context, state) => const HistoryScreen(),
+            path: '/products',
+            name: RouteNames.products,
+            builder: (context, state) {
+              final sections = ProductsSection.values.asNameMap();
+              final tab = state.uri.queryParameters['tab'];
+              return ProductsScreen(
+                key: ValueKey(tab),
+                initial: sections[tab] ?? ProductsSection.history,
+              );
+            },
           ),
           GoRoute(
             path: '/meals',
             name: RouteNames.meals,
             builder: (context, state) => const FeedScreen(),
-          ),
-          GoRoute(
-            path: '/favorites',
-            name: RouteNames.favorites,
-            builder: (context, state) => const FavoritesScreen(),
           ),
           GoRoute(
             path: '/profile',
@@ -369,3 +373,11 @@ GoRouter createRouter(WidgetRef ref) {
     ],
   );
 }
+
+/// History and favourites used to be tabs of their own; both are sections of
+/// the products tab now. Null for every other path.
+String? legacyProductsRedirect(String path) => switch (path) {
+  '/history' => '/products',
+  '/favorites' => '/products?tab=favorites',
+  _ => null,
+};

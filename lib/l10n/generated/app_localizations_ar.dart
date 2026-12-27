@@ -1236,6 +1236,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealLogTitle => 'سجل الوجبات';
 
   @override
+  String get productsTitle => 'المنتجات';
+
+  @override
   String get feedTitle => 'يومياتي';
 
   @override

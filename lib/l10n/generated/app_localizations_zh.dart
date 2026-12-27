@@ -1193,6 +1193,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealLogTitle => '饮食日记';
 
   @override
+  String get productsTitle => '产品';
+
+  @override
   String get feedTitle => '我的动态';
 
   @override

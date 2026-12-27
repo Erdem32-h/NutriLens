@@ -1251,6 +1251,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealLogTitle => 'Diario de comidas';
 
   @override
+  String get productsTitle => 'Productos';
+
+  @override
   String get feedTitle => 'Mi día';
 
   @override
