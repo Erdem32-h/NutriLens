@@ -19,6 +19,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     bool failTotal = false,
+    bool settle = true,
     Locale locale = const Locale('tr'),
   }) async {
     SharedPreferences.setMockInitialValues({});
@@ -27,7 +28,6 @@ void main() {
     addTearDown(db.close);
     await tester.pumpWidget(
       ProviderScope(
-        retry: (_, _) => null,
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
           effectiveUserIdProvider.overrideWithValue('user-1'),
@@ -60,7 +60,8 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // A failing read keeps retrying, so it never settles.
+    settle ? await tester.pumpAndSettle() : await tester.pump();
   }
 
   testWidgets('hedef, sağlık uyarısı ve hareket tek kartta', (tester) async {
@@ -83,10 +84,10 @@ void main() {
     expect(find.text('trendler'), findsOneWidget);
   });
 
-  testWidgets('kalori okunamazsa hata yazar, hareket satırı kalır', (
+  testWidgets('kalori okunamazsa yeniden denerken de hata yazar', (
     tester,
   ) async {
-    await pump(tester, failTotal: true);
+    await pump(tester, failTotal: true, settle: false);
 
     expect(find.text('Öğünler yüklenemedi.'), findsOneWidget);
     expect(find.byType(ActivityRow), findsOneWidget);

@@ -37,9 +37,27 @@ void main() {
       );
     });
 
-    test('dönemde tek kayıt varsa değişim yok', () {
+    test('haftada bir tartılanın değişimi önceki tartıya göre', () {
       expect(
         weightChangeBetween(entries, DateTime(2026, 12, 28), DateTime(2027)),
+        closeTo(-8.4, 0.001),
+      );
+    });
+
+    test('ilk tartının değişimi yok', () {
+      expect(
+        weightChangeBetween(
+          entries,
+          DateTime(2026, 12, 21),
+          DateTime(2026, 12, 22),
+        ),
+        isNull,
+      );
+    });
+
+    test('dönemde kayıt yoksa eski tartılar sayılmaz', () {
+      expect(
+        weightChangeBetween(entries, DateTime(2027), DateTime(2027, 2)),
         isNull,
       );
     });

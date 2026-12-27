@@ -6,7 +6,6 @@ import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
 import '../../domain/entities/calorie_chart_data.dart';
-import '../../domain/services/calorie_chart_aggregator.dart';
 import '../providers/meal_chart_provider.dart';
 
 class CaloriePeriodSelector extends ConsumerWidget {
@@ -83,7 +82,7 @@ class CaloriePeriodSelector extends ConsumerWidget {
                     ? null
                     : () => ref.read(calorieOffsetProvider.notifier).state = 0,
                 child: Text(
-                  _rangeLabel(context, period, offset),
+                  _rangeLabel(context, period, ref.watch(trendsRangeProvider)),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -113,16 +112,17 @@ class CaloriePeriodSelector extends ConsumerWidget {
     );
   }
 
-  String _rangeLabel(BuildContext context, CaloriePeriod period, int offset) {
+  String _rangeLabel(
+    BuildContext context,
+    CaloriePeriod period,
+    ({DateTime start, DateTime end}) range,
+  ) {
     final locale = Localizations.localeOf(context).toString();
-    final range = CalorieChartAggregator.rangeFor(
-      period,
-      offset,
-      DateTime.now(),
-    );
     switch (period) {
       case CaloriePeriod.week:
-        final end = range.end.subtract(const Duration(days: 1));
+        // Not minus 24 hours: a clock-change Sunday is shorter than that.
+        final next = range.end;
+        final end = DateTime(next.year, next.month, next.day - 1);
         final fmt = DateFormat('d MMM', locale);
         return '${fmt.format(range.start)} – ${fmt.format(end)}';
       case CaloriePeriod.month:

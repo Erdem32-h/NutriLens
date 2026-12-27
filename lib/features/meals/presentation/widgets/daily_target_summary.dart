@@ -44,6 +44,8 @@ class DailyTargetSummary extends ConsumerWidget {
             ref
                 .watch(todayCalorieTotalProvider)
                 .when(
+                  // A failed read is retried for a while: say so meanwhile.
+                  skipLoadingOnReload: true,
                   // Keeps the card's height while the first read runs.
                   loading: () => const SizedBox(height: 104),
                   error: (_, _) => Padding(

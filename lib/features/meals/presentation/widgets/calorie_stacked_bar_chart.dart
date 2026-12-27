@@ -160,7 +160,8 @@ class CalorieStackedBarChart extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     switch (data.period) {
       case CaloriePeriod.week:
-        final day = data.rangeStart.add(Duration(days: index));
+        final start = data.rangeStart;
+        final day = DateTime(start.year, start.month, start.day + index);
         return DateFormat.E(locale).format(day);
       case CaloriePeriod.month:
         return '${index + 1}';
