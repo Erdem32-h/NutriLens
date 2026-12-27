@@ -1221,12 +1221,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedYesterday => '昨天';
 
   @override
-  String get feedEaten => '摄入';
-
-  @override
-  String get feedBurned => '消耗';
-
-  @override
   String get feedEmpty => '今天还没有记录。添加第一餐或一杯水吧。';
 
   @override

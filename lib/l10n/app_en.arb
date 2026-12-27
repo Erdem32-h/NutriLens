@@ -468,8 +468,6 @@
   "@trendsWeightChange": { "placeholders": { "change": { "type": "String" } } },
   "feedTitle": "My feed",
   "feedYesterday": "Yesterday",
-  "feedEaten": "Eaten",
-  "feedBurned": "Burned",
   "feedEmpty": "Nothing yet today. Add your first meal or a glass of water.",
   "mealLogSubtitle": "All your meals, target and charts",
   "feedKcal": "{value} kcal",

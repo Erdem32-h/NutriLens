@@ -468,8 +468,6 @@
   "@trendsWeightChange": { "placeholders": { "change": { "type": "String" } } },
   "feedTitle": "يومياتي",
   "feedYesterday": "أمس",
-  "feedEaten": "المتناول",
-  "feedBurned": "المحروق",
   "feedEmpty": "لا شيء اليوم بعد. أضف أول وجبة أو كوب ماء.",
   "mealLogSubtitle": "كل وجباتك وهدفك ورسومك البيانية",
   "feedKcal": "{value} سعرة",

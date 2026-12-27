@@ -10,7 +10,7 @@ import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
-import 'package:nutrilens/features/meals/presentation/screens/meal_log_screen.dart';
+import 'package:nutrilens/features/meals/presentation/widgets/daily_target_summary.dart';
 import 'package:nutrilens/features/product/domain/entities/nutriments_entity.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
@@ -46,10 +46,6 @@ MealEntryEntity _todayMeal({required double calories}) => MealEntryEntity(
 // etmek yerine, hedef tip zaten `ProviderScope.overrides` parametresinden
 // (List<Override>) cikarilabildigi icin asagida `.cast()` tip argumanini
 // belirtmeden kullaniliyor.
-// Task 9: MealLogScreen artik WaterCard iceriyor, o da
-// waterSettingsStoreProvider uzerinden sharedPreferencesProvider'i okuyor —
-// bu olmadan provider kasitli olarak fırlatir (bkz. app_session.dart). Her
-// testten once `setUp` ile taze bir mock instance kuruluyor.
 late SharedPreferences _prefs;
 
 Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
@@ -69,7 +65,7 @@ Widget wrap(AppDatabase db, {List extraOverrides = const []}) => ProviderScope(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     locale: const Locale('tr'),
-    home: const MealLogScreen(),
+    home: const Scaffold(body: DailyTargetSummary()),
   ),
 );
 
@@ -181,4 +177,57 @@ void main() {
       );
     },
   );
+
+  group('bugün', () {
+    MealEntryEntity meal(String id, DateTime at) => MealEntryEntity(
+      id: id,
+      userId: 'user-1',
+      mealName: 'Kahvaltı',
+      brand: 'Ev yapımı',
+      mealType: MealType.breakfast,
+      capturedAt: at,
+      ingredientsText: 'Yumurta',
+      nutriments: const NutrimentsEntity(energyKcal: 400, proteins: 20),
+      calories: 400,
+      hpScore: 82,
+      confidence: 0.8,
+      aiRawJson: '{}',
+    );
+
+    testWidgets('bugünkü öğün sayısı ve kalori görünür', (tester) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final ds = MealLocalDataSourceImpl(db);
+      await ds.saveMeal(meal('a', DateTime.now()));
+      await ds.saveMeal(meal('b', DateTime.now()));
+
+      await _useTallSurface(tester);
+      await tester.pumpWidget(wrap(db));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2 öğün'), findsOneWidget);
+      expect(find.text('800 / 2000 kcal'), findsOneWidget);
+    });
+
+    testWidgets('bugünkü protein ve lif, hedefin yanında görünür', (
+      tester,
+    ) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final ds = MealLocalDataSourceImpl(db);
+      final now = DateTime.now();
+      await ds.saveMeal(meal('a', now));
+      await ds.saveMeal(meal('b', now));
+      await ds.saveMeal(
+        meal('dun', DateTime(now.year, now.month, now.day - 1)),
+      );
+
+      await _useTallSurface(tester);
+      await tester.pumpWidget(wrap(db));
+      await tester.pumpAndSettle();
+
+      expect(find.text('40 / 50 g'), findsOneWidget);
+      expect(find.text('0 / 25 g'), findsOneWidget);
+    });
+  });
 }

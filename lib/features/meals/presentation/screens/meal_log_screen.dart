@@ -8,15 +8,12 @@ import '../../../../core/analytics/analytics_provider.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
-import '../../../activity/presentation/providers/activity_provider.dart';
-import '../../../activity/presentation/widgets/activity_card.dart';
 import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
 import '../providers/meal_provider.dart';
-import '../widgets/daily_target_summary.dart';
 import '../widgets/meal_sync_banner.dart';
 import '../widgets/meal_tile.dart';
 
-/// Today's target and activity, then every logged meal.
+/// Every logged meal.
 class MealLogScreen extends ConsumerStatefulWidget {
   const MealLogScreen({super.key});
 
@@ -44,24 +41,10 @@ class _MealLogScreenState extends ConsumerState<MealLogScreen> {
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(mealsProvider);
-          ref.invalidate(todayCalorieTotalProvider);
-          ref.invalidate(todayActivityProvider);
         },
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
-                child: DailyTargetSummary(),
-              ),
-            ),
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: ActivityCard(),
-              ),
-            ),
             mealsAsync.when(
               data: (meals) {
                 if (meals.isEmpty) {

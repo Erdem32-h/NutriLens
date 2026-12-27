@@ -2464,18 +2464,6 @@ abstract class AppLocalizations {
   /// **'Dün'**
   String get feedYesterday;
 
-  /// No description provided for @feedEaten.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yenen'**
-  String get feedEaten;
-
-  /// No description provided for @feedBurned.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yakılan'**
-  String get feedBurned;
-
   /// No description provided for @feedEmpty.
   ///
   /// In tr, this message translates to:

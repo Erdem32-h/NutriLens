@@ -1264,12 +1264,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedYesterday => 'أمس';
 
   @override
-  String get feedEaten => 'المتناول';
-
-  @override
-  String get feedBurned => 'المحروق';
-
-  @override
   String get feedEmpty => 'لا شيء اليوم بعد. أضف أول وجبة أو كوب ماء.';
 
   @override

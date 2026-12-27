@@ -1275,12 +1275,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get feedYesterday => 'Ontem';
 
   @override
-  String get feedEaten => 'Consumido';
-
-  @override
-  String get feedBurned => 'Queimado';
-
-  @override
   String get feedEmpty =>
       'Nada por hoje ainda. Adicione a primeira refeição ou um copo de água.';
 

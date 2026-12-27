@@ -1279,12 +1279,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get feedYesterday => 'Ayer';
 
   @override
-  String get feedEaten => 'Consumido';
-
-  @override
-  String get feedBurned => 'Quemado';
-
-  @override
   String get feedEmpty =>
       'Aún no hay nada hoy. Añade tu primera comida o un vaso de agua.';
 

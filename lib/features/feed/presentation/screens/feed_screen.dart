@@ -21,9 +21,9 @@ import '../../../water/presentation/providers/water_provider.dart';
 import '../../../water/presentation/widgets/water_card.dart';
 import '../../domain/feed_item.dart';
 import '../providers/feed_provider.dart';
-import '../widgets/feed_summary_strip.dart';
 import '../widgets/feed_tile.dart';
 import '../widgets/status_bar_scrim.dart';
+import '../widgets/today_card.dart';
 
 /// The landing tab: what the user did, newest first.
 class FeedScreen extends ConsumerWidget {
@@ -61,7 +61,7 @@ class FeedScreen extends ConsumerWidget {
               // Water stays on top: putting it there is what got more people
               // to log it (measured 2026-12-27).
               _padded(const WaterCard()),
-              _padded(const FeedSummaryStrip()),
+              _padded(const TodayCard()),
               _padded(const QuickAddMealCard()),
               // These three space themselves and are usually absent.
               _padded(const RamadanOfferCard(), bottom: 0),

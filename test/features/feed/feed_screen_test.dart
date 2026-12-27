@@ -16,7 +16,7 @@ import 'package:nutrilens/features/fasting/domain/fasting_session.dart';
 import 'package:nutrilens/features/feed/domain/feed_item.dart';
 import 'package:nutrilens/features/feed/presentation/providers/feed_provider.dart';
 import 'package:nutrilens/features/feed/presentation/screens/feed_screen.dart';
-import 'package:nutrilens/features/feed/presentation/widgets/feed_summary_strip.dart';
+import 'package:nutrilens/features/feed/presentation/widgets/today_card.dart';
 import 'package:nutrilens/features/feed/presentation/widgets/feed_tile.dart';
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
@@ -102,7 +102,7 @@ void main() {
 
     expect(
       tester.getTopLeft(find.byType(WaterCard)).dy,
-      lessThan(tester.getTopLeft(find.byType(FeedSummaryStrip)).dy),
+      lessThan(tester.getTopLeft(find.byType(TodayCard)).dy),
     );
   });
 
@@ -228,7 +228,7 @@ void main() {
   testWidgets('Arapçada kalori birimi Arapça', (tester) async {
     await pumpFeed(tester, db, locale: const Locale('ar'));
 
-    expect(find.text('0 سعرة'), findsOneWidget);
+    expect(find.text('0 / 2000 سعرة'), findsOneWidget);
   });
 
   testWidgets('kaydırınca durum çubuğunun arkası kapanır', (tester) async {
@@ -277,7 +277,7 @@ void main() {
     expect(find.textContaining('Bugün henüz bir şey yok'), findsOneWidget);
   });
 
-  testWidgets('bağlı değilken yakılan yerine bağla', (tester) async {
+  testWidgets('sağlık bağlı değilken bağla düğmesi', (tester) async {
     await pumpFeed(tester, db);
 
     expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);

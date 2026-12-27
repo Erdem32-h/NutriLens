@@ -94,7 +94,7 @@ void main() {
     expect(find.byType(MealTile), findsOneWidget);
   });
 
-  group('Bugün bölümü', () {
+  group('liste', () {
     MealEntryEntity meal(String id, DateTime at) => MealEntryEntity(
       id: id,
       userId: 'user-1',
@@ -110,43 +110,6 @@ void main() {
       aiRawJson: '{}',
     );
 
-    testWidgets('bugünkü öğün sayısı ve kalori görünür', (tester) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final ds = MealLocalDataSourceImpl(db);
-      await ds.saveMeal(meal('a', DateTime.now()));
-      await ds.saveMeal(meal('b', DateTime.now()));
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-
-      expect(find.text('2 öğün'), findsOneWidget);
-      expect(find.text('800 / 2000 kcal'), findsOneWidget);
-      expect(find.byKey(const ValueKey('today-add-meal')), findsNothing);
-    });
-
-    testWidgets('bugünkü protein ve lif, hedefin yanında görünür', (
-      tester,
-    ) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final ds = MealLocalDataSourceImpl(db);
-      final now = DateTime.now();
-      await ds.saveMeal(meal('a', now));
-      await ds.saveMeal(meal('b', now));
-      await ds.saveMeal(
-        meal('dun', DateTime(now.year, now.month, now.day - 1)),
-      );
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-
-      expect(find.text('40 / 50 g'), findsOneWidget);
-      expect(find.text('0 / 25 g'), findsOneWidget);
-    });
-
     testWidgets('öğün tarihi uygulamanın dilinde yazılır', (tester) async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
@@ -160,36 +123,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('23 Ara 11:28'), findsOneWidget);
-    });
-
-    testWidgets('dün kayıt var, bugün yoksa "Yemek Tara" butonu çıkar', (
-      tester,
-    ) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      await MealLocalDataSourceImpl(
-        db,
-      ).saveMeal(meal('y', DateTime.now().subtract(const Duration(days: 1))));
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Bugün henüz öğün yok'), findsOneWidget);
-      expect(find.byKey(const ValueKey('today-add-meal')), findsOneWidget);
-    });
-
-    testWidgets('hiç öğün yoksa buton tekrarlanmaz (boş ekranda zaten var)', (
-      tester,
-    ) async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-
-      await _useTallSurface(tester);
-      await tester.pumpWidget(wrap(db));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const ValueKey('today-add-meal')), findsNothing);
     });
   });
 }

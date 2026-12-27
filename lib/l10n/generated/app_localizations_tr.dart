@@ -1267,12 +1267,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get feedYesterday => 'Dün';
 
   @override
-  String get feedEaten => 'Yenen';
-
-  @override
-  String get feedBurned => 'Yakılan';
-
-  @override
   String get feedEmpty =>
       'Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.';
 

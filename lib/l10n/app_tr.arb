@@ -468,8 +468,6 @@
   "@trendsWeightChange": { "placeholders": { "change": { "type": "String" } } },
   "feedTitle": "Akışım",
   "feedYesterday": "Dün",
-  "feedEaten": "Yenen",
-  "feedBurned": "Yakılan",
   "feedEmpty": "Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.",
   "mealLogSubtitle": "Tüm öğünlerin, hedefin ve grafiklerin",
   "feedKcal": "{value} kcal",
