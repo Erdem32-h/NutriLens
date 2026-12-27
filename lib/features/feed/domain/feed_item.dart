@@ -2,7 +2,7 @@ import '../../fasting/domain/fasting_session.dart';
 import '../../meals/domain/entities/meal_entry_entity.dart';
 import '../../water/domain/water_day.dart';
 
-/// Days shown in the feed, today included. Older records live in the meal log.
+/// Days shown in the feed, today included. Older meals live in the full meal list.
 const feedDayCount = 30;
 
 /// One thing the user did, placed on the feed at [at].
@@ -72,3 +72,9 @@ List<FeedDay> buildFeed({
   }
   return [for (final e in byDay.entries) (date: e.key, items: e.value)];
 }
+
+/// Calories of the day's meals; 0 for a day with only water or fasting.
+double feedDayCalories(FeedDay day) => day.items.whereType<MealFeedItem>().fold(
+  0,
+  (sum, item) => sum + item.meal.calories,
+);

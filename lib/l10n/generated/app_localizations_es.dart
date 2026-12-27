@@ -1280,9 +1280,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no hay nada hoy. Añade tu primera comida o un vaso de agua.';
 
   @override
-  String get mealLogSubtitle => 'Todas tus comidas, tu objetivo y gráficos';
-
-  @override
   String feedKcal(String value) {
     return '$value kcal';
   }

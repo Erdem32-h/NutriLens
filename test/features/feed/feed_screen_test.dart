@@ -11,12 +11,14 @@ import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/session/app_session.dart';
 import 'package:nutrilens/core/theme/app_theme.dart';
+import 'package:nutrilens/core/widgets/cozy_tile.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/fasting/domain/fasting_session.dart';
 import 'package:nutrilens/features/feed/domain/feed_item.dart';
 import 'package:nutrilens/features/feed/presentation/providers/feed_provider.dart';
 import 'package:nutrilens/features/feed/presentation/screens/feed_screen.dart';
 import 'package:nutrilens/features/feed/presentation/widgets/today_card.dart';
+import 'package:nutrilens/features/feed/presentation/widgets/feed_day_card.dart';
 import 'package:nutrilens/features/feed/presentation/widgets/feed_tile.dart';
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
@@ -62,18 +64,20 @@ Widget wrap(
   ),
 );
 
-MealEntryEntity meal(String id, DateTime at) => MealEntryEntity(
-  id: id,
-  userId: 'user-1',
-  mealName: 'Mercimek çorbası',
-  brand: 'Ev yapımı',
-  mealType: MealType.lunch,
-  capturedAt: at,
-  ingredientsText: 'Mercimek',
-  nutriments: const NutrimentsEntity(energyKcal: 400),
-  calories: 400,
-  aiRawJson: '{}',
-);
+MealEntryEntity meal(String id, DateTime at, {double? hpScore}) =>
+    MealEntryEntity(
+      id: id,
+      userId: 'user-1',
+      mealName: 'Mercimek çorbası',
+      brand: 'Ev yapımı',
+      mealType: MealType.lunch,
+      capturedAt: at,
+      ingredientsText: 'Mercimek',
+      nutriments: const NutrimentsEntity(energyKcal: 400),
+      calories: 400,
+      hpScore: hpScore,
+      aiRawJson: '{}',
+    );
 
 Future<void> pumpFeed(
   WidgetTester tester,
@@ -213,16 +217,16 @@ void main() {
     await pumpFeed(tester, db);
 
     expect(
-      tester.getTopLeft(find.text('Dün')).dy -
+      tester.getTopLeft(find.byType(FeedDayCard).first).dy -
           tester.getBottomLeft(find.byType(QuickAddMealCard)).dy,
       lessThan(30),
     );
   });
 
-  testWidgets('günlük kutusu tüm öğünleri anlatır', (tester) async {
+  testWidgets('alttaki günlük kartı yok', (tester) async {
     await pumpFeed(tester, db);
 
-    expect(find.text('Tüm öğünlerin, hedefin ve grafiklerin'), findsOneWidget);
+    expect(find.byType(CozyTile), findsNothing);
   });
 
   testWidgets('Arapçada kalori birimi Arapça', (tester) async {
@@ -298,5 +302,119 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
+  });
+
+  group('gün kartları', () {
+    DateTime yesterdayNoon() {
+      final now = DateTime.now();
+      return DateTime(now.year, now.month, now.day - 1, 12);
+    }
+
+    Finder card(String title) =>
+        find.ancestor(of: find.text(title), matching: find.byType(FeedDayCard));
+
+    Future<void> pumpRouted(WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      GoRoute stub(String path, String name) => GoRoute(
+        path: path,
+        name: name,
+        builder: (_, _) => Text('route:$name'),
+      );
+      await tester.pumpWidget(
+        wrap(
+          db,
+          router: GoRouter(
+            routes: [
+              GoRoute(path: '/', builder: (_, _) => const FeedScreen()),
+              stub('/meals/log', RouteNames.mealLog),
+              stub('/meal', RouteNames.mealDetail),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('gün başına tek kart', (tester) async {
+      final now = DateTime.now();
+      final meals = MealLocalDataSourceImpl(db);
+      await meals.saveMeal(meal('a', now));
+      await meals.saveMeal(meal('b', now));
+      await meals.saveMeal(meal('c', yesterdayNoon()));
+
+      await pumpFeed(tester, db);
+
+      expect(find.byType(FeedDayCard), findsNWidgets(2));
+      expect(find.byType(FeedTile), findsNWidgets(3));
+    });
+
+    testWidgets('dün başlığında kalori var', (tester) async {
+      final meals = MealLocalDataSourceImpl(db);
+      await meals.saveMeal(meal('a', yesterdayNoon()));
+      await meals.saveMeal(meal('b', yesterdayNoon()));
+
+      await pumpFeed(tester, db);
+
+      expect(
+        find.descendant(of: card('Dün'), matching: find.text('800 kcal')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('yalnız su olan günde kalori yazmaz', (tester) async {
+      await WaterLocalDataSourceImpl(
+        db,
+      ).addGlass(userId: 'user-1', now: yesterdayNoon(), goal: 8);
+
+      await pumpFeed(tester, db);
+
+      expect(
+        find.descendant(of: card('Dün'), matching: find.textContaining('kcal')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('yalnız bugün boşsa metin var, düğme yok', (tester) async {
+      await MealLocalDataSourceImpl(db).saveMeal(meal('a', yesterdayNoon()));
+
+      await pumpFeed(tester, db);
+
+      expect(card('Bugün'), findsOneWidget);
+      expect(find.textContaining('Bugün henüz bir şey yok'), findsOneWidget);
+      expect(find.byKey(const ValueKey('feed-scan-food')), findsNothing);
+    });
+
+    testWidgets('Tüm öğünler bugün boşken de açılır', (tester) async {
+      await pumpRouted(tester);
+
+      await tester.tap(find.text('Tüm öğünler'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('route:${RouteNames.mealLog}'), findsOneWidget);
+    });
+
+    testWidgets('öğün satırı ayrıntıyı açar', (tester) async {
+      await MealLocalDataSourceImpl(
+        db,
+      ).saveMeal(meal('a', yesterdayNoon(), hpScore: 80));
+      await pumpRouted(tester);
+      expect(find.textContaining('Skor'), findsOneWidget);
+
+      await tester.tap(find.byType(FeedTile));
+      await tester.pumpAndSettle();
+
+      expect(find.text('route:${RouteNames.mealDetail}'), findsOneWidget);
+    });
+
+    testWidgets('öğün satırına uzun basınca silme sorulur', (tester) async {
+      await MealLocalDataSourceImpl(db).saveMeal(meal('a', yesterdayNoon()));
+      await pumpRouted(tester);
+
+      await tester.longPress(find.byType(FeedTile));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Öğünü sil'), findsOneWidget);
+    });
   });
 }

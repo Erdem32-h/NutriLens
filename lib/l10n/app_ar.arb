@@ -468,7 +468,6 @@
   "feedTitle": "يومياتي",
   "feedYesterday": "أمس",
   "feedEmpty": "لا شيء اليوم بعد. أضف أول وجبة أو كوب ماء.",
-  "mealLogSubtitle": "كل وجباتك وهدفك ورسومك البيانية",
   "feedKcal": "{value} سعرة",
   "@feedKcal": { "placeholders": { "value": { "type": "String" } } },
   "mealsLoadError": "تعذر تحميل الوجبات.",

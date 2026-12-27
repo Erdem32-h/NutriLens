@@ -468,7 +468,6 @@
   "feedTitle": "我的动态",
   "feedYesterday": "昨天",
   "feedEmpty": "今天还没有记录。添加第一餐或一杯水吧。",
-  "mealLogSubtitle": "所有餐食、目标和图表",
   "feedKcal": "{value} 千卡",
   "@feedKcal": { "placeholders": { "value": { "type": "String" } } },
   "mealsLoadError": "无法加载饮食记录。",

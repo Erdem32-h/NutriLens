@@ -468,7 +468,6 @@
   "feedTitle": "Meu dia",
   "feedYesterday": "Ontem",
   "feedEmpty": "Nada por hoje ainda. Adicione a primeira refeição ou um copo de água.",
-  "mealLogSubtitle": "Todas as refeições, sua meta e gráficos",
   "feedKcal": "{value} kcal",
   "@feedKcal": { "placeholders": { "value": { "type": "String" } } },
   "mealsLoadError": "Não foi possível carregar as refeições.",

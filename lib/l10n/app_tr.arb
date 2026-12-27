@@ -468,7 +468,6 @@
   "feedTitle": "Akışım",
   "feedYesterday": "Dün",
   "feedEmpty": "Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.",
-  "mealLogSubtitle": "Tüm öğünlerin, hedefin ve grafiklerin",
   "feedKcal": "{value} kcal",
   "@feedKcal": { "placeholders": { "value": { "type": "String" } } },
   "mealsLoadError": "Öğünler yüklenemedi.",

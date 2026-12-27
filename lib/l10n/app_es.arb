@@ -468,7 +468,6 @@
   "feedTitle": "Mi día",
   "feedYesterday": "Ayer",
   "feedEmpty": "Aún no hay nada hoy. Añade tu primera comida o un vaso de agua.",
-  "mealLogSubtitle": "Todas tus comidas, tu objetivo y gráficos",
   "feedKcal": "{value} kcal",
   "@feedKcal": { "placeholders": { "value": { "type": "String" } } },
   "mealsLoadError": "No se pudieron cargar las comidas.",

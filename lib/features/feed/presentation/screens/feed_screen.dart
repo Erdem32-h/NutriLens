@@ -8,11 +8,9 @@ import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/cozy_header.dart';
-import '../../../../core/widgets/cozy_tile.dart';
 import '../../../../core/widgets/update_banner.dart';
 import '../../../activity/presentation/providers/activity_provider.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
-import '../../../meals/presentation/meal_display.dart';
 import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../meals/presentation/widgets/quick_add_meal_card.dart';
 import '../../../ramadan/presentation/widgets/ramadan_countdown_card.dart';
@@ -20,9 +18,8 @@ import '../../../ramadan/presentation/widgets/ramadan_offer_card.dart';
 import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
 import '../../../water/presentation/providers/water_provider.dart';
 import '../../../water/presentation/widgets/water_card.dart';
-import '../../domain/feed_item.dart';
 import '../providers/feed_provider.dart';
-import '../widgets/feed_tile.dart';
+import '../widgets/feed_day_card.dart';
 import '../widgets/status_bar_scrim.dart';
 import '../widgets/today_card.dart';
 
@@ -34,6 +31,7 @@ class FeedScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final feed = ref.watch(feedProvider);
+    final now = DateTime.now();
     // Premium-only one-shot: push pending local meals + pull cloud meals down.
     ref.watch(mealCloudSyncProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
@@ -55,7 +53,7 @@ class FeedScreen extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: CozyHeader(
                   title: l10n.feedTitle,
-                  subtitle: DateFormat.MMMMEEEEd(locale).format(DateTime.now()),
+                  subtitle: DateFormat.MMMMEEEEd(locale).format(now),
                 ),
               ),
               const SliverToBoxAdapter(child: UpdateBanner()),
@@ -70,9 +68,22 @@ class FeedScreen extends ConsumerWidget {
               _padded(const FastingCard(), bottom: 0),
               ...feed.when(
                 skipLoadingOnReload: true,
-                data: (days) => days.isEmpty
-                    ? [const SliverToBoxAdapter(child: _EmptyFeed())]
-                    : [for (final day in days) _DaySliver(day)],
+                data: (days) => [
+                  // Today is always there: it holds the way to all meals.
+                  if (days.isEmpty ||
+                      !DateUtils.isSameDay(days.first.date, now))
+                    _padded(FeedDayCard(day: (date: now, items: const []))),
+                  if (days.isEmpty)
+                    const SliverToBoxAdapter(child: _ScanFoodButton()),
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    sliver: SliverList.separated(
+                      itemCount: days.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (_, index) => FeedDayCard(day: days[index]),
+                    ),
+                  ),
+                ],
                 loading: () => const [
                   SliverToBoxAdapter(
                     child: Center(child: CircularProgressIndicator()),
@@ -84,18 +95,7 @@ class FeedScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-              SliverPadding(
-                padding: const EdgeInsets.only(top: 12, bottom: 24),
-                sliver: SliverToBoxAdapter(
-                  child: CozyTile(
-                    tint: context.colors.cozy.lilac,
-                    icon: Icons.menu_book_rounded,
-                    title: l10n.allMeals,
-                    subtitle: l10n.mealLogSubtitle,
-                    onTap: () => context.pushNamed(RouteNames.mealLog),
-                  ),
-                ),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
             ],
           ),
         ),
@@ -114,65 +114,25 @@ class FeedScreen extends ConsumerWidget {
   );
 }
 
-class _DaySliver extends StatelessWidget {
-  final FeedDay day;
-
-  const _DaySliver(this.day);
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverMainAxisGroup(
-      slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 10, 20, 8),
-            child: Text(
-              dayLabel(context, day.date),
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: context.colors.textPrimary,
-              ),
-            ),
-          ),
-        ),
-        SliverList.separated(
-          itemCount: day.items.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 10),
-          itemBuilder: (_, index) => FeedTile(item: day.items[index]),
-        ),
-      ],
-    );
-  }
-}
-
-class _EmptyFeed extends ConsumerWidget {
-  const _EmptyFeed();
+/// A new user lands here: give them the one thing to tap. Opens the scanner in
+/// AI Analysis mode, since meals are logged from photos.
+class _ScanFoodButton extends ConsumerWidget {
+  const _ScanFoodButton();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Padding(
-    padding: const EdgeInsets.all(32),
-    child: Column(
-      children: [
-        Text(
-          context.l10n.feedEmpty,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: context.colors.textMuted),
-        ),
-        const SizedBox(height: 16),
-        // A new user lands here: give them the one thing to tap. Opens the
-        // scanner in AI Analysis mode, since meals are logged from photos.
-        AppButton(
-          key: const ValueKey('feed-scan-food'),
-          label: context.l10n.scanFood,
-          icon: Icons.center_focus_strong_rounded,
-          expand: false,
-          onPressed: () {
-            ref.read(pendingScannerModeProvider.notifier).state = 1;
-            context.goNamed(RouteNames.scanner);
-          },
-        ),
-      ],
+  Widget build(BuildContext context, WidgetRef ref) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: AppButton(
+        key: const ValueKey('feed-scan-food'),
+        label: context.l10n.scanFood,
+        icon: Icons.center_focus_strong_rounded,
+        expand: false,
+        onPressed: () {
+          ref.read(pendingScannerModeProvider.notifier).state = 1;
+          context.goNamed(RouteNames.scanner);
+        },
+      ),
     ),
   );
 }

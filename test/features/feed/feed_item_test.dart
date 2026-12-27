@@ -7,7 +7,7 @@ import 'package:nutrilens/features/water/domain/water_day.dart';
 
 final now = DateTime(2026, 12, 27, 15);
 
-MealEntryEntity meal(DateTime at) => MealEntryEntity(
+MealEntryEntity meal(DateTime at, {double kcal = 100}) => MealEntryEntity(
   id: at.toIso8601String(),
   userId: 'u',
   mealName: 'm',
@@ -16,7 +16,7 @@ MealEntryEntity meal(DateTime at) => MealEntryEntity(
   capturedAt: at,
   ingredientsText: '',
   nutriments: const NutrimentsEntity(),
-  calories: 100,
+  calories: kcal,
   aiRawJson: '{}',
 );
 
@@ -134,5 +134,24 @@ void main() {
       ],
     );
     expect(feed.single.date, DateTime(2026, 12, 26));
+  });
+
+  test('günün kalorisi yalnız öğünlerden', () {
+    final day = buildFeed(
+      now: now,
+      meals: [
+        meal(DateTime(2026, 12, 27, 9), kcal: 400),
+        meal(DateTime(2026, 12, 27, 13), kcal: 320),
+      ],
+      waterDays: [water(27, last: DateTime(2026, 12, 27, 10))],
+    ).single;
+    expect(feedDayCalories(day), 720);
+
+    final waterOnly = buildFeed(
+      now: now,
+      meals: [],
+      waterDays: [water(27, last: DateTime(2026, 12, 27, 10))],
+    ).single;
+    expect(feedDayCalories(waterOnly), 0);
   });
 }

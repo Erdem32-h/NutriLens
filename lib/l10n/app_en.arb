@@ -468,7 +468,6 @@
   "feedTitle": "My feed",
   "feedYesterday": "Yesterday",
   "feedEmpty": "Nothing yet today. Add your first meal or a glass of water.",
-  "mealLogSubtitle": "All your meals, target and charts",
   "feedKcal": "{value} kcal",
   "@feedKcal": { "placeholders": { "value": { "type": "String" } } },
   "mealsLoadError": "Meals could not be loaded.",
