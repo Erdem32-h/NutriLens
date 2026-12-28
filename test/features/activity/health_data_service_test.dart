@@ -13,8 +13,9 @@ HealthDataPoint point(
   HealthDataType type,
   DateTime from,
   DateTime to,
-  HealthValue value,
-) => HealthDataPoint(
+  HealthValue value, {
+  String app = '',
+}) => HealthDataPoint(
   uuid: '$type$from',
   value: value,
   type: type,
@@ -24,15 +25,16 @@ HealthDataPoint point(
   sourcePlatform: HealthPlatformType.googleHealthConnect,
   sourceDeviceId: '',
   sourceId: '',
-  sourceName: '',
+  sourceName: app,
 );
 
 HealthDataPoint number(
   HealthDataType type,
   DateTime from,
   DateTime to,
-  num value,
-) => point(type, from, to, NumericHealthValue(numericValue: value));
+  num value, {
+  String app = '',
+}) => point(type, from, to, NumericHealthValue(numericValue: value), app: app);
 
 void main() {
   late _MockHealth health;
@@ -249,7 +251,7 @@ void main() {
   });
 
   group('workouts', () {
-    HealthDataPoint run({int? distance, int? kcal}) => point(
+    HealthDataPoint run({int? distance, int? kcal, String app = ''}) => point(
       HealthDataType.WORKOUT,
       dec(27, 18),
       dec(27, 18, 32),
@@ -258,29 +260,54 @@ void main() {
         totalDistance: distance,
         totalEnergyBurned: kcal,
       ),
+      app: app,
     );
 
     test('two apps writing the same run on Android count once', () async {
       permission((_) => true);
-      // The plugin adds up what every app wrote during the workout.
-      raw = [run(distance: 10480, kcal: 580)];
-      buckets = [
+      raw = [
+        // The plugin adds up what every app wrote during the workout.
+        for (final app in ['watch', 'phone']) ...[
+          run(distance: 10480, kcal: 580, app: app),
+          for (final (type, value) in [
+            (HealthDataType.DISTANCE_DELTA, 2620),
+            (HealthDataType.TOTAL_CALORIES_BURNED, 145.2),
+          ]) ...[
+            number(type, dec(27, 18), dec(27, 18, 16), value, app: app),
+            number(type, dec(27, 18, 16), dec(27, 18, 32), value, app: app),
+          ],
+        ],
+      ];
+      final read = (await android().readWorkouts(dec(27), dec(28))).single;
+      expect(read.distanceMeters, 5240);
+      expect(read.kcal, 290);
+    });
+
+    // Health Connect's own total leaves out apps the person hasn't ranked,
+    // and fills in resting calories instead.
+    test("what another app wrote is not the workout's", () async {
+      permission((_) => true);
+      raw = [
+        run(distance: 5240, kcal: 35, app: 'watch'),
         number(
           HealthDataType.DISTANCE_DELTA,
           dec(27, 18),
           dec(27, 18, 32),
           5240,
+          app: 'phone',
         ),
+      ];
+      buckets = [
         number(
           HealthDataType.TOTAL_CALORIES_BURNED,
           dec(27, 18),
           dec(27, 18, 32),
-          290.4,
+          35,
         ),
       ];
       final read = (await android().readWorkouts(dec(27), dec(28))).single;
-      expect(read.distanceMeters, 5240);
-      expect(read.kcal, 290);
+      expect(read.distanceMeters, isNull);
+      expect(read.kcal, isNull);
     });
 
     test('carry their kind, distance and calories', () async {
