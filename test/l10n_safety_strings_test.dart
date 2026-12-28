@@ -27,6 +27,11 @@ const _sameInSpanishAndPortuguese = {
   'weightGoalProgress',
   'personalFitReasonGrams',
   'feedKcal',
+  'healthDurationHm',
+  'healthDurationM',
+  'healthDistanceKm',
+  'healthMs',
+  'workoutYoga',
 };
 
 const _sameAsEnglish = {
@@ -41,9 +46,16 @@ const _sameAsEnglish = {
     ..._sameInSpanishAndPortuguese,
     'filterLactose',
     'scanner',
+    'healthBpm',
   },
-  'ar': {..._brands, 'emailHint'},
-  'zh': {..._brands, 'emailHint', 'portion100g', 'nutritionBasisGrams'},
+  'ar': {..._brands, 'emailHint', 'healthChipHrv'},
+  'zh': {
+    ..._brands,
+    'emailHint',
+    'portion100g',
+    'nutritionBasisGrams',
+    'healthChipHrv',
+  },
 };
 
 void main() {
