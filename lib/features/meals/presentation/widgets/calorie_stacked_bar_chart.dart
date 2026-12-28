@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/macro_colors.dart';
 import '../../domain/entities/calorie_chart_data.dart';
+import '../chart_labels.dart';
 
 class CalorieStackedBarChart extends StatelessWidget {
   final CalorieChartData data;
@@ -92,9 +92,6 @@ class CalorieStackedBarChart extends StatelessWidget {
     final barHeight = _chartHeight * heightFactor;
     final macro = bucket.macroKcal;
 
-    // Ay görünümünde her barın etiketi sığmaz — 1, 8, 15, 22, 29.
-    final showLabel = data.period != CaloriePeriod.month || index % 7 == 0;
-
     Widget segment(double kcal, Color color) {
       if (macro == 0 || kcal == 0) return const SizedBox.shrink();
       return SizedBox(
@@ -143,7 +140,9 @@ class CalorieStackedBarChart extends StatelessWidget {
             height: 24,
             child: Center(
               child: Text(
-                showLabel ? _labelFor(context, index) : '',
+                showsChartLabel(data.period, index)
+                    ? chartLabel(context, data.period, data.rangeStart, index)
+                    : '',
                 style: TextStyle(fontSize: 10, color: colors.textMuted),
                 maxLines: 1,
                 overflow: TextOverflow.visible,
@@ -154,21 +153,6 @@ class CalorieStackedBarChart extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String _labelFor(BuildContext context, int index) {
-    final locale = Localizations.localeOf(context).toString();
-    switch (data.period) {
-      case CaloriePeriod.week:
-        final start = data.rangeStart;
-        final day = DateTime(start.year, start.month, start.day + index);
-        return DateFormat.E(locale).format(day);
-      case CaloriePeriod.month:
-        return '${index + 1}';
-      case CaloriePeriod.year:
-        final month = DateTime(data.rangeStart.year, index + 1);
-        return DateFormat.MMM(locale).format(month);
-    }
   }
 
   Widget _legend(BuildContext context, AppColorsExtension colors) {

@@ -10,6 +10,9 @@ import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_header.dart';
 import '../../../../core/widgets/cozy_tile.dart';
+import '../../../activity/presentation/providers/activity_provider.dart';
+import '../../../activity/presentation/widgets/health_trend_card.dart';
+import '../../../activity/presentation/widgets/workout_summary_card.dart';
 import '../../../feed/presentation/widgets/status_bar_scrim.dart';
 import '../../../meals/domain/entities/calorie_chart_data.dart';
 import '../../../meals/presentation/providers/meal_chart_provider.dart';
@@ -61,6 +64,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             ref.invalidate(waterTodayProvider);
             ref.invalidate(userMetricsProvider);
             ref.invalidate(weightEntriesProvider);
+            refreshHealth(ref.invalidate);
           },
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -86,6 +90,8 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                       ),
                     ),
                     SizedBox(height: 14),
+                    _Health(),
+                    SizedBox(height: 14),
                   ],
                 ),
               ),
@@ -108,6 +114,16 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
       ),
     );
   }
+}
+
+class _Health extends ConsumerWidget {
+  const _Health();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(activityConnectedProvider)
+      ? const Column(children: [HealthTrendCard(), WorkoutSummaryCard()])
+      : const HealthConnectCard();
 }
 
 class _WaterStat extends ConsumerWidget {

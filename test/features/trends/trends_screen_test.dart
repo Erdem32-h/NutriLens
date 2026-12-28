@@ -12,6 +12,9 @@ import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/session/app_session.dart';
 import 'package:nutrilens/core/theme/app_theme.dart';
+import 'package:nutrilens/features/activity/domain/health_data.dart';
+import 'package:nutrilens/features/activity/presentation/providers/activity_provider.dart';
+import 'package:nutrilens/features/activity/presentation/widgets/health_chart.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/meals/data/datasources/meal_local_datasource.dart';
 import 'package:nutrilens/features/meals/domain/entities/calorie_chart_data.dart';
@@ -29,6 +32,7 @@ import 'package:nutrilens/features/water/presentation/providers/water_provider.d
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../activity/fake_health_data_service.dart';
 import '../water/water_widget_harness.dart' show RecordingAnalytics;
 
 MealEntryEntity meal(String id, DateTime at, {double kcal = 400}) =>
@@ -61,8 +65,11 @@ void main() {
     Locale locale = const Locale('tr'),
     Size size = const Size(400, 1800),
     double textScale = 1,
+    FakeHealthDataService? health,
   }) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      if (health != null) 'activity_health_connected': true,
+    });
     final prefs = await SharedPreferences.getInstance();
     await tester.binding.setSurfaceSize(size);
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -82,6 +89,8 @@ void main() {
           isPremiumProvider.overrideWithValue(false),
           sharedPreferencesProvider.overrideWithValue(prefs),
           analyticsServiceProvider.overrideWithValue(analytics),
+          if (health != null)
+            healthDataServiceProvider.overrideWithValue(health),
           if (personalTarget != null)
             personalDailyCaloriesProvider.overrideWithValue(personalTarget),
         ],
@@ -336,4 +345,30 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('sağlık bağlı değilken tek Bağla kartı', (tester) async {
+    await pump(tester);
+
+    expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);
+    expect(find.byType(HealthChart), findsNothing);
+  });
+
+  testWidgets('aşağı çekince sağlık verisi yeniden okunur', (tester) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final health = FakeHealthDataService(
+      daily: {
+        HealthMetric.sleep: {today: 432},
+      },
+    );
+    await pump(tester, health: health);
+    expect(find.text('7 sa 12 dk'), findsOneWidget);
+
+    health.daily = {
+      HealthMetric.sleep: {today: 440},
+    };
+    await tester.fling(find.byType(ListView), const Offset(0, 600), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('7 sa 20 dk'), findsOneWidget);
+  });
 }
