@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../config/router/route_names.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_tap_card.dart';
 import '../../../../core/widgets/cozy_tile.dart';
+import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
 import '../../domain/entities/meal_entry_entity.dart';
 import '../../domain/services/meal_quick_add.dart';
 import '../meal_actions.dart';
@@ -11,8 +15,8 @@ import '../meal_display.dart';
 import '../providers/meal_provider.dart';
 import '../screens/meal_text_screen.dart';
 
-/// Logging without a photo: type what was eaten, or tap a recent meal to log
-/// it again.
+/// One row to log a meal: type what was eaten or photograph it. Recent meals
+/// below are one tap away.
 class QuickAddMealCard extends ConsumerStatefulWidget {
   const QuickAddMealCard({super.key});
 
@@ -36,6 +40,12 @@ class _QuickAddMealCardState extends ConsumerState<QuickAddMealCard> {
     ).push(MaterialPageRoute<void>(builder: (_) => const MealTextScreen()));
   }
 
+  void _openCamera() {
+    // 1 = AI food analysis, not the barcode reader.
+    ref.read(pendingScannerModeProvider.notifier).state = 1;
+    context.goNamed(RouteNames.scanner);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -46,24 +56,60 @@ class _QuickAddMealCardState extends ConsumerState<QuickAddMealCard> {
     );
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: cozyCardDecoration(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.quickAddTitle,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: colors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: _openTextEntry,
-            icon: const Icon(Icons.edit_note_rounded, size: 20),
-            label: Text(l10n.quickAddTextAction),
+          Row(
+            children: [
+              Expanded(
+                child: AppTapCard(
+                  onTap: _openTextEntry,
+                  borderRadius: BorderRadius.circular(16),
+                  decoration: BoxDecoration(
+                    color: colors.background,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.edit_note_rounded,
+                            size: 20,
+                            color: colors.primary,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l10n.quickAddTextAction,
+                              style: TextStyle(color: colors.textSecondary),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton.filled(
+                key: const ValueKey('quick-add-camera'),
+                tooltip: l10n.scanFood,
+                constraints: const BoxConstraints.tightFor(
+                  width: 48,
+                  height: 48,
+                ),
+                onPressed: _openCamera,
+                icon: const Icon(Icons.photo_camera_rounded),
+              ),
+            ],
           ),
           if (recent.isNotEmpty) ...[
             const SizedBox(height: 12),

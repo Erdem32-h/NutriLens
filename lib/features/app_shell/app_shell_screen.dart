@@ -12,6 +12,7 @@ import '../../core/widgets/ad_banner_widget.dart';
 import '../activity/presentation/providers/activity_provider.dart';
 import '../counterfeit/presentation/providers/counterfeit_provider.dart';
 import '../fasting/presentation/fasting_actions.dart';
+import '../feed/presentation/providers/feed_provider.dart';
 import '../fasting/presentation/providers/fasting_provider.dart';
 import '../meals/presentation/providers/meal_provider.dart';
 import '../profile/presentation/providers/personal_priorities_provider.dart';
@@ -70,6 +71,10 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         ref.invalidate(waterTodayProvider);
         ref.invalidate(waterWeekProvider);
         ref.invalidate(todayActivityProvider);
+        // "Today" moves while the app sleeps.
+        ref.invalidate(mealsProvider);
+        ref.invalidate(todayCalorieTotalProvider);
+        ref.invalidate(feedProvider);
         _ensureWaterReminders();
         _ensureRamadanState();
         _ensureFastingState();
@@ -219,12 +224,12 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     }
   }
 
-  // Tab order: 0 meals · 1 history · 2 scanner (center) · 3 favorites · 4 profile
+  // Tab order: 0 feed · 1 products · 2 scanner (center) · 3 trends · 4 profile
   static const _paths = [
     '/meals',
-    '/history',
+    '/products',
     '/scanner',
-    '/favorites',
+    '/trends',
     '/profile',
   ];
 
@@ -256,10 +261,10 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         onTap: (index) {
           if (index != currentIndex) context.go(_paths[index]);
         },
-        mealsLabel: l10n.myMeals,
-        historyLabel: l10n.history,
+        mealsLabel: l10n.feedTitle,
+        productsLabel: l10n.productsTitle,
         scannerLabel: l10n.scanner,
-        favoritesLabel: l10n.favorites,
+        trendsLabel: l10n.trendsTitle,
         profileLabel: l10n.profile,
       ),
     );

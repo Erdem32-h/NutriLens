@@ -1236,6 +1236,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get myMeals => 'Öğünlerim';
 
   @override
+  String get productsTitle => 'Ürünler';
+
+  @override
+  String get trendsTitle => 'Trendler';
+
+  @override
+  String get allMeals => 'Tüm öğünler';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value bardak';
+  }
+
+  @override
+  String get trendsNoRecord => 'Bu dönemde kayıt yok';
+
+  @override
+  String trendsWeightChange(String change) {
+    return 'Bu dönemde $change kg';
+  }
+
+  @override
+  String get feedTitle => 'Akışım';
+
+  @override
+  String get feedYesterday => 'Dün';
+
+  @override
+  String get feedEmpty =>
+      'Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.';
+
+  @override
+  String feedKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
   String get mealsLoadError => 'Öğünler yüklenemedi.';
 
   @override
@@ -1363,9 +1400,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mealTypeSnack => 'Ara Öğün';
 
   @override
-  String get caloriePeriodDay => 'Gün';
-
-  @override
   String get caloriePeriodWeek => 'Hafta';
 
   @override
@@ -1397,9 +1431,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => 'Günlük ortalama';
-
-  @override
-  String get calorieCardTotal => 'Toplam';
 
   @override
   String get mealBrandHomemade => 'Ev yapımı';
@@ -3032,9 +3063,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'Cevabımı değiştir';
-
-  @override
-  String get quickAddTitle => 'Fotoğrafsız ekle';
 
   @override
   String get quickAddTextAction => 'Ne yedin? Yaz, hesaplayalım';

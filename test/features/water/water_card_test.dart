@@ -23,7 +23,7 @@ void main() {
   testWidgets('+1 sayar, ilk seferde hatirlatma sorusu cikar', (tester) async {
     await pumpWaterWidget(tester, const WaterCard());
 
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.tap(find.text('+1 bardak'));
     await tester.pumpAndSettle();
 
     expect(find.text('1 / 10 bardak'), findsOneWidget);
@@ -34,7 +34,7 @@ void main() {
     final h = await pumpWaterWidget(tester, const WaterCard());
     await h.prefs.setBool('water_reminder_prompt_shown', true);
 
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.tap(find.text('+1 bardak'));
     await tester.pumpAndSettle();
 
     expect(find.text('Gerideysen hatırlatayım mı?'), findsNothing);
@@ -43,7 +43,7 @@ void main() {
   testWidgets('soru aksiyonu izin ister ve hatirlatmayi kurar', (tester) async {
     final h = await pumpWaterWidget(tester, const WaterCard());
 
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.tap(find.text('+1 bardak'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Aç'));
     await tester.pumpAndSettle();
@@ -54,43 +54,13 @@ void main() {
 
   testWidgets('eksi bir bardak geri alir', (tester) async {
     await pumpWaterWidget(tester, const WaterCard());
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.tap(find.text('+1 bardak'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Bir bardak çıkar'));
     await tester.pumpAndSettle();
 
     expect(find.text('0 / 10 bardak'), findsOneWidget);
-  });
-
-  testWidgets('son dolu bardaga dokunmak onu geri alir', (tester) async {
-    await pumpWaterWidget(tester, const WaterCard());
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('water-glass-9')), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('0 / 10 bardak'), findsOneWidget);
-  });
-
-  testWidgets('hedef asilinca bir bos bardak daha eklenir', (tester) async {
-    await pumpWaterWidget(tester, const WaterCard());
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(WaterCard)),
-    );
-    await container.read(waterControllerProvider).setGoal(1, (
-      title: 't',
-      body: 'b',
-    ));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('water-glass-1')), findsNothing);
-
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
-    await tester.pumpAndSettle();
-
-    expect(find.byKey(const ValueKey('water-glass-1')), findsOneWidget);
   });
 
   group('+1 bardak butonu', () {
@@ -165,9 +135,63 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.tap(find.text('+1 bardak'));
     await tester.pumpAndSettle();
 
     expect(find.text('Günlük hedefe ulaştın'), findsOneWidget);
+  });
+
+  Future<void> setGoal(WidgetTester tester, int goal) async {
+    await ProviderScope.containerOf(
+      tester.element(find.byType(WaterCard)),
+    ).read(waterControllerProvider).setGoal(goal, (title: 't', body: 'b'));
+    await tester.pumpAndSettle();
+  }
+
+  group('bardak satırı', () {
+    for (final goal in [10, 14, 20]) {
+      testWidgets('$goal bardak hedefi 320 dp\'de tek satıra sığar', (
+        tester,
+      ) async {
+        await tester.binding.setSurfaceSize(const Size(320, 640));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await pumpWaterWidget(tester, const WaterCard());
+        await setGoal(tester, goal);
+
+        final first = find.byKey(const ValueKey('water-glass-0'));
+        final last = find.byKey(ValueKey('water-glass-${goal - 1}'));
+        expect(tester.getTopLeft(last).dy, tester.getTopLeft(first).dy);
+        expect(tester.getSize(last).width, greaterThan(6));
+        expect(
+          tester.getBottomRight(last).dx,
+          lessThanOrEqualTo(tester.getBottomRight(find.byType(WaterCard)).dx),
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('hedef aşılınca satır uzamaz', (tester) async {
+      await pumpWaterWidget(tester, const WaterCard());
+      await setGoal(tester, 1);
+
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.text('+1 bardak'));
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('2 / 1 bardak'), findsOneWidget);
+      expect(find.byKey(const ValueKey('water-glass-1')), findsNothing);
+    });
+
+    testWidgets('bardağa dokunmak saymaz', (tester) async {
+      await pumpWaterWidget(tester, const WaterCard());
+
+      await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+      await tester.pumpAndSettle();
+      // The tap reaches the card, whose route the harness does not have.
+      tester.takeException();
+
+      expect(find.text('0 / 10 bardak'), findsOneWidget);
+    });
   });
 }

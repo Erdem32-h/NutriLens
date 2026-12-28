@@ -1233,6 +1233,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myMeals => 'My Meals';
 
   @override
+  String get productsTitle => 'Products';
+
+  @override
+  String get trendsTitle => 'Trends';
+
+  @override
+  String get allMeals => 'All meals';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value glasses';
+  }
+
+  @override
+  String get trendsNoRecord => 'No records in this period';
+
+  @override
+  String trendsWeightChange(String change) {
+    return '$change kg this period';
+  }
+
+  @override
+  String get feedTitle => 'My feed';
+
+  @override
+  String get feedYesterday => 'Yesterday';
+
+  @override
+  String get feedEmpty =>
+      'Nothing yet today. Add your first meal or a glass of water.';
+
+  @override
+  String feedKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
   String get mealsLoadError => 'Meals could not be loaded.';
 
   @override
@@ -1360,9 +1397,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealTypeSnack => 'Snack';
 
   @override
-  String get caloriePeriodDay => 'Day';
-
-  @override
   String get caloriePeriodWeek => 'Week';
 
   @override
@@ -1394,9 +1428,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => 'Daily average';
-
-  @override
-  String get calorieCardTotal => 'Total';
 
   @override
   String get mealBrandHomemade => 'Homemade';
@@ -3030,9 +3061,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'Change my answer';
-
-  @override
-  String get quickAddTitle => 'Add without a photo';
 
   @override
   String get quickAddTextAction =>

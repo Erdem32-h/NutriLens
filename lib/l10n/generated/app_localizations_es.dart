@@ -1248,6 +1248,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myMeals => 'Mis Comidas';
 
   @override
+  String get productsTitle => 'Productos';
+
+  @override
+  String get trendsTitle => 'Tendencias';
+
+  @override
+  String get allMeals => 'Todas las comidas';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value vasos';
+  }
+
+  @override
+  String get trendsNoRecord => 'Sin registros en este período';
+
+  @override
+  String trendsWeightChange(String change) {
+    return '$change kg en este período';
+  }
+
+  @override
+  String get feedTitle => 'Mi día';
+
+  @override
+  String get feedYesterday => 'Ayer';
+
+  @override
+  String get feedEmpty =>
+      'Aún no hay nada hoy. Añade tu primera comida o un vaso de agua.';
+
+  @override
+  String feedKcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
   String get mealsLoadError => 'No se pudieron cargar las comidas.';
 
   @override
@@ -1376,9 +1413,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mealTypeSnack => 'Merienda';
 
   @override
-  String get caloriePeriodDay => 'Día';
-
-  @override
   String get caloriePeriodWeek => 'Semana';
 
   @override
@@ -1411,9 +1445,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => 'Promedio diario';
-
-  @override
-  String get calorieCardTotal => 'Total';
 
   @override
   String get mealBrandHomemade => 'Casero';
@@ -3052,9 +3083,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get healthSafetyChange => 'Cambiar mi respuesta';
-
-  @override
-  String get quickAddTitle => 'Añadir sin foto';
 
   @override
   String get quickAddTextAction => '¿Qué has comido? Escríbelo y lo calculamos';

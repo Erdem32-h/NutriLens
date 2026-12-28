@@ -1190,6 +1190,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myMeals => '我的饮食';
 
   @override
+  String get productsTitle => '产品';
+
+  @override
+  String get trendsTitle => '趋势';
+
+  @override
+  String get allMeals => '全部餐食';
+
+  @override
+  String trendsWaterValue(String value) {
+    return '$value 杯';
+  }
+
+  @override
+  String get trendsNoRecord => '该时段暂无记录';
+
+  @override
+  String trendsWeightChange(String change) {
+    return '该时段 $change 公斤';
+  }
+
+  @override
+  String get feedTitle => '我的动态';
+
+  @override
+  String get feedYesterday => '昨天';
+
+  @override
+  String get feedEmpty => '今天还没有记录。添加第一餐或一杯水吧。';
+
+  @override
+  String feedKcal(String value) {
+    return '$value 千卡';
+  }
+
+  @override
   String get mealsLoadError => '无法加载饮食记录。';
 
   @override
@@ -1313,9 +1349,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealTypeSnack => '零食 / 加餐';
 
   @override
-  String get caloriePeriodDay => '日';
-
-  @override
   String get caloriePeriodWeek => '周';
 
   @override
@@ -1347,9 +1380,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get calorieCardAverageDaily => '每日平均';
-
-  @override
-  String get calorieCardTotal => '总计';
 
   @override
   String get mealBrandHomemade => '自制';
@@ -2896,9 +2926,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get healthSafetyChange => '更改我的回答';
-
-  @override
-  String get quickAddTitle => '不拍照添加';
 
   @override
   String get quickAddTextAction => '吃了什么？写下来，我们来计算';

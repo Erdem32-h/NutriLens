@@ -33,12 +33,6 @@ void main() {
   final now = DateTime(2026, 7, 28, 20, 30);
 
   group('rangeFor', () {
-    test('day offset 0 = bugün', () {
-      final r = CalorieChartAggregator.rangeFor(CaloriePeriod.day, 0, now);
-      expect(r.start, DateTime(2026, 7, 28));
-      expect(r.end, DateTime(2026, 7, 29));
-    });
-
     test('week offset 0 = Pazartesi başlangıçlı bu hafta', () {
       final r = CalorieChartAggregator.rangeFor(CaloriePeriod.week, 0, now);
       expect(r.start, DateTime(2026, 7, 27)); // Pazartesi
@@ -66,32 +60,6 @@ void main() {
   });
 
   group('aggregate', () {
-    test('day: öğün tipine göre 4 bucket', () {
-      final data = CalorieChartAggregator.aggregate(
-        period: CaloriePeriod.day,
-        offset: 0,
-        now: now,
-        meals: [
-          meal(
-            at: DateTime(2026, 7, 28, 8),
-            type: MealType.breakfast,
-            kcal: 300,
-          ),
-          meal(at: DateTime(2026, 7, 28, 13), type: MealType.lunch, kcal: 500),
-          meal(
-            at: DateTime(2026, 7, 28, 13, 30),
-            type: MealType.lunch,
-            kcal: 200,
-          ),
-        ],
-      );
-      expect(data.buckets.length, MealType.values.length);
-      expect(data.buckets[MealType.breakfast.index].kcal, 300);
-      expect(data.buckets[MealType.lunch.index].kcal, 700);
-      expect(data.buckets[MealType.dinner.index].kcal, 0);
-      expect(data.totalKcal, 1000);
-    });
-
     test('week: 7 bucket, gün indeksi Pazartesi=0', () {
       final data = CalorieChartAggregator.aggregate(
         period: CaloriePeriod.week,
@@ -131,7 +99,7 @@ void main() {
 
     test('makro kcal Atwater ile hesaplanır ve paylar doğru', () {
       final data = CalorieChartAggregator.aggregate(
-        period: CaloriePeriod.day,
+        period: CaloriePeriod.week,
         offset: 0,
         now: now,
         meals: [
@@ -158,7 +126,7 @@ void main() {
 
     test('null makro alanları 0 sayılır', () {
       final data = CalorieChartAggregator.aggregate(
-        period: CaloriePeriod.day,
+        period: CaloriePeriod.week,
         offset: 0,
         now: now,
         meals: [meal(at: DateTime(2026, 7, 28, 8), kcal: 400)],

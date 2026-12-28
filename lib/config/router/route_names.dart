@@ -8,9 +8,9 @@ abstract final class RouteNames {
 
   // Main tabs
   static const String scanner = 'scanner';
-  static const String history = 'history';
+  static const String products = 'products';
   static const String meals = 'meals';
-  static const String favorites = 'favorites';
+  static const String trends = 'trends';
   static const String profile = 'profile';
 
   // Product
@@ -41,6 +41,7 @@ abstract final class RouteNames {
 
   // Meals
   static const String mealDetail = 'mealDetail';
+  static const String mealLog = 'mealLog';
   static const String dailyCoach = 'dailyCoach';
   static const String dietReport = 'dietReport';
 

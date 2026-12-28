@@ -9,7 +9,7 @@ import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/features/activity/data/health_activity_service.dart';
 import 'package:nutrilens/features/activity/domain/daily_activity.dart';
 import 'package:nutrilens/features/activity/presentation/providers/activity_provider.dart';
-import 'package:nutrilens/features/activity/presentation/widgets/activity_card.dart';
+import 'package:nutrilens/features/activity/presentation/widgets/activity_row.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
@@ -30,7 +30,7 @@ class _FakeHealthActivityService implements HealthActivityService {
 
 void main() {
   testWidgets(
-    'ActivityCard connects, renders steps & burned kcal with info-only note, and never alters calorie target',
+    'ActivityRow connects, renders steps & burned kcal with info-only note, and never alters calorie target',
     (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
@@ -85,7 +85,7 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             locale: const Locale('tr'),
-            home: const Scaffold(body: ActivityCard()),
+            home: const Scaffold(body: ActivityRow()),
           ),
         ),
       );
@@ -95,6 +95,8 @@ void main() {
         find.byKey(const ValueKey('activity-connect-btn')),
         findsOneWidget,
       );
+      // Health access has to be named where it is asked for (App Store 2.5.1).
+      expect(find.textContaining('salt okuma'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('activity-connect-btn')));
       await tester.pumpAndSettle();
@@ -111,7 +113,7 @@ void main() {
     },
   );
 
-  testWidgets('ActivityCard shows snackbar when permission is denied', (
+  testWidgets('ActivityRow shows snackbar when permission is denied', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -129,7 +131,7 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('tr'),
-          home: const Scaffold(body: ActivityCard()),
+          home: const Scaffold(body: ActivityRow()),
         ),
       ),
     );
@@ -142,6 +144,77 @@ void main() {
       find.text('Sağlık verisi izni verilmedi veya cihazda kullanılamıyor.'),
       findsOneWidget,
     );
+    expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);
+  });
+
+  Future<_FakeHealthActivityService> pumpConnected(
+    WidgetTester tester,
+    DailyActivity? today,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final health = _FakeHealthActivityService(today: today);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          healthActivityServiceProvider.overrideWithValue(health),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('tr'),
+          home: const Scaffold(body: ActivityRow()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('activity-connect-btn')));
+    await tester.pumpAndSettle();
+    return health;
+  }
+
+  testWidgets('okunamayan adım 0 değil – gösterir', (tester) async {
+    await pumpConnected(
+      tester,
+      DailyActivity(
+        steps: null,
+        activeCaloriesKcal: 340,
+        fetchedAt: DateTime(2026, 12, 13, 18),
+      ),
+    );
+
+    expect(find.text('–'), findsOneWidget);
+    expect(find.text('0'), findsNothing);
+    expect(find.text('340 kcal'), findsOneWidget);
+  });
+
+  testWidgets('menüden yenilenir', (tester) async {
+    final health = await pumpConnected(tester, null);
+    expect(find.text('Bugün için henüz hareket verisi yok.'), findsOneWidget);
+
+    health.today = DailyActivity(
+      steps: 12,
+      activeCaloriesKcal: 1,
+      fetchedAt: DateTime(2026, 12, 13, 18),
+    );
+    await tester.tap(find.byKey(const ValueKey('activity-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yenile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('12'), findsOneWidget);
+  });
+
+  testWidgets('menüden bağlantı kesilir', (tester) async {
+    await pumpConnected(tester, null);
+
+    await tester.tap(find.byKey(const ValueKey('activity-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bağlantıyı kes'));
+    await tester.pumpAndSettle();
+
     expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);
   });
 }

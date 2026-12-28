@@ -11,15 +11,19 @@ abstract final class CalorieChartAggregator {
     int offset,
     DateTime now,
   ) {
-    final today = DateTime(now.year, now.month, now.day);
     switch (period) {
-      case CaloriePeriod.day:
-        final start = today.subtract(Duration(days: offset));
-        return (start: start, end: start.add(const Duration(days: 1)));
       case CaloriePeriod.week:
-        final monday = today.subtract(Duration(days: today.weekday - 1));
-        final start = monday.subtract(Duration(days: 7 * offset));
-        return (start: start, end: start.add(const Duration(days: 7)));
+        // Calendar days, not 24h steps: a clock change would move the edges
+        // off midnight.
+        final start = DateTime(
+          now.year,
+          now.month,
+          now.day - (now.weekday - 1) - 7 * offset,
+        );
+        return (
+          start: start,
+          end: DateTime(start.year, start.month, start.day + 7),
+        );
       case CaloriePeriod.month:
         // Dart DateTime ay taşmasını normalize eder (2026,-2) → 2025 Ekim.
         final start = DateTime(now.year, now.month - offset);
@@ -38,7 +42,6 @@ abstract final class CalorieChartAggregator {
   }) {
     final range = rangeFor(period, offset, now);
     final bucketCount = switch (period) {
-      CaloriePeriod.day => MealType.values.length,
       CaloriePeriod.week => 7,
       // range.end = sonraki ayın 1'i; gün 0 = önceki ayın son günü.
       CaloriePeriod.month => DateTime(
@@ -60,12 +63,7 @@ abstract final class CalorieChartAggregator {
       if (at.isBefore(range.start) || !at.isBefore(range.end)) continue;
 
       final index = switch (period) {
-        CaloriePeriod.day => meal.mealType.index,
-        CaloriePeriod.week => DateTime(
-          at.year,
-          at.month,
-          at.day,
-        ).difference(range.start).inDays,
+        CaloriePeriod.week => at.weekday - 1,
         CaloriePeriod.month => at.day - 1,
         CaloriePeriod.year => at.month - 1,
       };

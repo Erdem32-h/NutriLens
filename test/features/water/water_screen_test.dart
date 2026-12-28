@@ -87,4 +87,34 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(_bars(), findsNWidgets(7));
   });
+
+  testWidgets('son dolu bardaga dokunmak onu geri alir', (tester) async {
+    await pumpWaterWidget(tester, const WaterScreen());
+    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('water-glass-9')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('0 / 10 bardak'), findsOneWidget);
+  });
+
+  testWidgets('hedef asilinca bir bos bardak daha eklenir', (tester) async {
+    await pumpWaterWidget(tester, const WaterScreen());
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(WaterScreen)),
+    );
+    await container.read(waterControllerProvider).setGoal(1, (
+      title: 't',
+      body: 'b',
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('water-glass-1')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('water-glass-0')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('water-glass-1')), findsOneWidget);
+  });
 }

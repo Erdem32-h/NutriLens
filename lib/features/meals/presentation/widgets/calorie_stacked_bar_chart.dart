@@ -7,8 +7,6 @@ import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/macro_colors.dart';
 import '../../domain/entities/calorie_chart_data.dart';
-import '../../domain/entities/meal_entry_entity.dart';
-import '../meal_display.dart';
 
 class CalorieStackedBarChart extends StatelessWidget {
   final CalorieChartData data;
@@ -161,10 +159,9 @@ class CalorieStackedBarChart extends StatelessWidget {
   String _labelFor(BuildContext context, int index) {
     final locale = Localizations.localeOf(context).toString();
     switch (data.period) {
-      case CaloriePeriod.day:
-        return mealTypeLabel(context.l10n, MealType.values[index]);
       case CaloriePeriod.week:
-        final day = data.rangeStart.add(Duration(days: index));
+        final start = data.rangeStart;
+        final day = DateTime(start.year, start.month, start.day + index);
         return DateFormat.E(locale).format(day);
       case CaloriePeriod.month:
         return '${index + 1}';

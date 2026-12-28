@@ -19,7 +19,6 @@ const _sameInSpanishAndPortuguese = {
   'halal',
   'portionNormal',
   'macroLevelNormal',
-  'calorieCardTotal',
   'catChocolate',
   'ramadanImsakIftar',
   'nutritionBasisGrams',
@@ -27,6 +26,7 @@ const _sameInSpanishAndPortuguese = {
   'weightValue',
   'weightGoalProgress',
   'personalFitReasonGrams',
+  'feedKcal',
 };
 
 const _sameAsEnglish = {

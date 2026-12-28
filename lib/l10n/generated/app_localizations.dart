@@ -2410,6 +2410,66 @@ abstract class AppLocalizations {
   /// **'Öğünlerim'**
   String get myMeals;
 
+  /// No description provided for @productsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ürünler'**
+  String get productsTitle;
+
+  /// No description provided for @trendsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Trendler'**
+  String get trendsTitle;
+
+  /// No description provided for @allMeals.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm öğünler'**
+  String get allMeals;
+
+  /// No description provided for @trendsWaterValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} bardak'**
+  String trendsWaterValue(String value);
+
+  /// No description provided for @trendsNoRecord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dönemde kayıt yok'**
+  String get trendsNoRecord;
+
+  /// No description provided for @trendsWeightChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dönemde {change} kg'**
+  String trendsWeightChange(String change);
+
+  /// No description provided for @feedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akışım'**
+  String get feedTitle;
+
+  /// No description provided for @feedYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get feedYesterday;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün henüz bir şey yok. İlk öğününü ya da bir bardak suyu ekle.'**
+  String get feedEmpty;
+
+  /// No description provided for @feedKcal.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} kcal'**
+  String feedKcal(String value);
+
   /// No description provided for @mealsLoadError.
   ///
   /// In tr, this message translates to:
@@ -2644,12 +2704,6 @@ abstract class AppLocalizations {
   /// **'Ara Öğün'**
   String get mealTypeSnack;
 
-  /// No description provided for @caloriePeriodDay.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gün'**
-  String get caloriePeriodDay;
-
   /// No description provided for @caloriePeriodWeek.
   ///
   /// In tr, this message translates to:
@@ -2715,12 +2769,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Günlük ortalama'**
   String get calorieCardAverageDaily;
-
-  /// No description provided for @calorieCardTotal.
-  ///
-  /// In tr, this message translates to:
-  /// **'Toplam'**
-  String get calorieCardTotal;
 
   /// No description provided for @mealBrandHomemade.
   ///
@@ -5515,12 +5563,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cevabımı değiştir'**
   String get healthSafetyChange;
-
-  /// No description provided for @quickAddTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Fotoğrafsız ekle'**
-  String get quickAddTitle;
 
   /// No description provided for @quickAddTextAction.
   ///

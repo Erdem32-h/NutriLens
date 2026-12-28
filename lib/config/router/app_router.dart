@@ -14,13 +14,13 @@ import '../../features/auth/presentation/screens/onboarding_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/scanner/presentation/screens/scanner_screen.dart';
-import '../../features/history/presentation/screens/history_screen.dart';
-import '../../features/favorites/presentation/screens/favorites_screen.dart';
+import '../../features/products/presentation/screens/products_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/product/presentation/screens/product_detail_screen.dart';
 import '../../features/product/presentation/screens/edit_product_screen.dart';
 import '../../features/scanner/presentation/screens/food_result_screen.dart';
-import '../../features/meals/presentation/screens/meals_screen.dart';
+import '../../features/feed/presentation/screens/feed_screen.dart';
+import '../../features/meals/presentation/screens/all_meals_screen.dart';
 import '../../features/meals/presentation/screens/meal_detail_screen.dart';
 import '../../features/meals/presentation/screens/daily_coach_screen.dart';
 import '../../features/meals/presentation/screens/diet_report_screen.dart';
@@ -38,6 +38,7 @@ import '../../features/nutrient_guide/presentation/screens/nutrient_detail_scree
 import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen.dart';
 import '../../features/comparison/presentation/screens/comparison_screen.dart';
 import '../../features/shopping/presentation/screens/shopping_list_screen.dart';
+import '../../features/trends/presentation/screens/trends_screen.dart';
 import '../../features/water/presentation/screens/water_screen.dart';
 import '../../features/weight/presentation/screens/weight_screen.dart';
 import '../../features/fasting/presentation/screens/fasting_screen.dart';
@@ -66,6 +67,9 @@ GoRouter createRouter(WidgetRef ref) {
 
       // Root path has no route — send to meals (initial landing).
       if (path == '/' || path.isEmpty) return '/meals';
+
+      final products = legacyProductsRedirect(path);
+      if (products != null) return products;
 
       // The /reset-password route is allowed regardless of auth state:
       // the deep-link from the password reset email puts Supabase into
@@ -155,19 +159,26 @@ GoRouter createRouter(WidgetRef ref) {
             builder: (context, state) => const ScannerScreen(),
           ),
           GoRoute(
-            path: '/history',
-            name: RouteNames.history,
-            builder: (context, state) => const HistoryScreen(),
+            path: '/products',
+            name: RouteNames.products,
+            builder: (context, state) {
+              final sections = ProductsSection.values.asNameMap();
+              final tab = state.uri.queryParameters['tab'];
+              return ProductsScreen(
+                key: ValueKey(tab),
+                initial: sections[tab] ?? ProductsSection.history,
+              );
+            },
           ),
           GoRoute(
             path: '/meals',
             name: RouteNames.meals,
-            builder: (context, state) => const MealsScreen(),
+            builder: (context, state) => const FeedScreen(),
           ),
           GoRoute(
-            path: '/favorites',
-            name: RouteNames.favorites,
-            builder: (context, state) => const FavoritesScreen(),
+            path: '/trends',
+            name: RouteNames.trends,
+            builder: (context, state) => const TrendsScreen(),
           ),
           GoRoute(
             path: '/profile',
@@ -202,6 +213,12 @@ GoRouter createRouter(WidgetRef ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/meals/log',
+        name: RouteNames.mealLog,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const AllMealsScreen(),
       ),
       GoRoute(
         path: '/product/:barcode',
@@ -362,3 +379,11 @@ GoRouter createRouter(WidgetRef ref) {
     ],
   );
 }
+
+/// History and favourites used to be tabs of their own; both are sections of
+/// the products tab now. Null for every other path.
+String? legacyProductsRedirect(String path) => switch (path) {
+  '/history' => '/products',
+  '/favorites' => '/products?tab=favorites',
+  _ => null,
+};

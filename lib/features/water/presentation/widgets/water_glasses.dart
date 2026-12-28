@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,7 +18,7 @@ class WaterGlasses extends ConsumerWidget {
     super.key,
     required this.glasses,
     required this.goal,
-    this.glassWidth = 22,
+    required this.glassWidth,
   });
 
   @override
@@ -54,6 +56,48 @@ class WaterGlasses extends ConsumerWidget {
   }
 }
 
+/// Today's glasses at a glance, always on one line: they shrink as the goal
+/// grows. Not tappable and silent for screen readers, since the card's own
+/// buttons and text already do both.
+class WaterGlassRow extends StatelessWidget {
+  final int glasses;
+  final int goal;
+
+  const WaterGlassRow({super.key, required this.glasses, required this.goal});
+
+  static const double _gap = 3;
+  static const double _maxWidth = 22;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final ink = colors.cozy.sky.ink;
+    return ExcludeSemantics(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final free = constraints.maxWidth - _gap * (goal - 1);
+          final width = math.min(_maxWidth, free / goal);
+          return Row(
+            spacing: _gap,
+            children: [
+              for (var i = 0; i < goal; i++)
+                _GlassShape(
+                  key: ValueKey('water-glass-$i'),
+                  filled: i < glasses,
+                  showPlus: i == glasses,
+                  width: width,
+                  water: glasses >= goal ? colors.primary : ink,
+                  outline: ink.withValues(alpha: 0.45),
+                  plus: ink,
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
 class _Glass extends StatelessWidget {
   final bool filled;
   final bool showPlus;
@@ -78,8 +122,50 @@ class _Glass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glass = _GlassShape(
+      filled: filled,
+      showPlus: showPlus,
+      width: width,
+      water: water,
+      outline: outline,
+      plus: plus,
+    );
+
+    return Semantics(
+      button: semanticLabel != null,
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: InkResponse(
+        onTap: onTap,
+        radius: width,
+        child: Padding(padding: const EdgeInsets.all(4), child: glass),
+      ),
+    );
+  }
+}
+
+class _GlassShape extends StatelessWidget {
+  final bool filled;
+  final bool showPlus;
+  final double width;
+  final Color water;
+  final Color outline;
+  final Color plus;
+
+  const _GlassShape({
+    super.key,
+    required this.filled,
+    required this.showPlus,
+    required this.width,
+    required this.water,
+    required this.outline,
+    required this.plus,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final size = Size(width, width * 1.3);
-    final glass = TweenAnimationBuilder<double>(
+    return TweenAnimationBuilder<double>(
       tween: Tween(end: filled ? 1 : 0),
       duration: const Duration(milliseconds: 340),
       curve: Curves.easeOutBack,
@@ -105,17 +191,6 @@ class _Glass extends StatelessWidget {
         child: showPlus
             ? Icon(Icons.add_rounded, size: width * 0.55, color: plus)
             : null,
-      ),
-    );
-
-    return Semantics(
-      button: semanticLabel != null,
-      label: semanticLabel,
-      excludeSemantics: true,
-      child: InkResponse(
-        onTap: onTap,
-        radius: width,
-        child: Padding(padding: const EdgeInsets.all(4), child: glass),
       ),
     );
   }

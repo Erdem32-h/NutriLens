@@ -15,7 +15,6 @@ import 'package:nutrilens/features/product/presentation/providers/product_provid
 import 'package:nutrilens/features/profile/presentation/providers/user_metrics_provider.dart';
 import 'package:nutrilens/features/weight/presentation/providers/weight_provider.dart';
 import 'package:nutrilens/features/weight/presentation/screens/weight_screen.dart';
-import 'package:nutrilens/features/weight/presentation/widgets/weight_card.dart';
 import 'package:nutrilens/features/weight/presentation/widgets/weight_chart.dart';
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -115,22 +114,20 @@ void main() {
     return container;
   }
 
-  testWidgets('olcu yoksa kurulum karti', (tester) async {
-    await pump(tester, const WeightCard());
-    expect(find.text('Kilonu takip et'), findsOneWidget);
-  });
-
-  testWidgets('kart: kilo, ilerleme, hedef ve 30 gun degisimi', (tester) async {
+  testWidgets('ekran: kilo, ilerleme, hedef ve 30 gun degisimi', (
+    tester,
+  ) async {
     await seed();
-    await pump(tester, const WeightCard());
-    expect(find.text('82,4 kg'), findsOneWidget);
+    await pump(tester, const WeightScreen());
+    expect(find.text('82,4 kg'), findsWidgets);
     expect(find.text('2,6 / 10 kg'), findsOneWidget);
-    expect(find.text('Hedef 75 kg · Son 30 gün: −2,6 kg'), findsOneWidget);
+    expect(find.text('Hedef 75 kg'), findsOneWidget);
+    expect(find.text('Son 30 gün: −2,6 kg'), findsOneWidget);
   });
 
   testWidgets('hedef yoksa cubuk yok', (tester) async {
     await seed(target: null);
-    await pump(tester, const WeightCard());
+    await pump(tester, const WeightScreen());
     expect(find.byType(LinearProgressIndicator), findsNothing);
   });
 
@@ -138,7 +135,7 @@ void main() {
     tester,
   ) async {
     await seed();
-    final container = await pump(tester, const WeightCard());
+    final container = await pump(tester, const WeightScreen());
     final before = container.read(dailyCalorieTargetProvider);
     await tester.tap(find.text('Ekle'));
     await tester.pumpAndSettle();
@@ -152,10 +149,10 @@ void main() {
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
 
-    expect(find.text('76,5 kg'), findsOneWidget);
+    expect(find.text('76,5 kg'), findsWidgets);
     expect(find.text('8,5 / 10 kg'), findsOneWidget);
     expect(container.read(dailyCalorieTargetProvider), lessThan(before));
-    expect(analytics.props[FunnelEvents.weightLogged], {'source': 'card'});
+    expect(analytics.props[FunnelEvents.weightLogged], {'source': 'screen'});
   });
 
   testWidgets('ekran: duzelt ve sil', (tester) async {
@@ -231,7 +228,7 @@ void main() {
     tester,
   ) async {
     await seed();
-    final container = await pump(tester, const WeightCard());
+    final container = await pump(tester, const WeightScreen());
     await container
         .read(sharedPreferencesProvider)
         .setInt('adaptive_calorie_target_kcal', 1700);
@@ -251,8 +248,6 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await seed(target: 55);
-      await pump(tester, const WeightCard(), locale: locale);
-      expect(tester.takeException(), isNull);
       await pump(tester, const WeightScreen(), locale: locale);
       expect(tester.takeException(), isNull);
       await tester.tap(find.byType(TextButton).first);

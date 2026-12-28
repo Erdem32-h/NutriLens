@@ -111,20 +111,18 @@ void main() {
     },
   );
 
-  testWidgets('macro balance card ortalama kcal ve seviyeleri gösterir', (
-    tester,
-  ) async {
+  testWidgets('macro balance card seviyeleri gösterir', (tester) async {
     await tester.pumpWidget(wrap(MacroBalanceCard(data: weekData())));
     await tester.pumpAndSettle();
-    expect(find.text('1750'), findsOneWidget); // 3500/2 gün
-    expect(find.text('Günlük ortalama'), findsOneWidget);
     // paylar: %25.7 P, %48.6 K, %25.7 Y → P normal, K normal, Y normal
     expect(find.text('Normal'), findsNWidgets(3));
   });
 
-  testWidgets('day periyodunda toplam etiketi kullanılır', (tester) async {
+  testWidgets('macro balance card yüksek ve düşük payı işaretler', (
+    tester,
+  ) async {
     final day = CalorieChartData(
-      period: CaloriePeriod.day,
+      period: CaloriePeriod.week,
       rangeStart: DateTime(2026, 7, 28),
       rangeEnd: DateTime(2026, 7, 29),
       buckets: const [
@@ -141,7 +139,6 @@ void main() {
     );
     await tester.pumpWidget(wrap(MacroBalanceCard(data: day)));
     await tester.pumpAndSettle();
-    expect(find.text('Toplam'), findsOneWidget);
     // K %78.7 → Yüksek; P %11.2 Normal; Y %10.1 Düşük
     expect(find.text('Yüksek'), findsOneWidget);
     expect(find.text('Düşük'), findsOneWidget);
@@ -221,7 +218,7 @@ void main() {
       // %0/Düşük göstermek "eksik besleniyorsun" yanılgısı üretir; bunun
       // yerine nötr bir yer tutucu ("—") gösterilmeli.
       final data = CalorieChartData(
-        period: CaloriePeriod.day,
+        period: CaloriePeriod.week,
         rangeStart: DateTime(2026, 7, 28),
         rangeEnd: DateTime(2026, 7, 29),
         buckets: const [
