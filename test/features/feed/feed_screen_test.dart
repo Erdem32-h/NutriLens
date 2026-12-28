@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,8 @@ import 'package:nutrilens/core/providers/monetization_provider.dart';
 import 'package:nutrilens/core/session/app_session.dart';
 import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/core/widgets/cozy_tile.dart';
+import 'package:nutrilens/features/activity/domain/health_data.dart';
+import 'package:nutrilens/features/activity/presentation/providers/activity_provider.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/fasting/domain/fasting_session.dart';
 import 'package:nutrilens/features/feed/domain/feed_item.dart';
@@ -35,6 +39,7 @@ Widget wrap(
   AppDatabase db, {
   Locale locale = const Locale('tr'),
   GoRouter? router,
+  Future<RecentHealth?>? health,
 }) => ProviderScope(
   overrides: [
     appDatabaseProvider.overrideWithValue(db),
@@ -47,6 +52,7 @@ Widget wrap(
     currentUserProvider.overrideWithValue(null),
     isPremiumProvider.overrideWithValue(false),
     sharedPreferencesProvider.overrideWithValue(_prefs),
+    if (health != null) recentHealthProvider.overrideWith((_) => health),
   ].cast(),
   child: MaterialApp.router(
     // context.colors, AppColorsExtension olmayan bir temada debug
@@ -84,10 +90,11 @@ Future<void> pumpFeed(
   AppDatabase db, {
   Size size = const Size(800, 1800),
   Locale locale = const Locale('tr'),
+  Future<RecentHealth?>? health,
 }) async {
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  await tester.pumpWidget(wrap(db, locale: locale));
+  await tester.pumpWidget(wrap(db, locale: locale, health: health));
   await tester.pumpAndSettle();
 }
 
@@ -416,5 +423,54 @@ void main() {
 
       expect(find.text('Öğünü sil'), findsOneWidget);
     });
+  });
+
+  testWidgets('sağlık okuması bitmese de öğünler görünür', (tester) async {
+    await MealLocalDataSourceImpl(db).saveMeal(meal('a', DateTime.now()));
+
+    await pumpFeed(tester, db, health: Completer<RecentHealth?>().future);
+
+    expect(find.byType(FeedTile), findsOneWidget);
+  });
+
+  testWidgets('antrenman satırı yalnız kaydedileni yazar', (tester) async {
+    final now = DateTime.now();
+    final midnight = DateTime(now.year, now.month, now.day);
+    Workout workout(
+      WorkoutKind kind,
+      int minutes, {
+      double? meters,
+      int? kcal,
+    }) => Workout(
+      kind: kind,
+      start: midnight.subtract(Duration(minutes: minutes)),
+      end: midnight,
+      distanceMeters: meters,
+      kcal: kcal,
+    );
+
+    await pumpFeed(
+      tester,
+      db,
+      health: Future.value(
+        RecentHealth(
+          workouts: [
+            workout(WorkoutKind.running, 32, meters: 5240, kcal: 290),
+            workout(WorkoutKind.strength, 45, kcal: 210),
+            workout(WorkoutKind.yoga, 75),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.text('Koşu'), findsOneWidget);
+    expect(find.text('32 dk · 5,2 km · 290 kcal'), findsOneWidget);
+    expect(find.text('45 dk · 210 kcal'), findsOneWidget);
+    expect(find.text('1 sa 15 dk'), findsOneWidget);
+
+    // Nothing to open behind it.
+    await tester.tap(find.text('Koşu'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

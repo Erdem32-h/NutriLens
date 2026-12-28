@@ -10,13 +10,14 @@ import '../../../../core/constants/score_constants.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/cozy_tokens.dart';
+import '../../../activity/presentation/health_display.dart';
 import '../../../meals/domain/entities/meal_entry_entity.dart';
 import '../../../meals/presentation/meal_actions.dart';
 import '../../../meals/presentation/meal_display.dart';
 import '../../domain/feed_item.dart';
 
 /// One row of a day card. The colour says what it is: meals peach, water sky,
-/// fasting lilac.
+/// fasting lilac, workouts mint.
 class FeedTile extends ConsumerWidget {
   final FeedItem item;
 
@@ -57,6 +58,13 @@ class FeedTile extends ConsumerWidget {
         at: session.endedAt ?? session.startedAt,
         onTap: () => context.pushNamed(RouteNames.fasting),
       ),
+      WorkoutFeedItem(:final workout, :final at) => _Row(
+        tint: cozy.mint,
+        icon: Icons.directions_run_rounded,
+        title: workoutName(l10n, workout.kind),
+        detail: workoutDetail(context, workout),
+        at: at,
+      ),
     };
   }
 
@@ -79,7 +87,7 @@ class _Row extends StatelessWidget {
   final String title;
   final String? detail;
   final DateTime? at;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
   const _Row({
@@ -89,7 +97,7 @@ class _Row extends StatelessWidget {
     required this.title,
     required this.detail,
     required this.at,
-    required this.onTap,
+    this.onTap,
     this.onLongPress,
   });
 

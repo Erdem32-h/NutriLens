@@ -1,3 +1,4 @@
+import '../../activity/domain/health_data.dart';
 import '../../fasting/domain/fasting_session.dart';
 import '../../meals/domain/entities/meal_entry_entity.dart';
 import '../../water/domain/water_day.dart';
@@ -41,6 +42,15 @@ final class FastingFeedItem extends FeedItem {
   FastingFeedItem(this.session, this.at);
 }
 
+/// Read from the phone's health data, so there is nothing to open or delete.
+final class WorkoutFeedItem extends FeedItem {
+  final Workout workout;
+  WorkoutFeedItem(this.workout);
+
+  @override
+  DateTime get at => workout.end;
+}
+
 typedef FeedDay = ({DateTime date, List<FeedItem> items});
 
 /// Newest day and newest item first. Days with nothing are left out.
@@ -50,6 +60,7 @@ List<FeedDay> buildFeed({
   List<WaterDay> waterDays = const [],
   FastingSession? activeFast,
   List<FastingSession> fastHistory = const [],
+  List<Workout> workouts = const [],
 }) {
   // Calendar arithmetic, not Duration: a DST day is not 24 hours long.
   final first = DateTime(now.year, now.month, now.day - (feedDayCount - 1));
@@ -62,6 +73,7 @@ List<FeedDay> buildFeed({
     for (final fast in fastHistory)
       if (fast.endedAt case final end? when fast.id != activeFast?.id)
         FastingFeedItem(fast, end),
+    for (final workout in workouts) WorkoutFeedItem(workout),
   ]..removeWhere((item) => item.at.isBefore(first));
   items.sort((a, b) => b.at.compareTo(a.at));
 
@@ -73,7 +85,8 @@ List<FeedDay> buildFeed({
   return [for (final e in byDay.entries) (date: e.key, items: e.value)];
 }
 
-/// Calories of the day's meals; 0 for a day with only water or fasting.
+/// Calories of the day's meals; 0 for a day without one. What a workout burned
+/// is never taken off.
 double feedDayCalories(FeedDay day) => day.items.whereType<MealFeedItem>().fold(
   0,
   (sum, item) => sum + item.meal.calories,

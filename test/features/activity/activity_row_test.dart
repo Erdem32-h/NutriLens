@@ -116,6 +116,8 @@ void main() {
     int? accessVersion = currentHealthAccess,
     TargetPlatform platform = TargetPlatform.android,
     bool keepPrefs = false,
+    Locale locale = const Locale('tr'),
+    double textScale = 1,
   }) async {
     if (!keepPrefs) {
       SharedPreferences.setMockInitialValues({
@@ -138,7 +140,13 @@ void main() {
           theme: AppTheme.light.copyWith(platform: platform),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('tr'),
+          locale: locale,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           home: const Scaffold(body: ActivityRow()),
         ),
       ),
@@ -301,5 +309,67 @@ void main() {
 
     expect(find.byKey(connectButton), findsOneWidget);
     expect(find.text('8.420'), findsNothing);
+  });
+
+  group('sleep and resting heart rate', () {
+    final yesterday = DateTime(2026, 12, 12);
+    FakeHealthDataService slept({
+      double? minutes,
+      DailyValues pulse = const {},
+    }) => FakeHealthDataService(
+      daily: {
+        HealthMetric.sleep: {today: ?minutes},
+        HealthMetric.restingHeartRate: pulse,
+      },
+    );
+
+    testWidgets('stand under the steps', (tester) async {
+      await pump(tester, slept(minutes: 432, pulse: {today: 58.4}));
+      expect(find.text('Dün gece uyku'), findsOneWidget);
+      expect(find.text('7 sa 12 dk'), findsOneWidget);
+      expect(find.text('Dinlenik nabız'), findsOneWidget);
+      expect(find.text('58 atım/dk'), findsOneWidget);
+    });
+
+    testWidgets('one of them alone leaves no empty label', (tester) async {
+      await pump(tester, slept(pulse: {today: 58}));
+      expect(find.text('Dün gece uyku'), findsNothing);
+      expect(find.text('58 atım/dk'), findsOneWidget);
+    });
+
+    testWidgets('neither leaves no row', (tester) async {
+      await pump(tester, walked());
+      expect(find.text('Dün gece uyku'), findsNothing);
+      expect(find.textContaining('Dinlenik nabız'), findsNothing);
+    });
+
+    testWidgets('an older pulse says which day it is from', (tester) async {
+      await pump(tester, slept(pulse: {yesterday: 60}));
+      expect(find.text('Dinlenik nabız · Dün'), findsOneWidget);
+    });
+
+    for (final locale in const [Locale('es'), Locale('ar')]) {
+      testWidgets('fit a small screen with large text ($locale)', (
+        tester,
+      ) async {
+        await tester.binding.setSurfaceSize(const Size(360, 800));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await pump(
+          tester,
+          FakeHealthDataService(
+            daily: {
+              HealthMetric.steps: {today: 18420},
+              HealthMetric.activeKcal: {today: 1340},
+              HealthMetric.sleep: {today: 599},
+              HealthMetric.restingHeartRate: {yesterday: 104},
+            },
+          ),
+          accessVersion: null,
+          locale: locale,
+          textScale: 1.3,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

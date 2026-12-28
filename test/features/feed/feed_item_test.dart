@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nutrilens/features/activity/domain/health_data.dart';
 import 'package:nutrilens/features/fasting/domain/fasting_session.dart';
 import 'package:nutrilens/features/feed/domain/feed_item.dart';
 import 'package:nutrilens/features/meals/domain/entities/meal_entry_entity.dart';
@@ -153,5 +154,46 @@ void main() {
       waterDays: [water(27, last: DateTime(2026, 12, 27, 10))],
     ).single;
     expect(feedDayCalories(waterOnly), 0);
+  });
+
+  group('workouts', () {
+    Workout run(DateTime start, DateTime end, {int? kcal}) =>
+        Workout(kind: WorkoutKind.running, start: start, end: end, kcal: kcal);
+
+    test('one past midnight shows once, on the day it ended', () {
+      final feed = buildFeed(
+        now: now,
+        meals: const [],
+        workouts: [
+          run(DateTime(2026, 12, 26, 23, 30), DateTime(2026, 12, 27, 0, 20)),
+        ],
+      );
+      expect(feed.single.date, DateTime(2026, 12, 27));
+      expect(feed.single.items.single, isA<WorkoutFeedItem>());
+    });
+
+    test('older than the feed is left out', () {
+      final old = DateTime(2026, 11, 26, 9);
+      expect(
+        buildFeed(now: now, meals: const [], workouts: [run(old, old)]),
+        isEmpty,
+      );
+    });
+
+    test('burned calories stay out of the total of the day', () {
+      final feed = buildFeed(
+        now: now,
+        meals: [meal(DateTime(2026, 12, 27, 12), kcal: 400)],
+        workouts: [
+          run(
+            DateTime(2026, 12, 27, 8),
+            DateTime(2026, 12, 27, 8, 32),
+            kcal: 290,
+          ),
+        ],
+      );
+      expect(feed.single.items, hasLength(2));
+      expect(feedDayCalories(feed.single), 400);
+    });
   });
 }

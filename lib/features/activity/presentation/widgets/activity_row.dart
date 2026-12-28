@@ -4,8 +4,10 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../meals/presentation/meal_display.dart';
 import '../../domain/health_data.dart';
 import '../../domain/health_rules.dart';
+import '../health_display.dart';
 import '../providers/activity_provider.dart';
 import 'health_access_sheet.dart';
 
@@ -31,7 +33,13 @@ class ActivityRow extends ConsumerWidget {
     final canAdd =
         upgrade.outdated ||
         (ref.watch(healthMissingAccessProvider).value ?? false);
-    final today = dayOf(ref.watch(activityClockProvider)());
+    final now = ref.watch(activityClockProvider)();
+    final today = dayOf(now);
+    final body = _bodyMetrics(
+      context,
+      ref.watch(recentHealthProvider).value,
+      now,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,6 +100,14 @@ class ActivityRow extends ConsumerWidget {
             ),
           ],
         ),
+        if (body.isNotEmpty)
+          Padding(
+            // In line with the steps above, past their icon.
+            padding: const EdgeInsetsDirectional.only(start: 36, top: 8),
+            child: body.length == 1
+                ? body.single
+                : _MetricPair(body.first, body.last),
+          ),
         const SizedBox(height: 6),
         Text(
           l10n.activityNotAddedNote,
@@ -100,6 +116,37 @@ class ActivityRow extends ConsumerWidget {
         if (upgrade.offer) const _UpgradeOffer(),
       ],
     );
+  }
+
+  /// Last night's sleep and the resting heart rate, those that exist.
+  static List<Widget> _bodyMetrics(
+    BuildContext context,
+    RecentHealth? health,
+    DateTime now,
+  ) {
+    if (health == null) return const [];
+    final l10n = context.l10n;
+    final today = dayOf(now);
+    final sleep = health.valuesOf(HealthMetric.sleep)[today];
+    final pulse = recentRestingHeartRate(
+      health.valuesOf(HealthMetric.restingHeartRate),
+      now,
+    );
+    return [
+      if (sleep != null)
+        _Metric(
+          label: l10n.healthSleepLabel,
+          value: formatHealthDuration(l10n, Duration(minutes: sleep.round())),
+        ),
+      if (pulse != null)
+        _Metric(
+          label: pulse.day == today
+              ? l10n.healthRestingLabel
+              : '${l10n.healthRestingLabel} · '
+                    '${dayLabel(context, pulse.day, now: now)}',
+          value: l10n.healthBpm('${pulse.value.round()}'),
+        ),
+    ];
   }
 }
 

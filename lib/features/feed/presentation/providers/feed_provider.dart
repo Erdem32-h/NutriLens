@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/session/app_session.dart';
+import '../../../activity/presentation/providers/activity_provider.dart';
 import '../../../fasting/presentation/providers/fasting_provider.dart';
 import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../water/domain/water_day.dart';
@@ -19,6 +20,8 @@ final feedProvider = FutureProvider<List<FeedDay>>((ref) async {
   final waterToday = ref.watch(waterTodayProvider.future);
   final activeFast = ref.watch(activeFastProvider.future);
   final fastHistory = ref.watch(fastingHistoryProvider.future);
+  // Not awaited: a slow health read must not hold the meals back.
+  final workouts = ref.watch(recentHealthProvider).value?.workouts ?? const [];
 
   final now = DateTime.now();
   final first = DateTime(now.year, now.month, now.day - (feedDayCount - 1));
@@ -40,5 +43,6 @@ final feedProvider = FutureProvider<List<FeedDay>>((ref) async {
     waterDays: waterDays,
     activeFast: await activeFast,
     fastHistory: await fastHistory,
+    workouts: workouts,
   );
 });
