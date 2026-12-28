@@ -2919,7 +2919,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activityConnectBody =>
-      'Adım ve yakılan kaloriyi cihazından salt okuma ile gör.';
+      'Adım, uyku, nabız ve antrenmanı cihazından salt okuma ile gör.';
 
   @override
   String get activityConnectFailed =>
@@ -2927,6 +2927,139 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activityConnectCta => 'Bağla';
+
+  @override
+  String get healthAccessTitle => 'Neleri okuyacağız?';
+
+  @override
+  String get healthAccessActivity => 'Adım ve aktif kalori';
+
+  @override
+  String get healthAccessSleep => 'Uyku süresi';
+
+  @override
+  String get healthAccessHeart => 'Dinlenik nabız ve HRV';
+
+  @override
+  String get healthAccessWorkouts => 'Antrenman: tür, süre, mesafe, kalori';
+
+  @override
+  String get healthAccessPrivacy =>
+      'Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. İstemediğini sonraki ekranda kapatabilirsin.';
+
+  @override
+  String get healthOffer => 'Uyku, nabız ve antrenmanı da göster';
+
+  @override
+  String get healthAddMore => 'Uyku, nabız ve antrenmanı ekle';
+
+  @override
+  String get healthPermissionHint =>
+      'Eksik izinleri telefon ayarlarında Health Connect › NutriLens\'ten açabilirsin.';
+
+  @override
+  String healthDurationHm(String h, String m) {
+    return '$h sa $m dk';
+  }
+
+  @override
+  String healthDurationM(String m) {
+    return '$m dk';
+  }
+
+  @override
+  String healthDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get healthSleepLabel => 'Dün gece uyku';
+
+  @override
+  String get healthRestingLabel => 'Dinlenik nabız';
+
+  @override
+  String healthBpm(String n) {
+    return '$n atım/dk';
+  }
+
+  @override
+  String get workoutWalking => 'Yürüyüş';
+
+  @override
+  String get workoutRunning => 'Koşu';
+
+  @override
+  String get workoutCycling => 'Bisiklet';
+
+  @override
+  String get workoutSwimming => 'Yüzme';
+
+  @override
+  String get workoutHiking => 'Doğa yürüyüşü';
+
+  @override
+  String get workoutStrength => 'Kuvvet';
+
+  @override
+  String get workoutYoga => 'Yoga';
+
+  @override
+  String get workoutOther => 'Antrenman';
+
+  @override
+  String get healthTrendTitle => 'Hareket ve sağlık';
+
+  @override
+  String get healthChipSteps => 'Adım';
+
+  @override
+  String get healthChipCalories => 'Kalori';
+
+  @override
+  String get healthChipSleep => 'Uyku';
+
+  @override
+  String get healthChipPulse => 'Nabız';
+
+  @override
+  String get healthChipHrv => 'HRV';
+
+  @override
+  String healthMs(String n) {
+    return '$n ms';
+  }
+
+  @override
+  String get healthTodayExcluded => 'Bugün ortalamaya girmez, gün bitmedi.';
+
+  @override
+  String get healthSleepNote => 'Gece, uyandığın güne yazılır.';
+
+  @override
+  String get healthInfoOnly => 'Bilgi amaçlıdır, tıbbi değerlendirme değildir.';
+
+  @override
+  String healthHrvNote(String measure) {
+    return '$measure ölçümü. Yalnız kendi geçmişinle karşılaştır.';
+  }
+
+  @override
+  String get healthTooOld => 'Daha eski veri okunamıyor.';
+
+  @override
+  String get healthNoData =>
+      'Okunabilen veri yok. İzin verilmemiş ya da telefonunda kayıt olmayabilir.';
+
+  @override
+  String healthWorkoutCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n antrenman',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get adaptiveCalorieTitle => 'Uyarlanan kalori hedefi';

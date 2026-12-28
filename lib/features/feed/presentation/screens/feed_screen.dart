@@ -43,7 +43,7 @@ class FeedScreen extends ConsumerWidget {
           onRefresh: () async {
             ref.invalidate(mealsProvider);
             ref.invalidate(todayCalorieTotalProvider);
-            ref.invalidate(todayActivityProvider);
+            refreshHealth(ref.invalidate);
             ref.invalidate(waterTodayProvider);
             ref.invalidate(feedProvider);
           },

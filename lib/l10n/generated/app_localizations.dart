@@ -5329,7 +5329,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityConnectBody.
   ///
   /// In tr, this message translates to:
-  /// **'Adım ve yakılan kaloriyi cihazından salt okuma ile gör.'**
+  /// **'Adım, uyku, nabız ve antrenmanı cihazından salt okuma ile gör.'**
   String get activityConnectBody;
 
   /// No description provided for @activityConnectFailed.
@@ -5343,6 +5343,228 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bağla'**
   String get activityConnectCta;
+
+  /// No description provided for @healthAccessTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neleri okuyacağız?'**
+  String get healthAccessTitle;
+
+  /// No description provided for @healthAccessActivity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım ve aktif kalori'**
+  String get healthAccessActivity;
+
+  /// No description provided for @healthAccessSleep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyku süresi'**
+  String get healthAccessSleep;
+
+  /// No description provided for @healthAccessHeart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenik nabız ve HRV'**
+  String get healthAccessHeart;
+
+  /// No description provided for @healthAccessWorkouts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Antrenman: tür, süre, mesafe, kalori'**
+  String get healthAccessWorkouts;
+
+  /// No description provided for @healthAccessPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. İstemediğini sonraki ekranda kapatabilirsin.'**
+  String get healthAccessPrivacy;
+
+  /// No description provided for @healthOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyku, nabız ve antrenmanı da göster'**
+  String get healthOffer;
+
+  /// No description provided for @healthAddMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyku, nabız ve antrenmanı ekle'**
+  String get healthAddMore;
+
+  /// No description provided for @healthPermissionHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eksik izinleri telefon ayarlarında Health Connect › NutriLens\'ten açabilirsin.'**
+  String get healthPermissionHint;
+
+  /// No description provided for @healthDurationHm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{h} sa {m} dk'**
+  String healthDurationHm(String h, String m);
+
+  /// No description provided for @healthDurationM.
+  ///
+  /// In tr, this message translates to:
+  /// **'{m} dk'**
+  String healthDurationM(String m);
+
+  /// No description provided for @healthDistanceKm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{km} km'**
+  String healthDistanceKm(String km);
+
+  /// No description provided for @healthSleepLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün gece uyku'**
+  String get healthSleepLabel;
+
+  /// No description provided for @healthRestingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinlenik nabız'**
+  String get healthRestingLabel;
+
+  /// No description provided for @healthBpm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} atım/dk'**
+  String healthBpm(String n);
+
+  /// No description provided for @workoutWalking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yürüyüş'**
+  String get workoutWalking;
+
+  /// No description provided for @workoutRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşu'**
+  String get workoutRunning;
+
+  /// No description provided for @workoutCycling.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bisiklet'**
+  String get workoutCycling;
+
+  /// No description provided for @workoutSwimming.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüzme'**
+  String get workoutSwimming;
+
+  /// No description provided for @workoutHiking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğa yürüyüşü'**
+  String get workoutHiking;
+
+  /// No description provided for @workoutStrength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kuvvet'**
+  String get workoutStrength;
+
+  /// No description provided for @workoutYoga.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoga'**
+  String get workoutYoga;
+
+  /// No description provided for @workoutOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Antrenman'**
+  String get workoutOther;
+
+  /// No description provided for @healthTrendTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareket ve sağlık'**
+  String get healthTrendTitle;
+
+  /// No description provided for @healthChipSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım'**
+  String get healthChipSteps;
+
+  /// No description provided for @healthChipCalories.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalori'**
+  String get healthChipCalories;
+
+  /// No description provided for @healthChipSleep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyku'**
+  String get healthChipSleep;
+
+  /// No description provided for @healthChipPulse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nabız'**
+  String get healthChipPulse;
+
+  /// No description provided for @healthChipHrv.
+  ///
+  /// In tr, this message translates to:
+  /// **'HRV'**
+  String get healthChipHrv;
+
+  /// No description provided for @healthMs.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} ms'**
+  String healthMs(String n);
+
+  /// No description provided for @healthTodayExcluded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün ortalamaya girmez, gün bitmedi.'**
+  String get healthTodayExcluded;
+
+  /// No description provided for @healthSleepNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece, uyandığın güne yazılır.'**
+  String get healthSleepNote;
+
+  /// No description provided for @healthInfoOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgi amaçlıdır, tıbbi değerlendirme değildir.'**
+  String get healthInfoOnly;
+
+  /// No description provided for @healthHrvNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'{measure} ölçümü. Yalnız kendi geçmişinle karşılaştır.'**
+  String healthHrvNote(String measure);
+
+  /// No description provided for @healthTooOld.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha eski veri okunamıyor.'**
+  String get healthTooOld;
+
+  /// No description provided for @healthNoData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okunabilen veri yok. İzin verilmemiş ya da telefonunda kayıt olmayabilir.'**
+  String get healthNoData;
+
+  /// No description provided for @healthWorkoutCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n, plural, other{{n} antrenman}}'**
+  String healthWorkoutCount(int n);
 
   /// No description provided for @adaptiveCalorieTitle.
   ///

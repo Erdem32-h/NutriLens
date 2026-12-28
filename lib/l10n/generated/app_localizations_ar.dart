@@ -2896,7 +2896,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activityConnectBody =>
-      'اعرض الخطوات والسعرات النشطة من جهازك (للقراءة فقط).';
+      'اعرض الخطوات والنوم والنبض والتمارين من جهازك (للقراءة فقط).';
 
   @override
   String get activityConnectFailed =>
@@ -2904,6 +2904,145 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activityConnectCta => 'ربط';
+
+  @override
+  String get healthAccessTitle => 'ماذا سنقرأ؟';
+
+  @override
+  String get healthAccessActivity => 'الخطوات والسعرات النشطة';
+
+  @override
+  String get healthAccessSleep => 'مدة النوم';
+
+  @override
+  String get healthAccessHeart => 'نبض الراحة وتغيّر معدل النبض (HRV)';
+
+  @override
+  String get healthAccessWorkouts => 'التمارين: النوع والمدة والمسافة والسعرات';
+
+  @override
+  String get healthAccessPrivacy =>
+      'للقراءة فقط وتبقى على هاتفك. لا تُرسل إلى خادمنا ولا إلى الإعلانات ولا إلى الذكاء الاصطناعي. يمكنك إيقاف ما لا تريده في الشاشة التالية.';
+
+  @override
+  String get healthOffer => 'اعرض أيضًا النوم والنبض والتمارين';
+
+  @override
+  String get healthAddMore => 'إضافة النوم والنبض والتمارين';
+
+  @override
+  String get healthPermissionHint =>
+      'يمكنك تفعيل الأذونات الناقصة من إعدادات الهاتف ضمن Health Connect › NutriLens.';
+
+  @override
+  String healthDurationHm(String h, String m) {
+    return '$h س $m د';
+  }
+
+  @override
+  String healthDurationM(String m) {
+    return '$m د';
+  }
+
+  @override
+  String healthDistanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get healthSleepLabel => 'نوم الليلة الماضية';
+
+  @override
+  String get healthRestingLabel => 'نبض الراحة';
+
+  @override
+  String healthBpm(String n) {
+    return '$n نبضة/د';
+  }
+
+  @override
+  String get workoutWalking => 'مشي';
+
+  @override
+  String get workoutRunning => 'جري';
+
+  @override
+  String get workoutCycling => 'دراجة';
+
+  @override
+  String get workoutSwimming => 'سباحة';
+
+  @override
+  String get workoutHiking => 'مشي في الطبيعة';
+
+  @override
+  String get workoutStrength => 'تمارين قوة';
+
+  @override
+  String get workoutYoga => 'يوغا';
+
+  @override
+  String get workoutOther => 'تمرين';
+
+  @override
+  String get healthTrendTitle => 'النشاط والصحة';
+
+  @override
+  String get healthChipSteps => 'الخطوات';
+
+  @override
+  String get healthChipCalories => 'السعرات';
+
+  @override
+  String get healthChipSleep => 'النوم';
+
+  @override
+  String get healthChipPulse => 'النبض';
+
+  @override
+  String get healthChipHrv => 'HRV';
+
+  @override
+  String healthMs(String n) {
+    return '$n م.ث';
+  }
+
+  @override
+  String get healthTodayExcluded =>
+      'لا يدخل اليوم في المتوسط لأنه لم ينتهِ بعد.';
+
+  @override
+  String get healthSleepNote => 'تُحسب الليلة لليوم الذي استيقظت فيه.';
+
+  @override
+  String get healthInfoOnly => 'للمعلومات فقط، وليس تقييمًا طبيًا.';
+
+  @override
+  String healthHrvNote(String measure) {
+    return 'قياس $measure. قارنه بسجلك أنت فقط.';
+  }
+
+  @override
+  String get healthTooOld => 'لا يمكن قراءة بيانات أقدم.';
+
+  @override
+  String get healthNoData =>
+      'لا توجد بيانات قابلة للقراءة. قد يكون الإذن متوقفًا أو لا توجد سجلات على هاتفك.';
+
+  @override
+  String healthWorkoutCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تمرين',
+      many: '$n تمرينًا',
+      few: '$n تمارين',
+      two: 'تمرينان',
+      one: 'تمرين واحد',
+      zero: 'لا تمارين',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get adaptiveCalorieTitle => 'هدف السعرات المتكيّف';

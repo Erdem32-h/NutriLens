@@ -2789,13 +2789,145 @@ class AppLocalizationsZh extends AppLocalizations {
   String get activityNotAddedNote => '不计入饮食热量预算，仅供参考。';
 
   @override
-  String get activityConnectBody => '从设备只读获取步数与消耗热量。';
+  String get activityConnectBody => '从设备只读查看步数、睡眠、心率和锻炼。';
 
   @override
   String get activityConnectFailed => '未授予健康权限或此设备不支持。';
 
   @override
   String get activityConnectCta => '连接';
+
+  @override
+  String get healthAccessTitle => '我们会读取什么？';
+
+  @override
+  String get healthAccessActivity => '步数和活动热量';
+
+  @override
+  String get healthAccessSleep => '睡眠时长';
+
+  @override
+  String get healthAccessHeart => '静息心率和心率变异性（HRV）';
+
+  @override
+  String get healthAccessWorkouts => '锻炼：类型、时长、距离、热量';
+
+  @override
+  String get healthAccessPrivacy =>
+      '仅读取，数据留在你的手机上，不会发送到我们的服务器、广告或 AI。你可以在下一个页面关闭不想分享的项目。';
+
+  @override
+  String get healthOffer => '同时显示睡眠、心率和锻炼';
+
+  @override
+  String get healthAddMore => '添加睡眠、心率和锻炼';
+
+  @override
+  String get healthPermissionHint =>
+      '你可以在手机设置的 Health Connect › NutriLens 中开启缺少的权限。';
+
+  @override
+  String healthDurationHm(String h, String m) {
+    return '$h 小时 $m 分钟';
+  }
+
+  @override
+  String healthDurationM(String m) {
+    return '$m 分钟';
+  }
+
+  @override
+  String healthDistanceKm(String km) {
+    return '$km 公里';
+  }
+
+  @override
+  String get healthSleepLabel => '昨晚睡眠';
+
+  @override
+  String get healthRestingLabel => '静息心率';
+
+  @override
+  String healthBpm(String n) {
+    return '$n 次/分';
+  }
+
+  @override
+  String get workoutWalking => '步行';
+
+  @override
+  String get workoutRunning => '跑步';
+
+  @override
+  String get workoutCycling => '骑行';
+
+  @override
+  String get workoutSwimming => '游泳';
+
+  @override
+  String get workoutHiking => '徒步';
+
+  @override
+  String get workoutStrength => '力量训练';
+
+  @override
+  String get workoutYoga => '瑜伽';
+
+  @override
+  String get workoutOther => '锻炼';
+
+  @override
+  String get healthTrendTitle => '活动与健康';
+
+  @override
+  String get healthChipSteps => '步数';
+
+  @override
+  String get healthChipCalories => '热量';
+
+  @override
+  String get healthChipSleep => '睡眠';
+
+  @override
+  String get healthChipPulse => '心率';
+
+  @override
+  String get healthChipHrv => 'HRV';
+
+  @override
+  String healthMs(String n) {
+    return '$n 毫秒';
+  }
+
+  @override
+  String get healthTodayExcluded => '今天尚未结束，不计入平均值。';
+
+  @override
+  String get healthSleepNote => '夜间睡眠计入你醒来的那一天。';
+
+  @override
+  String get healthInfoOnly => '仅供参考，不构成医学评估。';
+
+  @override
+  String healthHrvNote(String measure) {
+    return '$measure 测量值，请只与你自己的历史数据比较。';
+  }
+
+  @override
+  String get healthTooOld => '无法读取更早的数据。';
+
+  @override
+  String get healthNoData => '没有可读取的数据。可能未授予权限，或手机上没有记录。';
+
+  @override
+  String healthWorkoutCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 次锻炼',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get adaptiveCalorieTitle => '自适应热量目标';

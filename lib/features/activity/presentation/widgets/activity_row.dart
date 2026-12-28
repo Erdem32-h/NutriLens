@@ -4,9 +4,12 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../domain/health_data.dart';
+import '../../domain/health_rules.dart';
 import '../providers/activity_provider.dart';
+import 'health_access_sheet.dart';
 
-/// Günlük adım ve yakılan aktif kalori (salt okuma, cihaz içi).
+/// Bugünün cihazdan okunan hareketi (salt okuma, cihaz içi).
 ///
 /// Yakılan kalori günlük yemek bütçesine **eklenmez** — yalnızca bilgi
 /// amaçlıdır (2026-12-13 ürün kararı).
@@ -15,7 +18,7 @@ class ActivityRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(activityConnectedProvider)) return const _ConnectRow();
+    if (!ref.watch(activityConnectedProvider)) return const HealthConnectRow();
 
     final colors = context.colors;
     final l10n = context.l10n;
@@ -24,6 +27,11 @@ class ActivityRow extends ConsumerWidget {
       Localizations.localeOf(context).toLanguageTag(),
     );
     final noData = Text(l10n.activityNoData, style: muted);
+    final upgrade = ref.watch(healthUpgradeProvider);
+    final canAdd =
+        upgrade.outdated ||
+        (ref.watch(healthMissingAccessProvider).value ?? false);
+    final today = dayOf(ref.watch(activityClockProvider)());
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,38 +42,29 @@ class ActivityRow extends ConsumerWidget {
             const SizedBox(width: 12),
             Expanded(
               child: ref
-                  .watch(todayActivityProvider)
+                  .watch(recentHealthProvider)
                   .when(
                     loading: () => Text('–', style: muted),
                     error: (_, _) => noData,
-                    data: (data) => data == null
-                        ? noData
-                        : Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _Metric(
-                                  label: l10n.activityStepsLabel,
-                                  value: switch (data.steps) {
-                                    final steps? => number.format(steps),
-                                    null => '–',
-                                  },
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: _Metric(
-                                  label: l10n.activityBurnedLabel,
-                                  value: switch (data.activeCaloriesKcal) {
-                                    final kcal? => l10n.feedKcal(
-                                      number.format(kcal),
-                                    ),
-                                    null => '–',
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
+                    data: (health) {
+                      final steps = health?.valuesOf(HealthMetric.steps)[today];
+                      final kcal = health?.valuesOf(
+                        HealthMetric.activeKcal,
+                      )[today];
+                      if (steps == null && kcal == null) return noData;
+                      return _MetricPair(
+                        _Metric(
+                          label: l10n.activityStepsLabel,
+                          value: steps == null ? '–' : number.format(steps),
+                        ),
+                        _Metric(
+                          label: l10n.activityBurnedLabel,
+                          value: kcal == null
+                              ? '–'
+                              : l10n.feedKcal(number.format(kcal.round())),
+                        ),
+                      );
+                    },
                   ),
             ),
             PopupMenuButton<VoidCallback>(
@@ -78,6 +77,12 @@ class ActivityRow extends ConsumerWidget {
                   value: () => ref.read(activityControllerProvider).refresh(),
                   child: Text(l10n.activityRefresh),
                 ),
+                if (canAdd)
+                  PopupMenuItem(
+                    value: () =>
+                        askForHealthAccess(context, ref, connected: true),
+                    child: Text(l10n.healthAddMore),
+                  ),
                 PopupMenuItem(
                   value: () =>
                       ref.read(activityControllerProvider).disconnect(),
@@ -92,9 +97,66 @@ class ActivityRow extends ConsumerWidget {
           l10n.activityNotAddedNote,
           style: TextStyle(fontSize: 11, color: colors.textMuted),
         ),
+        if (upgrade.offer) const _UpgradeOffer(),
       ],
     );
   }
+}
+
+/// Shown once to those who connected when only movement was read.
+class _UpgradeOffer extends ConsumerWidget {
+  const _UpgradeOffer();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        children: [
+          Icon(Icons.bedtime_outlined, color: colors.cozy.lilac.ink),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              l10n.healthOffer,
+              style: TextStyle(fontSize: 12.5, color: colors.textSecondary),
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('health-offer-add'),
+            onPressed: () => askForHealthAccess(context, ref, connected: true),
+            child: Text(l10n.weightAdd),
+          ),
+          IconButton(
+            key: const ValueKey('health-offer-dismiss'),
+            tooltip: l10n.metricsCloseTooltip,
+            visualDensity: VisualDensity.compact,
+            icon: Icon(Icons.close_rounded, size: 20, color: colors.textMuted),
+            onPressed: () =>
+                ref.read(activityControllerProvider).dismissOffer(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MetricPair extends StatelessWidget {
+  final Widget first;
+  final Widget second;
+
+  const _MetricPair(this.first, this.second);
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(child: first),
+      const SizedBox(width: 8),
+      Expanded(child: second),
+    ],
+  );
 }
 
 class _Metric extends StatelessWidget {
@@ -123,8 +185,9 @@ class _Metric extends StatelessWidget {
   }
 }
 
-class _ConnectRow extends ConsumerWidget {
-  const _ConnectRow();
+/// Offers the connection to someone who hasn't made it.
+class HealthConnectRow extends ConsumerWidget {
+  const HealthConnectRow({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -134,7 +197,6 @@ class _ConnectRow extends ConsumerWidget {
       children: [
         Icon(Icons.directions_walk_rounded, color: colors.cozy.sky.ink),
         const SizedBox(width: 12),
-        // Says what "connect" reads before the system permission sheet opens.
         Expanded(
           child: Text(
             l10n.activityConnectBody,
@@ -148,15 +210,7 @@ class _ConnectRow extends ConsumerWidget {
             visualDensity: VisualDensity.compact,
             padding: const EdgeInsets.symmetric(horizontal: 14),
           ),
-          onPressed: () async {
-            final messenger = ScaffoldMessenger.of(context);
-            final ok = await ref.read(activityControllerProvider).connect();
-            if (!ok) {
-              messenger.showSnackBar(
-                SnackBar(content: Text(l10n.activityConnectFailed)),
-              );
-            }
-          },
+          onPressed: () => askForHealthAccess(context, ref, connected: false),
           child: Text(l10n.activityConnectCta),
         ),
       ],

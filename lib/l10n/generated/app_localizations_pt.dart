@@ -2935,7 +2935,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get activityConnectBody =>
-      'Veja passos e calorias ativas do dispositivo (somente leitura).';
+      'Veja passos, sono, pulso e treinos do dispositivo (somente leitura).';
 
   @override
   String get activityConnectFailed =>
@@ -2943,6 +2943,143 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get activityConnectCta => 'Conectar';
+
+  @override
+  String get healthAccessTitle => 'O que vamos ler?';
+
+  @override
+  String get healthAccessActivity => 'Passos e calorias ativas';
+
+  @override
+  String get healthAccessSleep => 'Duração do sono';
+
+  @override
+  String get healthAccessHeart => 'Frequência cardíaca em repouso e VFC';
+
+  @override
+  String get healthAccessWorkouts =>
+      'Treinos: tipo, duração, distância, calorias';
+
+  @override
+  String get healthAccessPrivacy =>
+      'Somente leitura, e fica no seu telefone. Nunca vai para o nosso servidor, para anúncios ou para IA. Você pode desativar o que quiser na próxima tela.';
+
+  @override
+  String get healthOffer => 'Mostrar também sono, pulso e treinos';
+
+  @override
+  String get healthAddMore => 'Adicionar sono, pulso e treinos';
+
+  @override
+  String get healthPermissionHint =>
+      'Você pode ativar as permissões que faltam nas configurações do telefone, em Health Connect › NutriLens.';
+
+  @override
+  String healthDurationHm(String h, String m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String healthDurationM(String m) {
+    return '$m min';
+  }
+
+  @override
+  String healthDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get healthSleepLabel => 'Sono da última noite';
+
+  @override
+  String get healthRestingLabel => 'Pulso em repouso';
+
+  @override
+  String healthBpm(String n) {
+    return '$n bpm';
+  }
+
+  @override
+  String get workoutWalking => 'Caminhada';
+
+  @override
+  String get workoutRunning => 'Corrida';
+
+  @override
+  String get workoutCycling => 'Bicicleta';
+
+  @override
+  String get workoutSwimming => 'Natação';
+
+  @override
+  String get workoutHiking => 'Trilha';
+
+  @override
+  String get workoutStrength => 'Força';
+
+  @override
+  String get workoutYoga => 'Yoga';
+
+  @override
+  String get workoutOther => 'Treino';
+
+  @override
+  String get healthTrendTitle => 'Atividade e saúde';
+
+  @override
+  String get healthChipSteps => 'Passos';
+
+  @override
+  String get healthChipCalories => 'Calorias';
+
+  @override
+  String get healthChipSleep => 'Sono';
+
+  @override
+  String get healthChipPulse => 'Pulso';
+
+  @override
+  String get healthChipHrv => 'VFC';
+
+  @override
+  String healthMs(String n) {
+    return '$n ms';
+  }
+
+  @override
+  String get healthTodayExcluded =>
+      'Hoje não entra na média: o dia ainda não acabou.';
+
+  @override
+  String get healthSleepNote => 'A noite conta para o dia em que você acordou.';
+
+  @override
+  String get healthInfoOnly =>
+      'Apenas informativo, não é uma avaliação médica.';
+
+  @override
+  String healthHrvNote(String measure) {
+    return 'Medição $measure. Compare apenas com o seu próprio histórico.';
+  }
+
+  @override
+  String get healthTooOld => 'Não é possível ler dados mais antigos.';
+
+  @override
+  String get healthNoData =>
+      'Nenhum dado legível. A permissão pode estar desativada ou o telefone não tem registros.';
+
+  @override
+  String healthWorkoutCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n treinos',
+      one: '1 treino',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get adaptiveCalorieTitle => 'Meta calórica adaptativa';

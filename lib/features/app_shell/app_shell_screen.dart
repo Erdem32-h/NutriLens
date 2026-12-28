@@ -70,7 +70,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       onResume: () {
         ref.invalidate(waterTodayProvider);
         ref.invalidate(waterWeekProvider);
-        ref.invalidate(todayActivityProvider);
+        refreshHealth(ref.invalidate);
         // "Today" moves while the app sleeps.
         ref.invalidate(mealsProvider);
         ref.invalidate(todayCalorieTotalProvider);

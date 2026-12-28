@@ -62,9 +62,8 @@ class DeviceHealthDataService implements HealthDataService {
     ],
   ];
 
-  HealthDataType get _sleepType => _isAndroid
-      ? HealthDataType.SLEEP_SESSION
-      : HealthDataType.SLEEP_ASLEEP;
+  HealthDataType get _sleepType =>
+      _isAndroid ? HealthDataType.SLEEP_SESSION : HealthDataType.SLEEP_ASLEEP;
 
   HealthDataType get _hrvType => _isAndroid
       ? HealthDataType.HEART_RATE_VARIABILITY_RMSSD

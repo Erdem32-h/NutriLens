@@ -6,8 +6,7 @@ import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
 import 'package:nutrilens/core/session/app_session.dart';
 import 'package:nutrilens/core/theme/app_theme.dart';
-import 'package:nutrilens/features/activity/data/health_activity_service.dart';
-import 'package:nutrilens/features/activity/domain/daily_activity.dart';
+import 'package:nutrilens/features/activity/domain/health_data.dart';
 import 'package:nutrilens/features/activity/presentation/providers/activity_provider.dart';
 import 'package:nutrilens/features/activity/presentation/widgets/activity_row.dart';
 import 'package:nutrilens/features/product/presentation/providers/product_provider.dart';
@@ -15,18 +14,7 @@ import 'package:nutrilens/features/profile/presentation/providers/user_metrics_p
 import 'package:nutrilens/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _FakeHealthActivityService implements HealthActivityService {
-  bool grantAuth;
-  DailyActivity? today;
-
-  _FakeHealthActivityService({this.grantAuth = true, this.today});
-
-  @override
-  Future<bool> requestReadAuthorization() async => grantAuth;
-
-  @override
-  Future<DailyActivity?> readTodayActivity(DateTime now) async => today;
-}
+import 'fake_health_data_service.dart';
 
 void main() {
   testWidgets(
@@ -51,13 +39,11 @@ void main() {
             ),
           );
 
-      final fakeHealth = _FakeHealthActivityService(
-        grantAuth: true,
-        today: DailyActivity(
-          steps: 8420,
-          activeCaloriesKcal: 340,
-          fetchedAt: DateTime(2026, 12, 13, 18),
-        ),
+      final fakeHealth = FakeHealthDataService(
+        daily: {
+          HealthMetric.steps: {DateTime(2026, 12, 13): 8420},
+          HealthMetric.activeKcal: {DateTime(2026, 12, 13): 339.6},
+        },
       );
 
       final container = ProviderContainer(
@@ -65,7 +51,7 @@ void main() {
           appDatabaseProvider.overrideWithValue(db),
           sharedPreferencesProvider.overrideWithValue(prefs),
           effectiveUserIdProvider.overrideWithValue('u1'),
-          healthActivityServiceProvider.overrideWithValue(fakeHealth),
+          healthDataServiceProvider.overrideWithValue(fakeHealth),
           activityClockProvider.overrideWithValue(
             () => DateTime(2026, 12, 13, 18),
           ),
@@ -100,6 +86,11 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('activity-connect-btn')));
       await tester.pumpAndSettle();
+      // Nothing is asked of the system before saying what will be read.
+      expect(find.text('Neleri okuyacağız?'), findsOneWidget);
+      expect(fakeHealth.requests, 0);
+      await tester.tap(find.byKey(const ValueKey('health-access-continue')));
+      await tester.pumpAndSettle();
 
       expect(find.text('8.420'), findsOneWidget);
       expect(find.text('340 kcal'), findsOneWidget);
@@ -113,55 +104,38 @@ void main() {
     },
   );
 
-  testWidgets('ActivityRow shows snackbar when permission is denied', (
-    tester,
-  ) async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
-    final fakeHealth = _FakeHealthActivityService(grantAuth: false);
+  const connectButton = ValueKey('activity-connect-btn');
+  const goOn = ValueKey('health-access-continue');
+  final today = DateTime(2026, 12, 13);
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          healthActivityServiceProvider.overrideWithValue(fakeHealth),
-        ],
-        child: MaterialApp(
-          theme: AppTheme.light,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('tr'),
-          home: const Scaffold(body: ActivityRow()),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const ValueKey('activity-connect-btn')));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.text('Sağlık verisi izni verilmedi veya cihazda kullanılamıyor.'),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);
-  });
-
-  Future<_FakeHealthActivityService> pumpConnected(
+  /// [accessVersion] null is someone who connected before it was stored.
+  Future<void> pump(
     WidgetTester tester,
-    DailyActivity? today,
-  ) async {
-    SharedPreferences.setMockInitialValues({});
+    FakeHealthDataService health, {
+    bool connected = true,
+    int? accessVersion = currentHealthAccess,
+    TargetPlatform platform = TargetPlatform.android,
+    bool keepPrefs = false,
+  }) async {
+    if (!keepPrefs) {
+      SharedPreferences.setMockInitialValues({
+        if (connected) 'activity_health_connected': true,
+        'activity_health_access_version': ?accessVersion,
+      });
+    }
     final prefs = await SharedPreferences.getInstance();
-    final health = _FakeHealthActivityService(today: today);
     await tester.pumpWidget(
       ProviderScope(
+        key: UniqueKey(),
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          healthActivityServiceProvider.overrideWithValue(health),
+          healthDataServiceProvider.overrideWithValue(health),
+          activityClockProvider.overrideWithValue(
+            () => DateTime(2026, 12, 13, 18),
+          ),
         ],
         child: MaterialApp(
-          theme: AppTheme.light,
+          theme: AppTheme.light.copyWith(platform: platform),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('tr'),
@@ -170,18 +144,134 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('activity-connect-btn')));
-    await tester.pumpAndSettle();
-    return health;
   }
 
-  testWidgets('okunamayan adım 0 değil – gösterir', (tester) async {
-    await pumpConnected(
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  FakeHealthDataService walked() => FakeHealthDataService(
+    daily: {
+      HealthMetric.steps: {today: 8420},
+    },
+  );
+
+  group('connecting', () {
+    testWidgets('"not now" asks nothing and connects nothing', (tester) async {
+      final health = walked();
+      await pump(tester, health, connected: false, accessVersion: null);
+      await tap(tester, find.byKey(connectButton));
+      await tap(tester, find.text('Şimdi değil'));
+      expect(health.requests, 0);
+      expect(find.byKey(connectButton), findsOneWidget);
+    });
+
+    testWidgets('a refusal says so and stays unconnected', (tester) async {
+      await pump(
+        tester,
+        FakeHealthDataService(grant: false),
+        connected: false,
+        accessVersion: null,
+      );
+      await tap(tester, find.byKey(connectButton));
+      await tap(tester, find.byKey(goOn));
+      expect(
+        find.text('Sağlık verisi izni verilmedi veya cihazda kullanılamıyor.'),
+        findsOneWidget,
+      );
+      expect(find.byKey(connectButton), findsOneWidget);
+    });
+
+    testWidgets('Android says where to turn on what stayed off', (
       tester,
-      DailyActivity(
-        steps: null,
-        activeCaloriesKcal: 340,
-        fetchedAt: DateTime(2026, 12, 13, 18),
+    ) async {
+      await pump(
+        tester,
+        walked()..missing = true,
+        connected: false,
+        accessVersion: null,
+      );
+      await tap(tester, find.byKey(connectButton));
+      await tap(tester, find.byKey(goOn));
+      expect(find.textContaining('Health Connect › NutriLens'), findsOneWidget);
+      expect(find.text('8.420'), findsOneWidget);
+    });
+
+    testWidgets('names Apple Health on an iPhone', (tester) async {
+      await pump(
+        tester,
+        walked(),
+        connected: false,
+        accessVersion: null,
+        platform: TargetPlatform.iOS,
+      );
+      await tap(tester, find.byKey(connectButton));
+      expect(find.text('Apple Health'), findsOneWidget);
+      expect(find.text('Health Connect'), findsNothing);
+    });
+
+    testWidgets('someone new gets no offer afterwards', (tester) async {
+      await pump(tester, walked(), connected: false, accessVersion: null);
+      await tap(tester, find.byKey(connectButton));
+      await tap(tester, find.byKey(goOn));
+      expect(find.text('8.420'), findsOneWidget);
+      expect(find.text('Uyku, nabız ve antrenmanı da göster'), findsNothing);
+    });
+  });
+
+  group('someone who connected before sleep and pulse existed', () {
+    final offer = find.text('Uyku, nabız ve antrenmanı da göster');
+    final menuEntry = find.text('Uyku, nabız ve antrenmanı ekle');
+
+    testWidgets('is offered them until dismissed; the menu keeps the way in', (
+      tester,
+    ) async {
+      final health = walked();
+      await pump(tester, health, accessVersion: null);
+      expect(offer, findsOneWidget);
+      expect(health.requests, 0);
+
+      await tap(tester, find.byKey(const ValueKey('health-offer-dismiss')));
+      expect(offer, findsNothing);
+      await pump(tester, health, keepPrefs: true);
+      expect(offer, findsNothing);
+
+      await tap(tester, find.byKey(const ValueKey('activity-menu')));
+      expect(menuEntry, findsOneWidget);
+    });
+
+    testWidgets('keeps the steps after refusing the new ones', (tester) async {
+      final health = walked()..grant = false;
+      await pump(tester, health, accessVersion: null);
+      await tap(tester, find.byKey(const ValueKey('health-offer-add')));
+      await tap(tester, find.byKey(goOn));
+      expect(health.requests, 1);
+      expect(find.text('8.420'), findsOneWidget);
+      expect(offer, findsNothing);
+    });
+  });
+
+  testWidgets('the menu offers access again only when some is missing', (
+    tester,
+  ) async {
+    final entry = find.text('Uyku, nabız ve antrenmanı ekle');
+    await pump(tester, walked());
+    await tap(tester, find.byKey(const ValueKey('activity-menu')));
+    expect(entry, findsNothing);
+
+    await pump(tester, walked()..missing = true);
+    await tap(tester, find.byKey(const ValueKey('activity-menu')));
+    expect(entry, findsOneWidget);
+  });
+
+  testWidgets('okunamayan adım 0 değil – gösterir', (tester) async {
+    await pump(
+      tester,
+      FakeHealthDataService(
+        daily: {
+          HealthMetric.activeKcal: {today: 340},
+        },
       ),
     );
 
@@ -191,30 +281,25 @@ void main() {
   });
 
   testWidgets('menüden yenilenir', (tester) async {
-    final health = await pumpConnected(tester, null);
+    final health = FakeHealthDataService();
+    await pump(tester, health);
     expect(find.text('Bugün için henüz hareket verisi yok.'), findsOneWidget);
 
-    health.today = DailyActivity(
-      steps: 12,
-      activeCaloriesKcal: 1,
-      fetchedAt: DateTime(2026, 12, 13, 18),
-    );
-    await tester.tap(find.byKey(const ValueKey('activity-menu')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Yenile'));
-    await tester.pumpAndSettle();
+    health.daily = {
+      HealthMetric.steps: {today: 12},
+    };
+    await tap(tester, find.byKey(const ValueKey('activity-menu')));
+    await tap(tester, find.text('Yenile'));
 
     expect(find.text('12'), findsOneWidget);
   });
 
   testWidgets('menüden bağlantı kesilir', (tester) async {
-    await pumpConnected(tester, null);
+    await pump(tester, walked());
+    await tap(tester, find.byKey(const ValueKey('activity-menu')));
+    await tap(tester, find.text('Bağlantıyı kes'));
 
-    await tester.tap(find.byKey(const ValueKey('activity-menu')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Bağlantıyı kes'));
-    await tester.pumpAndSettle();
-
-    expect(find.byKey(const ValueKey('activity-connect-btn')), findsOneWidget);
+    expect(find.byKey(connectButton), findsOneWidget);
+    expect(find.text('8.420'), findsNothing);
   });
 }
