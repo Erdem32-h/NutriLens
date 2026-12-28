@@ -65,7 +65,10 @@ void main() {
         endDate: any(named: 'endDate'),
         interval: any(named: 'interval'),
       ),
-    ).thenAnswer((_) async => buckets);
+    ).thenAnswer((call) async {
+      final types = call.namedArguments[#types] as List<HealthDataType>;
+      return buckets.where((p) => types.contains(p.type)).toList();
+    });
   });
 
   void permission(bool? Function(HealthDataType type) answer) {
@@ -257,10 +260,33 @@ void main() {
       ),
     );
 
-    test('carry their kind, distance and calories', () async {
+    test('two apps writing the same run on Android count once', () async {
       permission((_) => true);
-      raw = [run(distance: 5240, kcal: 290)];
+      // The plugin adds up what every app wrote during the workout.
+      raw = [run(distance: 10480, kcal: 580)];
+      buckets = [
+        number(
+          HealthDataType.DISTANCE_DELTA,
+          dec(27, 18),
+          dec(27, 18, 32),
+          5240,
+        ),
+        number(
+          HealthDataType.TOTAL_CALORIES_BURNED,
+          dec(27, 18),
+          dec(27, 18, 32),
+          290.4,
+        ),
+      ];
       final read = (await android().readWorkouts(dec(27), dec(28))).single;
+      expect(read.distanceMeters, 5240);
+      expect(read.kcal, 290);
+    });
+
+    test('carry their kind, distance and calories', () async {
+      permission((_) => null);
+      raw = [run(distance: 5240, kcal: 290)];
+      final read = (await iphone().readWorkouts(dec(27), dec(28))).single;
       expect(read.kind, WorkoutKind.running);
       expect(read.distanceMeters, 5240);
       expect(read.kcal, 290);

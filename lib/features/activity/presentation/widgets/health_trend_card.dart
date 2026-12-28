@@ -119,18 +119,16 @@ class _MetricTrend extends ConsumerWidget {
     final period = ref.watch(caloriePeriodProvider);
     final range = ref.watch(trendsRangeProvider);
     final now = ref.watch(activityClockProvider)();
-    // The old values stay while another period loads, so nothing jumps.
-    final values = ref.watch(periodHealthProvider(metric)).value;
+    // Null while the picked period loads. The lines keep their place then, so
+    // nothing jumps.
+    final values = ref.watch(periodHealthProvider(metric)).dataFor(range);
     final average = values == null ? null : periodAverage(metric, values, now);
     final value = average == null ? '–' : _format(context, average);
     final caption = values == null
         ? ''
         : values.isNotEmpty
         ? l10n.calorieCardAverageDaily
-        : _isAndroid(context) &&
-              !range.end.isAfter(addDays(dayOf(now), 1 - recentHealthDays))
-        ? l10n.healthTooOld
-        : l10n.trendsNoRecord;
+        : emptyPeriodText(context, range.end, now);
     final muted = TextStyle(fontSize: 12.5, color: colors.textMuted);
 
     return Column(

@@ -65,32 +65,51 @@ final recentHealthProvider = FutureProvider<RecentHealth?>((ref) async {
   );
 });
 
-/// The period picked in Trends, cut off at now; null when it can't be read.
-final _periodProvider = Provider<({DateTime start, DateTime end})?>((ref) {
+typedef DateRange = ({DateTime start, DateTime end});
+
+/// What was read for [range]. While another period loads, the provider still
+/// holds the previous one; the range tells them apart.
+typedef PeriodRead<T> = ({DateRange range, T data});
+
+extension PeriodReadFor<T> on AsyncValue<PeriodRead<T>?> {
+  /// The data when it belongs to [range], null until then.
+  T? dataFor(DateRange range) => value?.range == range ? value?.data : null;
+}
+
+/// The period picked in Trends and where reading it stops, now at the latest;
+/// null when there is nothing to read.
+final _periodProvider = Provider<({DateRange range, DateTime end})?>((ref) {
   if (!ref.watch(activityConnectedProvider)) return null;
   final range = ref.watch(trendsRangeProvider);
   final now = ref.watch(activityClockProvider)();
   final end = range.end.isBefore(now) ? range.end : now;
-  return range.start.isBefore(end) ? (start: range.start, end: end) : null;
+  return range.start.isBefore(end) ? (range: range, end: end) : null;
 });
 
-final periodHealthProvider = FutureProvider.family<DailyValues, HealthMetric>((
+final periodHealthProvider =
+    FutureProvider.family<PeriodRead<DailyValues>?, HealthMetric>((
+      ref,
+      metric,
+    ) async {
+      final period = ref.watch(_periodProvider);
+      if (period == null) return null;
+      final service = ref.watch(healthDataServiceProvider);
+      return (
+        range: period.range,
+        data: await service.readDaily(metric, period.range.start, period.end),
+      );
+    });
+
+final periodWorkoutsProvider = FutureProvider<PeriodRead<List<Workout>>?>((
   ref,
-  metric,
 ) async {
   final period = ref.watch(_periodProvider);
-  if (period == null) return const {};
-  return ref
-      .watch(healthDataServiceProvider)
-      .readDaily(metric, period.start, period.end);
-});
-
-final periodWorkoutsProvider = FutureProvider<List<Workout>>((ref) async {
-  final period = ref.watch(_periodProvider);
-  if (period == null) return const [];
-  return ref
-      .watch(healthDataServiceProvider)
-      .readWorkouts(period.start, period.end);
+  if (period == null) return null;
+  final service = ref.watch(healthDataServiceProvider);
+  return (
+    range: period.range,
+    data: await service.readWorkouts(period.range.start, period.end),
+  );
 });
 
 /// Reads everything again. Takes `ref.invalidate`, from a widget or a

@@ -273,6 +273,19 @@ void main() {
     expect(entry, findsOneWidget);
   });
 
+  // An iPhone splits a sample over two days and can leave a fraction.
+  testWidgets('steps are whole', (tester) async {
+    await pump(
+      tester,
+      FakeHealthDataService(
+        daily: {
+          HealthMetric.steps: {today: 5231.4826},
+        },
+      ),
+    );
+    expect(find.text('5.231'), findsOneWidget);
+  });
+
   testWidgets('okunamayan adım 0 değil – gösterir', (tester) async {
     await pump(
       tester,

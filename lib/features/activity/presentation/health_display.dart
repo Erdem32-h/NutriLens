@@ -1,9 +1,11 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/health_data.dart';
+import '../domain/health_rules.dart';
+import 'providers/activity_provider.dart';
 
 /// "7 h 12 min", or only the minutes below an hour.
 String formatHealthDuration(AppLocalizations l10n, Duration d) {
@@ -30,6 +32,14 @@ String workoutName(AppLocalizations l10n, WorkoutKind kind) => switch (kind) {
   WorkoutKind.yoga => l10n.workoutYoga,
   WorkoutKind.other => l10n.workoutOther,
 };
+
+/// Why the period that ended at [end] is empty: Android doesn't let apps read
+/// what is older than [recentHealthDays].
+String emptyPeriodText(BuildContext context, DateTime end, DateTime now) =>
+    Theme.of(context).platform == TargetPlatform.android &&
+        !end.isAfter(addDays(dayOf(now), 1 - recentHealthDays))
+    ? context.l10n.healthTooOld
+    : context.l10n.trendsNoRecord;
 
 /// Duration, distance and calories; what wasn't recorded is left out.
 String workoutDetail(BuildContext context, Workout workout) => [

@@ -52,9 +52,9 @@ void main() {
     expect(await c.read(recentHealthProvider.future), isNull);
     expect(
       await c.read(periodHealthProvider(HealthMetric.steps).future),
-      isEmpty,
+      isNull,
     );
-    expect(await c.read(periodWorkoutsProvider.future), isEmpty);
+    expect(await c.read(periodWorkoutsProvider.future), isNull);
     expect(await c.read(healthMissingAccessProvider.future), isFalse);
     expect(health.reads, 0);
     expect(health.requests, 0);
@@ -90,9 +90,9 @@ void main() {
     );
     final c = await container(health);
     final sleep = periodHealthProvider(HealthMetric.sleep);
-    expect(await c.read(sleep.future), {weekStart: 400});
+    expect((await c.read(sleep.future))?.data, {weekStart: 400});
     c.read(calorieOffsetProvider.notifier).state = 1;
-    expect(await c.read(sleep.future), {lastWeek: 300});
+    expect((await c.read(sleep.future))?.data, {lastWeek: 300});
   });
 
   test('refreshing picks up new values', () async {

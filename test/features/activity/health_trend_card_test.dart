@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -258,6 +260,57 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('while another period loads, nothing is claimed about it', (
+      tester,
+    ) async {
+      final health = FakeHealthDataService(
+        daily: everything(),
+        workouts: [workout(lastWeek(2, 9), 30)],
+      );
+      final container = await pump(tester, health);
+      expect(find.text('7.180'), findsOneWidget);
+      expect(find.text('1 antrenman'), findsOneWidget);
+
+      final reading = Completer<void>();
+      health.delay = reading.future;
+      container.read(calorieOffsetProvider.notifier).state = 2;
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('7.180'), findsNothing);
+      expect(find.text('1 antrenman'), findsNothing);
+      expect(find.text('Bu dönemde kayıt yok'), findsNothing);
+
+      reading.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Bu dönemde kayıt yok'), findsNWidgets(2));
+    });
+
+    testWidgets('refreshing keeps the numbers on screen', (tester) async {
+      final health = FakeHealthDataService(daily: everything());
+      final container = await pump(tester, health);
+      final reading = Completer<void>();
+      health.delay = reading.future;
+      refreshHealth(container.invalidate);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('7.180'), findsOneWidget);
+      reading.complete();
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('too long ago on Android: both cards say so', (tester) async {
+      await pump(
+        tester,
+        FakeHealthDataService(
+          daily: everything(),
+          workouts: [workout(lastWeek(2, 9), 30)],
+        ),
+        period: CaloriePeriod.month,
+        offset: 3,
+      );
+      expect(find.text('Daha eski veri okunamıyor.'), findsNWidgets(2));
     });
 
     testWidgets('none at all leaves no card', (tester) async {

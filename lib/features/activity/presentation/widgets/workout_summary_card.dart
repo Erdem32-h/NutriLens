@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
+import '../../../meals/presentation/providers/meal_chart_provider.dart';
 import '../health_display.dart';
 import '../providers/activity_provider.dart';
 
@@ -13,7 +14,10 @@ class WorkoutSummaryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final workouts = ref.watch(periodWorkoutsProvider).value ?? const [];
+    final range = ref.watch(trendsRangeProvider);
+    // Null while the picked period loads.
+    final read = ref.watch(periodWorkoutsProvider).dataFor(range);
+    final workouts = read ?? const [];
     final any =
         workouts.isNotEmpty ||
         (ref.watch(recentHealthProvider).value?.workouts.isNotEmpty ?? false);
@@ -30,8 +34,14 @@ class WorkoutSummaryCard extends ConsumerWidget {
       0,
       (sum, workout) => sum + (workout.distanceMeters ?? 0),
     );
-    final detail = workouts.isEmpty
-        ? l10n.trendsNoRecord
+    final detail = read == null
+        ? ''
+        : workouts.isEmpty
+        ? emptyPeriodText(
+            context,
+            range.end,
+            ref.watch(activityClockProvider)(),
+          )
         : [
             formatHealthDuration(l10n, duration),
             if (meters > 0) formatDistance(context, meters),

@@ -63,7 +63,9 @@ class ActivityRow extends ConsumerWidget {
                       return _MetricPair(
                         _Metric(
                           label: l10n.activityStepsLabel,
-                          value: steps == null ? '–' : number.format(steps),
+                          value: steps == null
+                              ? '–'
+                              : number.format(steps.round()),
                         ),
                         _Metric(
                           label: l10n.activityBurnedLabel,

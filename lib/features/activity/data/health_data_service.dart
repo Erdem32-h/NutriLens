@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
@@ -229,7 +230,7 @@ class DeviceHealthDataService implements HealthDataService {
           DateTime(from.year, from.month, from.day - 1),
           to,
         );
-        return mergeWorkouts([
+        final workouts = mergeWorkouts([
           for (final p in points)
             if (p.value case final WorkoutHealthValue value
                 when !p.dateTo.isBefore(from) && p.dateTo.isBefore(to))
@@ -241,7 +242,37 @@ class DeviceHealthDataService implements HealthDataService {
                 kcal: _recorded(value.totalEnergyBurned),
               ),
         ]);
+        return _isAndroid
+            ? [for (final w in workouts) await _withOwnTotals(w)]
+            : workouts;
       });
+
+  /// On Android the plugin adds up what every app wrote during the workout,
+  /// so two apps would double it. Health Connect's own total doesn't.
+  Future<Workout> _withOwnTotals(Workout workout) async {
+    Future<double?> total(HealthDataType type) async {
+      final points = await _health.getHealthIntervalDataFromTypes(
+        types: [type],
+        startDate: workout.start,
+        endDate: workout.end,
+        interval: max(1, workout.duration.inSeconds),
+      );
+      final sum = points.map(_numberOf).nonNulls.fold(0.0, (a, b) => a + b);
+      return sum > 0 ? sum : null;
+    }
+
+    return Workout(
+      kind: workout.kind,
+      start: workout.start,
+      end: workout.end,
+      distanceMeters: workout.distanceMeters == null
+          ? null
+          : await total(HealthDataType.DISTANCE_DELTA),
+      kcal: workout.kcal == null
+          ? null
+          : (await total(HealthDataType.TOTAL_CALORIES_BURNED))?.round(),
+    );
+  }
 
   Future<List<HealthDataPoint>> _read(
     List<HealthDataType> types,

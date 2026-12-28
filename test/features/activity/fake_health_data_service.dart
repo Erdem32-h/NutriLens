@@ -8,6 +8,9 @@ class FakeHealthDataService implements HealthDataService {
   Map<HealthMetric, DailyValues> daily;
   List<Workout> workouts;
 
+  /// Holds reads back until it completes.
+  Future<void>? delay;
+
   int requests = 0;
   int reads = 0;
 
@@ -34,6 +37,7 @@ class FakeHealthDataService implements HealthDataService {
     DateTime to,
   ) async {
     reads++;
+    await delay;
     return {
       for (final MapEntry(key: day, :value)
           in (daily[metric] ?? const {}).entries)
@@ -44,6 +48,7 @@ class FakeHealthDataService implements HealthDataService {
   @override
   Future<List<Workout>> readWorkouts(DateTime from, DateTime to) async {
     reads++;
+    await delay;
     return [
       for (final w in workouts)
         if (!w.end.isBefore(from) && w.end.isBefore(to)) w,
