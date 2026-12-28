@@ -1178,7 +1178,7 @@
   "healthAccessSleep": "Sleep duration",
   "healthAccessHeart": "Resting heart rate and HRV",
   "healthAccessWorkouts": "Workouts: type, duration, distance, calories",
-  "healthAccessPrivacy": "Read only, and it stays on your phone. It never goes to our server, to ads or to AI. You can turn off anything on the next screen.",
+  "healthAccessPrivacy": "Read only, and it stays on your phone. It never goes to our server, to ads or to AI. You choose what to share on the next screen.",
   "healthOffer": "Also show sleep, heart rate and workouts",
   "healthAddMore": "Add sleep, heart rate and workouts",
   "healthPermissionHint": "You can turn on missing permissions in phone settings, under Health Connect › NutriLens.",

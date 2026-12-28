@@ -331,6 +331,19 @@ void main() {
       expect(find.text('58 atım/dk'), findsOneWidget);
     });
 
+    testWidgets('line up with the steps and calories above', (tester) async {
+      final health = slept(minutes: 432, pulse: {today: 58});
+      health.daily = {
+        ...health.daily,
+        HealthMetric.steps: {today: 8420},
+        HealthMetric.activeKcal: {today: 340},
+      };
+      await pump(tester, health);
+      double left(String text) => tester.getTopLeft(find.text(text)).dx;
+      expect(left('7 sa 12 dk'), left('8.420'));
+      expect(left('58 atım/dk'), left('340 kcal'));
+    });
+
     testWidgets('one of them alone leaves no empty label', (tester) async {
       await pump(tester, slept(pulse: {today: 58}));
       expect(find.text('Dün gece uyku'), findsNothing);

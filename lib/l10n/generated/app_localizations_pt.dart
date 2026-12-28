@@ -2962,7 +2962,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get healthAccessPrivacy =>
-      'Somente leitura, e fica no seu telefone. Nunca vai para o nosso servidor, para anúncios ou para IA. Você pode desativar o que quiser na próxima tela.';
+      'Somente leitura, e fica no seu telefone. Nunca vai para o nosso servidor, para anúncios ou para IA. Você escolhe o que compartilhar na próxima tela.';
 
   @override
   String get healthOffer => 'Mostrar também sono, pulso e treinos';

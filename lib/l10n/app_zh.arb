@@ -1178,7 +1178,7 @@
   "healthAccessSleep": "睡眠时长",
   "healthAccessHeart": "静息心率和心率变异性（HRV）",
   "healthAccessWorkouts": "锻炼：类型、时长、距离、热量",
-  "healthAccessPrivacy": "仅读取，数据留在你的手机上，不会发送到我们的服务器、广告或 AI。你可以在下一个页面关闭不想分享的项目。",
+  "healthAccessPrivacy": "仅读取，数据留在你的手机上，不会发送到我们的服务器、广告或 AI。你可以在下一个页面选择要分享的项目。",
   "healthOffer": "同时显示睡眠、心率和锻炼",
   "healthAddMore": "添加睡眠、心率和锻炼",
   "healthPermissionHint": "你可以在手机设置的 Health Connect › NutriLens 中开启缺少的权限。",

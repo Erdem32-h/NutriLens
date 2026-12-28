@@ -102,8 +102,12 @@ class ActivityRow extends ConsumerWidget {
         ),
         if (body.isNotEmpty)
           Padding(
-            // In line with the steps above, past their icon.
-            padding: const EdgeInsetsDirectional.only(start: 36, top: 8),
+            // In line with the steps above, between their icon and the menu.
+            padding: const EdgeInsetsDirectional.only(
+              start: 36,
+              top: 8,
+              end: kMinInteractiveDimension,
+            ),
             child: body.length == 1
                 ? body.single
                 : _MetricPair(body.first, body.last),

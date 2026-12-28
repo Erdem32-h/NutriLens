@@ -2945,7 +2945,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get healthAccessPrivacy =>
-      'Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. İstemediğini sonraki ekranda kapatabilirsin.';
+      'Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. Hangilerini paylaşacağını sonraki ekranda seçersin.';
 
   @override
   String get healthOffer => 'Uyku, nabız ve antrenmanı da göster';

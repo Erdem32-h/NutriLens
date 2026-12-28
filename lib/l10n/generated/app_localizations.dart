@@ -5377,7 +5377,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthAccessPrivacy.
   ///
   /// In tr, this message translates to:
-  /// **'Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. İstemediğini sonraki ekranda kapatabilirsin.'**
+  /// **'Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. Hangilerini paylaşacağını sonraki ekranda seçersin.'**
   String get healthAccessPrivacy;
 
   /// No description provided for @healthOffer.

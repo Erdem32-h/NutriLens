@@ -2814,7 +2814,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get healthAccessPrivacy =>
-      '仅读取，数据留在你的手机上，不会发送到我们的服务器、广告或 AI。你可以在下一个页面关闭不想分享的项目。';
+      '仅读取，数据留在你的手机上，不会发送到我们的服务器、广告或 AI。你可以在下一个页面选择要分享的项目。';
 
   @override
   String get healthOffer => '同时显示睡眠、心率和锻炼';

@@ -69,6 +69,9 @@ class HealthTrendCard extends ConsumerWidget {
                 for (final metric in available)
                   ChoiceChip(
                     label: Text(_chipLabel(context, metric)),
+                    // Keeps all five on one line on most phones.
+                    showCheckmark: false,
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                     selected:
                         metric ==
                         (available.contains(picked) ? picked : available.first),

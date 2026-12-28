@@ -2943,7 +2943,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthAccessPrivacy =>
-      'Read only, and it stays on your phone. It never goes to our server, to ads or to AI. You can turn off anything on the next screen.';
+      'Read only, and it stays on your phone. It never goes to our server, to ads or to AI. You choose what to share on the next screen.';
 
   @override
   String get healthOffer => 'Also show sleep, heart rate and workouts';

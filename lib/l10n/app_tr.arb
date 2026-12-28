@@ -1333,7 +1333,7 @@
   "healthAccessSleep": "Uyku süresi",
   "healthAccessHeart": "Dinlenik nabız ve HRV",
   "healthAccessWorkouts": "Antrenman: tür, süre, mesafe, kalori",
-  "healthAccessPrivacy": "Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. İstemediğini sonraki ekranda kapatabilirsin.",
+  "healthAccessPrivacy": "Yalnız okunur ve telefonunda kalır. Sunucuya, reklama veya yapay zekâya gitmez. Hangilerini paylaşacağını sonraki ekranda seçersin.",
   "healthOffer": "Uyku, nabız ve antrenmanı da göster",
   "healthAddMore": "Uyku, nabız ve antrenmanı ekle",
   "healthPermissionHint": "Eksik izinleri telefon ayarlarında Health Connect › NutriLens'ten açabilirsin.",

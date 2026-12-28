@@ -1178,7 +1178,7 @@
   "healthAccessSleep": "Duración del sueño",
   "healthAccessHeart": "Frecuencia cardíaca en reposo y VFC",
   "healthAccessWorkouts": "Entrenamientos: tipo, duración, distancia, calorías",
-  "healthAccessPrivacy": "Solo lectura, y se queda en tu teléfono. Nunca va a nuestro servidor, a la publicidad ni a la IA. Puedes desactivar lo que quieras en la siguiente pantalla.",
+  "healthAccessPrivacy": "Solo lectura, y se queda en tu teléfono. Nunca va a nuestro servidor, a la publicidad ni a la IA. Eliges qué compartir en la siguiente pantalla.",
   "healthOffer": "Mostrar también sueño, pulso y entrenamientos",
   "healthAddMore": "Añadir sueño, pulso y entrenamientos",
   "healthPermissionHint": "Puedes activar los permisos que faltan en los ajustes del teléfono, en Health Connect › NutriLens.",

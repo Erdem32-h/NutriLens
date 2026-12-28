@@ -2965,7 +2965,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get healthAccessPrivacy =>
-      'Solo lectura, y se queda en tu teléfono. Nunca va a nuestro servidor, a la publicidad ni a la IA. Puedes desactivar lo que quieras en la siguiente pantalla.';
+      'Solo lectura, y se queda en tu teléfono. Nunca va a nuestro servidor, a la publicidad ni a la IA. Eliges qué compartir en la siguiente pantalla.';
 
   @override
   String get healthOffer => 'Mostrar también sueño, pulso y entrenamientos';
