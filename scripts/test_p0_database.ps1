@@ -1,7 +1,17 @@
 param([string]$ContainerName = "nutrilens-p0-test-$PID")
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$image = 'public.ecr.aws/supabase/postgres:17.6.1.095'
+# ECR limits anonymous pulls from shared CI addresses; Docker Hub has the same image.
+$image = $null
+foreach ($candidate in @(
+    'public.ecr.aws/supabase/postgres:17.6.1.095',
+    'docker.io/supabase/postgres:17.6.1.095'
+)) {
+    docker image inspect $candidate *> $null
+    if ($LASTEXITCODE -ne 0) { docker pull --quiet $candidate | Out-Null }
+    if ($LASTEXITCODE -eq 0) { $image = $candidate; break }
+}
+if (-not $image) { throw 'Could not pull the test database image' }
 $password = [guid]::NewGuid().ToString('N')
 function Invoke-TestSql([string]$Sql) {
     $result = $Sql | docker exec -i -e "PGPASSWORD=$password" $ContainerName psql -w -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -At
