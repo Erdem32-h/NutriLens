@@ -98,6 +98,13 @@ class CommunityProductSource implements ProductSource {
     }, onConflict: 'barcode');
   }
 
+  /// Bulk-imported rows can carry a stored score without an ingredient list.
+  /// The product page hides such a score, so it must not recommend either.
+  static List<ProductEntity> _scorable(List<Map<String, dynamic>> rows) => rows
+      .map(ProductDto.fromCommunityRow)
+      .where((p) => p.canBeScored)
+      .toList();
+
   /// Same-category products with a strictly better HP score than
   /// [currentHpScore], best first. Empty list when [category] is null or on
   /// any error.
@@ -116,11 +123,10 @@ class CommunityProductSource implements ProductSource {
           .neq('barcode', selfBarcode)
           .gt('hp_score', currentHpScore)
           .lt('reported_count', kCommunityReportHideThreshold)
+          .neq('ingredients_text', '') // also drops NULL
           .order('hp_score', ascending: false)
           .limit(limit);
-      return (rows as List)
-          .map((r) => ProductDto.fromCommunityRow(r as Map<String, dynamic>))
-          .toList();
+      return _scorable(rows);
     } catch (e) {
       _logger.w('getAlternatives failed for $selfBarcode/$category: $e');
       return const [];
@@ -140,11 +146,10 @@ class CommunityProductSource implements ProductSource {
           .select()
           .eq('category', category)
           .lt('reported_count', kCommunityReportHideThreshold)
+          .neq('ingredients_text', '') // also drops NULL
           .order('hp_score', ascending: false)
           .limit(limit);
-      return (rows as List)
-          .map((r) => ProductDto.fromCommunityRow(r as Map<String, dynamic>))
-          .toList();
+      return _scorable(rows);
     } catch (e) {
       _logger.w('getTopByCategory failed for $category: $e');
       return const [];
