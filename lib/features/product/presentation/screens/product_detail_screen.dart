@@ -486,6 +486,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             CounterfeitWarningBanner(
               barcode: widget.barcode,
               brand: product.brands,
+              productName: product.productName,
             ),
             if (widget.digitalLink != null)
               DigitalLinkCard(link: widget.digitalLink!),

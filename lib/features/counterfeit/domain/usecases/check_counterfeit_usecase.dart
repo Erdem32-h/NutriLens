@@ -12,5 +12,10 @@ class CheckCounterfeitUseCase {
   Future<Either<Failure, CounterfeitEntity?>> call({
     required String barcode,
     String? brand,
-  }) => _repository.checkProduct(barcode: barcode, brand: brand);
+    String? productName,
+  }) => _repository.checkProduct(
+    barcode: barcode,
+    brand: brand,
+    productName: productName,
+  );
 }

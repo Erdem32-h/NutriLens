@@ -18,17 +18,23 @@ import '../providers/counterfeit_provider.dart';
 class CounterfeitWarningBanner extends ConsumerWidget {
   final String barcode;
   final String? brand;
+  final String? productName;
 
   const CounterfeitWarningBanner({
     super.key,
     required this.barcode,
     this.brand,
+    this.productName,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final checkAsync = ref.watch(
-      counterfeitCheckProvider((barcode: barcode, brand: brand)),
+      counterfeitCheckProvider((
+        barcode: barcode,
+        brand: brand,
+        productName: productName,
+      )),
     );
 
     return checkAsync.maybeWhen(

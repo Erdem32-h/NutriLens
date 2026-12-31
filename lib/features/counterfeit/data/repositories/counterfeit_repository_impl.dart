@@ -15,6 +15,8 @@ class CounterfeitRepositoryImpl implements CounterfeitRepository {
   /// Re-sync if cached data is older than this threshold.
   static const _syncThreshold = Duration(days: 7);
 
+  static const _pageSize = 1000;
+
   const CounterfeitRepositoryImpl({
     required CounterfeitLocalDataSource local,
     required SupabaseClient supabase,
@@ -25,11 +27,16 @@ class CounterfeitRepositoryImpl implements CounterfeitRepository {
   Future<Either<Failure, CounterfeitEntity?>> checkProduct({
     required String barcode,
     String? brand,
+    String? productName,
   }) async {
     try {
       await syncIfStale();
 
-      final result = await _local.findMatch(barcode: barcode, brand: brand);
+      final result = await _local.findMatch(
+        barcode: barcode,
+        brand: brand,
+        productName: productName,
+      );
       return Right(result);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
@@ -50,15 +57,18 @@ class CounterfeitRepositoryImpl implements CounterfeitRepository {
   @override
   Future<Either<Failure, void>> syncFromSupabase() async {
     try {
-      final response = await _supabase
-          .from('counterfeit_products')
-          .select()
-          .order('synced_at', ascending: false);
-
-      final rows = response as List<dynamic>;
-      final entities = rows
-          .map((r) => CounterfeitDto.fromSupabase(r as Map<String, dynamic>))
-          .toList();
+      // The API returns at most 1000 rows per request; the official list is
+      // longer than that.
+      final entities = <CounterfeitEntity>[];
+      while (true) {
+        final rows = await _supabase
+            .from('counterfeit_products')
+            .select()
+            .order('id', ascending: true)
+            .range(entities.length, entities.length + _pageSize - 1);
+        entities.addAll(rows.map(CounterfeitDto.fromSupabase));
+        if (rows.length < _pageSize) break;
+      }
 
       await _local.replaceAll(entities);
       return const Right(null);

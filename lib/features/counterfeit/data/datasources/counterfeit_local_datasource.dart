@@ -7,10 +7,11 @@ import '../models/counterfeit_dto.dart';
 import '../../domain/entities/counterfeit_entity.dart';
 
 abstract interface class CounterfeitLocalDataSource {
-  /// Checks by barcode (exact) first, then by brand (case-insensitive).
+  /// Checks by barcode (exact) first, then by brand and product name together.
   Future<CounterfeitEntity?> findMatch({
     required String barcode,
     String? brand,
+    String? productName,
   });
 
   /// Replaces all cached records with [records].
@@ -30,6 +31,7 @@ final class CounterfeitLocalDataSourceImpl
   Future<CounterfeitEntity?> findMatch({
     required String barcode,
     String? brand,
+    String? productName,
   }) async {
     try {
       // 1. Exact barcode match
@@ -41,14 +43,17 @@ final class CounterfeitLocalDataSourceImpl
               .getSingleOrNull();
       if (byBarcode != null) return CounterfeitDto.fromRow(byBarcode);
 
-      // 2. Brand match on whole words, so "Eti" does not hit "Yeti". A
-      // product can carry several comma-separated brands.
-      final brands = [for (final b in (brand ?? '').split(',')) ?_brandKey(b)];
-      if (brands.isEmpty) return null;
+      // 2. Same brand AND same product. The official list names single
+      // products, so the brand alone would accuse everything else it sells.
+      // A product can carry several comma-separated brands.
+      final brands = {for (final b in (brand ?? '').split(',')) _brandKey(b)}
+        ..remove('');
+      final nameWords = _words(productName ?? '').toSet();
+      if (brands.isEmpty || nameWords.isEmpty) return null;
       for (final row in await _db.select(_db.counterfeitProducts).get()) {
-        final listed = _brandKey(row.brandName);
-        if (listed == null) continue;
-        if (brands.any((b) => listed.contains(b) || b.contains(listed))) {
+        if (!brands.contains(_brandKey(row.brandName))) continue;
+        final listedWords = _words(row.productName);
+        if (listedWords.isNotEmpty && nameWords.containsAll(listedWords)) {
           return CounterfeitDto.fromRow(row);
         }
       }
@@ -60,12 +65,23 @@ final class CounterfeitLocalDataSourceImpl
 
   static final _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
 
-  /// Space-padded normalized words, or null when nothing is left.
-  static String? _brandKey(String raw) {
-    final words = ScoreConstants.normalizeTurkish(
-      raw,
-    ).replaceAll(_nonWord, ' ').trim();
-    return words.isEmpty ? null : ' $words ';
+  /// Company-form words that a brand may or may not be written with.
+  static const _companyWords = {
+    'gida', 'sanayi', 'san', 've', 'ticaret', 'tic', 'limited', 'ltd', //
+    'sirketi', 'sti', 'anonim', 'as', 'a', 's',
+  };
+
+  static List<String> _words(String raw) => ScoreConstants.normalizeTurkish(
+    raw,
+  ).split(_nonWord).where((w) => w.isNotEmpty).toList();
+
+  /// Normalized brand without trailing company-form words; '' when empty.
+  static String _brandKey(String raw) {
+    final words = _words(raw);
+    while (words.length > 1 && _companyWords.contains(words.last)) {
+      words.removeLast();
+    }
+    return words.join(' ');
   }
 
   @override

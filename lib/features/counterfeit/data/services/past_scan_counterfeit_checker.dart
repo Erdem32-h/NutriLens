@@ -66,6 +66,7 @@ class PastScanCounterfeitChecker {
       final match = await _counterfeit.findMatch(
         barcode: scan.barcode,
         brand: scan.brands,
+        productName: scan.productName,
       );
       if (match == null) continue;
       final item = PastScanCounterfeitMatch(

@@ -36,15 +36,19 @@ final checkCounterfeitUseCaseProvider = Provider<CheckCounterfeitUseCase>((
 
 // --- UI Provider ---
 
-/// Returns the counterfeit record for a given (barcode, brand) pair, or null
+/// Returns the counterfeit record for a product, or null
 /// if the product is not in the Tarım Bakanlığı list.
 final counterfeitCheckProvider =
     FutureProvider.family<
       CounterfeitEntity?,
-      ({String barcode, String? brand})
+      ({String barcode, String? brand, String? productName})
     >((ref, args) async {
       final useCase = ref.watch(checkCounterfeitUseCaseProvider);
-      final result = await useCase(barcode: args.barcode, brand: args.brand);
+      final result = await useCase(
+        barcode: args.barcode,
+        brand: args.brand,
+        productName: args.productName,
+      );
       return result.fold((_) => null, (entity) => entity);
     });
 
