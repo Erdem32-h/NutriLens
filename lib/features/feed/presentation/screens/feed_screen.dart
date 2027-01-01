@@ -71,7 +71,7 @@ class FeedScreen extends ConsumerWidget {
               ...feed.when(
                 skipLoadingOnReload: true,
                 data: (days) => [
-                  // Today is always there: it holds the way to all meals.
+                  // Today is always there, with a hint while it is empty.
                   if (days.isEmpty ||
                       !DateUtils.isSameDay(days.first.date, now))
                     _padded(FeedDayCard(day: (date: now, items: const []))),

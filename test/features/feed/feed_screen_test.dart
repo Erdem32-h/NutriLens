@@ -358,7 +358,6 @@ void main() {
           router: GoRouter(
             routes: [
               GoRoute(path: '/', builder: (_, _) => const FeedScreen()),
-              stub('/meals/log', RouteNames.mealLog),
               stub('/meal', RouteNames.mealDetail),
             ],
           ),
@@ -416,13 +415,14 @@ void main() {
       expect(find.byKey(const ValueKey('feed-scan-food')), findsNothing);
     });
 
-    testWidgets('Tüm öğünler bugün boşken de açılır', (tester) async {
-      await pumpRouted(tester);
+    // The My meals tab next door has the list.
+    testWidgets('Tüm öğünler düğmesi yok', (tester) async {
+      await MealLocalDataSourceImpl(db).saveMeal(meal('a', DateTime.now()));
 
-      await tester.tap(find.text('Tüm öğünler'));
-      await tester.pumpAndSettle();
+      await pumpFeed(tester, db);
 
-      expect(find.text('route:${RouteNames.mealLog}'), findsOneWidget);
+      expect(card('Bugün'), findsOneWidget);
+      expect(find.text('Tüm öğünler'), findsNothing);
     });
 
     testWidgets('öğün satırı ayrıntıyı açar', (tester) async {

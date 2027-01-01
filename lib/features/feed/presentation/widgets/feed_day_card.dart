@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../config/router/route_names.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_tile.dart';
@@ -10,8 +8,8 @@ import '../../../meals/presentation/meal_display.dart';
 import '../../domain/feed_item.dart';
 import 'feed_tile.dart';
 
-/// One day of the feed. Today links to the full meal list, since its calories
-/// are already on the card above; earlier days show theirs.
+/// One day of the feed. Earlier days show their calories; today's are already
+/// on the card above.
 class FeedDayCard extends StatelessWidget {
   final FeedDay day;
 
@@ -48,14 +46,7 @@ class FeedDayCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (isToday)
-                      TextButton.icon(
-                        onPressed: () => context.pushNamed(RouteNames.mealLog),
-                        iconAlignment: IconAlignment.end,
-                        icon: const Icon(Icons.chevron_right_rounded),
-                        label: Text(l10n.allMeals),
-                      )
-                    else if (kcal > 0)
+                    if (!isToday && kcal > 0)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Text(
