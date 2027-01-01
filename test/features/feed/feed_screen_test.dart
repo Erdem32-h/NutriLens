@@ -256,7 +256,31 @@ void main() {
     expect(opacity(), 1);
   });
 
-  for (final key in ['feed-scan-food', 'quick-add-camera']) {
+  testWidgets('son satır Tara düğmesinin altında kalmaz', (tester) async {
+    final meals = MealLocalDataSourceImpl(db);
+    for (var i = 0; i < 8; i++) {
+      await meals.saveMeal(
+        meal('$i', DateTime.now().subtract(Duration(days: i))),
+      );
+    }
+    await pumpFeed(tester, db, size: const Size(400, 800));
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getBottomLeft(find.byType(FeedDayCard).last).dy,
+      lessThanOrEqualTo(
+        tester.getTopLeft(find.byKey(const Key('scan-button-feed'))).dy,
+      ),
+    );
+  });
+
+  for (final key in [
+    'feed-scan-food',
+    'quick-add-camera',
+    'scan-button-feed',
+  ]) {
     testWidgets('$key taramayı AI modunda açar', (tester) async {
       final router = GoRouter(
         routes: [
@@ -276,7 +300,7 @@ void main() {
         tester.element(find.byType(FeedScreen)),
       );
 
-      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.tap(find.byKey(Key(key)));
       await tester.pumpAndSettle();
 
       expect(find.text('tarayici'), findsOneWidget);

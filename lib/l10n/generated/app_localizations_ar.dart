@@ -12,9 +12,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'NutriLens';
 
   @override
-  String get scanner => 'الماسح الضوئي';
-
-  @override
   String get history => 'السجل';
 
   @override
@@ -1915,6 +1912,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanFood => 'مسح الوجبة';
+
+  @override
+  String get scanAction => 'مسح';
 
   @override
   String get noHistoryScanCta => 'مسح الباركود';

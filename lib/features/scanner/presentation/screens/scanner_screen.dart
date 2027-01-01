@@ -204,7 +204,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
           FunnelEvents.scannerOpened,
           props: {
             'mode': _scanMode == 1 ? 'food' : 'barcode',
-            // False means the user arrived via the nav bar rather than a
+            // False means the user arrived from the home widget rather than a
             // scan CTA on a specific screen — the CTAs were added to fix
             // activation, so their share is the thing to watch.
             'requested_mode': requestedMode != null,
@@ -251,7 +251,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
       _startCameraForMode();
       return;
     }
-    // Reached via go() (first-launch scan buttons, nav bar) there is nothing
+    // Reached via go() (first-launch scan buttons, home widget) there is nothing
     // to pop; a camera-less black scanner is a poor landing, so fall back to
     // the diary, which carries its own scan buttons.
     if (context.canPop()) {
@@ -1436,46 +1436,67 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                     vertical: 12,
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Logo
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
+                      // Back + logo
+                      IconButton(
+                        key: const Key('scanner-back'),
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.5),
                         ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(50),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.15),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 24,
-                              height: 24,
+                        color: Colors.white,
+                        icon: const BackButtonIcon(),
+                        onPressed: () => Navigator.maybePop(context),
+                      ),
+                      const SizedBox(width: 8),
+                      // Shrinks instead of overflowing on narrow phones.
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
-                                gradient: colors.primaryGradient,
-                                borderRadius: BorderRadius.circular(6),
+                                color: Colors.black.withValues(alpha: 0.5),
+                                borderRadius: BorderRadius.circular(50),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.15),
+                                ),
                               ),
-                              child: const Icon(
-                                Icons.eco_rounded,
-                                color: Colors.black,
-                                size: 14,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      gradient: colors.primaryGradient,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: const Icon(
+                                      Icons.eco_rounded,
+                                      color: Colors.black,
+                                      size: 14,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  const Text(
+                                    'NutriLens',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(width: 6),
-                            const Text(
-                              'NutriLens',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
 

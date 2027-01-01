@@ -12,6 +12,7 @@ import '../../../history/data/datasources/scan_history_local_datasource.dart';
 import '../../../history/presentation/providers/history_provider.dart';
 import '../../../../core/widgets/app_tap_card.dart';
 import '../../../../core/widgets/cozy_tile.dart';
+import '../../../scanner/presentation/widgets/scan_button.dart';
 
 // ── Favorites Tab ─────────────────────────────────────────────────────────────
 
@@ -96,7 +97,7 @@ class FavoritesTab extends ConsumerWidget {
     List<ScanHistoryWithProduct> favorites,
   ) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, kScanButtonClearance),
       itemCount: favorites.length,
       separatorBuilder: (ctx, i) => const SizedBox(height: 12),
       itemBuilder: (ctx, index) => _FavoriteTile(
@@ -132,7 +133,7 @@ class BlacklistTab extends ConsumerWidget {
       data: (items) {
         if (items.isEmpty) return _buildEmpty(context, l10n);
         return ListView.separated(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, kScanButtonClearance),
           itemCount: items.length,
           separatorBuilder: (ctx, i) => const SizedBox(height: 12),
           itemBuilder: (ctx, index) => _BlacklistTile(item: items[index]),

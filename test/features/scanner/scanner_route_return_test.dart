@@ -100,12 +100,7 @@ void main() {
       navigatorKey: rootNavigator,
       initialLocation: '/scanner',
       routes: [
-        ShellRoute(
-          builder: (_, _, child) => Scaffold(body: child),
-          routes: [
-            GoRoute(path: '/scanner', builder: (_, _) => const ScannerScreen()),
-          ],
-        ),
+        GoRoute(path: '/scanner', builder: (_, _) => const ScannerScreen()),
         GoRoute(
           path: '/product/:barcode',
           parentNavigatorKey: rootNavigator,

@@ -12,9 +12,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'NutriLens';
 
   @override
-  String get scanner => 'Tarayıcı';
-
-  @override
   String get history => 'Geçmiş';
 
   @override
@@ -1931,6 +1928,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanFood => 'Yemek Tara';
+
+  @override
+  String get scanAction => 'Tara';
 
   @override
   String get noHistoryScanCta => 'Barkod Tara';

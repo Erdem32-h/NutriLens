@@ -112,12 +112,6 @@ abstract class AppLocalizations {
   /// **'NutriLens'**
   String get appTitle;
 
-  /// No description provided for @scanner.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tarayıcı'**
-  String get scanner;
-
   /// No description provided for @history.
   ///
   /// In tr, this message translates to:
@@ -3675,6 +3669,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yemek Tara'**
   String get scanFood;
+
+  /// No description provided for @scanAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tara'**
+  String get scanAction;
 
   /// No description provided for @noHistoryScanCta.
   ///

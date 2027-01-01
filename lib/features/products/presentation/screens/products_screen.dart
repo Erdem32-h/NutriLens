@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cozy_header.dart';
 import '../../../favorites/presentation/widgets/favorites_tab.dart';
 import '../../../history/presentation/widgets/history_tab.dart';
+import '../../../scanner/presentation/widgets/scan_button.dart';
 
 /// Sections of the products tab, in display order.
 enum ProductsSection { history, favorites, blacklist }
@@ -88,6 +89,10 @@ class _ProductsScreenState extends State<ProductsScreen>
 
     return Scaffold(
       backgroundColor: colors.background,
+      // The compare button takes this corner while picking.
+      floatingActionButton: _selectMode
+          ? null
+          : ScanButton(mode: 0, heroTag: 'products'),
       body: Column(
         children: [
           CozyHeader(

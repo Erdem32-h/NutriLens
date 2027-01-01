@@ -12,9 +12,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => 'NutriLens';
 
   @override
-  String get scanner => '扫码器';
-
-  @override
   String get history => '历史';
 
   @override
@@ -1854,6 +1851,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scanFood => '拍摄食物打卡';
+
+  @override
+  String get scanAction => '扫描';
 
   @override
   String get noHistoryScanCta => '扫描条形码';

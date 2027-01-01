@@ -22,6 +22,7 @@ import '../providers/feed_provider.dart';
 import '../widgets/feed_day_card.dart';
 import '../widgets/status_bar_scrim.dart';
 import '../widgets/today_card.dart';
+import '../../../scanner/presentation/widgets/scan_button.dart';
 
 /// The landing tab: what the user did, newest first.
 class FeedScreen extends ConsumerWidget {
@@ -38,6 +39,7 @@ class FeedScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: context.colors.background,
+      floatingActionButton: ScanButton(mode: 1, heroTag: 'feed'),
       body: StatusBarScrim(
         child: RefreshIndicator(
           onRefresh: () async {
@@ -95,7 +97,9 @@ class FeedScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: kScanButtonClearance),
+              ),
             ],
           ),
         ),
@@ -130,7 +134,7 @@ class _ScanFoodButton extends ConsumerWidget {
         expand: false,
         onPressed: () {
           ref.read(pendingScannerModeProvider.notifier).state = 1;
-          context.goNamed(RouteNames.scanner);
+          context.pushNamed(RouteNames.scanner);
         },
       ),
     ),

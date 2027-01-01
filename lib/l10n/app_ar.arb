@@ -1,7 +1,6 @@
 {
   "@@locale": "ar",
   "appTitle": "NutriLens",
-  "scanner": "الماسح الضوئي",
   "history": "السجل",
   "favorites": "المفضلة",
   "profile": "الملف الشخصي",
@@ -714,6 +713,7 @@
     }
   },
   "scanFood": "مسح الوجبة",
+  "scanAction": "مسح",
   "noHistoryScanCta": "مسح الباركود",
   "historyLoadError": "تعذر تحميل السجل.",
   "metricsSexStepTitle": "ما هو جنسك؟",

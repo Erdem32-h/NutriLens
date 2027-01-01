@@ -43,7 +43,7 @@ class _QuickAddMealCardState extends ConsumerState<QuickAddMealCard> {
   void _openCamera() {
     // 1 = AI food analysis, not the barcode reader.
     ref.read(pendingScannerModeProvider.notifier).state = 1;
-    context.goNamed(RouteNames.scanner);
+    context.pushNamed(RouteNames.scanner);
   }
 
   @override

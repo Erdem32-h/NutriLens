@@ -45,7 +45,6 @@ const _sameAsEnglish = {
     ..._brands,
     ..._sameInSpanishAndPortuguese,
     'filterLactose',
-    'scanner',
     'healthBpm',
   },
   'ar': {..._brands, 'emailHint', 'healthChipHrv'},

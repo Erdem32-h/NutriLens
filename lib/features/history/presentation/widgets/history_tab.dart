@@ -17,6 +17,7 @@ import '../../../../config/router/route_names.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/cozy_tile.dart';
 import '../../../scanner/presentation/providers/scanner_mode_provider.dart';
+import '../../../scanner/presentation/widgets/scan_button.dart';
 
 /// Scanned products, newest first. Lives inside [ProductsScreen].
 class HistoryTab extends ConsumerWidget {
@@ -93,7 +94,7 @@ class HistoryTab extends ConsumerWidget {
             expand: false,
             onPressed: () {
               ref.read(pendingScannerModeProvider.notifier).state = 0;
-              context.goNamed(RouteNames.scanner);
+              context.pushNamed(RouteNames.scanner);
             },
           ),
         ],
@@ -106,7 +107,7 @@ class HistoryTab extends ConsumerWidget {
     List<ScanHistoryWithProduct> history,
   ) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, kScanButtonClearance),
       itemCount: history.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) {

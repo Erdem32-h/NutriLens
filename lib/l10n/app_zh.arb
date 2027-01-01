@@ -1,7 +1,6 @@
 {
   "@@locale": "zh",
   "appTitle": "NutriLens",
-  "scanner": "扫码器",
   "history": "历史",
   "favorites": "收藏夹",
   "profile": "个人中心",
@@ -714,6 +713,7 @@
     }
   },
   "scanFood": "拍摄食物打卡",
+  "scanAction": "扫描",
   "noHistoryScanCta": "扫描条形码",
   "historyLoadError": "无法加载历史记录。",
   "metricsSexStepTitle": "你的性别是？",

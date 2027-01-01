@@ -6,13 +6,6 @@ import '../constants/ad_constants.dart';
 import '../providers/monetization_provider.dart';
 import '../services/ad_service.dart';
 
-/// Space reserved under the banner for the scanner button's overhang.
-///
-/// The button is 72px tall and anchored 30px up from the bottom of a 96px
-/// nav bar, so it pokes ~40px above the bar once its label is counted. This
-/// is that overhang plus a little air.
-const double kAdBannerScannerClearance = 44;
-
 class AdBannerWidget extends ConsumerStatefulWidget {
   const AdBannerWidget({super.key});
 
@@ -94,21 +87,10 @@ class _AdBannerWidgetState extends ConsumerState<AdBannerWidget> {
       return const SizedBox.shrink();
     }
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          width: _bannerAd!.size.width.toDouble(),
-          height: _bannerAd!.size.height.toDouble(),
-          child: AdWidget(ad: _bannerAd!),
-        ),
-        // Landing strip for the scanner button, which lifts above the nav bar
-        // directly below this banner and would otherwise paint over it —
-        // sloppy to look at, and AdMob requires that an ad not be obscured by
-        // app UI. Lives here rather than in the shell so it costs nothing on
-        // the screens (and the accounts) where no banner renders.
-        const SizedBox(height: kAdBannerScannerClearance),
-      ],
+    return SizedBox(
+      width: _bannerAd!.size.width.toDouble(),
+      height: _bannerAd!.size.height.toDouble(),
+      child: AdWidget(ad: _bannerAd!),
     );
   }
 }

@@ -224,22 +224,15 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     }
   }
 
-  // Tab order: 0 feed · 1 products · 2 scanner (center) · 3 trends · 4 profile
-  static const _paths = [
-    '/meals',
-    '/products',
-    '/scanner',
-    '/trends',
-    '/profile',
-  ];
+  // Tab order: 0 feed · 1 products · 2 trends · 3 profile
+  static const _paths = ['/meals', '/products', '/trends', '/profile'];
 
   int _currentIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
     for (var i = 0; i < _paths.length; i++) {
       if (location.startsWith(_paths[i])) return i;
     }
-    // Default to scanner — that's the primary action.
-    return 2;
+    return 0;
   }
 
   @override
@@ -263,7 +256,6 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         },
         mealsLabel: l10n.feedTitle,
         productsLabel: l10n.productsTitle,
-        scannerLabel: l10n.scanner,
         trendsLabel: l10n.trendsTitle,
         profileLabel: l10n.profile,
       ),

@@ -28,6 +28,7 @@ import 'core/services/home_widget_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/session/app_session.dart';
 import 'core/theme/app_theme.dart';
+import 'features/scanner/presentation/screens/scanner_page.dart';
 import 'features/meals/presentation/providers/meal_chart_provider.dart';
 import 'features/meals/presentation/providers/meal_provider.dart';
 import 'features/product/presentation/providers/product_provider.dart';
@@ -468,7 +469,7 @@ class _NutriLensAppState extends ConsumerState<NutriLensApp> {
       // GoRouter may not be attached yet on cold-launch — defer to the
       // first frame so the navigator is ready.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _router.go('/scanner');
+        if (mounted) openScannerFromOutside(_router);
       });
     }
   }

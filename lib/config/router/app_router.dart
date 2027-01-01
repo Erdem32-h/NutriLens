@@ -13,7 +13,7 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/onboarding_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
-import '../../features/scanner/presentation/screens/scanner_screen.dart';
+import '../../features/scanner/presentation/screens/scanner_page.dart';
 import '../../features/products/presentation/screens/products_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/product/presentation/screens/product_detail_screen.dart';
@@ -52,10 +52,8 @@ final _shellNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter createRouter(WidgetRef ref) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    // Land on Meals: scanner is heavy (camera init + permission), so a
-    // cold-launch on its tab can stutter on low-end Androids. Meals is a
-    // local Drift read — instant. The user reaches the scanner via the
-    // (still-centered, still-prominent) middle nav button when ready.
+    // Land on Meals: a local Drift read — instant. The camera (init +
+    // permission) starts only when the user taps a scan button.
     initialLocation: '/meals',
     debugLogDiagnostics: kDebugMode,
     onException: (context, state, router) {
@@ -154,11 +152,6 @@ GoRouter createRouter(WidgetRef ref) {
         builder: (context, state, child) => AppShellScreen(child: child),
         routes: [
           GoRoute(
-            path: '/scanner',
-            name: RouteNames.scanner,
-            builder: (context, state) => const ScannerScreen(),
-          ),
-          GoRoute(
             path: '/products',
             name: RouteNames.products,
             builder: (context, state) {
@@ -213,6 +206,12 @@ GoRouter createRouter(WidgetRef ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/scanner',
+        name: RouteNames.scanner,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const ScannerPage(),
       ),
       GoRoute(
         path: '/meals/log',

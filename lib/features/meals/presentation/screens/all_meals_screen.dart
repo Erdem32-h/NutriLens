@@ -16,6 +16,7 @@ import '../providers/all_meals_provider.dart';
 import '../providers/meal_provider.dart';
 import '../widgets/meal_sync_banner.dart';
 import '../widgets/meal_tile.dart';
+import '../../../scanner/presentation/widgets/scan_button.dart';
 
 /// Every logged meal by day, newest first. Older ones load on scroll.
 class AllMealsScreen extends ConsumerStatefulWidget {
@@ -55,6 +56,7 @@ class _AllMealsScreenState extends ConsumerState<AllMealsScreen> {
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: AppBar(title: Text(l10n.allMeals)),
+      floatingActionButton: ScanButton(mode: 1, heroTag: 'meals'),
       body: RefreshIndicator(
         onRefresh: () async => ref.invalidate(mealsProvider),
         child: NotificationListener<ScrollUpdateNotification>(
@@ -79,7 +81,15 @@ class _AllMealsScreenState extends ConsumerState<AllMealsScreen> {
                           // lost/reset device.
                           const SliverToBoxAdapter(child: MealSyncBanner()),
                           _MealSliver(groupMealsByDay(meals)),
-                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                          // No nav bar under this page, so the button
+                          // sits above the system inset too.
+                          SliverToBoxAdapter(
+                            child: SizedBox(
+                              height:
+                                  kScanButtonClearance +
+                                  MediaQuery.viewPaddingOf(context).bottom,
+                            ),
+                          ),
                         ],
                   loading: () => const [
                     SliverFillRemaining(
@@ -173,7 +183,7 @@ class _EmptyMeals extends ConsumerWidget {
             expand: false,
             onPressed: () {
               ref.read(pendingScannerModeProvider.notifier).state = 1;
-              context.goNamed(RouteNames.scanner);
+              context.pushNamed(RouteNames.scanner);
             },
           ),
         ],

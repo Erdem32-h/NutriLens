@@ -149,6 +149,30 @@ void main() {
     expect(find.text('Yemek Tara'), findsOneWidget);
   });
 
+  testWidgets('son öğün Tara düğmesinin altında kalmaz', (tester) async {
+    // iPhone home indicator / Android three-button bar.
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = const FakeViewPadding(bottom: 48);
+    tester.view.viewPadding = const FakeViewPadding(bottom: 48);
+    addTearDown(tester.view.reset);
+    await seed(12);
+    await pump(tester);
+
+    // Lazy slivers only estimate their extent: jump until it stops growing.
+    final position = tester.state<ScrollableState>(list).position;
+    do {
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pumpAndSettle();
+    } while (position.extentAfter > 0);
+
+    expect(
+      tester.getBottomLeft(find.byType(MealTile).last).dy,
+      lessThanOrEqualTo(
+        tester.getTopLeft(find.byKey(const Key('scan-button-meals'))).dy,
+      ),
+    );
+  });
+
   testWidgets('açılınca meal_log_opened bir kez yazılır', (tester) async {
     await pump(tester);
 

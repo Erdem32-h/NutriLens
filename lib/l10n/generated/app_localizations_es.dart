@@ -12,9 +12,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'NutriLens';
 
   @override
-  String get scanner => 'Escáner';
-
-  @override
   String get history => 'Historial';
 
   @override
@@ -1942,6 +1939,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scanFood => 'Escanear plato';
+
+  @override
+  String get scanAction => 'Escanear';
 
   @override
   String get noHistoryScanCta => 'Escanear código';

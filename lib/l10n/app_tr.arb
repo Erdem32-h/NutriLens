@@ -1,7 +1,6 @@
 {
   "@@locale": "tr",
   "appTitle": "NutriLens",
-  "scanner": "Tarayıcı",
   "history": "Geçmiş",
   "favorites": "Favoriler",
   "profile": "Profil",
@@ -749,6 +748,7 @@
     }
   },
   "scanFood": "Yemek Tara",
+  "scanAction": "Tara",
   "noHistoryScanCta": "Barkod Tara",
   "historyLoadError": "Geçmiş yüklenemedi.",
   "metricsSexStepTitle": "Cinsiyetin nedir?",

@@ -1,7 +1,6 @@
 {
   "@@locale": "pt",
   "appTitle": "NutriLens",
-  "scanner": "Scanner",
   "history": "Histórico",
   "favorites": "Favoritos",
   "profile": "Perfil",
@@ -714,6 +713,7 @@
     }
   },
   "scanFood": "Escanear refeição",
+  "scanAction": "Escanear",
   "noHistoryScanCta": "Escanear código",
   "historyLoadError": "Não foi possível carregar o histórico.",
   "metricsSexStepTitle": "Qual é o seu sexo?",

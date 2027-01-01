@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nutrilens/config/router/route_names.dart';
+import 'package:nutrilens/features/scanner/presentation/providers/scanner_mode_provider.dart';
 import 'package:nutrilens/config/router/app_router.dart';
 import 'package:nutrilens/core/theme/app_theme.dart';
 import 'package:nutrilens/features/counterfeit/presentation/providers/counterfeit_provider.dart';
@@ -41,6 +44,57 @@ Future<void> pumpProducts(
 Finder tab(String text) => find.widgetWithText(Tab, text);
 
 void main() {
+  testWidgets('Tara düğmesi barkod modunda açar', (tester) async {
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const ProductsScreen()),
+        GoRoute(
+          path: '/scanner',
+          name: RouteNames.scanner,
+          builder: (_, _) => const Text('tarayici'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          scanHistoryProvider.overrideWith((ref) async => []),
+          favoritesProvider.overrideWith((ref) async => []),
+          blacklistProvider.overrideWith((ref) async => []),
+          pastScanCounterfeitAlertsProvider.overrideWith((ref) async => []),
+        ],
+        child: MaterialApp.router(
+          theme: AppTheme.light,
+          locale: const Locale('tr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(ProductsScreen)),
+    );
+
+    await tester.tap(find.byKey(const Key('scan-button-products')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('tarayici'), findsOneWidget);
+    expect(container.read(pendingScannerModeProvider), 0);
+  });
+
+  testWidgets('karşılaştırma seçimi açıkken Tara gizlenir', (tester) async {
+    await pumpProducts(tester, initial: ProductsSection.favorites);
+    expect(find.byKey(const Key('scan-button-products')), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Kıyasla'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('scan-button-products')), findsNothing);
+  });
+
   testWidgets('Geçmiş ilk açılır', (tester) async {
     await pumpProducts(tester);
 
