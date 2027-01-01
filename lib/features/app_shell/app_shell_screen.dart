@@ -224,8 +224,14 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     }
   }
 
-  // Tab order: 0 feed · 1 products · 2 trends · 3 profile
-  static const _paths = ['/meals', '/products', '/trends', '/profile'];
+  // Tab order: 0 feed · 1 my meals · 2 products · 3 trends · 4 profile
+  static const _paths = [
+    '/meals',
+    '/my-meals',
+    '/products',
+    '/trends',
+    '/profile',
+  ];
 
   int _currentIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
@@ -254,7 +260,8 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
         onTap: (index) {
           if (index != currentIndex) context.go(_paths[index]);
         },
-        mealsLabel: l10n.feedTitle,
+        feedLabel: l10n.feedTitle,
+        mealsLabel: l10n.myMeals,
         productsLabel: l10n.productsTitle,
         trendsLabel: l10n.trendsTitle,
         profileLabel: l10n.profile,

@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-/// Floating bottom navigation: feed, products, trends, profile.
+/// Floating bottom navigation: feed, my meals, products, trends, profile.
 class NutriLensNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
+  final String feedLabel;
   final String mealsLabel;
   final String productsLabel;
   final String trendsLabel;
@@ -15,6 +16,7 @@ class NutriLensNavBar extends StatelessWidget {
     super.key,
     required this.currentIndex,
     required this.onTap,
+    required this.feedLabel,
     required this.mealsLabel,
     required this.productsLabel,
     required this.trendsLabel,
@@ -66,9 +68,18 @@ class NutriLensNavBar extends StatelessWidget {
                         child: _SideTab(
                           icon: Icons.view_agenda_outlined,
                           selectedIcon: Icons.view_agenda,
-                          label: mealsLabel,
+                          label: feedLabel,
                           selected: currentIndex == 0,
                           onTap: () => onTap(0),
+                        ),
+                      ),
+                      Expanded(
+                        child: _SideTab(
+                          icon: Icons.restaurant_menu_outlined,
+                          selectedIcon: Icons.restaurant_menu,
+                          label: mealsLabel,
+                          selected: currentIndex == 1,
+                          onTap: () => onTap(1),
                         ),
                       ),
                       Expanded(
@@ -76,8 +87,8 @@ class NutriLensNavBar extends StatelessWidget {
                           icon: Icons.inventory_2_outlined,
                           selectedIcon: Icons.inventory_2,
                           label: productsLabel,
-                          selected: currentIndex == 1,
-                          onTap: () => onTap(1),
+                          selected: currentIndex == 2,
+                          onTap: () => onTap(2),
                         ),
                       ),
                       Expanded(
@@ -85,8 +96,8 @@ class NutriLensNavBar extends StatelessWidget {
                           icon: Icons.bar_chart_outlined,
                           selectedIcon: Icons.bar_chart,
                           label: trendsLabel,
-                          selected: currentIndex == 2,
-                          onTap: () => onTap(2),
+                          selected: currentIndex == 3,
+                          onTap: () => onTap(3),
                         ),
                       ),
                       Expanded(
@@ -94,8 +105,8 @@ class NutriLensNavBar extends StatelessWidget {
                           icon: Icons.person_outline,
                           selectedIcon: Icons.person,
                           label: profileLabel,
-                          selected: currentIndex == 3,
-                          onTap: () => onTap(3),
+                          selected: currentIndex == 4,
+                          onTap: () => onTap(4),
                         ),
                       ),
                     ],

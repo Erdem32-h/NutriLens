@@ -21,6 +21,7 @@ import '../../features/product/presentation/screens/edit_product_screen.dart';
 import '../../features/scanner/presentation/screens/food_result_screen.dart';
 import '../../features/feed/presentation/screens/feed_screen.dart';
 import '../../features/meals/presentation/screens/all_meals_screen.dart';
+import '../../features/meals/presentation/screens/meals_screen.dart';
 import '../../features/meals/presentation/screens/meal_detail_screen.dart';
 import '../../features/meals/presentation/screens/daily_coach_screen.dart';
 import '../../features/meals/presentation/screens/diet_report_screen.dart';
@@ -167,6 +168,11 @@ GoRouter createRouter(WidgetRef ref) {
             path: '/meals',
             name: RouteNames.meals,
             builder: (context, state) => const FeedScreen(),
+          ),
+          GoRoute(
+            path: '/my-meals',
+            name: RouteNames.myMeals,
+            builder: (context, state) => const MealsScreen(),
           ),
           GoRoute(
             path: '/trends',
