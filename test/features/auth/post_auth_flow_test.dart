@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:nutrilens/features/breathing/data/breathing_local_datasource.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/services/calorie_target_calculator.dart';
 import 'package:nutrilens/core/services/guest_scan_counter.dart';
@@ -256,6 +257,7 @@ void main() {
           metricsDs: metricsDs,
           waterDs: WaterLocalDataSourceImpl(db),
           weightDs: WeightLocalDataSourceImpl(db),
+          breathingDs: BreathingLocalDataSource(db),
           fastingDs: FastingDaysLocalDataSourceImpl(db),
           fastingSessionsDs: FastingSessionsLocalDataSourceImpl(db),
           supabase: _MockSupabaseClient(),

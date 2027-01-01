@@ -40,6 +40,8 @@ import '../../features/nutrient_guide/presentation/screens/nutrient_guide_screen
 import '../../features/comparison/presentation/screens/comparison_screen.dart';
 import '../../features/shopping/presentation/screens/shopping_list_screen.dart';
 import '../../features/trends/presentation/screens/trends_screen.dart';
+import '../../features/breathing/presentation/screens/breathing_screen.dart';
+import '../../features/breathing/presentation/screens/breathing_session_screen.dart';
 import '../../features/water/presentation/screens/water_screen.dart';
 import '../../features/weight/presentation/screens/weight_screen.dart';
 import '../../features/fasting/presentation/screens/fasting_screen.dart';
@@ -319,6 +321,18 @@ GoRouter createRouter(WidgetRef ref) {
         name: RouteNames.weight,
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const WeightScreen(),
+      ),
+      GoRoute(
+        path: '/breathing',
+        name: RouteNames.breathing,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const BreathingScreen(),
+      ),
+      GoRoute(
+        path: '/breathing/session',
+        name: RouteNames.breathingSession,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const BreathingSessionScreen(),
       ),
       GoRoute(
         path: '/water',

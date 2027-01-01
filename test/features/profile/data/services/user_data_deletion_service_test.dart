@@ -460,6 +460,36 @@ void main() {
     expect(prefs.getBool('weight_reminder_enabled'), isNull);
     expect(cancelled, 1);
   });
+
+  test('nefes kaydini, ayarlarini ve hatirlatmalarini siler', () async {
+    var cancelled = 0;
+    await prefs.setBool('breathing_reminder_enabled', true);
+    await prefs.setBool('breathing_safety_seen', true);
+    for (final id in ['user-1', 'user-2']) {
+      await db
+          .into(db.breathingLogs)
+          .insert(
+            BreathingLogsCompanion.insert(
+              userId: id,
+              day: '2027-01-01',
+              sets: 2,
+            ),
+          );
+    }
+    final cleaner = UserDataDeletionService(
+      db: db,
+      remoteStore: remote,
+      preferences: prefs,
+      cancelBreathingReminders: () async => cancelled++,
+    );
+
+    await cleaner.deleteAllUserData('user-1');
+
+    expect((await db.select(db.breathingLogs).get()).single.userId, 'user-2');
+    expect(prefs.getBool('breathing_reminder_enabled'), isNull);
+    expect(prefs.getBool('breathing_safety_seen'), isNull);
+    expect(cancelled, 1);
+  });
 }
 
 class _RecordingRemoteUserDataStore implements RemoteUserDataStore {

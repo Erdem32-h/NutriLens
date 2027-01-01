@@ -294,8 +294,13 @@ abstract final class FunnelEvents {
   static const weightLogged = 'weight_logged';
   static const weightReminderEnabled = 'weight_reminder_enabled';
 
+  /// A breathing set finished. Never carries the method: each one is offered
+  /// for a purpose such as stress or sleep, which is health data.
+  static const breathingSetCompleted = 'breathing_set_completed';
+  static const breathingReminderEnabled = 'breathing_reminder_enabled';
+
   /// A reminder notification was tapped. props: `type` (water | meal |
-  /// ramadan | fasting | weight | other). The only signal that a reminder brought
+  /// ramadan | fasting | weight | breathing | other). The only signal that a reminder brought
   /// someone back.
   static const notificationOpened = 'notification_opened';
 

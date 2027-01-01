@@ -1295,5 +1295,55 @@
   "productMissingIngredientsNote": "تعذّر التحقق من مسببات الحساسية والمواد المضافة. اقرأ القائمة على العبوة.",
   "productMissingEnergyNote": "لا يمكن إضافته إلى اليوميات لأن سعراته غير معروفة.",
   "productCompleteInfo": "إكمال المعلومات",
-  "productAdditivesUnknown": "المكونات غير معروفة، لذلك المواد المضافة غير معروفة أيضًا."
+  "productAdditivesUnknown": "المكونات غير معروفة، لذلك المواد المضافة غير معروفة أيضًا.",
+  "breathingTitle": "تمرين التنفس",
+  "breathingProgress": "{done} / {goal} مجموعات",
+  "@breathingProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "goal": { "type": "int" }
+    }
+  },
+  "breathingMethodEven": "توازن يومي",
+  "breathingMethodLongExhale": "الهدوء عند التوتر",
+  "breathingMethodBox": "التركيز",
+  "breathingMethodFourSevenEight": "الاستعداد للنوم",
+  "breathingMethodOneOneTwo": "الاسترخاء",
+  "breathingRhythm": "{pattern} ث · {rounds} جولات",
+  "@breathingRhythm": {
+    "placeholders": {
+      "pattern": { "type": "String" },
+      "rounds": { "type": "int" }
+    }
+  },
+  "breathingEasy": "إيقاع أسهل",
+  "breathingEasyBody": "كل نفس أقصر قليلًا.",
+  "breathingInhale": "شهيق",
+  "breathingHold": "احبس النفس",
+  "breathingExhale": "زفير",
+  "breathingRound": "الجولة {round} / {total}",
+  "@breathingRound": {
+    "placeholders": {
+      "round": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "breathingSetDone": "اكتملت المجموعة",
+  "breathingAgain": "مجموعة أخرى",
+  "breathingInterrupted": "توقف التمرين قبل نهايته، لذلك لم تُحتسب هذه المجموعة.",
+  "breathingRestart": "ابدأ من جديد",
+  "breathingFinish": "إنهاء",
+  "breathingSafetyTitle": "قبل أن تبدأ",
+  "breathingSafetyBody": "لا تمارس التمرين أثناء القيادة أو في الماء. إذا شعرت بالدوار فتوقف وتنفس بشكل طبيعي. في حال الحمل أو وجود مشكلة في القلب أو ضغط الدم أو التنفس، استشر الطبيب أولًا.",
+  "breathingSafetyAccept": "فهمت",
+  "breathingReminderSwitch": "تذكير التنفس",
+  "breathingReminderTime": "وقت التذكير",
+  "breathingReminderTitle": "استراحة للتنفس",
+  "breathingReminderBody": "إن كانت لديك بضع دقائق، فمارس مجموعة تنفس.",
+  "breathingDayCountUnit": "سجل تنفس لـ {count} يوم",
+  "@breathingDayCountUnit": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

@@ -3345,4 +3345,95 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get productAdditivesUnknown =>
       'İçindekiler bilinmediği için katkı maddeleri de bilinmiyor.';
+
+  @override
+  String get breathingTitle => 'Nefes egzersizi';
+
+  @override
+  String breathingProgress(int done, int goal) {
+    return '$done / $goal set';
+  }
+
+  @override
+  String get breathingMethodEven => 'Günlük denge';
+
+  @override
+  String get breathingMethodLongExhale => 'Stres anında sakinleşme';
+
+  @override
+  String get breathingMethodBox => 'Odaklanma';
+
+  @override
+  String get breathingMethodFourSevenEight => 'Uykuya geçiş';
+
+  @override
+  String get breathingMethodOneOneTwo => 'Gevşeme';
+
+  @override
+  String breathingRhythm(String pattern, int rounds) {
+    return '$pattern sn · $rounds tur';
+  }
+
+  @override
+  String get breathingEasy => 'Kolay ritim';
+
+  @override
+  String get breathingEasyBody => 'Nefesler biraz daha kısa olur.';
+
+  @override
+  String get breathingInhale => 'Nefes al';
+
+  @override
+  String get breathingHold => 'Tut';
+
+  @override
+  String get breathingExhale => 'Nefes ver';
+
+  @override
+  String breathingRound(int round, int total) {
+    return 'Tur $round / $total';
+  }
+
+  @override
+  String get breathingSetDone => 'Set tamamlandı';
+
+  @override
+  String get breathingAgain => 'Bir set daha';
+
+  @override
+  String get breathingInterrupted => 'Egzersiz yarıda kaldı, bu set sayılmadı.';
+
+  @override
+  String get breathingRestart => 'Baştan başla';
+
+  @override
+  String get breathingFinish => 'Bitir';
+
+  @override
+  String get breathingSafetyTitle => 'Başlamadan önce';
+
+  @override
+  String get breathingSafetyBody =>
+      'Araç kullanırken ya da sudayken yapma. Başın dönerse bırak ve normal nefes al. Hamileysen ya da kalp, tansiyon veya solunum rahatsızlığın varsa önce doktoruna danış.';
+
+  @override
+  String get breathingSafetyAccept => 'Anladım';
+
+  @override
+  String get breathingReminderSwitch => 'Nefes hatırlatıcısı';
+
+  @override
+  String get breathingReminderTime => 'Hatırlatma saati';
+
+  @override
+  String get breathingReminderTitle => 'Nefes molası';
+
+  @override
+  String get breathingReminderBody =>
+      'Birkaç dakikan varsa bir nefes seti yap.';
+
+  @override
+  String breathingDayCountUnit(int count) {
+    return '$count günlük nefes kaydı';
+  }
 }

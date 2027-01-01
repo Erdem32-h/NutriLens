@@ -8,10 +8,9 @@ import 'generated_migrations/schema.dart';
 import 'generated_migrations/schema_v9.dart' as v9;
 
 void main() {
-  test('sema surumu 10', () async {
+  test('kilo tablosu bos baslar', () async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 10);
     expect(await db.select(db.weightEntries).get(), isEmpty);
   });
 

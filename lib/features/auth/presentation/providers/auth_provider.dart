@@ -153,6 +153,12 @@ class AuthNotifier extends AsyncNotifier<UserEntity?> {
     } catch (e) {
       debugPrint('[Auth] weight reminder cancel failed: $e');
     }
+    // Same for pending breathing reminders.
+    try {
+      await ref.read(notificationServiceProvider).cancelBreathingReminders();
+    } catch (e) {
+      debugPrint('[Auth] breathing reminder cancel failed: $e');
+    }
     // Same for the weekly summary, which carries this account's counts.
     try {
       await ref

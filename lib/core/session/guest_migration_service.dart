@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/breathing/data/breathing_local_datasource.dart';
+import '../../features/breathing/presentation/providers/breathing_provider.dart';
 import '../../features/fasting/data/fasting_sessions_local_datasource.dart';
 import '../../features/fasting/presentation/providers/fasting_provider.dart';
 import '../../features/history/data/datasources/scan_history_local_datasource.dart';
@@ -37,6 +39,10 @@ class GuestDataSummary {
   /// toward "is there anything to move", same reasoning as [hasMetrics].
   final int waterDayCount;
 
+  /// Days with a breathing set. Local-only data, same reasoning as
+  /// [waterDayCount].
+  final int breathingDayCount;
+
   /// Days marked as fasted (Ramadan). Local-only data, same reasoning as
   /// [waterDayCount].
   final int fastingDayCount;
@@ -58,6 +64,7 @@ class GuestDataSummary {
     required this.mealCount,
     required this.hasMetrics,
     this.waterDayCount = 0,
+    this.breathingDayCount = 0,
     this.fastingDayCount = 0,
     this.completedFastCount = 0,
     this.hasActiveFast = false,
@@ -68,6 +75,7 @@ class GuestDataSummary {
       mealCount == 0 &&
       !hasMetrics &&
       waterDayCount == 0 &&
+      breathingDayCount == 0 &&
       fastingDayCount == 0 &&
       completedFastCount == 0 &&
       !hasActiveFast;
@@ -79,6 +87,7 @@ class GuestMigrationService {
   final UserMetricsLocalDataSource _metricsDs;
   final WaterLocalDataSource _waterDs;
   final WeightLocalDataSource _weightDs;
+  final BreathingLocalDataSource _breathingDs;
   final FastingDaysLocalDataSource _fastingDs;
   final FastingSessionsLocalDataSource _fastingSessionsDs;
   final SupabaseClient _supabase;
@@ -90,6 +99,7 @@ class GuestMigrationService {
     required UserMetricsLocalDataSource metricsDs,
     required WaterLocalDataSource waterDs,
     required WeightLocalDataSource weightDs,
+    required BreathingLocalDataSource breathingDs,
     required FastingDaysLocalDataSource fastingDs,
     required FastingSessionsLocalDataSource fastingSessionsDs,
     required SupabaseClient supabase,
@@ -99,6 +109,7 @@ class GuestMigrationService {
        _metricsDs = metricsDs,
        _waterDs = waterDs,
        _weightDs = weightDs,
+       _breathingDs = breathingDs,
        _fastingDs = fastingDs,
        _fastingSessionsDs = fastingSessionsDs,
        _supabase = supabase,
@@ -109,6 +120,7 @@ class GuestMigrationService {
     final meals = await _mealDs.countByUser(kGuestUserId);
     final metrics = await _metricsDs.get(kGuestUserId);
     final waterDays = await _waterDs.countDays(kGuestUserId);
+    final breathingDays = await _breathingDs.countDays(kGuestUserId);
     final fastingDays = await _fastingDs.countDays(kGuestUserId);
     final completedFasts = await _fastingSessionsDs.countCompleted(
       kGuestUserId,
@@ -119,6 +131,7 @@ class GuestMigrationService {
       mealCount: meals,
       hasMetrics: metrics != null,
       waterDayCount: waterDays,
+      breathingDayCount: breathingDays,
       fastingDayCount: fastingDays,
       completedFastCount: completedFasts,
       hasActiveFast: activeFast != null,
@@ -127,7 +140,7 @@ class GuestMigrationService {
 
   /// Performs the migration:
   ///   1. Re-key local Drift rows (scan_history, meal_entries,
-  ///      user_metrics, water_logs, weight_entries) from [kGuestUserId] to [newUserId] — instant,
+  ///      user_metrics, water_logs, weight_entries, breathing_logs) from [kGuestUserId] to [newUserId] — instant,
   ///      all-or-nothing per table. `user_metrics` never overwrites an
   ///      existing row on the target account (see
   ///      [UserMetricsLocalDataSource.reassignOwner]).
@@ -152,6 +165,10 @@ class GuestMigrationService {
     );
     await _waterDs.reassignOwner(fromUserId: kGuestUserId, toUserId: newUserId);
     await _weightDs.reassignOwner(
+      fromUserId: kGuestUserId,
+      toUserId: newUserId,
+    );
+    await _breathingDs.reassignOwner(
       fromUserId: kGuestUserId,
       toUserId: newUserId,
     );
@@ -206,6 +223,7 @@ class GuestMigrationService {
     await _metricsDs.deleteFor(kGuestUserId);
     await _waterDs.deleteFor(kGuestUserId);
     await _weightDs.deleteFor(kGuestUserId);
+    await _breathingDs.deleteFor(kGuestUserId);
     await _fastingDs.deleteFor(kGuestUserId);
     await _fastingSessionsDs.deleteFor(kGuestUserId);
     await _counter.reset();
@@ -219,6 +237,7 @@ final guestMigrationServiceProvider = Provider<GuestMigrationService>((ref) {
     metricsDs: ref.watch(userMetricsLocalDataSourceProvider),
     waterDs: ref.watch(waterLocalDataSourceProvider),
     weightDs: ref.watch(weightLocalDataSourceProvider),
+    breathingDs: ref.watch(breathingLocalDataSourceProvider),
     fastingDs: ref.watch(fastingDaysLocalDataSourceProvider),
     fastingSessionsDs: ref.watch(fastingSessionsLocalDataSourceProvider),
     supabase: Supabase.instance.client,

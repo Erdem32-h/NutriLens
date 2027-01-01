@@ -1295,5 +1295,55 @@
   "productMissingIngredientsNote": "无法检查过敏原和添加剂。请查看包装上的配料表。",
   "productMissingEnergyNote": "热量未知，因此无法添加到日记。",
   "productCompleteInfo": "补全信息",
-  "productAdditivesUnknown": "配料未知，因此添加剂也未知。"
+  "productAdditivesUnknown": "配料未知，因此添加剂也未知。",
+  "breathingTitle": "呼吸练习",
+  "breathingProgress": "{done} / {goal} 组",
+  "@breathingProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "goal": { "type": "int" }
+    }
+  },
+  "breathingMethodEven": "日常平衡",
+  "breathingMethodLongExhale": "压力下平静",
+  "breathingMethodBox": "专注",
+  "breathingMethodFourSevenEight": "准备入睡",
+  "breathingMethodOneOneTwo": "放松",
+  "breathingRhythm": "{pattern} 秒 · {rounds} 轮",
+  "@breathingRhythm": {
+    "placeholders": {
+      "pattern": { "type": "String" },
+      "rounds": { "type": "int" }
+    }
+  },
+  "breathingEasy": "轻松节奏",
+  "breathingEasyBody": "每次呼吸稍短一些。",
+  "breathingInhale": "吸气",
+  "breathingHold": "屏息",
+  "breathingExhale": "呼气",
+  "breathingRound": "第 {round} / {total} 轮",
+  "@breathingRound": {
+    "placeholders": {
+      "round": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "breathingSetDone": "本组完成",
+  "breathingAgain": "再做一组",
+  "breathingInterrupted": "练习中断，本组未计入。",
+  "breathingRestart": "重新开始",
+  "breathingFinish": "结束",
+  "breathingSafetyTitle": "开始之前",
+  "breathingSafetyBody": "请勿在驾驶时或水中练习。如感到头晕，请停止并正常呼吸。如果您怀孕，或有心脏、血压或呼吸系统疾病，请先咨询医生。",
+  "breathingSafetyAccept": "知道了",
+  "breathingReminderSwitch": "呼吸提醒",
+  "breathingReminderTime": "提醒时间",
+  "breathingReminderTitle": "歇一歇，呼吸一下",
+  "breathingReminderBody": "有几分钟空闲的话，做一组呼吸练习吧。",
+  "breathingDayCountUnit": "{count} 天呼吸记录",
+  "@breathingDayCountUnit": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

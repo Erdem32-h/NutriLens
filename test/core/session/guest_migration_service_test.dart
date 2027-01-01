@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:nutrilens/features/breathing/data/breathing_local_datasource.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/services/calorie_target_calculator.dart';
 import 'package:nutrilens/core/services/guest_scan_counter.dart';
@@ -43,6 +44,7 @@ void main() {
       metricsDs: metricsDs,
       waterDs: waterDs,
       weightDs: WeightLocalDataSourceImpl(db),
+      breathingDs: BreathingLocalDataSource(db),
       fastingDs: fastingDs,
       fastingSessionsDs: fastingSessionsDs,
       supabase: _MockSupabaseClient(),
@@ -224,5 +226,17 @@ void main() {
     await log();
     await weightDs.reassignOwner(fromUserId: kGuestUserId, toUserId: 'u');
     expect(await weightDs.getAll('u'), hasLength(1));
+  });
+
+  test('yalniz nefes kaydi olan misafir bos sayilmaz, discard siler', () async {
+    final breathingDs = BreathingLocalDataSource(db);
+    await breathingDs.addSet(kGuestUserId, '2027-01-01');
+
+    final pending = await service.inspectPending();
+    expect(pending.breathingDayCount, 1);
+    expect(pending.isEmpty, isFalse);
+
+    await service.discard();
+    expect(await breathingDs.countDays(kGuestUserId), 0);
   });
 }

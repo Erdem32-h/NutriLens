@@ -10,6 +10,8 @@ import '../../core/session/app_session.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/ad_banner_widget.dart';
 import '../activity/presentation/providers/activity_provider.dart';
+import '../breathing/presentation/breathing_copy.dart';
+import '../breathing/presentation/providers/breathing_provider.dart';
 import '../counterfeit/presentation/providers/counterfeit_provider.dart';
 import '../fasting/presentation/fasting_actions.dart';
 import '../feed/presentation/providers/feed_provider.dart';
@@ -58,6 +60,7 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       _ensureRamadanState();
       _ensureFastingState();
       _ensureWeightReminders();
+      _ensureBreathingReminders();
       _ensureRetentionReminders();
       _checkPastScanCounterfeits();
     });
@@ -70,12 +73,14 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       onResume: () {
         ref.invalidate(waterTodayProvider);
         ref.invalidate(waterWeekProvider);
+        ref.invalidate(breathingTodayProvider);
         refreshHealth(ref.invalidate);
         // "Today" moves while the app sleeps.
         ref.invalidate(mealsProvider);
         ref.invalidate(todayCalorieTotalProvider);
         ref.invalidate(feedProvider);
         _ensureWaterReminders();
+        _ensureBreathingReminders();
         _ensureRamadanState();
         _ensureFastingState();
         _ensureRetentionReminders();
@@ -127,6 +132,15 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
     await ref
         .read(weightControllerProvider)
         .rescheduleReminders(weightReminderCopy(context.l10n));
+  }
+
+  /// Re-arms the next week of breathing reminders. Disabled or signed-out →
+  /// cancels. Never throws.
+  Future<void> _ensureBreathingReminders() async {
+    if (!mounted) return;
+    await ref
+        .read(breathingControllerProvider)
+        .rescheduleReminders(breathingReminderCopy(context.l10n));
   }
 
   /// Turns Ramadan mode off once Ramadan has ended, then re-arms sahur/iftar

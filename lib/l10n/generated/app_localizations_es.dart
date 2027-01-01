@@ -3371,4 +3371,96 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get productAdditivesUnknown =>
       'No se conocen los ingredientes, así que tampoco los aditivos.';
+
+  @override
+  String get breathingTitle => 'Ejercicio de respiración';
+
+  @override
+  String breathingProgress(int done, int goal) {
+    return '$done / $goal series';
+  }
+
+  @override
+  String get breathingMethodEven => 'Equilibrio diario';
+
+  @override
+  String get breathingMethodLongExhale => 'Calma en momentos de estrés';
+
+  @override
+  String get breathingMethodBox => 'Concentración';
+
+  @override
+  String get breathingMethodFourSevenEight => 'Transición al sueño';
+
+  @override
+  String get breathingMethodOneOneTwo => 'Relajación';
+
+  @override
+  String breathingRhythm(String pattern, int rounds) {
+    return '$pattern s · $rounds rondas';
+  }
+
+  @override
+  String get breathingEasy => 'Ritmo más fácil';
+
+  @override
+  String get breathingEasyBody => 'Cada respiración es un poco más corta.';
+
+  @override
+  String get breathingInhale => 'Inhala';
+
+  @override
+  String get breathingHold => 'Mantén';
+
+  @override
+  String get breathingExhale => 'Exhala';
+
+  @override
+  String breathingRound(int round, int total) {
+    return 'Ronda $round / $total';
+  }
+
+  @override
+  String get breathingSetDone => 'Serie completada';
+
+  @override
+  String get breathingAgain => 'Una serie más';
+
+  @override
+  String get breathingInterrupted =>
+      'El ejercicio se interrumpió, así que esta serie no cuenta.';
+
+  @override
+  String get breathingRestart => 'Empezar de nuevo';
+
+  @override
+  String get breathingFinish => 'Terminar';
+
+  @override
+  String get breathingSafetyTitle => 'Antes de empezar';
+
+  @override
+  String get breathingSafetyBody =>
+      'No lo hagas mientras conduces ni en el agua. Si te mareas, para y respira con normalidad. Si estás embarazada o tienes un problema cardíaco, de tensión o respiratorio, consulta antes a tu médico.';
+
+  @override
+  String get breathingSafetyAccept => 'Entendido';
+
+  @override
+  String get breathingReminderSwitch => 'Recordatorio de respiración';
+
+  @override
+  String get breathingReminderTime => 'Hora del recordatorio';
+
+  @override
+  String get breathingReminderTitle => 'Una pausa para respirar';
+
+  @override
+  String get breathingReminderBody =>
+      'Si tienes unos minutos, haz una serie de respiración.';
+
+  @override
+  String breathingDayCountUnit(int count) {
+    return '$count días de registro de respiración';
+  }
 }

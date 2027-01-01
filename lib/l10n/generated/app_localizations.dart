@@ -6043,6 +6043,168 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İçindekiler bilinmediği için katkı maddeleri de bilinmiyor.'**
   String get productAdditivesUnknown;
+
+  /// No description provided for @breathingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes egzersizi'**
+  String get breathingTitle;
+
+  /// No description provided for @breathingProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {goal} set'**
+  String breathingProgress(int done, int goal);
+
+  /// No description provided for @breathingMethodEven.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük denge'**
+  String get breathingMethodEven;
+
+  /// No description provided for @breathingMethodLongExhale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Stres anında sakinleşme'**
+  String get breathingMethodLongExhale;
+
+  /// No description provided for @breathingMethodBox.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odaklanma'**
+  String get breathingMethodBox;
+
+  /// No description provided for @breathingMethodFourSevenEight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uykuya geçiş'**
+  String get breathingMethodFourSevenEight;
+
+  /// No description provided for @breathingMethodOneOneTwo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gevşeme'**
+  String get breathingMethodOneOneTwo;
+
+  /// No description provided for @breathingRhythm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{pattern} sn · {rounds} tur'**
+  String breathingRhythm(String pattern, int rounds);
+
+  /// No description provided for @breathingEasy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kolay ritim'**
+  String get breathingEasy;
+
+  /// No description provided for @breathingEasyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefesler biraz daha kısa olur.'**
+  String get breathingEasyBody;
+
+  /// No description provided for @breathingInhale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes al'**
+  String get breathingInhale;
+
+  /// No description provided for @breathingHold.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tut'**
+  String get breathingHold;
+
+  /// No description provided for @breathingExhale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes ver'**
+  String get breathingExhale;
+
+  /// No description provided for @breathingRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur {round} / {total}'**
+  String breathingRound(int round, int total);
+
+  /// No description provided for @breathingSetDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Set tamamlandı'**
+  String get breathingSetDone;
+
+  /// No description provided for @breathingAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir set daha'**
+  String get breathingAgain;
+
+  /// No description provided for @breathingInterrupted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Egzersiz yarıda kaldı, bu set sayılmadı.'**
+  String get breathingInterrupted;
+
+  /// No description provided for @breathingRestart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan başla'**
+  String get breathingRestart;
+
+  /// No description provided for @breathingFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get breathingFinish;
+
+  /// No description provided for @breathingSafetyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlamadan önce'**
+  String get breathingSafetyTitle;
+
+  /// No description provided for @breathingSafetyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç kullanırken ya da sudayken yapma. Başın dönerse bırak ve normal nefes al. Hamileysen ya da kalp, tansiyon veya solunum rahatsızlığın varsa önce doktoruna danış.'**
+  String get breathingSafetyBody;
+
+  /// No description provided for @breathingSafetyAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anladım'**
+  String get breathingSafetyAccept;
+
+  /// No description provided for @breathingReminderSwitch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes hatırlatıcısı'**
+  String get breathingReminderSwitch;
+
+  /// No description provided for @breathingReminderTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma saati'**
+  String get breathingReminderTime;
+
+  /// No description provided for @breathingReminderTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nefes molası'**
+  String get breathingReminderTitle;
+
+  /// No description provided for @breathingReminderBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç dakikan varsa bir nefes seti yap.'**
+  String get breathingReminderBody;
+
+  /// No description provided for @breathingDayCountUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} günlük nefes kaydı'**
+  String breathingDayCountUnit(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -1295,5 +1295,55 @@
   "productMissingIngredientsNote": "Não foi possível verificar alergênicos e aditivos. Leia a lista na embalagem.",
   "productMissingEnergyNote": "Não pode ser adicionado ao diário porque as calorias são desconhecidas.",
   "productCompleteInfo": "Completar as informações",
-  "productAdditivesUnknown": "Os ingredientes são desconhecidos, portanto os aditivos também."
+  "productAdditivesUnknown": "Os ingredientes são desconhecidos, portanto os aditivos também.",
+  "breathingTitle": "Exercício de respiração",
+  "breathingProgress": "{done} / {goal} séries",
+  "@breathingProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "goal": { "type": "int" }
+    }
+  },
+  "breathingMethodEven": "Equilíbrio diário",
+  "breathingMethodLongExhale": "Calma em momentos de estresse",
+  "breathingMethodBox": "Foco",
+  "breathingMethodFourSevenEight": "Transição para o sono",
+  "breathingMethodOneOneTwo": "Relaxamento",
+  "breathingRhythm": "{pattern} s · {rounds} ciclos",
+  "@breathingRhythm": {
+    "placeholders": {
+      "pattern": { "type": "String" },
+      "rounds": { "type": "int" }
+    }
+  },
+  "breathingEasy": "Ritmo mais fácil",
+  "breathingEasyBody": "Cada respiração fica um pouco mais curta.",
+  "breathingInhale": "Inspire",
+  "breathingHold": "Segure",
+  "breathingExhale": "Expire",
+  "breathingRound": "Ciclo {round} / {total}",
+  "@breathingRound": {
+    "placeholders": {
+      "round": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "breathingSetDone": "Série concluída",
+  "breathingAgain": "Mais uma série",
+  "breathingInterrupted": "O exercício foi interrompido, então esta série não contou.",
+  "breathingRestart": "Recomeçar",
+  "breathingFinish": "Concluir",
+  "breathingSafetyTitle": "Antes de começar",
+  "breathingSafetyBody": "Não faça isto ao dirigir nem dentro da água. Se sentir tontura, pare e respire normalmente. Se estiver grávida ou tiver problema cardíaco, de pressão ou respiratório, consulte antes o seu médico.",
+  "breathingSafetyAccept": "Entendi",
+  "breathingReminderSwitch": "Lembrete de respiração",
+  "breathingReminderTime": "Horário do lembrete",
+  "breathingReminderTitle": "Uma pausa para respirar",
+  "breathingReminderBody": "Se tiver alguns minutos, faça uma série de respiração.",
+  "breathingDayCountUnit": "{count} dias de registro de respiração",
+  "@breathingDayCountUnit": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

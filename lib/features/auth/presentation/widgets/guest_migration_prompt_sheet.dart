@@ -43,6 +43,8 @@ class GuestMigrationPromptSheet extends StatelessWidget {
       if (summary.mealCount > 0) l10n.mealCountUnit(summary.mealCount),
       if (summary.waterDayCount > 0)
         l10n.waterDayCountUnit(summary.waterDayCount),
+      if (summary.breathingDayCount > 0)
+        l10n.breathingDayCountUnit(summary.breathingDayCount),
       if (summary.fastingDayCount > 0)
         l10n.fastingDayCountUnit(summary.fastingDayCount),
       if (summary.completedFastCount > 0)

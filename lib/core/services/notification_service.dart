@@ -53,6 +53,11 @@ class NotificationService {
   static const _retentionChannelId = 'retention_reminder';
   static const _retentionChannelName = 'Haftalık Özet ve Bilgilendirme';
 
+  static const _breathingBaseId = 7000;
+  static const _breathingMaxCount = 7;
+  static const _breathingChannelId = 'breathing_reminder';
+  static const _breathingChannelName = 'Nefes Hatırlatma';
+
   final FlutterLocalNotificationsPlugin _plugin;
   bool _tzReady = false;
 
@@ -71,6 +76,9 @@ class NotificationService {
     if (id == _fastingTargetId) return 'fasting';
     if (id >= _weightBaseId && id < _weightBaseId + _weightMaxCount) {
       return 'weight';
+    }
+    if (id >= _breathingBaseId && id < _breathingBaseId + _breathingMaxCount) {
+      return 'breathing';
     }
     if (id == _weeklySummaryId) return 'weekly_summary';
     if (id == _reengageId) return 'reengage';
@@ -306,6 +314,54 @@ class NotificationService {
           iOS: DarwinNotificationDetails(),
         ),
       );
+    }
+  }
+
+  /// Replaces every pending breathing reminder with [times] (wall-clock,
+  /// local), same contract as [rescheduleWaterReminders].
+  Future<void> rescheduleBreathingReminders({
+    required List<DateTime> times,
+    required String title,
+    required String body,
+  }) async {
+    await cancelBreathingReminders();
+    if (times.isEmpty) return;
+
+    await _ensureTimezone();
+    final count = math.min(times.length, _breathingMaxCount);
+    for (var i = 0; i < count; i++) {
+      final t = times[i];
+      final scheduled = tz.TZDateTime(
+        tz.local,
+        t.year,
+        t.month,
+        t.day,
+        t.hour,
+        t.minute,
+      );
+      if (!scheduled.isAfter(tz.TZDateTime.now(tz.local))) continue;
+      await _plugin.zonedSchedule(
+        id: _breathingBaseId + i,
+        title: title,
+        body: body,
+        scheduledDate: scheduled,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _breathingChannelId,
+            _breathingChannelName,
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+      );
+    }
+  }
+
+  Future<void> cancelBreathingReminders() async {
+    for (var i = 0; i < _breathingMaxCount; i++) {
+      await _plugin.cancel(id: _breathingBaseId + i);
     }
   }
 

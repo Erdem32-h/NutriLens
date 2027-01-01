@@ -3349,4 +3349,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get productAdditivesUnknown =>
       'The ingredients are unknown, so the additives are unknown too.';
+
+  @override
+  String get breathingTitle => 'Breathing exercise';
+
+  @override
+  String breathingProgress(int done, int goal) {
+    return '$done / $goal sets';
+  }
+
+  @override
+  String get breathingMethodEven => 'Everyday balance';
+
+  @override
+  String get breathingMethodLongExhale => 'Calming down under stress';
+
+  @override
+  String get breathingMethodBox => 'Focus';
+
+  @override
+  String get breathingMethodFourSevenEight => 'Winding down for sleep';
+
+  @override
+  String get breathingMethodOneOneTwo => 'Relaxation';
+
+  @override
+  String breathingRhythm(String pattern, int rounds) {
+    return '$pattern sec · $rounds rounds';
+  }
+
+  @override
+  String get breathingEasy => 'Easier rhythm';
+
+  @override
+  String get breathingEasyBody => 'Each breath is a little shorter.';
+
+  @override
+  String get breathingInhale => 'Breathe in';
+
+  @override
+  String get breathingHold => 'Hold';
+
+  @override
+  String get breathingExhale => 'Breathe out';
+
+  @override
+  String breathingRound(int round, int total) {
+    return 'Round $round / $total';
+  }
+
+  @override
+  String get breathingSetDone => 'Set complete';
+
+  @override
+  String get breathingAgain => 'One more set';
+
+  @override
+  String get breathingInterrupted =>
+      'The exercise was interrupted, so this set was not counted.';
+
+  @override
+  String get breathingRestart => 'Start over';
+
+  @override
+  String get breathingFinish => 'Finish';
+
+  @override
+  String get breathingSafetyTitle => 'Before you start';
+
+  @override
+  String get breathingSafetyBody =>
+      'Don\'t do this while driving or in water. If you feel dizzy, stop and breathe normally. If you are pregnant or have a heart, blood pressure or breathing condition, ask your doctor first.';
+
+  @override
+  String get breathingSafetyAccept => 'Got it';
+
+  @override
+  String get breathingReminderSwitch => 'Breathing reminder';
+
+  @override
+  String get breathingReminderTime => 'Reminder time';
+
+  @override
+  String get breathingReminderTitle => 'Time for a breather';
+
+  @override
+  String get breathingReminderBody =>
+      'If you have a few minutes, do a breathing set.';
+
+  @override
+  String breathingDayCountUnit(int count) {
+    return '$count days of breathing logs';
+  }
 }

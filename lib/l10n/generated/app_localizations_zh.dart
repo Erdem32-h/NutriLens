@@ -3198,4 +3198,94 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get productAdditivesUnknown => '配料未知，因此添加剂也未知。';
+
+  @override
+  String get breathingTitle => '呼吸练习';
+
+  @override
+  String breathingProgress(int done, int goal) {
+    return '$done / $goal 组';
+  }
+
+  @override
+  String get breathingMethodEven => '日常平衡';
+
+  @override
+  String get breathingMethodLongExhale => '压力下平静';
+
+  @override
+  String get breathingMethodBox => '专注';
+
+  @override
+  String get breathingMethodFourSevenEight => '准备入睡';
+
+  @override
+  String get breathingMethodOneOneTwo => '放松';
+
+  @override
+  String breathingRhythm(String pattern, int rounds) {
+    return '$pattern 秒 · $rounds 轮';
+  }
+
+  @override
+  String get breathingEasy => '轻松节奏';
+
+  @override
+  String get breathingEasyBody => '每次呼吸稍短一些。';
+
+  @override
+  String get breathingInhale => '吸气';
+
+  @override
+  String get breathingHold => '屏息';
+
+  @override
+  String get breathingExhale => '呼气';
+
+  @override
+  String breathingRound(int round, int total) {
+    return '第 $round / $total 轮';
+  }
+
+  @override
+  String get breathingSetDone => '本组完成';
+
+  @override
+  String get breathingAgain => '再做一组';
+
+  @override
+  String get breathingInterrupted => '练习中断，本组未计入。';
+
+  @override
+  String get breathingRestart => '重新开始';
+
+  @override
+  String get breathingFinish => '结束';
+
+  @override
+  String get breathingSafetyTitle => '开始之前';
+
+  @override
+  String get breathingSafetyBody =>
+      '请勿在驾驶时或水中练习。如感到头晕，请停止并正常呼吸。如果您怀孕，或有心脏、血压或呼吸系统疾病，请先咨询医生。';
+
+  @override
+  String get breathingSafetyAccept => '知道了';
+
+  @override
+  String get breathingReminderSwitch => '呼吸提醒';
+
+  @override
+  String get breathingReminderTime => '提醒时间';
+
+  @override
+  String get breathingReminderTitle => '歇一歇，呼吸一下';
+
+  @override
+  String get breathingReminderBody => '有几分钟空闲的话，做一组呼吸练习吧。';
+
+  @override
+  String breathingDayCountUnit(int count) {
+    return '$count 天呼吸记录';
+  }
 }

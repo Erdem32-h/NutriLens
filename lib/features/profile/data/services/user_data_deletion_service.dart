@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../config/drift/app_database.dart';
 import '../../../../core/services/health_safety_store.dart';
 import '../../../activity/data/activity_settings_store.dart';
+import '../../../breathing/data/breathing_settings_store.dart';
 import '../../../counterfeit/data/services/past_scan_counterfeit_checker.dart';
 import '../../../fasting/data/fasting_settings_store.dart';
 import '../../../meals/data/datasources/meal_remote_datasource.dart';
@@ -128,6 +129,7 @@ class UserDataDeletionService implements UserDataCleaner {
   final Future<void> Function()? _cancelRamadanNotifications;
   final Future<void> Function()? _cancelFastingNotifications;
   final Future<void> Function()? _cancelWeightReminders;
+  final Future<void> Function()? _cancelBreathingReminders;
   final Future<void> Function()? _cancelRetentionNotifications;
 
   const UserDataDeletionService({
@@ -139,6 +141,7 @@ class UserDataDeletionService implements UserDataCleaner {
     Future<void> Function()? cancelRamadanNotifications,
     Future<void> Function()? cancelFastingNotifications,
     Future<void> Function()? cancelWeightReminders,
+    Future<void> Function()? cancelBreathingReminders,
     Future<void> Function()? cancelRetentionNotifications,
   }) : _db = db,
        _remoteStore = remoteStore,
@@ -148,6 +151,7 @@ class UserDataDeletionService implements UserDataCleaner {
        _cancelRamadanNotifications = cancelRamadanNotifications,
        _cancelFastingNotifications = cancelFastingNotifications,
        _cancelWeightReminders = cancelWeightReminders,
+       _cancelBreathingReminders = cancelBreathingReminders,
        _cancelRetentionNotifications = cancelRetentionNotifications;
 
   @override
@@ -236,6 +240,9 @@ class UserDataDeletionService implements UserDataCleaner {
         _db.waterLogs,
       )..where((table) => table.userId.equals(userId))).go();
       await (_db.delete(
+        _db.breathingLogs,
+      )..where((table) => table.userId.equals(userId))).go();
+      await (_db.delete(
         _db.fastingDays,
       )..where((table) => table.userId.equals(userId))).go();
       await (_db.delete(
@@ -272,6 +279,11 @@ class UserDataDeletionService implements UserDataCleaner {
         debugPrint('[UserDataDeletion] weight reminder cancel failed: $e');
       }
       try {
+        await _cancelBreathingReminders?.call();
+      } catch (e) {
+        debugPrint('[UserDataDeletion] breathing reminder cancel failed: $e');
+      }
+      try {
         await _cancelRetentionNotifications?.call();
       } catch (e) {
         debugPrint(
@@ -288,6 +300,7 @@ class UserDataDeletionService implements UserDataCleaner {
       ...RamadanSettingsStore.keys,
       ...FastingSettingsStore.keys,
       ...WeightSettingsStore.keys,
+      ...BreathingSettingsStore.keys,
       ...ActivitySettingsStore.keys,
       ...AdaptiveCalorieStore.keys,
       ...HealthSafetyStore.keys,

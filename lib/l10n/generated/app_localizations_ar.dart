@@ -3328,4 +3328,96 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get productAdditivesUnknown =>
       'المكونات غير معروفة، لذلك المواد المضافة غير معروفة أيضًا.';
+
+  @override
+  String get breathingTitle => 'تمرين التنفس';
+
+  @override
+  String breathingProgress(int done, int goal) {
+    return '$done / $goal مجموعات';
+  }
+
+  @override
+  String get breathingMethodEven => 'توازن يومي';
+
+  @override
+  String get breathingMethodLongExhale => 'الهدوء عند التوتر';
+
+  @override
+  String get breathingMethodBox => 'التركيز';
+
+  @override
+  String get breathingMethodFourSevenEight => 'الاستعداد للنوم';
+
+  @override
+  String get breathingMethodOneOneTwo => 'الاسترخاء';
+
+  @override
+  String breathingRhythm(String pattern, int rounds) {
+    return '$pattern ث · $rounds جولات';
+  }
+
+  @override
+  String get breathingEasy => 'إيقاع أسهل';
+
+  @override
+  String get breathingEasyBody => 'كل نفس أقصر قليلًا.';
+
+  @override
+  String get breathingInhale => 'شهيق';
+
+  @override
+  String get breathingHold => 'احبس النفس';
+
+  @override
+  String get breathingExhale => 'زفير';
+
+  @override
+  String breathingRound(int round, int total) {
+    return 'الجولة $round / $total';
+  }
+
+  @override
+  String get breathingSetDone => 'اكتملت المجموعة';
+
+  @override
+  String get breathingAgain => 'مجموعة أخرى';
+
+  @override
+  String get breathingInterrupted =>
+      'توقف التمرين قبل نهايته، لذلك لم تُحتسب هذه المجموعة.';
+
+  @override
+  String get breathingRestart => 'ابدأ من جديد';
+
+  @override
+  String get breathingFinish => 'إنهاء';
+
+  @override
+  String get breathingSafetyTitle => 'قبل أن تبدأ';
+
+  @override
+  String get breathingSafetyBody =>
+      'لا تمارس التمرين أثناء القيادة أو في الماء. إذا شعرت بالدوار فتوقف وتنفس بشكل طبيعي. في حال الحمل أو وجود مشكلة في القلب أو ضغط الدم أو التنفس، استشر الطبيب أولًا.';
+
+  @override
+  String get breathingSafetyAccept => 'فهمت';
+
+  @override
+  String get breathingReminderSwitch => 'تذكير التنفس';
+
+  @override
+  String get breathingReminderTime => 'وقت التذكير';
+
+  @override
+  String get breathingReminderTitle => 'استراحة للتنفس';
+
+  @override
+  String get breathingReminderBody =>
+      'إن كانت لديك بضع دقائق، فمارس مجموعة تنفس.';
+
+  @override
+  String breathingDayCountUnit(int count) {
+    return 'سجل تنفس لـ $count يوم';
+  }
 }

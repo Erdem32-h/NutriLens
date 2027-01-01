@@ -10,6 +10,8 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/cozy_header.dart';
 import '../../../../core/widgets/update_banner.dart';
 import '../../../activity/presentation/providers/activity_provider.dart';
+import '../../../breathing/presentation/providers/breathing_provider.dart';
+import '../../../breathing/presentation/widgets/breathing_card.dart';
 import '../../../fasting/presentation/widgets/fasting_card.dart';
 import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../meals/presentation/widgets/quick_add_meal_card.dart';
@@ -47,6 +49,7 @@ class FeedScreen extends ConsumerWidget {
             ref.invalidate(todayCalorieTotalProvider);
             refreshHealth(ref.invalidate);
             ref.invalidate(waterTodayProvider);
+            ref.invalidate(breathingTodayProvider);
             ref.invalidate(feedProvider);
           },
           child: CustomScrollView(
@@ -64,6 +67,7 @@ class FeedScreen extends ConsumerWidget {
               _padded(const WaterCard()),
               _padded(const TodayCard()),
               _padded(const QuickAddMealCard()),
+              _padded(const BreathingCard()),
               // These three space themselves and are usually absent.
               _padded(const RamadanOfferCard(), bottom: 0),
               _padded(const RamadanCountdownCard(), bottom: 0),

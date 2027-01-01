@@ -23,6 +23,7 @@ import '../../../meals/presentation/providers/meal_chart_provider.dart';
 import '../../../meals/presentation/providers/meal_provider.dart';
 import '../../../ramadan/domain/ramadan_calendar.dart';
 import '../../../ramadan/presentation/providers/ramadan_provider.dart';
+import '../../../breathing/presentation/providers/breathing_provider.dart';
 import '../../../water/presentation/providers/water_provider.dart';
 import '../../../weight/presentation/providers/weight_provider.dart';
 import '../../../product/presentation/providers/product_provider.dart'
@@ -479,6 +480,8 @@ class ProfileScreen extends ConsumerWidget {
       ref.invalidate(waterSettingsProvider);
       ref.invalidate(waterTodayProvider);
       ref.invalidate(waterWeekProvider);
+      ref.invalidate(breathingSettingsProvider);
+      ref.invalidate(breathingTodayProvider);
       ref.invalidate(ramadanSettingsProvider);
       ref.invalidate(fastingDaysProvider);
       ref.invalidate(activeFastProvider);
@@ -569,6 +572,8 @@ class ProfileScreen extends ConsumerWidget {
       ref.invalidate(waterSettingsProvider);
       ref.invalidate(waterTodayProvider);
       ref.invalidate(waterWeekProvider);
+      ref.invalidate(breathingSettingsProvider);
+      ref.invalidate(breathingTodayProvider);
       ref.invalidate(ramadanSettingsProvider);
       ref.invalidate(fastingDaysProvider);
       ref.invalidate(activeFastProvider);

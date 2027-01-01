@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrilens/config/router/route_names.dart';
-import 'package:nutrilens/features/meals/presentation/widgets/quick_add_meal_card.dart';
 import 'package:nutrilens/features/scanner/presentation/providers/scanner_mode_provider.dart';
 import 'package:nutrilens/config/drift/app_database.dart';
 import 'package:nutrilens/core/providers/locale_provider.dart';
@@ -18,6 +17,7 @@ import 'package:nutrilens/features/activity/domain/health_data.dart';
 import 'package:nutrilens/features/activity/presentation/providers/activity_provider.dart';
 import 'package:nutrilens/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nutrilens/features/fasting/domain/fasting_session.dart';
+import 'package:nutrilens/features/breathing/presentation/widgets/breathing_card.dart';
 import 'package:nutrilens/features/feed/domain/feed_item.dart';
 import 'package:nutrilens/features/feed/presentation/providers/feed_provider.dart';
 import 'package:nutrilens/features/feed/presentation/screens/feed_screen.dart';
@@ -225,7 +225,7 @@ void main() {
 
     expect(
       tester.getTopLeft(find.byType(FeedDayCard).first).dy -
-          tester.getBottomLeft(find.byType(QuickAddMealCard)).dy,
+          tester.getBottomLeft(find.byType(BreathingCard)).dy,
       lessThan(30),
     );
   });

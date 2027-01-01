@@ -1295,5 +1295,55 @@
   "productMissingIngredientsNote": "Allergens and additives could not be checked. Read the list on the package.",
   "productMissingEnergyNote": "It can't be added to your diary because its calories are unknown.",
   "productCompleteInfo": "Complete the info",
-  "productAdditivesUnknown": "The ingredients are unknown, so the additives are unknown too."
+  "productAdditivesUnknown": "The ingredients are unknown, so the additives are unknown too.",
+  "breathingTitle": "Breathing exercise",
+  "breathingProgress": "{done} / {goal} sets",
+  "@breathingProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "goal": { "type": "int" }
+    }
+  },
+  "breathingMethodEven": "Everyday balance",
+  "breathingMethodLongExhale": "Calming down under stress",
+  "breathingMethodBox": "Focus",
+  "breathingMethodFourSevenEight": "Winding down for sleep",
+  "breathingMethodOneOneTwo": "Relaxation",
+  "breathingRhythm": "{pattern} sec · {rounds} rounds",
+  "@breathingRhythm": {
+    "placeholders": {
+      "pattern": { "type": "String" },
+      "rounds": { "type": "int" }
+    }
+  },
+  "breathingEasy": "Easier rhythm",
+  "breathingEasyBody": "Each breath is a little shorter.",
+  "breathingInhale": "Breathe in",
+  "breathingHold": "Hold",
+  "breathingExhale": "Breathe out",
+  "breathingRound": "Round {round} / {total}",
+  "@breathingRound": {
+    "placeholders": {
+      "round": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "breathingSetDone": "Set complete",
+  "breathingAgain": "One more set",
+  "breathingInterrupted": "The exercise was interrupted, so this set was not counted.",
+  "breathingRestart": "Start over",
+  "breathingFinish": "Finish",
+  "breathingSafetyTitle": "Before you start",
+  "breathingSafetyBody": "Don't do this while driving or in water. If you feel dizzy, stop and breathe normally. If you are pregnant or have a heart, blood pressure or breathing condition, ask your doctor first.",
+  "breathingSafetyAccept": "Got it",
+  "breathingReminderSwitch": "Breathing reminder",
+  "breathingReminderTime": "Reminder time",
+  "breathingReminderTitle": "Time for a breather",
+  "breathingReminderBody": "If you have a few minutes, do a breathing set.",
+  "breathingDayCountUnit": "{count} days of breathing logs",
+  "@breathingDayCountUnit": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

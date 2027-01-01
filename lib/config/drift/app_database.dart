@@ -19,6 +19,7 @@ import 'tables/fasting_days_table.dart';
 import 'tables/fasting_sessions_table.dart';
 import 'tables/shopping_list_items_table.dart';
 import 'tables/product_snapshots_table.dart';
+import 'tables/breathing_logs_table.dart';
 import 'tables/weight_entries_table.dart';
 
 part 'app_database.g.dart';
@@ -40,6 +41,7 @@ part 'app_database.g.dart';
     ShoppingListItems,
     ProductSnapshots,
     WeightEntries,
+    BreathingLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -48,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration {
@@ -117,6 +119,9 @@ class AppDatabase extends _$AppDatabase {
               ],
             );
           }
+        }
+        if (from < 11 && to >= 11) {
+          await m.createTable(breathingLogs);
         }
       },
     );

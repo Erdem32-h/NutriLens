@@ -1525,5 +1525,55 @@
   "productMissingIngredientsNote": "Alerjen ve katkı kontrolü yapılamadı. Ambalajdaki listeye bak.",
   "productMissingEnergyNote": "Kalori bilinmediği için günlüğe eklenemiyor.",
   "productCompleteInfo": "Bilgileri tamamla",
-  "productAdditivesUnknown": "İçindekiler bilinmediği için katkı maddeleri de bilinmiyor."
+  "productAdditivesUnknown": "İçindekiler bilinmediği için katkı maddeleri de bilinmiyor.",
+  "breathingTitle": "Nefes egzersizi",
+  "breathingProgress": "{done} / {goal} set",
+  "@breathingProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "goal": { "type": "int" }
+    }
+  },
+  "breathingMethodEven": "Günlük denge",
+  "breathingMethodLongExhale": "Stres anında sakinleşme",
+  "breathingMethodBox": "Odaklanma",
+  "breathingMethodFourSevenEight": "Uykuya geçiş",
+  "breathingMethodOneOneTwo": "Gevşeme",
+  "breathingRhythm": "{pattern} sn · {rounds} tur",
+  "@breathingRhythm": {
+    "placeholders": {
+      "pattern": { "type": "String" },
+      "rounds": { "type": "int" }
+    }
+  },
+  "breathingEasy": "Kolay ritim",
+  "breathingEasyBody": "Nefesler biraz daha kısa olur.",
+  "breathingInhale": "Nefes al",
+  "breathingHold": "Tut",
+  "breathingExhale": "Nefes ver",
+  "breathingRound": "Tur {round} / {total}",
+  "@breathingRound": {
+    "placeholders": {
+      "round": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "breathingSetDone": "Set tamamlandı",
+  "breathingAgain": "Bir set daha",
+  "breathingInterrupted": "Egzersiz yarıda kaldı, bu set sayılmadı.",
+  "breathingRestart": "Baştan başla",
+  "breathingFinish": "Bitir",
+  "breathingSafetyTitle": "Başlamadan önce",
+  "breathingSafetyBody": "Araç kullanırken ya da sudayken yapma. Başın dönerse bırak ve normal nefes al. Hamileysen ya da kalp, tansiyon veya solunum rahatsızlığın varsa önce doktoruna danış.",
+  "breathingSafetyAccept": "Anladım",
+  "breathingReminderSwitch": "Nefes hatırlatıcısı",
+  "breathingReminderTime": "Hatırlatma saati",
+  "breathingReminderTitle": "Nefes molası",
+  "breathingReminderBody": "Birkaç dakikan varsa bir nefes seti yap.",
+  "breathingDayCountUnit": "{count} günlük nefes kaydı",
+  "@breathingDayCountUnit": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }
